@@ -11,6 +11,7 @@ import yaml
 from al_tools import data_files
 from al_tools.cards import (
     has_several_words,
+    hint_problems,
     included_concepts,
     is_gender_pair,
     note_fields,
@@ -333,9 +334,8 @@ def todo(store: Store, locales: list[str]) -> Row:
                 none = data.concepts[id_].no_own_word
                 if not data.main_word(id_, locale) and locale not in none:
                     needed[id_, locale] = None
-        for problem in store.problems(deck.id):
-            if problem.kind in ("hint_missing", "hint_same"):
-                add(problem.kind, problem.concept, deck=deck.id, text=problem.text)
+        for problem in hint_problems(data, store.notes(deck.id)):
+            add(problem.kind, problem.concept, deck=deck.id, text=problem.text)
         for (id_, word_id, card), hint in deck.hints.items():
             explanation = data.concepts[id_].explanations.get(deck.source_locale, "")
             if hint.replacement and hint.replacement != explanation:

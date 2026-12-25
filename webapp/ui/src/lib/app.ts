@@ -1,8 +1,8 @@
-import { get, post } from "./api";
+import { api, get, post } from "./api";
 import { queueStorage } from "./idb";
 import { newId, Queue, type Change } from "./queue";
 import { Store, useStore } from "./store";
-import type { Account, Deck, Language, Op, Session } from "./types";
+import type { Account, Deck, Language, Op, Session, Settings } from "./types";
 
 /** The state that all pages share. */
 export const session = new Store<Session | null>(null);
@@ -66,4 +66,24 @@ export async function undoChange(id: string): Promise<void> {
   if (queue.takeBack(id)) return;
   await queue.flush();
   await post(`/api/changes/${id}/undo`, { id: newId() });
+}
+
+let settingsTimer: ReturnType<typeof setTimeout> | undefined;
+let unsaved: Settings = {};
+/** Shows a setting at once, and saves it a moment later. */
+export function saveSettings(change: Settings): void {
+  const current = session.get();
+  if (!current?.account) return;
+  const settings = { ...current.account.settings, ...change };
+  session.set({ ...current, account: { ...current.account, settings } });
+  unsaved = { ...unsaved, ...change };
+  clearTimeout(settingsTimer);
+  settingsTimer = setTimeout(() => {
+    const body = { settings: unsaved };
+    unsaved = {};
+    // Not important: without a connection, the settings are only for this visit.
+    void api<Session>("PATCH", "/api/session", body)
+      .then(setSession)
+      .catch(() => undefined);
+  }, 800);
 }

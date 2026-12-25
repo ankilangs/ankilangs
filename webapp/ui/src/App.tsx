@@ -10,6 +10,7 @@ import { Home } from "./ui/Home";
 import { LoginPage } from "./ui/Login";
 import { Privacy } from "./ui/Privacy";
 import { ProfilePage, Welcome } from "./ui/Profile";
+import { useKeys } from "./ui/keys";
 import { Toast } from "./ui/toast";
 
 // A reviewer on a phone does not load these.
@@ -17,6 +18,7 @@ const DeckList = lazy(() => import("./decks/DeckList"));
 const DeckReview = lazy(() => import("./decks/DeckReview"));
 const ChangesPage = lazy(() => import("./admin/Changes"));
 const AccountsPage = lazy(() => import("./admin/Accounts"));
+const Palette = lazy(() => import("./admin/Palette"));
 const TablePage = lazy(() => import("./admin/Table"));
 
 export function App() {
@@ -72,7 +74,7 @@ export function App() {
 function Page(): ReactNode {
   const account = useStore(session)?.account;
   const url = new URL(usePath(), location.origin);
-  const [, page = "", id = ""] = url.pathname.split("/");
+  const [, page = ""] = url.pathname.split("/");
   if (page === "privacy") return <Privacy />;
   if (page === "login" || !account)
     return (
@@ -84,7 +86,22 @@ function Page(): ReactNode {
   if (!account.license_accepted_at) {
     if (account.role !== "admin") return <Welcome />;
   }
-  const isAdmin = account.role === "admin";
+  return (
+    <>
+      {account.role === "admin" && <PaletteKey />}
+      <CurrentPage url={url} isAdmin={account.role === "admin"} />
+    </>
+  );
+}
+
+function PaletteKey() {
+  const [open, setOpen] = useState(false);
+  useKeys({ "Ctrl+k": () => setOpen(true) });
+  return open && <Palette onClose={() => setOpen(false)} />;
+}
+
+function CurrentPage({ url, isAdmin }: { url: URL; isAdmin: boolean }) {
+  const [, page = "", id = ""] = url.pathname.split("/");
   switch (page) {
     case "":
       return <Home />;

@@ -303,6 +303,7 @@ def load(conn: sqlite3.Connection) -> Data:
         if any(texts):
             data.decks[deck].hints[concept, word_id, card] = Hint(*texts)
     data.media = {name: hash_ for name, hash_ in rows("SELECT * FROM media")}
+    data.freeze()
     return data
 
 

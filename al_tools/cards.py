@@ -320,6 +320,23 @@ def is_gender_pair(text: str) -> bool:
     return first[:-2] == second[:-2] and first[-2:] in ("os", "to", "do")
 
 
+def hint_problems(data: Data, notes: list[Note]) -> list[Problem]:
+    """Cards with the same question as another card, and no hint that helps."""
+    out: list[Problem] = []
+    for note in notes:
+        for card, others in note.same_question.items():
+            question = note.source_text if card == PRONUNCIATION else note.target_text
+            name = f"{card} of {question!r} ({data.concepts[note.concept].label})"
+            hint = note.hints.get(card, "")
+            if not hint:
+                text = f"{name}: no hint"
+                out.append(Problem(SERIOUS, "hint_missing", text, note.concept))
+            elif any(hint == o.hints.get(card) for o in others if o.deck == note.deck):
+                text = f"{name}: another card has the same hint {hint!r}"
+                out.append(Problem(SERIOUS, "hint_same", text, note.concept))
+    return out
+
+
 def find_problems(
     data: Data,
     deck_id: str,
@@ -345,16 +362,7 @@ def find_problems(
             level = INFO if locale in concept.no_own_word else SERIOUS
             add(level, "word_missing", f"{concept.label}: no word in {locale}", id_)
 
-    for note in notes:
-        for card, others in note.same_question.items():
-            question = note.source_text if card == PRONUNCIATION else note.target_text
-            name = f"{card} of {question!r} ({data.concepts[note.concept].label})"
-            hint = note.hints.get(card, "")
-            if not hint:
-                add(SERIOUS, "hint_missing", f"{name}: no hint", note.concept)
-            elif any(hint == o.hints.get(card) for o in others if o.deck == deck_id):
-                text = f"{name}: another card has the same hint {hint!r}"
-                add(SERIOUS, "hint_same", text, note.concept)
+    out += hint_problems(data, notes)
 
     if not has_audio and notes:
         add(INFO, "language_without_audio", f"{deck.target_locale} has no audio")

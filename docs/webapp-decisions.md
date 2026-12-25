@@ -153,3 +153,28 @@ explanation as the action. A comment is enough for the few cases.
 
 A small renderer (`webapp/ui/src/decks/template.ts`) supports only what our templates use: fields and sections. The style
 of the cards is separate from the style of the page. Type-in-the-answer and other Anki features are not supported.
+
+## Table and admin pages
+
+### 27. A split makes a new concept only
+
+The prototype could also put words into an existing concept. For that, use "Add a word" at the other concept, and remove
+the word here. A split that also changes a third concept is hard to understand and to undo.
+
+### 28. The split asks for the hints at once
+
+If a word belongs to both concepts, two cards ask the same question. So the dialog has fields for the two hints, instead
+of a serious problem that appears later in the to-do list.
+
+### 29. The key U takes back only changes of this visit to the table
+
+Older changes, and changes of other people, are on the page "Changes", where the old and new values are visible.
+
+### 30. An edited row stays visible
+
+If a filter or a search is active and the edited word does not match any more, its row stays until the filter changes. So
+a mistake is easy to see and to correct.
+
+### 31. To clear a cell does nothing
+
+To remove a word from a concept, use the panel of the concept. An empty cell is too often an accident.

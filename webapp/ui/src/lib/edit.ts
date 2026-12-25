@@ -44,28 +44,9 @@ export async function editText(
     if (!answer) return null;
     scope = answer;
   }
-  let existing: WordChoice | null = null;
-  let choice = "";
-  const query = new URLSearchParams({ locale: word.locale, text });
-  // Without a connection, the server decides later. It connects the only word with this text.
-  const found = await get<WordChoice[]>(`/api/words?${query}`).catch(() => []);
-  const same = found.filter((w) => w.id !== word.id);
-  if (same.length === 1) existing = same[0] ?? null;
-  if (same.length > 1) {
-    const answer = await ask(
-      `“${text}” exists already in ${languageName(word.locale)}`,
-      [
-        ...same.map((w) => ({
-          value: w.id,
-          label: `The same word as “${w.labels?.join(", ")}” ${w.ipa ?? ""}`,
-        })),
-        { value: "new", label: "Another word with another sound" },
-      ],
-    );
-    if (!answer) return null;
-    choice = answer;
-    existing = same.find((w) => w.id === answer) ?? null;
-  }
+  const found = await findWord(word.locale, text, word.id);
+  if (!found) return null;
+  const { existing, choice } = found;
   return {
     op: {
       op: "set_word",
@@ -79,6 +60,33 @@ export async function editText(
     inPlace: !existing && (scope === "all" || !others.length),
     existing,
   };
+}
+
+/**
+ * An existing word with this text. If there are several, the person selects. Null: canceled.
+ * Without a connection, the server decides later. It connects the only word with this text.
+ */
+export async function findWord(
+  locale: string,
+  text: string,
+  besides: string,
+): Promise<{ existing: WordChoice | null; choice: string } | null> {
+  const query = new URLSearchParams({ locale, text });
+  const found = await get<WordChoice[]>(`/api/words?${query}`).catch(() => []);
+  const same = found.filter((w) => w.id !== besides);
+  if (same.length < 2) return { existing: same[0] ?? null, choice: "" };
+  const choice = await ask(
+    `“${text}” exists already in ${languageName(locale)}`,
+    [
+      ...same.map((w) => ({
+        value: w.id,
+        label: `The same word as “${w.labels?.join(", ")}” ${w.ipa ?? ""}`,
+      })),
+      { value: "new", label: "Another word with another sound" },
+    ],
+  );
+  if (!choice) return null;
+  return { existing: same.find((w) => w.id === choice) ?? null, choice };
 }
 
 const labels = (concepts: { label: string }[]) =>

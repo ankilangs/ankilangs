@@ -10,7 +10,7 @@ export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
   workers: 2,
-  timeout: 60_000,
+  timeout: 40_000,
   expect: { timeout: 8000 },
   reporter: [["list"]],
   webServer: {

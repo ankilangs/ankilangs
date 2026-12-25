@@ -1,3 +1,396 @@
-export default function Page() {
-  return null;
+import { useCallback, useEffect, useState } from "react";
+import { api, get, messageOf, post } from "../lib/api";
+import { languageName, useAccount, useLanguages } from "../lib/app";
+import { link } from "../lib/router";
+import { plural, when } from "../lib/text";
+import type { AccountRow } from "../lib/types";
+import { ask, Dialog } from "../ui/Dialog";
+import { Frame } from "../ui/Frame";
+import { toast } from "../ui/toast";
+
+const DAYS = 14;
+
+async function copy(text: string): Promise<void> {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast("Copied");
+  } catch {
+    toast("Select the text and copy it");
+  }
+}
+
+export default function AccountsPage() {
+  const me = useAccount();
+  const [accounts, setAccounts] = useState<AccountRow[]>();
+  const [problem, setProblem] = useState("");
+  const [editing, setEditing] = useState<AccountRow | "new" | null>(null);
+  const [message, setMessage] = useState<{ name: string; link: string }>();
+
+  const load = useCallback(
+    () =>
+      get<AccountRow[]>("/api/accounts")
+        .then(setAccounts)
+        .catch((e) => setProblem(messageOf(e))),
+    [],
+  );
+  useEffect(() => {
+    void load();
+  }, [load]);
+  const attempt = async (action: () => Promise<unknown>) => {
+    try {
+      await action();
+    } catch (error) {
+      toast(messageOf(error));
+    }
+    await load();
+  };
+
+  const newLink = (a: AccountRow) =>
+    attempt(async () => {
+      const answer = await post<{ link: string }>(`/api/accounts/${a.id}/link`);
+      setMessage({ name: a.name, link: answer.link });
+    });
+  const cancel = async (a: AccountRow) => {
+    const answer = await ask(
+      `Cancel the access of ${a.name}?`,
+      [{ value: "yes", label: "Cancel the access", bad: true }],
+      <p>
+        All devices are signed out, and old links do not work any more. The
+        changes stay. A new link gives the access back.
+      </p>,
+    );
+    if (answer)
+      await attempt(async () => {
+        await post(`/api/accounts/${a.id}/cancel`);
+        toast(`${a.name} has no access`);
+      });
+  };
+  const remove = async (a: AccountRow) => {
+    const answer = await ask(
+      `Delete the account of ${a.name}?`,
+      [
+        { value: "keep", label: "Delete, the name stays in the credits" },
+        { value: "remove", label: "Delete, and remove the name" },
+      ],
+      <p>
+        This cannot be undone. The changes stay. To take them back, use “Undo
+        all” in the changes first.
+      </p>,
+    );
+    if (answer)
+      await attempt(() =>
+        api(
+          "DELETE",
+          `/api/accounts/${a.id}?remove_name=${String(answer === "remove")}`,
+        ),
+      );
+  };
+
+  return (
+    <Frame>
+      <main className="page broad">
+        <div className="row">
+          <h1 className="grow">Accounts</h1>
+          <button
+            type="button"
+            className="btn primary"
+            onClick={() => setEditing("new")}
+          >
+            Invite a reviewer
+          </button>
+        </div>
+        {problem && <p role="alert">{problem}</p>}
+        <ul className="accounts">
+          {accounts?.map((a) => (
+            <li key={a.id} className="panel">
+              <div className="row">
+                <b className="grow">
+                  {a.name}{" "}
+                  {a.role === "admin" && <span className="badge">admin</span>}
+                  {a.role !== "admin" && !a.sessions && (
+                    <span className="badge warn">not signed in</span>
+                  )}
+                </b>
+                <span className="muted">Last visit: {when(a.last_visit)}</span>
+              </div>
+              <div className="muted">
+                {a.locales.map(languageName).join(", ") || "No language"} ·{" "}
+                {plural(a.checked, "check")} ·{" "}
+                <a {...link(`/changes?account=${a.id}`)}>
+                  {plural(a.changes, "change")}
+                </a>
+              </div>
+              <div className="row">
+                {a.role !== "admin" && (
+                  <button
+                    type="button"
+                    className="btn small"
+                    onClick={() => void newLink(a)}
+                  >
+                    New login link
+                  </button>
+                )}
+                {(a.role !== "admin" || a.id === me.id) && (
+                  <button
+                    type="button"
+                    className="btn small"
+                    onClick={() => setEditing(a)}
+                  >
+                    Name and languages
+                  </button>
+                )}
+                {a.role !== "admin" && (
+                  <>
+                    <button
+                      type="button"
+                      className="btn small"
+                      onClick={() => void cancel(a)}
+                    >
+                      Cancel access
+                    </button>
+                    <button
+                      type="button"
+                      className="btn small quiet"
+                      onClick={() => void remove(a)}
+                    >
+                      Delete
+                    </button>
+                  </>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+        <ApiKeys />
+      </main>
+      {editing && (
+        <AccountForm
+          account={editing === "new" ? null : editing}
+          onClose={() => setEditing(null)}
+          onSave={async (name, locales) => {
+            if (editing === "new") {
+              const made = await post<{ link: string }>("/api/accounts", {
+                name,
+                locales,
+              });
+              setMessage({ name, link: made.link });
+            } else
+              await api("PATCH", `/api/accounts/${editing.id}`, {
+                name,
+                locales,
+              });
+            setEditing(null);
+            await load();
+          }}
+        />
+      )}
+      {message && (
+        <Dialog
+          title={`Login link for ${message.name}`}
+          onClose={() => setMessage(undefined)}
+        >
+          <p>
+            Send it, for example in a chat. It works for {DAYS} days, and only
+            for {message.name}. The app does not show it again.
+          </p>
+          <textarea
+            readOnly
+            rows={4}
+            aria-label="Login link"
+            value={message.link}
+            onFocus={(e) => e.target.select()}
+          />
+          <div className="row">
+            <button
+              type="button"
+              className="btn primary"
+              onClick={() => void copy(message.link)}
+            >
+              Copy the link
+            </button>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => setMessage(undefined)}
+            >
+              Done
+            </button>
+          </div>
+        </Dialog>
+      )}
+    </Frame>
+  );
+}
+
+function AccountForm({
+  account,
+  onSave,
+  onClose,
+}: {
+  account: AccountRow | null;
+  onSave: (name: string, locales: string[]) => Promise<void>;
+  onClose: () => void;
+}) {
+  const languages = useLanguages();
+  const [name, setName] = useState(account?.name ?? "");
+  const [locales, setLocales] = useState(account?.locales ?? []);
+  const [problem, setProblem] = useState("");
+  return (
+    <Dialog
+      title={account ? account.name : "Invite a reviewer"}
+      onClose={onClose}
+      wide
+    >
+      <form
+        className="stack"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!locales.length && account?.role !== "admin")
+            return setProblem("Select at least one language.");
+          onSave(name, locales).catch((error) => setProblem(messageOf(error)));
+        }}
+      >
+        <label>
+          Name
+          <input
+            type="text"
+            required
+            maxLength={100}
+            data-focus
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
+        </label>
+        <fieldset>
+          <legend>Which languages does this person check?</legend>
+          <div className="chips">
+            {languages.map((l) => (
+              <label key={l.locale} className="chip">
+                <input
+                  type="checkbox"
+                  checked={locales.includes(l.locale)}
+                  onChange={(e) =>
+                    setLocales(
+                      e.target.checked
+                        ? [...locales, l.locale]
+                        : locales.filter((x) => x !== l.locale),
+                    )
+                  }
+                />
+                {l.name}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        {problem && <p role="alert">{problem}</p>}
+        <div className="row">
+          <button className="btn primary">
+            {account ? "Save" : "Create the login link"}
+          </button>
+          <button type="button" className="btn quiet" onClick={onClose}>
+            Cancel
+          </button>
+        </div>
+      </form>
+    </Dialog>
+  );
+}
+
+interface Key {
+  id: string;
+  label: string;
+  created_at: string;
+}
+
+function ApiKeys() {
+  const [keys, setKeys] = useState<Key[]>([]);
+  const [label, setLabel] = useState("");
+  const [secret, setSecret] = useState("");
+  const load = useCallback(
+    () =>
+      get<Key[]>("/api/keys")
+        .then(setKeys)
+        .catch((e) => toast(messageOf(e))),
+    [],
+  );
+  useEffect(() => {
+    void load();
+  }, [load]);
+  return (
+    <section className="panel" aria-label="API keys">
+      <h2>Your API keys</h2>
+      <p className="muted">
+        For `al-tools audio` and for agents. A key can do the same as you,
+        except to manage accounts. What it writes counts as “not checked”.
+      </p>
+      <ul className="stack plainlist">
+        {keys.map((k) => (
+          <li key={k.id} className="row">
+            <span className="grow">
+              {k.label} <span className="muted">{when(k.created_at)}</span>
+            </span>
+            <button
+              type="button"
+              className="btn small"
+              onClick={() =>
+                void api("DELETE", `/api/keys/${k.id}`)
+                  .catch((e) => toast(messageOf(e)))
+                  .then(load)
+              }
+            >
+              Delete
+            </button>
+          </li>
+        ))}
+      </ul>
+      <form
+        className="row nowrap"
+        onSubmit={(e) => {
+          e.preventDefault();
+          post<{ key: string }>("/api/keys", { label })
+            .then(({ key }) => {
+              setSecret(key);
+              setLabel("");
+              return load();
+            })
+            .catch((error) => toast(messageOf(error)));
+        }}
+      >
+        <input
+          type="text"
+          required
+          maxLength={100}
+          placeholder="For what?"
+          aria-label="Name of the new key"
+          value={label}
+          onChange={(e) => setLabel(e.target.value)}
+        />
+        <button className="btn">New key</button>
+      </form>
+      {secret && (
+        <Dialog title="Your new API key" onClose={() => setSecret("")}>
+          <p>Copy it now. The app does not show it again.</p>
+          <input
+            type="text"
+            readOnly
+            aria-label="API key"
+            value={secret}
+            onFocus={(e) => e.target.select()}
+          />
+          <div className="row">
+            <button
+              type="button"
+              className="btn primary"
+              onClick={() => void copy(secret)}
+            >
+              Copy
+            </button>
+            <button type="button" className="btn" onClick={() => setSecret("")}>
+              Done
+            </button>
+          </div>
+        </Dialog>
+      )}
+    </section>
+  );
 }

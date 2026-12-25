@@ -17,6 +17,8 @@ export function Dialog({
   useEffect(() => {
     const before = document.activeElement;
     ref.current?.showModal();
+    // The browser selects the first field, and React does not write `autofocus` into the page.
+    ref.current?.querySelector<HTMLElement>("[data-focus]")?.focus();
     return () => {
       if (before instanceof HTMLElement) before.focus();
     };
@@ -108,7 +110,7 @@ function QuestionDialog({ question: q }: { question: Question }) {
             <input
               type="text"
               value={text}
-              autoFocus
+              data-focus
               onChange={(e) => setText(e.target.value)}
             />
           </label>

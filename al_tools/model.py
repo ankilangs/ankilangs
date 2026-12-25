@@ -111,9 +111,25 @@ class Data:
     decks: dict[str, DeckData] = field(default_factory=dict)
     media: dict[str, str] = field(default_factory=dict)  # audio file: SHA-256
     checked: set[Check] = field(default_factory=set)
+    _index: dict[tuple[str, str], list[tuple[str, Word]]] | None = field(
+        default=None, repr=False, compare=False
+    )
+
+    def freeze(self) -> None:
+        """Makes `words_of` fast. After this, words and links must not change any more."""
+        self._index = None
+        index: dict[tuple[str, str], list[tuple[str, Word]]] = {}
+        for concept, links in self.links.items():
+            for locale in {self.words[id_].locale for id_ in links}:
+                words = self.words_of(concept, locale)
+                index[concept, locale] = [(links[w.id], w) for w in words]
+        self._index = index
 
     def words_of(self, concept: str, locale: str, *roles: str) -> list[Word]:
         """Words of a concept in one language: first the main word, then by ID."""
+        if self._index is not None:
+            known = self._index.get((concept, locale), [])
+            return [w for role, w in known if not roles or role in roles]
         found = [
             (ROLES.index(role), id_)
             for id_, role in self.links.get(concept, {}).items()

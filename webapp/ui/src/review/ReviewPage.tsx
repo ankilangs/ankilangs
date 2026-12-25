@@ -1,17 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { api, get, messageOf } from "../lib/api";
-import {
-  languageName,
-  queue,
-  session as appSession,
-  setSession,
-  useAccount,
-} from "../lib/app";
+import { get, messageOf } from "../lib/api";
+import { languageName, queue, saveSettings, useAccount } from "../lib/app";
 import { read, write } from "../lib/idb";
 import { go, link } from "../lib/router";
 import { useStore } from "../lib/store";
 import { minutes, plural } from "../lib/text";
-import type { Review, Session, Settings } from "../lib/types";
+import type { Review, Settings } from "../lib/types";
 import { Frame, Loading } from "../ui/Frame";
 import { toast } from "../ui/toast";
 import { Confirm } from "./Confirm";
@@ -277,25 +271,6 @@ function announce(session: ReviewSession, notice: Notice): void {
       `Marked: ${word.text}`,
       canMove ? ["No, the one before", () => session.moveMark(-1)] : undefined,
     );
-}
-
-let settingsTimer: ReturnType<typeof setTimeout> | undefined;
-let unsaved: Settings = {};
-function saveSettings(change: Settings): void {
-  const current = appSession.get();
-  if (!current?.account) return;
-  const settings = { ...current.account.settings, ...change };
-  appSession.set({ ...current, account: { ...current.account, settings } });
-  unsaved = { ...unsaved, ...change };
-  clearTimeout(settingsTimer);
-  settingsTimer = setTimeout(() => {
-    const body = { settings: unsaved };
-    unsaved = {};
-    // Not important: without a connection, the settings are only for this visit.
-    void api<Session>("PATCH", "/api/session", body)
-      .then(setSession)
-      .catch(() => undefined);
-  }, 800);
 }
 
 function Start({

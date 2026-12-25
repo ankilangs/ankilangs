@@ -116,7 +116,11 @@ export class Queue {
   private async run(): Promise<void> {
     for (;;) {
       const change = this.state.get().waiting[0];
-      if (!change) return;
+      if (!change) {
+        // At once: a change that comes now must start a new run.
+        this.running = null;
+        return;
+      }
       try {
         const result = await this.sendOne(change);
         this.retry = 0;
