@@ -56,6 +56,7 @@ class DeckCreator:
 
         # Generate UUIDs
         self.note_model_uuid = str(uuid.uuid4())
+        self.small_note_model_uuid = str(uuid.uuid4())
         self.deck_uuid = str(uuid.uuid4())
 
         # Set up paths
@@ -125,6 +126,7 @@ class DeckCreator:
             target_locale=self.target_locale,
             crowdanki_uuid=self.deck_uuid,
             note_model_uuid=self.note_model_uuid,
+            small_note_model_uuid=self.small_note_model_uuid,
             note_model_name=f"{self.source_code.upper()} to {self.target_code.upper()} | Basic | AnkiLangs.org",
         )
 
@@ -187,6 +189,7 @@ class DeckCreator:
                 "crowdanki_uuid": deck.crowdanki_uuid,
                 "note_model_uuid": deck.note_model_uuid,
                 "note_model_name": deck.note_model_name,
+                "small_note_model_uuid": deck.small_note_model_uuid,
             }
         }
 

@@ -16,6 +16,7 @@ ar_xa,unreleased_note,This deck is not yet released and is under development.
 ar_xa,version,Version
 ar_xa,whats_new_in,What's New in {}
 ar_xa,words,kalimat
+de_de,also_correct,Auch richtig: {}
 de_de,ankiweb_also_available,"Auch auf [AnkiWeb]({}) verfügbar. Wenn dir dieser Stapel gefällt, bewerte ihn dort, um anderen Lernenden zu helfen, ihn zu finden!"
 de_de,ankiweb_rate_review,"Wenn du diesen Stapel nützlich findest, bewerte ihn bitte und hinterlasse eine Rezension, um anderen Lernenden zu helfen!"
 de_de,changelog,Änderungsprotokoll
@@ -37,6 +38,7 @@ de_de,unreleased_note,Dieses Deck ist noch nicht veröffentlicht und befindet si
 de_de,version,Version
 de_de,whats_new_in,Was ist neu in {}
 de_de,words,Worter
+en_us,also_correct,Also correct: {}
 en_us,ankiweb_also_available,"Also available on [AnkiWeb]({}). If you enjoy this deck, please rate it there to help other learners find it!"
 en_us,ankiweb_rate_review,"If you find this deck useful, please rate it and leave a review to help other learners find it!"
 en_us,changelog,Changelog
@@ -58,6 +60,7 @@ en_us,unreleased_note,This deck is not yet released and is under development.
 en_us,version,Version
 en_us,whats_new_in,What's New in {}
 en_us,words,Words
+es_es,also_correct,También es correcto: {}
 es_es,ankiweb_also_available,"También disponible en [AnkiWeb]({}). Si te gusta este mazo, califícalo allí para ayudar a otros estudiantes a encontrarlo."
 es_es,ankiweb_rate_review,"Si este mazo te resulta útil, califícalo y deja una reseña para ayudar a otros estudiantes."
 es_es,changelog,Registro de cambios
@@ -79,6 +82,7 @@ es_es,unreleased_note,Este mazo aún no está publicado y está en desarrollo.
 es_es,version,Versión
 es_es,whats_new_in,Novedades en {}
 es_es,words,palabras
+fr_fr,also_correct,Aussi correct : {}
 fr_fr,ankiweb_also_available,"Également disponible sur [AnkiWeb]({}). Si ce paquet vous plaît, notez-le pour aider d'autres apprenants à le trouver !"
 fr_fr,ankiweb_rate_review,"Si ce paquet vous est utile, notez-le et laissez un avis pour aider d'autres apprenants !"
 fr_fr,changelog,Journal des modifications

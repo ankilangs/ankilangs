@@ -4,7 +4,6 @@ from pathlib import Path
 
 import pytest
 
-from al_tools.core import csv2sqlite
 import al_tools.i18n as i18n_module
 
 # Path to test CSV data (shared across all tests in this file)
@@ -12,23 +11,11 @@ _TESTDATA_DIR = Path(__file__).parent / "testdata" / "test_i18n"
 
 
 @pytest.fixture(autouse=True)
-def _i18n_test_db(tmp_path, monkeypatch):
-    """Create a small SQLite DB from test CSVs and point i18n at it."""
-    db_path = tmp_path / "test_i18n.db"
-    csv2sqlite(_TESTDATA_DIR, db_path, force=True)
-
-    # Reset the module-level cache and point at our test DB
-    i18n_module._language_names = None
-    i18n_module._ui_strings = None
-    i18n_module._card_types = None
-    monkeypatch.setattr(i18n_module, "_DEFAULT_DB_PATH", db_path)
-
-    yield
-
-    # Reset cache after test
-    i18n_module._language_names = None
-    i18n_module._ui_strings = None
-    i18n_module._card_types = None
+def _i18n_test_data(monkeypatch):
+    """Point i18n at the test CSV files, with an empty cache."""
+    monkeypatch.setattr(i18n_module, "_DATA_DIR", _TESTDATA_DIR / "i18n")
+    for cache in ("_language_names", "_ui_strings", "_card_types"):
+        monkeypatch.setattr(i18n_module, cache, None)
 
 
 # --- get_language_name ---

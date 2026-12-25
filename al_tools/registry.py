@@ -24,10 +24,15 @@ class Deck:
     crowdanki_uuid: str = ""
     note_model_uuid: str = ""
     note_model_name: str = ""
+    small_note_model_uuid: str = ""  # note type for extra words (ADR-007)
     crowdanki_name: str = ""  # only if it differs from the name
 
     def __post_init__(self):
         self.crowdanki_name = self.crowdanki_name or self.name
+
+    @property
+    def small_note_model_name(self) -> str:
+        return self.note_model_name.replace("Basic", "Extra word")
 
     @property
     def build_folder(self) -> Path:
@@ -108,6 +113,7 @@ class DeckRegistry:
                 crowdanki_uuid=deck_data.get("crowdanki_uuid", ""),
                 note_model_uuid=deck_data.get("note_model_uuid", ""),
                 note_model_name=deck_data.get("note_model_name", ""),
+                small_note_model_uuid=deck_data.get("small_note_model_uuid", ""),
                 crowdanki_name=deck_data.get("crowdanki_name", ""),
             )
 

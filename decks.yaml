@@ -12,6 +12,7 @@ decks:
     crowdanki_uuid: e3f80a80-9efc-471a-9793-00a83b266b4f
     note_model_uuid: 505c08e3-dd11-4f5e-a6db-4af7ea8bf6a8
     note_model_name: DE to EN | Basic | AnkiLangs.org
+    small_note_model_uuid: 1c4c19ce-ccdd-473f-a43c-328a84084406
   de_to_es_625:
     name: Spanisch (DE zu ES) | 625 Wörter | AnkiLangs.org
     tag_name: DE_to_ES_625_Words
@@ -25,6 +26,7 @@ decks:
     crowdanki_uuid: 0c1ce29f-0e8f-4c9f-8867-386f406942e9
     note_model_uuid: a9bd348c-ad3f-4309-86ee-3dd4e092848a
     note_model_name: DE to ES | Basic | AnkiLangs.org
+    small_note_model_uuid: e55137a4-df2f-48be-ab3a-5c6c81f8c9e4
   de_to_fr_625:
     name: Französisch (DE zu FR) | 625 Wörter | AnkiLangs.org
     tag_name: DE_to_FR_625_Words
@@ -38,6 +40,7 @@ decks:
     crowdanki_uuid: 1f682ac7-cfda-4bc3-82cd-7fd148522732
     note_model_uuid: 60413e8d-b645-401e-bf72-a3f8103d544e
     note_model_name: DE to FR | Basic | AnkiLangs.org
+    small_note_model_uuid: e50c3d3d-2476-47b6-bc03-9bc259c5c31c
   de_to_la_625:
     name: Latein (DE zu LA) | 625 Wörter | AnkiLangs.org
     tag_name: DE_to_LA_625_Words
@@ -51,6 +54,7 @@ decks:
     crowdanki_uuid: b3e37b7b-e9b2-4ada-bc6d-912dbaa4a28f
     note_model_uuid: 1e4b7f62-555e-4b0c-b4ff-22ac8377a200
     note_model_name: DE to LA | Basic | AnkiLangs.org
+    small_note_model_uuid: 9105045b-e809-4e0d-acc0-3c3be22e8ca8
   en_to_de_625:
     name: German (EN to DE) | 625 Words | AnkiLangs.org
     tag_name: EN_to_DE_625_Words
@@ -64,6 +68,7 @@ decks:
     crowdanki_uuid: 6c6cb87c-cef4-4750-a76f-e13793b7da6e
     note_model_uuid: 495b88a8-1b0b-11ee-8ac9-c5d2cf109b08
     note_model_name: EN to DE | Basic | AnkiLangs.org
+    small_note_model_uuid: 43e70b37-1b40-446a-a511-84367b173224
   en_to_de_minimal_pairs:
     name: German | Minimal Pairs | AnkiLangs.org
     tag_name: EN_to_DE_Minimal_Pairs
@@ -91,6 +96,7 @@ decks:
     crowdanki_uuid: f9534636-57c4-4c8c-8b48-9733d696d49a
     note_model_uuid: ac2a1848-b0b7-4562-85a0-5826fbf6c9b2
     note_model_name: EN to ES | Basic | AnkiLangs.org
+    small_note_model_uuid: c2028e1e-e8b3-4f66-8b68-6e2bd4032e42
   en_to_fr_625:
     name: French (EN to FR) | 625 Words | AnkiLangs.org
     tag_name: EN_to_FR_625_Words
@@ -104,6 +110,7 @@ decks:
     crowdanki_uuid: 8fb8cc5e-018d-44a5-afd0-798091d9fa39
     note_model_uuid: f793299f-ae1e-4582-8edf-e8df16c9b8c7
     note_model_name: EN to FR | Basic | AnkiLangs.org
+    small_note_model_uuid: 03434866-2100-46f7-bb24-e0179fd330ac
   en_to_it_625:
     name: Italian (EN to IT) | 625 Words | AnkiLangs.org
     tag_name: EN_to_IT_625_Words
@@ -117,6 +124,7 @@ decks:
     crowdanki_uuid: 20ff5ec0-abd6-49f8-8c17-79fd5e1d532c
     note_model_uuid: 842e369d-d51e-471c-bdc8-20b1ad9ee125
     note_model_name: EN to IT | Basic | AnkiLangs.org
+    small_note_model_uuid: 2381ebba-1cc0-44fa-82b1-db5b1fbab13b
   en_to_pt_625:
     name: Portuguese (EN to PT) | 625 Words | AnkiLangs.org
     tag_name: EN_to_PT_625_Words
@@ -130,6 +138,7 @@ decks:
     crowdanki_uuid: 76740ce2-079f-44e5-a7ac-3c1a55713fcd
     note_model_uuid: 205e79a8-8be5-40ca-bc71-45317b68e192
     note_model_name: EN to PT | Basic | AnkiLangs.org
+    small_note_model_uuid: 15c9d838-34c1-47a7-8754-1c99850249c9
   en_to_sq_625:
     name: Albanian (EN to SQ) | 625 Words | AnkiLangs.org
     tag_name: EN_to_SQ_625_Words
@@ -143,6 +152,7 @@ decks:
     crowdanki_uuid: a142f035-5102-45b8-bd05-5eb91187379e
     note_model_uuid: 841172e6-49b1-41b9-86d9-69aa3a8247fd
     note_model_name: EN to SQ | Basic | AnkiLangs.org
+    small_note_model_uuid: 8d6ac8bb-2bac-4a66-a452-a720b65ea025
   en_to_fa_625:
     name: Farsi (EN to FA) | 625 Words | AnkiLangs.org
     tag_name: EN_to_FA_625_Words
@@ -156,6 +166,7 @@ decks:
     crowdanki_uuid: 2e9d58bd-bef8-4fe9-880a-e44a021ac760
     note_model_uuid: fca5b221-a959-48ae-928d-b0aa2b5287b0
     note_model_name: EN to FA | Basic | AnkiLangs.org
+    small_note_model_uuid: 7e201fa0-e4db-4170-9d84-150b905d1c17
   es_to_de_625:
     name: Alemán (ES a DE) | 625 palabras | AnkiLangs.org
     tag_name: ES_to_DE_625_Words
@@ -169,6 +180,7 @@ decks:
     crowdanki_uuid: 862c1860-7277-4c40-8914-33fb36db3184
     note_model_uuid: 884811c2-d395-469f-8410-dde8cd91a0f0
     note_model_name: ES to DE | Basic | AnkiLangs.org
+    small_note_model_uuid: bd85c241-13c2-482d-8435-bad912e8c9a3
   es_to_en_625:
     name: Inglés (ES a EN) | 625 palabras | AnkiLangs.org
     tag_name: ES_to_EN_625_Words
@@ -182,6 +194,7 @@ decks:
     crowdanki_uuid: 8aa008b4-4929-466a-8c82-892c7c899a02
     note_model_uuid: 7951ab6e-8005-4290-9758-1c95855dd44c
     note_model_name: ES to EN | Basic | AnkiLangs.org
+    small_note_model_uuid: 6c8f3ad3-a1ad-4a18-9f2c-344630793c9e
   en_to_hi_625:
     name: Hindi (EN to HI) | 625 Words | AnkiLangs.org
     tag_name: EN_to_HI_625_Words
@@ -195,6 +208,7 @@ decks:
     crowdanki_uuid: 9eca4a7d-06f3-4cdd-8470-14b2bff83acf
     note_model_uuid: de083ea6-d699-421d-bebb-3e30c825efb7
     note_model_name: EN to HI | Basic | AnkiLangs.org
+    small_note_model_uuid: 34e130d0-ea71-4739-8907-2ce11f7989ae
   en_to_kn_625:
     name: Kannada (EN to KN) | 625 Words | AnkiLangs.org
     tag_name: EN_to_KN_625_Words
@@ -208,6 +222,7 @@ decks:
     crowdanki_uuid: 14b2169a-782d-4a21-a127-ca490bf3321e
     note_model_uuid: 6f153c51-846e-45b1-b683-b6216534c11c
     note_model_name: EN to KN | Basic | AnkiLangs.org
+    small_note_model_uuid: 8157898b-0668-4362-9c6e-713b39f0864f
   en_to_nl_625:
     name: Dutch (EN to NL) | 625 Words | AnkiLangs.org
     tag_name: EN_to_NL_625_Words
@@ -221,6 +236,7 @@ decks:
     crowdanki_uuid: fd807157-500d-4d82-b883-cd9aa9b1dd52
     note_model_uuid: 91f98655-c907-43f2-b514-9cb17e8dbdfe
     note_model_name: EN to NL | Basic | AnkiLangs.org
+    small_note_model_uuid: 40bd62a4-d48d-4b87-ac0d-dca7745ea8bd
   en_to_ta_625:
     name: Tamil (EN to TA) | 625 Words | AnkiLangs.org
     tag_name: EN_to_TA_625_Words
@@ -234,6 +250,7 @@ decks:
     crowdanki_uuid: 51b1fa52-a75d-486b-a7b4-8c15296945ae
     note_model_uuid: f4c9592f-7337-465a-98c1-874502df5e5d
     note_model_name: EN to TA | Basic | AnkiLangs.org
+    small_note_model_uuid: 66a7a241-0ade-4f8c-bd25-9aa802e5d0c0
   en_to_nb_625:
     name: Norwegian (EN to NB) | 625 Words | AnkiLangs.org
     tag_name: EN_to_NB_625_Words
@@ -247,6 +264,7 @@ decks:
     crowdanki_uuid: 5c75eea6-e73a-4d26-8459-5ce81c05dc82
     note_model_uuid: ef1826bf-ecfb-4483-9324-832c357199ad
     note_model_name: EN to NB | Basic | AnkiLangs.org
+    small_note_model_uuid: 4c12a52f-bcb9-4247-866e-f3c8779cfa4b
   en_to_mr_625:
     name: Marathi (EN to MR) | 625 Words | AnkiLangs.org
     tag_name: EN_to_MR_625_Words
@@ -260,6 +278,7 @@ decks:
     crowdanki_uuid: c53267e1-1bde-4096-8ba5-b70cb628c07f
     note_model_uuid: b905bf76-10f8-4f8b-a70b-a18a90ef1236
     note_model_name: EN to MR | Basic | AnkiLangs.org
+    small_note_model_uuid: f39d7840-205d-448f-82de-e57b20a2a599
   en_to_sv_625:
     name: Swedish (EN to SV) | 625 Words | AnkiLangs.org
     tag_name: EN_to_SV_625_Words
@@ -273,6 +292,7 @@ decks:
     crowdanki_uuid: 1ea7855b-089d-4461-b2ab-0f4ec40fc6a2
     note_model_uuid: e9ed7504-06b6-4ec0-a192-77f05169e5b5
     note_model_name: EN to SV | Basic | AnkiLangs.org
+    small_note_model_uuid: 6a5f3541-a96a-4d70-b22e-1be605493046
   en_to_ru_625:
     name: Russian (EN to RU) | 625 Words | AnkiLangs.org
     tag_name: EN_to_RU_625_Words
@@ -286,6 +306,7 @@ decks:
     crowdanki_uuid: 5d8e811c-a776-4576-9b57-3a3f94163b04
     note_model_uuid: b90a65b7-fc0b-4e84-893a-e4a5f70f42ff
     note_model_name: EN to RU | Basic | AnkiLangs.org
+    small_note_model_uuid: 70833b5c-b965-42bb-b29c-35fe3effbcc0
   en_to_ar_625:
     name: Arabic (EN to AR) | 625 Words | AnkiLangs.org
     tag_name: EN_to_AR_625_Words
@@ -299,3 +320,4 @@ decks:
     crowdanki_uuid: ef51df6a-520a-4d81-a28a-48ba6770ab8e
     note_model_uuid: 521d4a9b-974d-4436-91bd-260a4dcea676
     note_model_name: EN to AR | Basic | AnkiLangs.org
+    small_note_model_uuid: 985414ed-b8b6-4cac-9017-bdb87f9b4ec6

@@ -13,7 +13,10 @@ from al_tools.core import (
 from al_tools.registry import DeckRegistry
 from al_tools.content import ContentGenerator, generate_deck_overview_page
 from al_tools.deck_creator import create_625_deck
+from al_tools import data_files
 from al_tools.build import build_decks
+from al_tools.differences import report_differences
+from al_tools.import_csv import import_csv
 from al_tools.i18n import get_apkg_filename, get_language_name
 
 
@@ -94,6 +97,11 @@ def cli():
     )
     build_parser.add_argument(
         "-d", "--database", type=str, default="data.db", help="Database file path"
+    )
+    build_parser.add_argument(
+        "--concepts",
+        type=str,
+        help="Folder with JSON files of `import-csv`: build with the card rules",
     )
     build_parser.add_argument(
         "--data-dir", type=str, default="src/data", help="Data folder with CSV files"
@@ -324,6 +332,37 @@ def cli():
         help="Initial version (default: 0.1.0-dev)",
     )
 
+    import_csv_parser = subparsers.add_parser(
+        "import-csv",
+        help="Make the concept model from the CSV files",
+        description="Convert the CSV files to concepts and words and write them as JSON files. The web app can start with these files. Never changes the CSV files.",
+    )
+    import_csv_parser.add_argument(
+        "-o", "--output", type=str, required=True, help="Folder for the JSON files"
+    )
+    import_csv_parser.add_argument("--data-dir", type=str, default="src/data")
+    import_csv_parser.add_argument("--audio-dir", type=str, default="src/media/audio")
+
+    differences_parser = subparsers.add_parser(
+        "report-differences",
+        help="Explain how the decks change with the concept model",
+    )
+    differences_parser.add_argument(
+        "-o", "--output", type=str, default="docs/concept-model-differences.md"
+    )
+    differences_parser.add_argument("--data-dir", type=str, default="src/data")
+
+    apkg_parser = subparsers.add_parser(
+        "check-apkg",
+        help="Test an exported .apkg with a new user and with users of old releases",
+        description="Needs the anki library: uv run --group anki al-tools check-apkg ...",
+    )
+    apkg_parser.add_argument("deck_json", type=str, help="deck.json of the release")
+    apkg_parser.add_argument(
+        "new", type=str, help="New .apkg, or - to make one from the first old file"
+    )
+    apkg_parser.add_argument("old", type=str, nargs="+", help="Published .apkg files")
+
     args = parser.parse_args()
 
     if args.command == "audio":
@@ -354,7 +393,33 @@ def cli():
             Path(args.data_dir),
             output_dir=Path(args.output),
             deck_ids=args.deck_ids or None,
+            data=data_files.read(Path(args.concepts)) if args.concepts else None,
         )
+    elif args.command == "import-csv":
+        decks = DeckRegistry().by_type("625")
+        data, report = import_csv(
+            Path(args.data_dir),
+            {d.deck_id: (d.source_locale, d.target_locale) for d in decks},
+            Path(args.audio_dir),
+        )
+        data_files.write(Path(args.output), data_files.to_files(data))
+        print(f"{len(data.concepts)} concepts, {len(data.words)} words")
+        print(f"{len(report.several_words)} texts hold several words")
+        print(f"{len(report.different_ipa)} texts have different IPAs")
+        print(f"Written to {args.output}")
+    elif args.command == "report-differences":
+        report_text = report_differences(Path(args.data_dir), DeckRegistry())
+        Path(args.output).write_text(report_text, encoding="utf-8")
+        print(f"Written to {args.output}")
+    elif args.command == "check-apkg":
+        from al_tools.check_apkg import check_apkg
+
+        ok = check_apkg(
+            Path(args.deck_json),
+            None if args.new == "-" else Path(args.new),
+            [Path(f) for f in args.old],
+        )
+        raise SystemExit(not ok)
     elif args.command == "check":
         output = ambiguity_detection(
             Path(args.database), Path(args.data_dir), auto_fix=args.auto_fix

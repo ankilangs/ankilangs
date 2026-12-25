@@ -1,12 +1,12 @@
 """Internationalization for AnkiLangs deck content.
 
-Loads translations from SQLite database (populated from CSV files in src/data/i18n/).
+Loads translations from the CSV files in src/data/i18n/.
 Raises KeyError if a requested translation is missing.
 """
 
 from pathlib import Path
 from typing import Dict, Optional
-import sqlite3
+import csv
 import unicodedata
 
 # Cache for loaded translations
@@ -14,95 +14,34 @@ _language_names: Optional[Dict[str, Dict[str, str]]] = None
 _ui_strings: Optional[Dict[str, Dict[str, str]]] = None
 _card_types: Optional[Dict[str, Dict[str, str]]] = None
 
-# Default database path
-_DEFAULT_DB_PATH = Path("data.db")
+# The CSV files, also when the code runs from another directory
+_DATA_DIR = Path(__file__).parent.parent / "src/data/i18n"
 
 
-def _get_db_path() -> Path:
-    """Get the database path, checking common locations."""
-    if _DEFAULT_DB_PATH.exists():
-        return _DEFAULT_DB_PATH
-    # Try relative to this file (for testing)
-    alt_path = Path(__file__).parent.parent / "data.db"
-    if alt_path.exists():
-        return alt_path
-    return _DEFAULT_DB_PATH
-
-
-def _load_table(db_path: Path, table: str, columns: list[str]) -> list[tuple]:
-    """Load rows from a table, raising if the table is missing."""
-    conn = sqlite3.connect(db_path)
-    cursor = conn.cursor()
-
-    cursor.execute(
-        f"SELECT name FROM sqlite_master WHERE type='table' AND name='{table}'"
-    )
-    if not cursor.fetchone():
-        conn.close()
-        raise RuntimeError(
-            f"Table '{table}' not found in {db_path}. Regenerate with: just csv2sqlite"
-        )
-
-    cursor.execute(f"SELECT {', '.join(columns)} FROM {table}")
-    rows = cursor.fetchall()
-    conn.close()
-    return rows
-
-
-def _load_language_names(db_path: Path) -> Dict[str, Dict[str, str]]:
-    """Load language names from database."""
+def _load(name: str, columns: tuple[str, str, str]) -> Dict[str, Dict[str, str]]:
+    """Load a CSV file with two key columns and one value column."""
     result: Dict[str, Dict[str, str]] = {}
-    for source_locale, target_locale, name in _load_table(
-        db_path, "i18n_language_names", ["source_locale", "target_locale", "name"]
-    ):
-        if source_locale not in result:
-            result[source_locale] = {}
-        result[source_locale][target_locale] = name
-    return result
-
-
-def _load_ui_strings(db_path: Path) -> Dict[str, Dict[str, str]]:
-    """Load UI strings from database."""
-    result: Dict[str, Dict[str, str]] = {}
-    for locale, key, value in _load_table(
-        db_path, "i18n_ui_strings", ["locale", "key", "value"]
-    ):
-        if locale not in result:
-            result[locale] = {}
-        result[locale][key] = value
-    return result
-
-
-def _load_card_types(db_path: Path) -> Dict[str, Dict[str, str]]:
-    """Load card types from database."""
-    result: Dict[str, Dict[str, str]] = {}
-    for locale, card_type, name in _load_table(
-        db_path, "i18n_card_types", ["locale", "card_type", "name"]
-    ):
-        if locale not in result:
-            result[locale] = {}
-        result[locale][card_type] = name
+    with open(_DATA_DIR / name, encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            first, second, value = (row[c] for c in columns)
+            result.setdefault(first, {})[second] = value
     return result
 
 
 def _ensure_loaded():
-    """Ensure translations are loaded from database."""
+    """Ensure translations are loaded."""
     global _language_names, _ui_strings, _card_types
 
     if _language_names is None:
-        db_path = _get_db_path()
-        if not db_path.exists():
-            raise FileNotFoundError(
-                f"Translation database not found at {db_path}. "
-                "Generate it with: just csv2sqlite"
-            )
-        _language_names = _load_language_names(db_path)
-        _ui_strings = _load_ui_strings(db_path)
-        _card_types = _load_card_types(db_path)
+        _language_names = _load(
+            "language_names.csv", ("source_locale", "target_locale", "name")
+        )
+        _ui_strings = _load("ui_strings.csv", ("locale", "key", "value"))
+        _card_types = _load("card_types.csv", ("locale", "card_type", "name"))
 
 
 def reload_translations():
-    """Force reload translations from database. Useful after csv2sqlite."""
+    """Force reload translations from the CSV files."""
     global _language_names, _ui_strings, _card_types
     _language_names = None
     _ui_strings = None

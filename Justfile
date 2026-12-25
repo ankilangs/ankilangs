@@ -9,7 +9,7 @@ ensure-db:
 
 # Run all tests
 test: ensure-db
-    uv run pytest
+    uv run pytest -n auto
 
 # Update golden test files
 test-update-golden:

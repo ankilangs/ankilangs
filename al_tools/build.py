@@ -3,9 +3,12 @@
 import csv
 import sqlite3
 from pathlib import Path
+from typing import Any
 
 import yaml
 
+from al_tools import data_files
+from al_tools.cards import SMALL_NOTE_CARDS, make_notes, note_fields
 from al_tools.core import (
     _check_db_freshness,
     _ensure_db_exists,
@@ -22,7 +25,8 @@ from al_tools.crowdanki import (
     new_guid,
     write_deck,
 )
-from al_tools.i18n import get_card_type_name, get_language_name
+from al_tools.i18n import get_card_type_name, get_language_name, get_ui_string
+from al_tools.model import Data
 from al_tools.registry import Deck, DeckRegistry
 
 CARD_TYPES = ("Pronunciation", "Spelling", "Listening", "Reading")
@@ -44,6 +48,88 @@ def _media_of_folders(*folders: Path) -> dict[str, Path]:
         for f in folder.iterdir()
         if f.is_file() and not f.name.startswith(".")
     }
+
+
+Content = tuple[list[dict[str, Any]], list[CrowdAnkiNote], dict[str, Path]]
+
+
+def _tag(deck: Deck) -> str:
+    return f"AnkiLangs::{deck.target_locale.split('_')[0].upper()}"
+
+
+def _from_concepts(data: Data, deck: Deck, source_dir: Path) -> Content:
+    also_correct = get_ui_string(deck.source_locale, "also_correct")
+    notes = make_notes(data, deck.deck_id, also_correct)
+    if missing := [n.target_text for n in notes if not n.guid]:
+        raise ValueError(f"{deck.deck_id}: no GUID for {', '.join(missing)}")
+    labels = card_labels(deck.source_locale, deck.target_locale)
+    templates = source_dir / "note_models/vocabulary"
+    models = [
+        load_note_model(templates, deck.note_model_uuid, deck.note_model_name, labels)
+    ]
+    # Learners without extra words do not need to see a second note type.
+    if any(n.small for n in notes):
+        name = deck.small_note_model_name
+        small = load_note_model(
+            templates, deck.small_note_model_uuid, name, labels, SMALL_NOTE_CARDS
+        )
+        models.append(small)
+    audio = source_dir / "media/audio" / _locale_to_directory(deck.target_locale)
+    media = {n.audio: audio / n.audio for n in notes if n.audio}
+    media |= {
+        n.picture: source_dir / "media/imgs" / n.picture for n in notes if n.picture
+    }
+    return (
+        models,
+        [
+            CrowdAnkiNote(
+                guid=n.guid,
+                fields=note_fields(n),
+                note_model_uuid=(
+                    deck.small_note_model_uuid if n.small else deck.note_model_uuid
+                ),
+                tags=[_tag(deck)],
+            )
+            for n in notes
+        ],
+        media,
+    )
+
+
+def _open_csv_data(db_path: Path, data_dir: Path) -> sqlite3.Connection:
+    _ensure_db_exists(db_path, data_dir)
+    _check_db_freshness(db_path, data_dir)
+    ensure_base_language_entries_exist(db_path, data_dir)
+    ensure_translation_pairs_exist(db_path, data_dir)
+    conn = sqlite3.connect(db_path)
+    if created := _ensure_guids(conn):
+        print(f"Created {created} GUIDs")
+        sqlite2csv(db_path, data_dir, force=True)
+    return conn
+
+
+def _folder_media(deck: Deck, source_dir: Path) -> dict[str, Path]:
+    return _media_of_folders(
+        source_dir / "media/audio" / _locale_to_directory(deck.target_locale),
+        source_dir / "media/imgs",
+    )
+
+
+def _from_csv(conn: sqlite3.Connection, deck: Deck, source_dir: Path) -> Content:
+    model = load_note_model(
+        source_dir / "note_models/vocabulary",
+        deck.note_model_uuid,
+        deck.note_model_name,
+        card_labels(deck.source_locale, deck.target_locale),
+    )
+    return [model], _vocabulary_notes(conn, deck), _folder_media(deck, source_dir)
+
+
+def _minimal_pairs(deck: Deck, data_dir: Path, source_dir: Path) -> Content:
+    folder = source_dir / "note_models/minimal_pairs"
+    model = load_note_model(folder, deck.note_model_uuid, deck.note_model_name)
+    notes = _minimal_pairs_notes(data_dir, deck)
+    return [model], notes, _folder_media(deck, source_dir)
 
 
 def _ensure_guids(conn: sqlite3.Connection) -> int:
@@ -73,13 +159,12 @@ def _vocabulary_notes(conn: sqlite3.Connection, deck: Deck) -> list[CrowdAnkiNot
         """,
         (deck.source_locale, deck.target_locale),
     )
-    tag = f"AnkiLangs::{deck.target_locale.split('_')[0].upper()}"
     return [
         CrowdAnkiNote(
             guid=guid,
             fields=[*(f or "" for f in fields), _format_source(picture, audio)],
             note_model_uuid=deck.note_model_uuid,
-            tags=[tag],
+            tags=[_tag(deck)],
         )
         for guid, *fields, picture, audio in rows
     ]
@@ -108,48 +193,47 @@ def build_decks(
     output_dir: Path = Path("build"),
     registry_path: Path = Path("decks.yaml"),
     deck_ids: list[str] | None = None,
+    data: Data | None = None,
 ) -> None:
-    """Build decks from the CSV data. New entries get a GUID, which is saved in the CSV files."""
-    _ensure_db_exists(db_path, data_dir)
-    _check_db_freshness(db_path, data_dir)
-    ensure_base_language_entries_exist(db_path, data_dir)
-    ensure_translation_pairs_exist(db_path, data_dir)
+    """Build decks.
 
-    conn = sqlite3.connect(db_path)
+    The source is `data`, or the JSON files if they exist, or the CSV files. With CSV files, new
+    entries get a GUID, which is saved in them.
+    """
+    decks = [
+        d
+        for d in DeckRegistry(registry_path).all()
+        if not deck_ids or d.deck_id in deck_ids
+    ]
+    if data is None and data_files.exists(data_dir):
+        data = data_files.read(data_dir)
+    conn = None
+    if data is None:
+        conn = _open_csv_data(db_path, data_dir)
+    settings = yaml.safe_load((source_dir / "headers/default.yaml").read_text())
     try:
-        if created := _ensure_guids(conn):
-            print(f"Created {created} GUIDs")
-            sqlite2csv(db_path, data_dir, force=True)
-        settings = yaml.safe_load((source_dir / "headers/default.yaml").read_text())
-        for deck in DeckRegistry(registry_path).all():
-            if deck_ids and deck.deck_id not in deck_ids:
-                continue
-            labels = None
+        for deck in decks:
             if deck.deck_type == "minimal_pairs":
-                notes = _minimal_pairs_notes(data_dir, deck)
-                templates = source_dir / "note_models/minimal_pairs"
+                content = _minimal_pairs(deck, data_dir, source_dir)
+            elif data is not None:
+                content = _from_concepts(data, deck, source_dir)
             else:
-                notes = _vocabulary_notes(conn, deck)
-                templates = source_dir / "note_models/vocabulary"
-                labels = card_labels(deck.source_locale, deck.target_locale)
-            model = load_note_model(
-                templates, deck.note_model_uuid, deck.note_model_name, labels
-            )
-            media = _media_of_folders(
-                source_dir / "media/audio" / _locale_to_directory(deck.target_locale),
-                source_dir / "media/imgs",
-            )
-            content = deck_json(
+                assert conn is not None
+                content = _from_csv(conn, deck, source_dir)
+            models, notes, media = content
+            folder = output_dir / deck.tag_name
+            description = Path(deck.description_file).read_text(encoding="utf-8")
+            deck_content = deck_json(
                 uuid=deck.crowdanki_uuid,
                 name=deck.crowdanki_name,
-                description=Path(deck.description_file).read_text(encoding="utf-8"),
+                description=description,
                 settings=settings,
-                note_models=[model],
+                note_models=models,
                 notes=notes,
                 media_files=media,
             )
-            folder = output_dir / deck.tag_name
-            write_deck(folder, content, media)
+            write_deck(folder, deck_content, media)
             print(f"Built {folder} ({len(notes)} notes)")
     finally:
-        conn.close()
+        if conn is not None:
+            conn.close()
