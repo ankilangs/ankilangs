@@ -27,16 +27,6 @@ def _mock_get_language_name(locale, target_locale):
     return names[(locale, target_locale)]
 
 
-def _mock_get_card_type_name(locale, card_type):
-    types = {
-        ("en_us", "listening"): "Listening",
-        ("en_us", "pronunciation"): "Pronunciation",
-        ("en_us", "reading"): "Reading",
-        ("en_us", "spelling"): "Spelling",
-    }
-    return types[(locale, card_type)]
-
-
 def _mock_get_ui_string(locale, key, *args):
     strings = {
         ("en_us", "to"): "to",
@@ -52,7 +42,6 @@ _I18N_PATCHES = {
     "al_tools.deck_creator.get_supported_locales": _mock_get_supported_locales,
     "al_tools.deck_creator.get_card_type_locales": _mock_get_card_type_locales,
     "al_tools.deck_creator.get_language_name": _mock_get_language_name,
-    "al_tools.deck_creator.get_card_type_name": _mock_get_card_type_name,
     "al_tools.deck_creator.get_ui_string": _mock_get_ui_string,
 }
 
@@ -66,13 +55,11 @@ def creator(tmp_path):
             "get_supported_locales": _mock_get_supported_locales,
             "get_card_type_locales": _mock_get_card_type_locales,
             "get_language_name": _mock_get_language_name,
-            "get_card_type_name": _mock_get_card_type_name,
             "get_ui_string": _mock_get_ui_string,
         },
     ):
         dc = DeckCreator("en_us", "es_es", version="0.1.0-dev")
         # Redirect output paths to tmp_path
-        dc.note_model_dir = tmp_path / "note_models" / "vocabulary_en_to_es"
         dc.deck_content_dir = tmp_path / "deck_content" / "en_to_es_625"
         yield dc
 
@@ -85,7 +72,6 @@ def test_validate_locales_invalid():
             "get_supported_locales": _mock_get_supported_locales,
             "get_card_type_locales": _mock_get_card_type_locales,
             "get_language_name": _mock_get_language_name,
-            "get_card_type_name": _mock_get_card_type_name,
             "get_ui_string": _mock_get_ui_string,
         },
     ):
@@ -165,35 +151,13 @@ def test_update_decks_registry(creator, tmp_path):
     assert entry["deck_type"] == "625"
 
 
-def test_create_deck_full(creator, tmp_path):
-    """Integration: note model creation produces expected files."""
-    creator.create_note_model()
-
-    expected_files = [
-        "note.yaml",
-        "style.css",
-        "pronunciation.html",
-        "spelling.html",
-        "listening.html",
-        "reading.html",
-    ]
-    for filename in expected_files:
-        filepath = creator.note_model_dir / filename
-        assert filepath.exists(), f"Missing: {filename}"
-
-    # Verify note.yaml has substituted values
-    note_yaml = (creator.note_model_dir / "note.yaml").read_text()
-    assert creator.note_model_uuid in note_yaml
-    assert "en_to_es" in note_yaml
-    assert "{DECK_ID}" not in note_yaml
-
-    # Create deck content
+def test_create_deck_content(creator):
+    """Description and changelog are filled in for the languages."""
     creator.create_deck_content()
     assert (creator.deck_content_dir / "description.md").exists()
     assert (creator.deck_content_dir / "changelog.md").exists()
     assert (creator.deck_content_dir / "screenshots").is_dir()
 
-    # Verify description has substituted content
     desc = (creator.deck_content_dir / "description.md").read_text()
     assert "Spanish" in desc
     assert "{TARGET_LANG_NAME_IN_SOURCE}" not in desc

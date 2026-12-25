@@ -2,10 +2,9 @@
 
 ## Project Structure
 - `src/data/`: CSV files (source of truth for language data)
-- `src/note_models/`: Language-specific Anki note types (YAML + HTML templates)
+- `src/note_models/`: Anki note types, one set of templates for all 625-word decks
 - `src/media/`: Audio files and images
 - `al_tools/`: Python CLI tools
-- `recipes/`: Brainbrew build recipes
 - `build/`: Generated Anki decks
 - `data.db`: SQLite cache (git-ignored, regenerable)
 
@@ -21,7 +20,7 @@ Before committing code, always:
 1. `just check-code && just test`
 
 Before committing language data changes, always:
-1. `just build` (exports to CSV, generates, and builds all decks)
+1. `just build` (exports to CSV and builds all decks)
 
 ## Language Data Management
 **CRITICAL**: Never edit CSV files in `src/data/` directly. Always use this workflow:
@@ -166,7 +165,7 @@ Hints disambiguate ambiguous words without revealing the translation. There are 
 Follow the testing guidelines in `docs/development.md`.
 
 ## Common Commands
-- `just build`: Build all decks (includes sqlite2csv + generate)
+- `just build`: Build all decks (includes sqlite2csv)
 - `just check`: Run all checks (code + data)
 - `just check-code`: Format and lint code
 - `just check-data`: Detect ambiguous words missing hints

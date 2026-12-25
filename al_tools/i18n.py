@@ -7,6 +7,7 @@ Raises KeyError if a requested translation is missing.
 from pathlib import Path
 from typing import Dict, Optional
 import sqlite3
+import unicodedata
 
 # Cache for loaded translations
 _language_names: Optional[Dict[str, Dict[str, str]]] = None
@@ -221,7 +222,11 @@ def get_apkg_filename(
         Filename (e.g., "Spanish.EN.to.ES.-.625.Words.-.AnkiLangs.org.-.v0.2.0.apkg")
     """
     # Get target language name in source language
-    target_lang_name = get_language_name(source_locale, target_locale)
+    # Without accents: file names of published releases never had them
+    decomposed = unicodedata.normalize(
+        "NFD", get_language_name(source_locale, target_locale)
+    )
+    target_lang_name = "".join(c for c in decomposed if not unicodedata.combining(c))
 
     # Get localized "to"
     to_word = get_ui_string(source_locale, "to")

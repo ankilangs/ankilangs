@@ -38,10 +38,7 @@ sqlite2csv db="data.db" output="src/data":
 # Build all decks
 build: sqlite2csv
     find src/media -name '.DS_Store' -delete
-    uv run al-tools generate -o src/data/generated
-    uv run brainbrew run recipes/source_to_anki_625_words.yaml
-    uv run brainbrew run recipes/source_to_anki_minimal_pairs.yaml
-    uv run al-tools csv2sqlite -i src/data -d data.db --force
+    uv run al-tools build
 
 # Prototype of the web app screens (throwaway). For a phone: just prototype --lan
 prototype *args: ensure-db

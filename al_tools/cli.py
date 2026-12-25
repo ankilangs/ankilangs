@@ -4,7 +4,6 @@ from pathlib import Path
 from al_tools.core import (
     generate_audio,
     AudioExistsAction,
-    generate_joined_source_fields,
     ambiguity_detection,
     csv2sqlite,
     sqlite2csv,
@@ -14,6 +13,7 @@ from al_tools.core import (
 from al_tools.registry import DeckRegistry
 from al_tools.content import ContentGenerator, generate_deck_overview_page
 from al_tools.deck_creator import create_625_deck
+from al_tools.build import build_decks
 from al_tools.i18n import get_apkg_filename, get_language_name
 
 
@@ -81,22 +81,21 @@ def cli():
         help="Delay in seconds between TTS requests to avoid rate limiting (default: 1.0, accepts decimals like 0.5 or 1.5)",
     )
 
-    generate_parser = subparsers.add_parser(
-        "generate",
-        help="Generate files in 'generated' folder from SQLite",
-        description="Generate derived CSV files with joined source and license information from the SQLite database. These files are used by Brainbrew during the deck build process. Also ensures all vocabulary keys exist in all base language files and translation pair files.",
+    build_parser = subparsers.add_parser(
+        "build",
+        help="Build the decks",
+        description="Build the decks in the CrowdAnki format from the data and the shared templates. Adds missing entries and GUIDs to the data.",
     )
-    generate_parser.add_argument(
-        "-o",
-        "--output",
-        type=str,
-        required=True,
-        help="Output folder for generated files",
+    build_parser.add_argument(
+        "deck_ids", nargs="*", help="Decks to build, e.g. en_to_es_625 (default: all)"
     )
-    generate_parser.add_argument(
+    build_parser.add_argument(
+        "-o", "--output", type=str, default="build", help="Output folder"
+    )
+    build_parser.add_argument(
         "-d", "--database", type=str, default="data.db", help="Database file path"
     )
-    generate_parser.add_argument(
+    build_parser.add_argument(
         "--data-dir", type=str, default="src/data", help="Data folder with CSV files"
     )
 
@@ -310,7 +309,7 @@ def cli():
     create_deck_parser = subparsers.add_parser(
         "create-deck",
         help="Create a new 625 word deck from templates",
-        description="Bootstrap a new 625-word language pair deck from templates. Creates the necessary directory structure, note model files, Brainbrew recipes, and deck registry entry. Sets up all the scaffolding needed to start developing a new language pair.",
+        description="Bootstrap a new 625-word language pair deck from templates. Creates the necessary directory structure, description files and deck registry entry. Sets up all the scaffolding needed to start developing a new language pair.",
     )
     create_deck_parser.add_argument(
         "source_locale", type=str, help="Source locale (e.g., en_us, de_de, es_es)"
@@ -349,9 +348,12 @@ def cli():
             limit=args.limit,
             delay=args.delay,
         )
-    elif args.command == "generate":
-        generate_joined_source_fields(
-            Path(args.database), Path(args.output), Path(args.data_dir)
+    elif args.command == "build":
+        build_decks(
+            Path(args.database),
+            Path(args.data_dir),
+            output_dir=Path(args.output),
+            deck_ids=args.deck_ids or None,
         )
     elif args.command == "check":
         output = ambiguity_detection(

@@ -30,7 +30,7 @@ ankilangs/
 └── docs/               ← Documentation
 ```
 
-**What about the rest?** The project contains other directories (`build/`, `recipes/`, `al_tools/`, etc.) that handle technical aspects like building Anki decks and processing data. You don't need to understand or modify these. If you're curious about the complete structure, check the [technical documentation](docs/development.md#project-structure).
+**What about the rest?** The project contains other directories (`build/`, `al_tools/`, etc.) that handle technical aspects like building Anki decks and processing data. You don't need to understand or modify these. If you're curious about the complete structure, check the [technical documentation](docs/development.md#project-structure).
 
 ## Error Corrections
 

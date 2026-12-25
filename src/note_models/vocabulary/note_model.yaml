@@ -1,0 +1,31 @@
+# Never change the fields or the card templates: Anki then ignores updates (ADR-007).
+fields:
+- {name: Source Text}
+- {name: Target Text, font: Arial}
+- {name: Target IPA, font: Arial}
+- {name: Target Audio, font: Arial}
+- {name: Picture, font: Arial}
+- {name: Notes, font: Arial, font_size: 15}
+- {name: Pronunciation Hint, font: Arial, font_size: 15}
+- {name: Spelling Hint, font: Arial, font_size: 15}
+- {name: Reading Hint, font: Arial, font_size: 15}
+- {name: Listening Hint, font: Arial, font_size: 15}
+- {name: Source & License, font: Arial, font_size: 15}
+templates:
+- {name: Pronunciation, file: pronunciation.html}
+- {name: Spelling, file: spelling.html}
+- {name: Listening, file: listening.html}
+- {name: Reading, file: reading.html}
+req:
+- - 0
+  - any
+  - [0, 4, 6]
+- - 1
+  - any
+  - [0, 4, 7]
+- - 2
+  - any
+  - [3, 9]
+- - 3
+  - any
+  - [1, 8]

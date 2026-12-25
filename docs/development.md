@@ -128,12 +128,11 @@ ankilangs/
 │   ├── data/                   # CSV files - source of truth for vocabulary
 │   │   ├── 625_words-base-*.csv     # Base vocabulary for each language
 │   │   ├── 625_words-pair-*.csv     # Translation pairs and hints
-│   │   ├── minimal_pairs-*.csv      # Minimal pair exercises
-│   │   └── generated/               # Auto-generated derived files (don't edit)
+│   │   └── minimal_pairs-*.csv      # Minimal pair exercises
 │   │
 │   ├── note_models/            # Anki note type definitions (YAML + HTML)
-│   │   ├── EN_to_ES_625_Words/      # Note model for EN→ES deck
-│   │   └── ...                      # One directory per language pair
+│   │   ├── vocabulary/              # One set of templates for all 625-word decks
+│   │   └── minimal_pairs/
 │   │
 │   ├── headers/                # Deck descriptions and metadata
 │   │   ├── description_en_to_es.md  # Deck description (appears in Anki)
@@ -153,10 +152,6 @@ ankilangs/
 ├── build/                      # Generated Anki decks
 │   ├── EN_to_ES_625_Words/     # Built deck ready for Anki import
 │   └── review/                 # Generated review files (xlsx + mp3)
-│
-├── recipes/                    # Brainbrew build recipes (YAML config)
-│   ├── source_to_anki_625_words.yaml       # Recipe for 625 word decks
-│   └── source_to_anki_minimal_pairs.yaml   # Recipe for minimal pairs
 │
 ├── al_tools/                   # Python CLI tools
 │   ├── cli.py                  # Main CLI entry point
@@ -185,13 +180,11 @@ ankilangs/
 
 **`src/data/`** - The single source of truth. All vocabulary, translations, IPA, audio references, and hints live here as CSV files. Everything else is derived from these files.
 
-**`src/note_models/`** - Defines how Anki cards look and behave. Each language pair has its own note model with HTML templates, CSS styling, and card type definitions.
+**`src/note_models/`** - Defines how Anki cards look and behave. All 625-word decks share one set of HTML templates and one CSS file. `%LABEL%` is replaced by the language and the card type ("Spanish | Reading"), from `src/data/i18n/`. The names and IDs of the published note types are in `decks.yaml`. Never change them, or the fields and card templates: Anki would then ignore updates.
 
 **`src/media/`** - All audio files and images. Audio files are named systematically (e.g., `al_es_es_the_house.mp3` for Spanish "la casa").
 
 **`build/`** - Generated output. After running build commands, this contains importable Anki decks (via the CrowdAnki plugin).
-
-**`recipes/`** - Configuration files that tell Brainbrew how to transform source files into CrowdAnki Anki decks.
 
 **`al_tools/`** - Command-line tools for data manipulation, validation, audio generation, and more. Invoked via `uv run al-tools <command>`.
 
@@ -215,38 +208,15 @@ This diagram shows how data moves from source files to Anki decks:
                      │                         tools (DB Browser,
                      │                         sqlite3, etc.)
                      │
-           ┌─────────┴─────────┐
-           │                   │
-           ▼                   ▼
-    ┌─────────────┐     ┌─────────────┐
-    │ Note models │     │  al-tools   │
-    │   + media   │     │  generate   │
-    │  + recipes  │     └──────┬──────┘
-    └──────┬──────┘            │
-           │                   ▼
-           │            ┌─────────────┐
-           │            │  Generated  │  (joins license info
-           │            │    CSVs     │   into single fields)
-           │            └──────┬──────┘
-           │                   │
-           └────────┬──────────┘
-                    │
-                    ▼
-             ┌─────────────┐
-             │  Brainbrew  │  Transforms sources into
-             │             │  CrowdAnki JSON format
-             └──────┬──────┘
-                    │
-                    ▼
-             ┌─────────────┐
-             │   build/    │  CrowdAnki-compatible
-             │             │  deck directories
-             └──────┬──────┘
-                    │
-                    ▼  CrowdAnki plugin (File → Import from disk)
-             ┌─────────────┐
-             │    Anki     │
-             └─────────────┘
+    ┌────────────────┴───────────────┐
+    │ note models, media, decks.yaml │
+    └────────────────┬───────────────┘
+                     │ al-tools build
+                     ▼
+       CrowdAnki format (build/<deck>/)
+                     │ CrowdAnki add-on
+                     ▼
+                Anki → .apkg
 ```
 
 ### Tools Summary
@@ -255,16 +225,14 @@ This diagram shows how data moves from source files to Anki decks:
 |------|---------|---------|
 | **al-tools csv2sqlite** | `just csv2sqlite` | Import CSV → SQLite for editing |
 | **al-tools sqlite2csv** | `just sqlite2csv` | Export SQLite → CSV after editing |
-| **al-tools generate** | (part of `just build`) | Create derived CSVs (license field joins) |
 | **al-tools check** | `just check-data` | Validate data, find missing hints |
-| **Brainbrew** | `just build` | Transform sources → CrowdAnki format |
+| **al-tools build** | `just build` | Data and templates → CrowdAnki format |
 | **CrowdAnki** | Anki menu | Import build/ directories into Anki |
 
 ### Key Points
 
 - **CSV files are the source of truth** — they're versioned in git
 - **SQLite is a convenience layer** — easier to query/edit than CSV, but not versioned
-- **Generated CSVs are derived** — don't edit them; they're recreated on each build
 - **build/ is output only** — import into Anki, don't edit directly
 
 ## Working with the Data
@@ -315,7 +283,7 @@ To test your changes in Anki:
 # Check for data issues
 just check-data
 
-# Build all decks (includes sqlite2csv + generate)
+# Build all decks (includes sqlite2csv)
 just build
 ```
 
@@ -456,12 +424,10 @@ uv run al-tools create-deck it_it pt_pt  # Italian → Portuguese
 ```
 
 This automatically:
-- Creates note model directory with templates
-- Generates localized card types
-- Creates deck description and CSV files
-- Updates build recipes and deck registry
+- Creates the deck description and CSV files
+- Adds the deck to `decks.yaml`, with new IDs for the deck and its note type
 
-After creating, add vocabulary data to the generated CSV file.
+After creating, add vocabulary data to the new CSV file.
 
 ## Generating Audio
 
@@ -598,7 +564,7 @@ For significant structural changes, please [open an issue](https://github.com/an
 - [ADR-001: SQLite Cache](adr-001-sqlite-cache.md) - Database schema and design
 - [ADR-002: Audio Filenames](adr-002-audio-filenames.md) - Audio file naming conventions
 - [ADR-003: Sentences](adr-003-sentences.md) - Sentences for vocabulary reinforcement
-- [ADR-004: Replace BrainBrew](adr-004-replace-brainbrew.md) - Direct SQLite to CrowdAnki export
+- [ADR-004: Replace BrainBrew](adr-004-replace-brainbrew.md) - Our own writer for the CrowdAnki format
 - [ADR-005: Testing Strategy](adr-005-testing-strategy.md) - Testing strategy
 - [ADR-006: I18n CSV](adr-006-i18n-csv.md) - CSV-based internationalization
 - [ADR-007: Concept Model](adr-007-concept-model.md) - Concepts, words and card rules (not built)

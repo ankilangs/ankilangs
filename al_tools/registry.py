@@ -20,6 +20,14 @@ class Deck:
     deck_type: str  # "625" or "minimal_pairs"
     source_locale: str
     target_locale: str
+    # Identity of the published deck and its note type in Anki. Never change them.
+    crowdanki_uuid: str = ""
+    note_model_uuid: str = ""
+    note_model_name: str = ""
+    crowdanki_name: str = ""  # only if it differs from the name
+
+    def __post_init__(self):
+        self.crowdanki_name = self.crowdanki_name or self.name
 
     @property
     def build_folder(self) -> Path:
@@ -97,6 +105,10 @@ class DeckRegistry:
                 deck_type=deck_data["deck_type"],
                 source_locale=deck_data["source_locale"],
                 target_locale=deck_data["target_locale"],
+                crowdanki_uuid=deck_data.get("crowdanki_uuid", ""),
+                note_model_uuid=deck_data.get("note_model_uuid", ""),
+                note_model_name=deck_data.get("note_model_name", ""),
+                crowdanki_name=deck_data.get("crowdanki_name", ""),
             )
 
     def get(self, deck_id: str) -> Optional[Deck]:

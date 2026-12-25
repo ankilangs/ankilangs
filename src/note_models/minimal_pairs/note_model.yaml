@@ -1,0 +1,22 @@
+# Never change the fields or the card templates: Anki then ignores updates (ADR-007).
+fields:
+- {name: Text1}
+- {name: Audio1}
+- {name: IPA1}
+- {name: Meaning1}
+- {name: Text2}
+- {name: Audio2}
+- {name: IPA2}
+- {name: Meaning2}
+templates:
+- {name: Test1, file: Test1.html}
+- {name: Test2, file: Test2.html}
+- {name: Test3, file: Test3.html}
+- {name: Test4, file: Test4.html}
+req:
+- - 0
+  - any
+  - [0, 1, 2, 5]
+- - 1
+  - any
+  - [1, 4, 5, 6]
