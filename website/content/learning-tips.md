@@ -41,6 +41,29 @@ Set **New card gather order** to "Deck, then random notes" and
 See [Anki's documentation](https://docs.ankiweb.net/) for detailed settings guidance.
 
 
+## Learn the Most Important Words First
+
+In the 625-word decks, each word has a tag that says how soon a beginner needs it:
+
+| Tag | Meaning | Words |
+|---|---|---|
+| `AnkiLangs::Priority::1_Essential` | To introduce yourself, ask, eat, buy and find your way | about 165 |
+| `AnkiLangs::Priority::2_Useful` | Everyday life | about 290 |
+| `AnkiLangs::Priority::3_Later` | You can learn them last | about 175 |
+
+**How to learn the essential words first:**
+
+1. Click "Browse" and search for `tag:AnkiLangs::Priority::1* is:new`
+2. Select all cards (Ctrl+A / Cmd+A)
+3. Choose "Reposition..." in the menu "Cards". Start position: 0, step: 1, and tick "Shift position of existing cards"
+4. In the deck options, set **New card gather order** to "Ascending position". Keep **New card sort order** on "Random"
+
+You can do the same with `2*` later. If you do not want to learn a group at all, search for example for
+`tag:AnkiLangs::Priority::3*` and suspend the cards (see [below](#how-to-skip-spelling-or-reading)).
+
+**Note**: If you add your own tags to our notes, a deck update removes them. Use flags instead (Ctrl+1 to Ctrl+7).
+
+
 ## Card Types
 
 Most AnkiLangs decks use four complementary card types to help you master vocabulary:

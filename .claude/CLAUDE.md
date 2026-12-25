@@ -175,7 +175,7 @@ Follow the testing guidelines in `docs/development.md`.
 ## Useful SQLite Queries
 
 ### Database Schema Summary
-- `vocabulary`: Primary keys for all words (key, clarification)
+- `vocabulary`: Primary keys for all words (key, clarification, priority: 1 essential, 2 useful, 3 later; becomes a tag)
 - `base_language`: Language-specific data (key, locale, text, ipa, audio, audio_source)
 - `translation_pair`: Translation metadata (key, source_locale, target_locale, hints, notes)
 - `pictures`: Picture references (sparse)

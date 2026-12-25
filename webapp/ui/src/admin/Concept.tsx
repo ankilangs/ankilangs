@@ -22,6 +22,7 @@ import type { ConceptDetails, ConceptWord, Op, Role } from "../lib/types";
 import { ask, Dialog } from "../ui/Dialog";
 import { Icon, IconButton } from "../ui/Icon";
 import { edit, rows } from "./store";
+import { PRIORITIES } from "./table";
 import { addWord, correctText, say, splitText, WordDialog } from "./words";
 import { Dot, WordActions } from "./Table";
 
@@ -188,6 +189,12 @@ function Field({
   );
 }
 
+const FIELDS = {
+  label: "name",
+  clarification: "description",
+  priority: "priority",
+};
+
 function Meaning({
   details: d,
   sources,
@@ -196,9 +203,9 @@ function Meaning({
   sources: string[];
 }) {
   const lists = useStore(session)?.lists ?? [];
-  const update = (field: "label" | "clarification", value: string) => {
+  const update = (field: keyof typeof FIELDS, value: string) => {
     if (field === "label" && !value) return false;
-    edit(`${d.label}: ${field === "label" ? "name" : "description"}`, [
+    edit(`${d.label}: ${FIELDS[field]}`, [
       { op: "update_concept", concept: d.id, field, value, old: d[field] },
     ]);
   };
@@ -228,6 +235,19 @@ function Meaning({
           placeholder="Only in the app, for reviewers"
           onSave={(v) => update("clarification", v)}
         />
+        <span className="muted">Priority</span>
+        <select
+          aria-label="Priority"
+          title="How soon a beginner needs this word. Learners get it as a tag."
+          value={d.priority}
+          onChange={(e) => update("priority", e.target.value)}
+        >
+          {PRIORITIES.map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </select>
         {sources.map((locale) => (
           <div key={locale} className="pairrow">
             <span className="muted">Hint, {languageName(locale)}</span>

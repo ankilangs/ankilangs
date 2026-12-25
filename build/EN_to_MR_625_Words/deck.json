@@ -920,7 +920,8 @@
             "guid": "tj,pO3unkH",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -943,7 +944,8 @@
             "guid": "k,7^g7TM8;",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -966,7 +968,8 @@
             "guid": "3hVxojIzt",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -989,7 +992,8 @@
             "guid": "envy&X264C",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -1012,7 +1016,8 @@
             "guid": "Bt~TT[T]>t",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -1035,7 +1040,8 @@
             "guid": "GmRj69Hf0O",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -1058,7 +1064,8 @@
             "guid": "pue~4/_<a)",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -1081,7 +1088,8 @@
             "guid": "d21sq7=1yG",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -1104,7 +1112,8 @@
             "guid": "llDh](ylh4",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -1127,7 +1136,8 @@
             "guid": "K~lP@v1.LU",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -1150,7 +1160,8 @@
             "guid": "uJLG2PW%.5",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -1173,7 +1184,8 @@
             "guid": "y/mq%(OuK[",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -1196,7 +1208,8 @@
             "guid": "ylGY8fvNQr",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -1219,7 +1232,8 @@
             "guid": "c%|ZSZ!65&",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -1242,7 +1256,8 @@
             "guid": "J2tZ4Q6^A.",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -1265,7 +1280,8 @@
             "guid": "c1oB4amnb>",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -1288,7 +1304,8 @@
             "guid": "QO{<bKqI_6",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -1311,7 +1328,8 @@
             "guid": "iG)]z+gpOZ",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -1334,7 +1352,8 @@
             "guid": "xSA1_GiehX",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -1357,7 +1376,8 @@
             "guid": "FTIrB{dLV)",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -1380,7 +1400,8 @@
             "guid": "N+S;q;c#)8",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -1403,7 +1424,8 @@
             "guid": "v]JCNMmR*/",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -1426,7 +1448,8 @@
             "guid": "NegGwc.uz9",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -1449,7 +1472,8 @@
             "guid": "h)k;@%zvnR",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -1472,7 +1496,8 @@
             "guid": "CHH7t[NC=[",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -1495,7 +1520,8 @@
             "guid": "g=UQ(ug;`5",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -1518,7 +1544,8 @@
             "guid": "gSlatb`9ml",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -1541,7 +1568,8 @@
             "guid": "tT;qDK~^#z",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -1564,7 +1592,8 @@
             "guid": "O@9M{!:VCU",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -1587,7 +1616,8 @@
             "guid": "Mv)3|zQA#L",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -1610,7 +1640,8 @@
             "guid": "c0>m/OKp0/",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -1633,7 +1664,8 @@
             "guid": "CZt-!?4%f9",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -1656,7 +1688,8 @@
             "guid": "DTEE&NJpjT",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -1679,7 +1712,8 @@
             "guid": "eTb_<O$[;)",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -1702,7 +1736,8 @@
             "guid": "rsyn|IwZDe",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -1725,7 +1760,8 @@
             "guid": "m+lS1-}P/Z",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -1748,7 +1784,8 @@
             "guid": "F0M2v/:BM,",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -1771,7 +1808,8 @@
             "guid": "hg?o>VoyyB",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -1794,7 +1832,8 @@
             "guid": "k1Jt@R~zxn",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -1817,7 +1856,8 @@
             "guid": "F8@_kFy]XM",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -1840,7 +1880,8 @@
             "guid": "wke9U::QrJ",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -1863,7 +1904,8 @@
             "guid": "y5|h~l-=4-",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -1886,7 +1928,8 @@
             "guid": "P8rMg]PCi3",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -1909,7 +1952,8 @@
             "guid": "s7YuHtJeU`",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -1932,7 +1976,8 @@
             "guid": "P<.sh-<9kx",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -1955,7 +2000,8 @@
             "guid": "zRV=$P`KgY",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -1978,7 +2024,8 @@
             "guid": "O^N-&IQM9A",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -2001,7 +2048,8 @@
             "guid": "c&v?Q`Q&:4",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -2024,7 +2072,8 @@
             "guid": "Ep=0{.N0iJ",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -2047,7 +2096,8 @@
             "guid": "dUuzmg-7Qf",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -2070,7 +2120,8 @@
             "guid": "MiN,AFIH5-",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -2093,7 +2144,8 @@
             "guid": "DE%(NkJ/!e",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -2116,7 +2168,8 @@
             "guid": "Ig:H<3%!69",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -2139,7 +2192,8 @@
             "guid": "w}1k.*=^Sl",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -2162,7 +2216,8 @@
             "guid": "JutPKD5o.n",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -2185,7 +2240,8 @@
             "guid": "x;B+kRnEq!",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -2208,7 +2264,8 @@
             "guid": "h%$*.0(rXg",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -2231,7 +2288,8 @@
             "guid": "B}Hv-w9>O_",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -2254,7 +2312,8 @@
             "guid": "c$9_Lkq6G-",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -2277,7 +2336,8 @@
             "guid": "r,**3Ns`m!",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -2300,7 +2360,8 @@
             "guid": "p:wwZ>w7bE",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -2323,7 +2384,8 @@
             "guid": "j[_<m%ZofQ",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -2346,7 +2408,8 @@
             "guid": "N>-KI.OPx$",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -2369,7 +2432,8 @@
             "guid": "GX3+g=+]dq",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -2392,7 +2456,8 @@
             "guid": "lXT|H#<:9j",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -2415,7 +2480,8 @@
             "guid": "I;A~4DsO{R",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -2438,7 +2504,8 @@
             "guid": "qf[:j_5&;+",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -2461,7 +2528,8 @@
             "guid": "A>E]/uoM.4",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -2484,7 +2552,8 @@
             "guid": "w0Dp@R!JU:",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -2507,7 +2576,8 @@
             "guid": "KubD#}Aeb!",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -2530,7 +2600,8 @@
             "guid": "cTFn0keG,J",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -2553,7 +2624,8 @@
             "guid": "xYiGY&w$l-",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -2576,7 +2648,8 @@
             "guid": "Gk8vylb;g]",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -2599,7 +2672,8 @@
             "guid": "cRX_:l-.gX",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -2622,7 +2696,8 @@
             "guid": "oYz)IW_gF3",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -2645,7 +2720,8 @@
             "guid": "tTR{%c`(yo",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -2668,7 +2744,8 @@
             "guid": "etxb`%fDnK",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -2691,7 +2768,8 @@
             "guid": "N5$FE_e<XG",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -2714,7 +2792,8 @@
             "guid": "MAs14{^!jZ",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -2737,7 +2816,8 @@
             "guid": "llwY?}}XxE",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -2760,7 +2840,8 @@
             "guid": "EyCXeo2s0M",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -2783,7 +2864,8 @@
             "guid": "B,|H;h1thJ",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -2806,7 +2888,8 @@
             "guid": "HzX!/ZP7o7",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -2829,7 +2912,8 @@
             "guid": "r=:?GG8,mQ",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -2852,7 +2936,8 @@
             "guid": "MhY[f6p!aq",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -2875,7 +2960,8 @@
             "guid": "e_u.Jqbs:e",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -2898,7 +2984,8 @@
             "guid": "oT>jO}KTc?",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -2921,7 +3008,8 @@
             "guid": "h>/y2ZCkp8",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -2944,7 +3032,8 @@
             "guid": "B)qhNpbJj=",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -2967,7 +3056,8 @@
             "guid": "HA&3lp,15_",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -2990,7 +3080,8 @@
             "guid": "vKqYaY_qwm",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -3013,7 +3104,8 @@
             "guid": "kLC[cqMvCh",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -3036,7 +3128,8 @@
             "guid": "Eo4:YCM>0S",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -3059,7 +3152,8 @@
             "guid": "p06@#P]<j|",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -3082,7 +3176,8 @@
             "guid": "u=,X^#49sI",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -3105,7 +3200,8 @@
             "guid": "dP)-4i!b$6",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -3128,7 +3224,8 @@
             "guid": "c#vNMp/SPp",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -3151,7 +3248,8 @@
             "guid": "H39-+r)_;b",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -3174,7 +3272,8 @@
             "guid": "rleU$[zcEO",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -3197,7 +3296,8 @@
             "guid": "}M%3)N#Lf",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -3220,7 +3320,8 @@
             "guid": "H/pjalac][",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -3243,7 +3344,8 @@
             "guid": "J>hQGfMfMJ",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -3266,7 +3368,8 @@
             "guid": "q9Aq4,shE0",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -3289,7 +3392,8 @@
             "guid": "oTeXHnX~y/",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -3312,7 +3416,8 @@
             "guid": "o@S5@m4%lB",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -3335,7 +3440,8 @@
             "guid": "uH}(m4<dto",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -3358,7 +3464,8 @@
             "guid": "x_FE&Rsz#U",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -3381,7 +3488,8 @@
             "guid": "f}m.-qX^t]",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -3404,7 +3512,8 @@
             "guid": "ht%c50i|Y<",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -3427,7 +3536,8 @@
             "guid": "P]4(1c-yZN",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -3450,7 +3560,8 @@
             "guid": "O=7uuD&!jY",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -3473,7 +3584,8 @@
             "guid": "yXKLFp,x41",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -3496,7 +3608,8 @@
             "guid": "nZ&Qa?Dw?0",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -3519,7 +3632,8 @@
             "guid": "V8|uNsJGV",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -3542,7 +3656,8 @@
             "guid": "vjBtk~rEQ|",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -3565,7 +3680,8 @@
             "guid": "f1@,E*~wp|",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -3588,7 +3704,8 @@
             "guid": "P#52^_-1lu",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -3611,7 +3728,8 @@
             "guid": "KdIUHXGw$l",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -3634,7 +3752,8 @@
             "guid": "lmD[xbVW3t",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -3657,7 +3776,8 @@
             "guid": "d@AC,HZ2p+",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -3680,7 +3800,8 @@
             "guid": "x<1f0SjY>t",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -3703,7 +3824,8 @@
             "guid": "p>b-np_eV{",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -3726,7 +3848,8 @@
             "guid": "z~l|~x62d)",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -3749,7 +3872,8 @@
             "guid": "CO2d-3n7@+",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -3772,7 +3896,8 @@
             "guid": "c?~JO&jlZF",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -3795,7 +3920,8 @@
             "guid": "z<lpdNZv~$",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -3818,7 +3944,8 @@
             "guid": "N&MI`k[vov",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -3841,7 +3968,8 @@
             "guid": "vD;YpnExbz",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -3864,7 +3992,8 @@
             "guid": "uZHL|/7`PO",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -3887,7 +4016,8 @@
             "guid": "OK@d_L=C(0",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -3910,7 +4040,8 @@
             "guid": "p[Hy}oTUb0",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -3933,7 +4064,8 @@
             "guid": "gJ:hqt]3%V",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -3956,7 +4088,8 @@
             "guid": "Cc_Tc0(ZJ0",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -3979,7 +4112,8 @@
             "guid": "I6D5NsZx1b",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -4002,7 +4136,8 @@
             "guid": "y#VgDd[3Hz",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -4025,7 +4160,8 @@
             "guid": "Bn64%1YSvs",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -4048,7 +4184,8 @@
             "guid": "zR/wv3k7DB",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -4071,7 +4208,8 @@
             "guid": "A>B<R&*g2z",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -4094,7 +4232,8 @@
             "guid": "r,8*1jk4Y>",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -4117,7 +4256,8 @@
             "guid": "l4@oKGF[oX",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -4140,7 +4280,8 @@
             "guid": "yo>M,sRN?2",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -4163,7 +4304,8 @@
             "guid": "A<6F70tm/=",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -4186,7 +4328,8 @@
             "guid": "u:zth)Q[8:",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -4209,7 +4352,8 @@
             "guid": "M3sD>ugp#v",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -4232,7 +4376,8 @@
             "guid": "cnDfaT1iP[",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -4255,7 +4400,8 @@
             "guid": "Ar3|*KJ`Pa",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -4278,7 +4424,8 @@
             "guid": "fkw*Gz9K9e",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -4301,7 +4448,8 @@
             "guid": "A]lFw-%W{2",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -4324,7 +4472,8 @@
             "guid": "ICM^}kbpH,",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -4347,7 +4496,8 @@
             "guid": "skew}k##8A",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -4370,7 +4520,8 @@
             "guid": "b?:gBcy7D[",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -4393,7 +4544,8 @@
             "guid": "ffvm>22<~B",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -4416,7 +4568,8 @@
             "guid": "h#^pXcPA*#",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -4439,7 +4592,8 @@
             "guid": "n!=2+Wwd]K",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -4462,7 +4616,8 @@
             "guid": "Lo2M2*w[*h",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -4485,7 +4640,8 @@
             "guid": "yW0NPJxgNn",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -4508,7 +4664,8 @@
             "guid": "B&T#vx{qfl",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -4531,7 +4688,8 @@
             "guid": "MMt;c{5|w-",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -4554,7 +4712,8 @@
             "guid": "ES9CrX#gO]",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -4577,7 +4736,8 @@
             "guid": "m?&J`%+,0H",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -4600,7 +4760,8 @@
             "guid": "s<e9{NXi)g",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -4623,7 +4784,8 @@
             "guid": "yV]s|y1hD>",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -4646,7 +4808,8 @@
             "guid": "l%yK!qeF@-",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -4669,7 +4832,8 @@
             "guid": "sMw[(`]bQ?",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -4692,7 +4856,8 @@
             "guid": "k@`A3qjU{f",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -4715,7 +4880,8 @@
             "guid": "o`[ia;;)Qx",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -4738,7 +4904,8 @@
             "guid": "e=<,[UDcEJ",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -4761,7 +4928,8 @@
             "guid": "Mf+obL*X5*",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -4784,7 +4952,8 @@
             "guid": "s<(5<xhdWb",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -4807,7 +4976,8 @@
             "guid": "A)%]f[Q(%t",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -4830,7 +5000,8 @@
             "guid": "b+}.gN1o]+",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -4853,7 +5024,8 @@
             "guid": "w^/E9}&4e<",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -4876,7 +5048,8 @@
             "guid": "wH{FkGk-CJ",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -4899,7 +5072,8 @@
             "guid": "BVu[O?wA8Q",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -4922,7 +5096,8 @@
             "guid": "Q,B@po/8Bf",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -4945,7 +5120,8 @@
             "guid": "jOVg%a0gH#",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -4968,7 +5144,8 @@
             "guid": "Gbxs6K^k~I",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -4991,7 +5168,8 @@
             "guid": "x#<#9iJ^i6",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -5014,7 +5192,8 @@
             "guid": "A9=)p[r|kg",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -5037,7 +5216,8 @@
             "guid": "LKK/yVv58X",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -5060,7 +5240,8 @@
             "guid": "eZR`w#,fu.",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -5083,7 +5264,8 @@
             "guid": "j{RprG(q[)",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -5106,7 +5288,8 @@
             "guid": "nT^oX7MTmD",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -5129,7 +5312,8 @@
             "guid": "A.b{>tw.vc",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -5152,7 +5336,8 @@
             "guid": "PuvQ0,IfOF",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -5175,7 +5360,8 @@
             "guid": "Gbd;<=LNaP",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -5198,7 +5384,8 @@
             "guid": "m)iYA,b2?,",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -5221,7 +5408,8 @@
             "guid": "D8`cD89#x-",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -5244,7 +5432,8 @@
             "guid": "|(a-5]>n(",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -5267,7 +5456,8 @@
             "guid": "Frvs67Ew2w",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -5290,7 +5480,8 @@
             "guid": "c8]FgiyHhc",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -5313,7 +5504,8 @@
             "guid": "OYA.i8CxCz",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -5336,7 +5528,8 @@
             "guid": "AE~(,Tg]Yl",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -5359,7 +5552,8 @@
             "guid": "AI|v#xD&xv",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -5382,7 +5576,8 @@
             "guid": "jl*@[9jUK,",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -5405,7 +5600,8 @@
             "guid": "zu=_::+.TQ",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -5428,7 +5624,8 @@
             "guid": "o{%*g930[h",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -5451,7 +5648,8 @@
             "guid": "n|s8[*s;xf",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -5474,7 +5672,8 @@
             "guid": "Lfl~{gBbQO",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -5497,7 +5696,8 @@
             "guid": "bB|&8wd^+U",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -5520,7 +5720,8 @@
             "guid": "k10dytA/xd",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -5543,7 +5744,8 @@
             "guid": "n,1%(bi[FL",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -5566,7 +5768,8 @@
             "guid": "H+[xIzWlB$",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -5589,7 +5792,8 @@
             "guid": "ntoLL.[@^D",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -5612,7 +5816,8 @@
             "guid": "B!s8o)y@yw",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -5635,7 +5840,8 @@
             "guid": "OSj+V#XgJx",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -5658,7 +5864,8 @@
             "guid": "VWqE&ON:o",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -5681,7 +5888,8 @@
             "guid": "vLZj&BDKf!",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -5704,7 +5912,8 @@
             "guid": "Ezg;myZq;<",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -5727,7 +5936,8 @@
             "guid": "fs*4:~G6D8",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -5750,7 +5960,8 @@
             "guid": "L9r4=>{*kY",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -5773,7 +5984,8 @@
             "guid": "B@+`#lwU(J",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -5796,7 +6008,8 @@
             "guid": "c.<&RO5cCS",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -5819,7 +6032,8 @@
             "guid": "uRjHqoD1f.",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -5842,7 +6056,8 @@
             "guid": "H/0bRCe#e`",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -5865,7 +6080,8 @@
             "guid": "kj~f4Kxh-%",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -5888,7 +6104,8 @@
             "guid": "x5Vj9y3u|C",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -5911,7 +6128,8 @@
             "guid": "CFz}!Wu=%8",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -5934,7 +6152,8 @@
             "guid": "pzP=_mp}u.",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -5957,7 +6176,8 @@
             "guid": "i6%|SCx_nD",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -5980,7 +6200,8 @@
             "guid": "I=L%sX>O4Z",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -6003,7 +6224,8 @@
             "guid": "l$o%qM9Zd;",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -6026,7 +6248,8 @@
             "guid": "tPDfTKeh;X",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -6049,7 +6272,8 @@
             "guid": "foULXk^Q;:",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -6072,7 +6296,8 @@
             "guid": "FE7[Wp(OKr",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -6095,7 +6320,8 @@
             "guid": "fnX6aj&3lI",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -6118,7 +6344,8 @@
             "guid": "zgOlsoMpta",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -6141,7 +6368,8 @@
             "guid": "x>jJtHU$hF",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -6164,7 +6392,8 @@
             "guid": "nHu0Y#aaao",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -6187,7 +6416,8 @@
             "guid": "gwg=:9e[3/",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -6210,7 +6440,8 @@
             "guid": "t0}0`:p$7v",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -6233,7 +6464,8 @@
             "guid": "wr4lR>IH&R",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -6256,7 +6488,8 @@
             "guid": "e{9$rZ+n1(",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -6279,7 +6512,8 @@
             "guid": "fT?Ov={1<1",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -6302,7 +6536,8 @@
             "guid": "tDCA:u~1X$",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -6325,7 +6560,8 @@
             "guid": "rd^/$L_l~[",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -6348,7 +6584,8 @@
             "guid": "B3:O}Y=Yw!",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -6371,7 +6608,8 @@
             "guid": "K~X6,k2a`T",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -6394,7 +6632,8 @@
             "guid": "j5xU{T|9im",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -6417,7 +6656,8 @@
             "guid": "twpsE(/vUW",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -6440,7 +6680,8 @@
             "guid": "vN9`{k*:{h",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -6463,7 +6704,8 @@
             "guid": "x}tlrEmY4=",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -6486,7 +6728,8 @@
             "guid": "pYO/)CkU|s",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -6509,7 +6752,8 @@
             "guid": "dX#mDC}|sW",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -6532,7 +6776,8 @@
             "guid": "yV&bRHH$B2",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -6555,7 +6800,8 @@
             "guid": "u=TydJO8=e",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -6578,7 +6824,8 @@
             "guid": "OzmhBja+vl",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -6601,7 +6848,8 @@
             "guid": "OhO]ua86-A",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -6624,7 +6872,8 @@
             "guid": "I8USNO<#FZ",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -6647,7 +6896,8 @@
             "guid": "WszCmbYId",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -6670,7 +6920,8 @@
             "guid": "q3Qot^QIU)",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -6693,7 +6944,8 @@
             "guid": "AI1GiTyLhF",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -6716,7 +6968,8 @@
             "guid": "DV&)Y$`<W`",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -6739,7 +6992,8 @@
             "guid": "bU[b/Ye{28",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -6762,7 +7016,8 @@
             "guid": "H5}gJ=7xGY",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -6785,7 +7040,8 @@
             "guid": "Af&)c_z7=>",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -6808,7 +7064,8 @@
             "guid": "N[!Y@ug.[D",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -6831,7 +7088,8 @@
             "guid": "cCcOg5>c;9",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -6854,7 +7112,8 @@
             "guid": "N(cqa2T1u8",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -6877,7 +7136,8 @@
             "guid": "Bkik!x>5)i",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -6900,7 +7160,8 @@
             "guid": "pdVUaZwK]h",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -6923,7 +7184,8 @@
             "guid": "t{L.$Y@Ugy",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -6946,7 +7208,8 @@
             "guid": "efF.Ui$5L9",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -6969,7 +7232,8 @@
             "guid": "p9K45td-&r",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -6992,7 +7256,8 @@
             "guid": "A^Kt[;Vl.R",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -7015,7 +7280,8 @@
             "guid": "w[wmK265!",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -7038,7 +7304,8 @@
             "guid": "Ak,$>g$/#c",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -7061,7 +7328,8 @@
             "guid": "Ob+A=H4:(8",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -7084,7 +7352,8 @@
             "guid": "NnMXn0KG7;",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -7107,7 +7376,8 @@
             "guid": "NtahLf5;he",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -7130,7 +7400,8 @@
             "guid": "Hv?oFlNfCi",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -7153,7 +7424,8 @@
             "guid": "kaV:aBD48)",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -7176,7 +7448,8 @@
             "guid": "tEG)@Z$Y;Q",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -7199,7 +7472,8 @@
             "guid": "L/#(/q%GAN",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -7222,7 +7496,8 @@
             "guid": "QukI/?PSZO",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -7245,7 +7520,8 @@
             "guid": "g17_Lz<k/%",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -7268,7 +7544,8 @@
             "guid": "APXg@yKn0r",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -7291,7 +7568,8 @@
             "guid": "M)/T=Sz_-C",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -7314,7 +7592,8 @@
             "guid": "Ia)u~m~MZJ",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -7337,7 +7616,8 @@
             "guid": "s5}0M?M!H:",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -7360,7 +7640,8 @@
             "guid": "m415DSy_ZP",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -7383,7 +7664,8 @@
             "guid": "q[SDX[8Dmp",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -7406,7 +7688,8 @@
             "guid": "i`h!WxqyRG",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -7429,7 +7712,8 @@
             "guid": "w1@6ruFaLp",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -7452,7 +7736,8 @@
             "guid": "K^]<.qy.rP",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -7475,7 +7760,8 @@
             "guid": "mta1N=xd)3",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -7498,7 +7784,8 @@
             "guid": "dER%e$px0T",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -7521,7 +7808,8 @@
             "guid": "QY[IduTgl0",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -7544,7 +7832,8 @@
             "guid": "vAbts~o$oG",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -7567,7 +7856,8 @@
             "guid": "c2`9S#Ob-A",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -7590,7 +7880,8 @@
             "guid": "QbYq)SJ|f~",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -7613,7 +7904,8 @@
             "guid": "E4Dd[#SJ~O",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -7636,7 +7928,8 @@
             "guid": "LO63f{jR4^",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -7659,7 +7952,8 @@
             "guid": "E6ZAVEx#s~",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -7682,7 +7976,8 @@
             "guid": "D`xglk9P0U",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -7705,7 +8000,8 @@
             "guid": "m~YjDh3czY",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -7728,7 +8024,8 @@
             "guid": "y[*6_4]}2S",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -7751,7 +8048,8 @@
             "guid": "L3QUOSBLka",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -7774,7 +8072,8 @@
             "guid": "ka:(+I@/-P",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -7797,7 +8096,8 @@
             "guid": "HT/fz!q2@3",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -7820,7 +8120,8 @@
             "guid": "H|I9mhPXl)",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -7843,7 +8144,8 @@
             "guid": "wk-n+qt2/d",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -7866,7 +8168,8 @@
             "guid": "P_O4ngd~6r",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -7889,7 +8192,8 @@
             "guid": "x?TPj_0<d]",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -7912,7 +8216,8 @@
             "guid": "G_91_s?aUF",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -7935,7 +8240,8 @@
             "guid": "z/&[esq,/C",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -7958,7 +8264,8 @@
             "guid": "jB<;EV%#Na",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -7981,7 +8288,8 @@
             "guid": "h-Rl3QB4tR",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -8004,7 +8312,8 @@
             "guid": "wer^%p1jpV",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -8027,7 +8336,8 @@
             "guid": "tEff;qW{hm",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -8050,7 +8360,8 @@
             "guid": "q$`{ezhggd",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -8073,7 +8384,8 @@
             "guid": "OU:rENT,m}",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -8096,7 +8408,8 @@
             "guid": "NqcvvWRN&)",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -8119,7 +8432,8 @@
             "guid": "m=#6InNl.k",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -8142,7 +8456,8 @@
             "guid": "ezij9@$Q4l",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -8165,7 +8480,8 @@
             "guid": "E^puL2GTTU",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -8188,7 +8504,8 @@
             "guid": "dvgGRl]^IT",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -8211,7 +8528,8 @@
             "guid": "sI/g>m<X*c",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -8234,7 +8552,8 @@
             "guid": "FX,nJ0Cy&_",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -8257,7 +8576,8 @@
             "guid": "K[v,AsxKNT",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -8280,7 +8600,8 @@
             "guid": "F2Yu`)On,+",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -8303,7 +8624,8 @@
             "guid": "DX+jrnXYw>",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -8326,7 +8648,8 @@
             "guid": "fuoI>v7qrw",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -8349,7 +8672,8 @@
             "guid": "w|#3/Yb^3K",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -8372,7 +8696,8 @@
             "guid": "gt_^(SwOlj",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -8395,7 +8720,8 @@
             "guid": "r^dwvUh;M>",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -8418,7 +8744,8 @@
             "guid": "P/9)`pxDh0",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -8441,7 +8768,8 @@
             "guid": "x&B94V0NVC",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -8464,7 +8792,8 @@
             "guid": "l3Q4VKy4>!",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -8487,7 +8816,8 @@
             "guid": "ixOFX9C~9>",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -8510,7 +8840,8 @@
             "guid": "uJ@y1P9+V*",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -8533,7 +8864,8 @@
             "guid": "qo@j/#SY[,",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -8556,7 +8888,8 @@
             "guid": "PAO{{lmK#B",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -8579,7 +8912,8 @@
             "guid": "l].hU?l::}",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -8602,7 +8936,8 @@
             "guid": "l/|9+2*?4D",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -8625,7 +8960,8 @@
             "guid": "A}EOU&`5{u",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -8648,7 +8984,8 @@
             "guid": "G;zq>G2`?P",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -8671,7 +9008,8 @@
             "guid": "bdfr:7o*l;",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -8694,7 +9032,8 @@
             "guid": "Q8p]U7^@#9",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -8717,7 +9056,8 @@
             "guid": "DAze1|Ipm#",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -8740,7 +9080,8 @@
             "guid": "CIi`QPb_P@",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -8763,7 +9104,8 @@
             "guid": "Dp`}Y<$AbN",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -8786,7 +9128,8 @@
             "guid": "z,Y)eVz.RU",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -8809,7 +9152,8 @@
             "guid": "I2-^@@R^j",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -8832,7 +9176,8 @@
             "guid": "J(+k}^NCAk",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -8855,7 +9200,8 @@
             "guid": "b2OYCX7x#+",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -8878,7 +9224,8 @@
             "guid": "t;W2-gmtN2",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -8901,7 +9248,8 @@
             "guid": "C|zWsnwIFU",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -8924,7 +9272,8 @@
             "guid": "c}I,y!()v3",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -8947,7 +9296,8 @@
             "guid": "Ae>$vqb==!",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -8970,7 +9320,8 @@
             "guid": "xYM4]~z#x5",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -8993,7 +9344,8 @@
             "guid": "kZsB&Z|3N@",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -9016,7 +9368,8 @@
             "guid": "s.J5oXBE~^",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -9039,7 +9392,8 @@
             "guid": "IM3Cg2yhBC",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -9062,7 +9416,8 @@
             "guid": "J.v)<Bhi*I",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -9085,7 +9440,8 @@
             "guid": "HzUe>@FR`O",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -9108,7 +9464,8 @@
             "guid": "E1vfl9y&Lh",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -9131,7 +9488,8 @@
             "guid": "yM7+0Bf))o",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -9154,7 +9512,8 @@
             "guid": "u[AxH;y3bm",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -9177,7 +9536,8 @@
             "guid": "lQV?.qYMvG",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -9200,7 +9560,8 @@
             "guid": "D7isepc;~X",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -9223,7 +9584,8 @@
             "guid": "G,sqMyL_PD",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -9246,7 +9608,8 @@
             "guid": "QFLACRPI=i",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -9269,7 +9632,8 @@
             "guid": "f*NcaXJg4x",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -9292,7 +9656,8 @@
             "guid": "i?N.ZH>Cp@",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -9315,7 +9680,8 @@
             "guid": "mG&`0K&/v.",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -9338,7 +9704,8 @@
             "guid": "I:>v`k`Z#K",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -9361,7 +9728,8 @@
             "guid": "f{5],PDp{U",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -9384,7 +9752,8 @@
             "guid": "O[TL}tSnU#",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -9407,7 +9776,8 @@
             "guid": "I0G*17Hw~X",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -9430,7 +9800,8 @@
             "guid": "Ns5]Z1e$r3",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -9453,7 +9824,8 @@
             "guid": "jhFV8B9]4$",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -9476,7 +9848,8 @@
             "guid": "J`W>gsN7nr",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -9499,7 +9872,8 @@
             "guid": "i<o1.~*2yU",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -9522,7 +9896,8 @@
             "guid": "bQ^M#NB0A3",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -9545,7 +9920,8 @@
             "guid": "f1&8&c7-@,",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -9568,7 +9944,8 @@
             "guid": "c-O}Rl1D}8",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -9591,7 +9968,8 @@
             "guid": "w:C{8*a,,,",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -9614,7 +9992,8 @@
             "guid": "kTe]l;F&Rg",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -9637,7 +10016,8 @@
             "guid": "K1,t_U8a~/",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -9660,7 +10040,8 @@
             "guid": "w*E_L$FSW]",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -9683,7 +10064,8 @@
             "guid": "lYt`s1j6;F",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -9706,7 +10088,8 @@
             "guid": "Nx|]JFj2=|",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -9729,7 +10112,8 @@
             "guid": "x&W:EDxseo",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -9752,7 +10136,8 @@
             "guid": "eXzPz-F.}m",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -9775,7 +10160,8 @@
             "guid": "K1JH(dml`2",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -9798,7 +10184,8 @@
             "guid": "DwlN6o#d?.",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -9821,7 +10208,8 @@
             "guid": "lvv:dx,bS8",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -9844,7 +10232,8 @@
             "guid": "Bl~!QI@EZ^",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -9867,7 +10256,8 @@
             "guid": "pa/aVubv:|",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -9890,7 +10280,8 @@
             "guid": "hez>Q*5nFr",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -9913,7 +10304,8 @@
             "guid": "Fwu6|moShP",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -9936,7 +10328,8 @@
             "guid": "O.x:iZqds^",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -9959,7 +10352,8 @@
             "guid": "i(^_|gUw,",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -9982,7 +10376,8 @@
             "guid": "f#pU5nxX>r",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -10005,7 +10400,8 @@
             "guid": "O%JEKaY=C;",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -10028,7 +10424,8 @@
             "guid": "cG3{}C,3(*",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -10051,7 +10448,8 @@
             "guid": "AXAwc|=g*E",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -10074,7 +10472,8 @@
             "guid": "h5+&fnmO_4",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -10097,7 +10496,8 @@
             "guid": "FfAw~`89|U",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -10120,7 +10520,8 @@
             "guid": "D>)c>:q|+1",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -10143,7 +10544,8 @@
             "guid": "Q0&+b~yO)E",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -10166,7 +10568,8 @@
             "guid": "iYbU<HE@cT",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -10189,7 +10592,8 @@
             "guid": "hCJ=p@A[)a",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -10212,7 +10616,8 @@
             "guid": "Dd<G#qK-/.",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -10235,7 +10640,8 @@
             "guid": "dI-<M@J$o#",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -10258,7 +10664,8 @@
             "guid": "d:pg8L%?jT",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -10281,7 +10688,8 @@
             "guid": "i@Y>v4]HuY",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -10304,7 +10712,8 @@
             "guid": "IQ}bbix]Q<",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -10327,7 +10736,8 @@
             "guid": "mM`I]a<vr,",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -10350,7 +10760,8 @@
             "guid": "t}tBCxOdRn",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -10373,7 +10784,8 @@
             "guid": "vX6Jy^Alb7",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -10396,7 +10808,8 @@
             "guid": "MU(g6Egs-Q",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -10419,7 +10832,8 @@
             "guid": "s{|Z{<UuqT",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -10442,7 +10856,8 @@
             "guid": "pvPK^?N^r6",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -10465,7 +10880,8 @@
             "guid": "KFW5O+[.Hr",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -10488,7 +10904,8 @@
             "guid": "wCJTg[%`n!",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -10511,7 +10928,8 @@
             "guid": "Du9dRT&2s~",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -10534,7 +10952,8 @@
             "guid": "jb^<zy%]g1",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -10557,7 +10976,8 @@
             "guid": "xVOn>W}Z,m",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -10580,7 +11000,8 @@
             "guid": "yBw6~#1AU1",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -10603,7 +11024,8 @@
             "guid": "E;/I5ns,c&",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -10626,7 +11048,8 @@
             "guid": "N#L383d#zO",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -10649,7 +11072,8 @@
             "guid": "KHp85nt*MA",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -10672,7 +11096,8 @@
             "guid": "h;dg1G[*~X",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -10695,7 +11120,8 @@
             "guid": "oK5(8up#0Q",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -10718,7 +11144,8 @@
             "guid": "Fnr?e|[18[",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -10741,7 +11168,8 @@
             "guid": "MF7zVp%wQ9",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -10764,7 +11192,8 @@
             "guid": "Eu}hBE6DV%",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -10787,7 +11216,8 @@
             "guid": "L&,9QGy4o>",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -10810,7 +11240,8 @@
             "guid": "vo%>tLyl3!",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -10833,7 +11264,8 @@
             "guid": "u7o%F@&RiH",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -10856,7 +11288,8 @@
             "guid": "GS3fiv|^2n",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -10879,7 +11312,8 @@
             "guid": "B7^H{qB`Gb",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -10902,7 +11336,8 @@
             "guid": "Q/X}7Q7fG5",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -10925,7 +11360,8 @@
             "guid": "J97FY5d.BY",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -10948,7 +11384,8 @@
             "guid": "HrynD{o|%f",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -10971,7 +11408,8 @@
             "guid": "N=kf3J7w$=",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -10994,7 +11432,8 @@
             "guid": "kgcIZ#+|Y.",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -11017,7 +11456,8 @@
             "guid": "sAfU5+Gbi]",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11040,7 +11480,8 @@
             "guid": "k=b6AU4g4p",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11063,7 +11504,8 @@
             "guid": "Cwbf@<iWMo",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11086,7 +11528,8 @@
             "guid": "tzKnYE]6{e",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11109,7 +11552,8 @@
             "guid": "L_j#/WB|qO",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11132,7 +11576,8 @@
             "guid": "g(M}A_gM;5",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11155,7 +11600,8 @@
             "guid": "zP:=+6zd#g",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -11178,7 +11624,8 @@
             "guid": "w}af$F%=|.",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11201,7 +11648,8 @@
             "guid": "s5XYtLBG5%",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11224,7 +11672,8 @@
             "guid": "wp^!N9:Me#",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11247,7 +11696,8 @@
             "guid": "JydFkmSs<s",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11270,7 +11720,8 @@
             "guid": "e^;Xv5jEag",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11293,7 +11744,8 @@
             "guid": "A|:Mo425,:",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -11316,7 +11768,8 @@
             "guid": "o-z!oFpDDv",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -11339,7 +11792,8 @@
             "guid": "kO%/>N)+P*",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11362,7 +11816,8 @@
             "guid": "L#7Xy.nuCo",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11385,7 +11840,8 @@
             "guid": "dDn3lDS+>s",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11408,7 +11864,8 @@
             "guid": "eUXV,?dKvY",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11431,7 +11888,8 @@
             "guid": "wMEj&8RMH.",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11454,7 +11912,8 @@
             "guid": "z&l]M~@jD@",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11477,7 +11936,8 @@
             "guid": "PaQE.bIx}w",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -11500,7 +11960,8 @@
             "guid": "GZ&,B{uF)%",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -11523,7 +11984,8 @@
             "guid": "FZ5+49Sq^#",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -11546,7 +12008,8 @@
             "guid": "upr|bx<:2e",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -11569,7 +12032,8 @@
             "guid": "y!I6G0DF3D",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -11592,7 +12056,8 @@
             "guid": "c^CR><+w%(",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11615,7 +12080,8 @@
             "guid": "iM7<oADRU3",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11638,7 +12104,8 @@
             "guid": "P1RO(0c6%$",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11661,7 +12128,8 @@
             "guid": "N<b0Yv_vuZ",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11684,7 +12152,8 @@
             "guid": "nNxGN;x5ho",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11707,7 +12176,8 @@
             "guid": "sIA$;*HEz%",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11730,7 +12200,8 @@
             "guid": "HcF<u#)MkV",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11753,7 +12224,8 @@
             "guid": "rd[i,<cSFd",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11776,7 +12248,8 @@
             "guid": "E1}#Tu:};A",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -11799,7 +12272,8 @@
             "guid": "cEprt7hT#5",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -11822,7 +12296,8 @@
             "guid": "ugzawJ,!si",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11845,7 +12320,8 @@
             "guid": "Bx}nf[=eXf",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -11868,7 +12344,8 @@
             "guid": "grS%XCo,kM",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -11891,7 +12368,8 @@
             "guid": "w8Gqm;6_>P",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -11914,7 +12392,8 @@
             "guid": "C:tqf}{=]z",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -11937,7 +12416,8 @@
             "guid": "I][#5qb|c:",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -11960,7 +12440,8 @@
             "guid": "n`)-2kw9de",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -11983,7 +12464,8 @@
             "guid": "uD>+[$@o!$",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -12006,7 +12488,8 @@
             "guid": "r%]~T%inu$",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -12029,7 +12512,8 @@
             "guid": "y3@AY:N*L*",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -12052,7 +12536,8 @@
             "guid": "D,klbC5F(m",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -12075,7 +12560,8 @@
             "guid": "M7x12>haI3",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -12098,7 +12584,8 @@
             "guid": "n^VDpyw-4P",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -12121,7 +12608,8 @@
             "guid": "h1YMHq~Pem",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -12144,7 +12632,8 @@
             "guid": "C!n*Rw{aDZ",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -12167,7 +12656,8 @@
             "guid": "Aur~!UcrR/",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -12190,7 +12680,8 @@
             "guid": "Kd=MyiU![,",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -12213,7 +12704,8 @@
             "guid": "l/b2{5nf9D",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -12236,7 +12728,8 @@
             "guid": "j+,p3`yVCG",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -12259,7 +12752,8 @@
             "guid": "cxiI%=bpz3",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -12282,7 +12776,8 @@
             "guid": "|kQqy9OcP",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -12305,7 +12800,8 @@
             "guid": "oh]Hd%,o,=",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -12328,7 +12824,8 @@
             "guid": "bU.sm#|7!J",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -12351,7 +12848,8 @@
             "guid": "nGC]C+.OSH",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -12374,7 +12872,8 @@
             "guid": "i6,g-Zv_,N",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -12397,7 +12896,8 @@
             "guid": "COh=hRemw(",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -12420,7 +12920,8 @@
             "guid": "LSfgr1g63W",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -12443,7 +12944,8 @@
             "guid": "HK{L$yWXU|",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -12466,7 +12968,8 @@
             "guid": "57w~Bm`I;",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -12489,7 +12992,8 @@
             "guid": "q]xFlSr)a|",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -12512,7 +13016,8 @@
             "guid": "plr*!A:I$F",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -12535,7 +13040,8 @@
             "guid": "nq8AC>)F2H",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -12558,7 +13064,8 @@
             "guid": "qy,mD.!?N?",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -12581,7 +13088,8 @@
             "guid": "M9~z<-ya+W",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -12604,7 +13112,8 @@
             "guid": "Fy(xOJ~nxP",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -12627,7 +13136,8 @@
             "guid": "F,F=|aa]#w",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -12650,7 +13160,8 @@
             "guid": "su@2[fpk(~",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -12673,7 +13184,8 @@
             "guid": "Meh1jl&Bm6",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -12696,7 +13208,8 @@
             "guid": "ig[*&M@+A^",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -12719,7 +13232,8 @@
             "guid": "d-,1!`*qyN",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -12742,7 +13256,8 @@
             "guid": "GU[OQpwTVd",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -12765,7 +13280,8 @@
             "guid": "Q[;2Fh+M):",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -12788,7 +13304,8 @@
             "guid": "kF`mGOl]g(",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -12811,7 +13328,8 @@
             "guid": "Q=An0HQ0kf",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -12834,7 +13352,8 @@
             "guid": "u?i2R9[VLS",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -12857,7 +13376,8 @@
             "guid": "CeAnG.rz()",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -12880,7 +13400,8 @@
             "guid": "OBsg6a_==&",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -12903,7 +13424,8 @@
             "guid": "H&*8xtw02g",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -12926,7 +13448,8 @@
             "guid": "o}aGY*eG]B",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -12949,7 +13472,8 @@
             "guid": "zf],EP1e3i",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -12972,7 +13496,8 @@
             "guid": "C+QBUKae5<",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -12995,7 +13520,8 @@
             "guid": "bMU7EUHSfG",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -13018,7 +13544,8 @@
             "guid": "i*~j#3EwSp",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -13041,7 +13568,8 @@
             "guid": "kehwx#qww~",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -13064,7 +13592,8 @@
             "guid": "lxhN~G}8XP",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -13087,7 +13616,8 @@
             "guid": "QLya?=kqFW",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -13110,7 +13640,8 @@
             "guid": "x:T_apxNr>",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -13133,7 +13664,8 @@
             "guid": "C&|o$zrf62",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -13156,7 +13688,8 @@
             "guid": "ejL]4`5w9j",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -13179,7 +13712,8 @@
             "guid": "FoiWn}MvaF",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -13202,7 +13736,8 @@
             "guid": "f.oBEyjEAH",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -13225,7 +13760,8 @@
             "guid": "I[Vb;(pK#}",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -13248,7 +13784,8 @@
             "guid": "bs6D1Ntnn1",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -13271,7 +13808,8 @@
             "guid": "A5q!~iwP*C",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -13294,7 +13832,8 @@
             "guid": "ERiLD-.T3g",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -13317,7 +13856,8 @@
             "guid": "hUo#Rpy_.V",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -13340,7 +13880,8 @@
             "guid": "h`5*<y3!ZV",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -13363,7 +13904,8 @@
             "guid": "b7vJY[jlnA",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -13386,7 +13928,8 @@
             "guid": "Cx5gAtKxg<",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -13409,7 +13952,8 @@
             "guid": "v|j1StUZZ&",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -13432,7 +13976,8 @@
             "guid": "U0~Zp$[mh",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -13455,7 +14000,8 @@
             "guid": "mE2n#,%bu)",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -13478,7 +14024,8 @@
             "guid": "z.8$r5Kx@4",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -13501,7 +14048,8 @@
             "guid": "yD^pBvMEH]",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -13524,7 +14072,8 @@
             "guid": "HAS,g{>Kh(",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -13547,7 +14096,8 @@
             "guid": "oqINo60aCN",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -13570,7 +14120,8 @@
             "guid": "j=z_d/]X3>",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -13593,7 +14144,8 @@
             "guid": "e,}]0E]F|c",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -13616,7 +14168,8 @@
             "guid": "fe+b-;G*ql",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -13639,7 +14192,8 @@
             "guid": "KB!o>vich>",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -13662,7 +14216,8 @@
             "guid": "hXl/ZYGAA}",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -13685,7 +14240,8 @@
             "guid": "y.ZV}g:ns;",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -13708,7 +14264,8 @@
             "guid": "GHo(7Br?1P",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -13731,7 +14288,8 @@
             "guid": "C>0Pk5LUTB",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -13754,7 +14312,8 @@
             "guid": "fqiZ9}Cw)5",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -13777,7 +14336,8 @@
             "guid": "q&H1~.Pg)",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -13800,7 +14360,8 @@
             "guid": "l{u_VTC6F9",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -13823,7 +14384,8 @@
             "guid": "ji8h08au*S",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -13846,7 +14408,8 @@
             "guid": "e8%I/[6sJ/",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -13869,7 +14432,8 @@
             "guid": "Q0972hcxAi",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -13892,7 +14456,8 @@
             "guid": "OdgT>igC/}",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -13915,7 +14480,8 @@
             "guid": "n[mv$ZrS]}",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -13938,7 +14504,8 @@
             "guid": "zHXT=d*ua?",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -13961,7 +14528,8 @@
             "guid": "I9>0Jn7:Hg",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -13984,7 +14552,8 @@
             "guid": "f$+$-g($%T",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -14007,7 +14576,8 @@
             "guid": "o>$]Sifz-@",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -14030,7 +14600,8 @@
             "guid": "H))x1Q5Cue",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -14053,7 +14624,8 @@
             "guid": "J`,y/Lu{3c",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -14076,7 +14648,8 @@
             "guid": "by/aR-YQF:",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -14099,7 +14672,8 @@
             "guid": "J^TYIV?N~j",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -14122,7 +14696,8 @@
             "guid": "FbaZip$iL3",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -14145,7 +14720,8 @@
             "guid": "q9Iow+BEc5",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -14168,7 +14744,8 @@
             "guid": "AVq-gG;P-H",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -14191,7 +14768,8 @@
             "guid": "j}G|:)fH^I",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -14214,7 +14792,8 @@
             "guid": "cjj]?mH-7O",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -14237,7 +14816,8 @@
             "guid": "y{|o_a#SeO",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -14260,7 +14840,8 @@
             "guid": "s@n!f8auV`",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -14283,7 +14864,8 @@
             "guid": "bZDG+*/t[Z",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -14306,7 +14888,8 @@
             "guid": "w4HCA}#E)I",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -14329,7 +14912,8 @@
             "guid": "dT)!mazy8$",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -14352,7 +14936,8 @@
             "guid": "DEx_AR!rx5",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -14375,7 +14960,8 @@
             "guid": "Pk4udqjE;H",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -14398,7 +14984,8 @@
             "guid": "p#ZB{dj1YR",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -14421,7 +15008,8 @@
             "guid": "C&plq.;Mwd",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -14444,7 +15032,8 @@
             "guid": "fY~]]1vA[h",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -14467,7 +15056,8 @@
             "guid": "Jo}+`S0@?/",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -14490,7 +15080,8 @@
             "guid": "r@{1|m2=Ao",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -14513,7 +15104,8 @@
             "guid": "s<13m?lcj%",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -14536,7 +15128,8 @@
             "guid": "fxUuW#X%gQ",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -14559,7 +15152,8 @@
             "guid": "wvrq,>uYWE",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -14582,7 +15176,8 @@
             "guid": "LvH86zIFT~",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -14605,7 +15200,8 @@
             "guid": "pP@5l#2)f[",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -14628,7 +15224,8 @@
             "guid": "tBPLwTL?D5",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -14651,7 +15248,8 @@
             "guid": "L>s_!xm/Se",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -14674,7 +15272,8 @@
             "guid": "tUJ##P0do=",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -14697,7 +15296,8 @@
             "guid": "E_7iuhP2((",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -14720,7 +15320,8 @@
             "guid": "tn;lX<,]7_",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -14743,7 +15344,8 @@
             "guid": "t3rNkNdLTQ",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -14766,7 +15368,8 @@
             "guid": "gZotgHqSrP",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -14789,7 +15392,8 @@
             "guid": "Qg,W-2eJee",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -14812,7 +15416,8 @@
             "guid": "MY>z3,XW0-",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -14835,7 +15440,8 @@
             "guid": "mC*p5N3v?q",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -14858,7 +15464,8 @@
             "guid": "d~QkAinP,S",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -14881,7 +15488,8 @@
             "guid": "tG-uLOq!@4",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -14904,7 +15512,8 @@
             "guid": "fn}o/6AbSh",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -14927,7 +15536,8 @@
             "guid": "rtU3Do1W)2",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -14950,7 +15560,8 @@
             "guid": "c&t:=m<b%i",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -14973,7 +15584,8 @@
             "guid": "t3|smt6Uhm",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -14996,7 +15608,8 @@
             "guid": "DZ*UI8<|&I",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -15019,7 +15632,8 @@
             "guid": "B9K&Q!h*<+",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -15042,7 +15656,8 @@
             "guid": "Erq$^DZXhw",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -15065,7 +15680,8 @@
             "guid": "CF9j%N*;$@",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -15088,7 +15704,8 @@
             "guid": "jf]RQ`/5GH",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -15111,7 +15728,8 @@
             "guid": "jCvS2p^Gy#",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -15134,7 +15752,8 @@
             "guid": "I5g]OO(-o/",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -15157,7 +15776,8 @@
             "guid": "Lu#*5XW?iN",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -15180,7 +15800,8 @@
             "guid": "dct|eBg$o^",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -15203,7 +15824,8 @@
             "guid": "A3s1#y:jj0",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -15226,7 +15848,8 @@
             "guid": "Q{cfmsm}*#",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -15249,7 +15872,8 @@
             "guid": "N$t*Qde)b^",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::3_Later"
             ]
         },
         {
@@ -15272,7 +15896,8 @@
             "guid": "fvX*kw$K3(",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::2_Useful"
             ]
         },
         {
@@ -15295,7 +15920,8 @@
             "guid": "pO{_`Mck|a",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -15318,7 +15944,8 @@
             "guid": "NiIRX[Ppr:",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -15341,7 +15968,8 @@
             "guid": "fI%=S?SA&L",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -15364,7 +15992,8 @@
             "guid": "xIaK8eb>4n",
             "note_model_uuid": "b905bf76-10f8-4f8b-a70b-a18a90ef1236",
             "tags": [
-                "AnkiLangs::MR"
+                "AnkiLangs::MR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         }
     ]

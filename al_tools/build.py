@@ -26,7 +26,7 @@ from al_tools.crowdanki import (
     write_deck,
 )
 from al_tools.i18n import get_card_type_name, get_language_name
-from al_tools.model import Data
+from al_tools.model import PRIORITIES, Data
 from al_tools.registry import Deck, DeckRegistry
 
 CARD_TYPES = ("Pronunciation", "Spelling", "Listening", "Reading")
@@ -53,8 +53,11 @@ def _media_of_folders(*folders: Path) -> dict[str, Path]:
 Content = tuple[list[dict[str, Any]], list[CrowdAnkiNote], dict[str, Path]]
 
 
-def _tag(deck: Deck) -> str:
-    return f"AnkiLangs::{deck.target_locale.split('_')[0].upper()}"
+def _tags(deck: Deck, priority: str) -> list[str]:
+    tags = [f"AnkiLangs::{deck.target_locale.split('_')[0].upper()}"]
+    if priority:
+        tags.append(f"AnkiLangs::Priority::{PRIORITIES[priority]}")
+    return tags
 
 
 def _from_concepts(data: Data, deck: Deck, source_dir: Path) -> Content:
@@ -87,7 +90,7 @@ def _from_concepts(data: Data, deck: Deck, source_dir: Path) -> Content:
                 note_model_uuid=(
                     deck.small_note_model_uuid if n.small else deck.note_model_uuid
                 ),
-                tags=[_tag(deck)],
+                tags=_tags(deck, n.priority),
             )
             for n in notes
         ],
@@ -148,11 +151,12 @@ def _vocabulary_notes(conn: sqlite3.Connection, deck: Deck) -> list[CrowdAnkiNot
         """
         SELECT tp.guid, src.text, tgt.text, tgt.ipa, tgt.audio, p.picture, tp.notes,
                tp.pronunciation_hint, tp.spelling_hint, tp.reading_hint,
-               tp.listening_hint, p.picture_source, tgt.audio_source
+               tp.listening_hint, p.picture_source, tgt.audio_source, v.priority
         FROM translation_pair tp
         JOIN base_language src ON src.key = tp.key AND src.locale = tp.source_locale
         JOIN base_language tgt ON tgt.key = tp.key AND tgt.locale = tp.target_locale
         LEFT JOIN pictures p ON p.key = tp.key
+        JOIN vocabulary v ON v.key = tp.key
         WHERE tp.source_locale = ? AND tp.target_locale = ?
         ORDER BY tp.key COLLATE NOCASE
         """,
@@ -163,9 +167,9 @@ def _vocabulary_notes(conn: sqlite3.Connection, deck: Deck) -> list[CrowdAnkiNot
             guid=guid,
             fields=[*(f or "" for f in fields), _format_source(picture, audio)],
             note_model_uuid=deck.note_model_uuid,
-            tags=[_tag(deck)],
+            tags=_tags(deck, priority or ""),
         )
-        for guid, *fields, picture, audio in rows
+        for guid, *fields, picture, audio, priority in rows
     ]
 
 

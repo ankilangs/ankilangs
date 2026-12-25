@@ -85,6 +85,8 @@ export interface Review {
 }
 
 export type Role = "main" | "extra" | "rare";
+/** How soon a beginner needs the word. A tag in Anki. */
+export type Priority = "" | "1" | "2" | "3";
 export type Card = "Pronunciation" | "Spelling" | "Listening" | "Reading";
 
 export interface TableWord extends BaseWord {
@@ -95,6 +97,7 @@ export interface TableConcept {
   id: string;
   label: string;
   clarification: string;
+  priority: Priority;
   lists: string[];
   cells: Record<string, TableWord[]>;
   explanations: Record<string, string>;
@@ -146,6 +149,7 @@ export interface ConceptDetails {
   id: string;
   label: string;
   clarification: string;
+  priority: Priority;
   picture: string;
   picture_source: string;
   explanations: Record<string, string>;

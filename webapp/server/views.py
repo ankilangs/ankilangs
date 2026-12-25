@@ -178,6 +178,7 @@ def table(store: Store, locales: list[str]) -> Row:
                 "id": concept.id,
                 "label": concept.label,
                 "clarification": concept.clarification,
+                "priority": concept.priority,
                 "lists": lists_of[concept.id],
                 "cells": cells,
                 "explanations": {
@@ -238,6 +239,7 @@ def concept_details(store: Store, id_: str) -> Row | None:
         "id": id_,
         "label": concept.label,
         "clarification": concept.clarification,
+        "priority": concept.priority,
         "picture": concept.picture,
         "picture_source": concept.picture_source,
         "explanations": concept.explanations,
@@ -512,7 +514,7 @@ def changes(
 
 _SHOWN = {
     "word": ("text", "ipa", "audio", "tts_text"),
-    "concept": ("label", "clarification", "picture"),
+    "concept": ("label", "clarification", "picture", "priority"),
     "concept_locale": ("explanation", "no_own_word"),
     "concept_word": ("role",),
     "deck_concept": ("excluded_reason", "keep_separate", "notes"),

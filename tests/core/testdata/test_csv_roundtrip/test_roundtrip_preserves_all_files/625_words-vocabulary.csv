@@ -1,4 +1,4 @@
-key,clarification
-the bank,financial
-the cat,
-the dog,
+key,clarification,priority
+the bank,financial,1
+the cat,,
+the dog,,

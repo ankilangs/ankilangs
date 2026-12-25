@@ -91,3 +91,15 @@ def test_real_data_gives_the_same_decks_after_export_and_import():
         old, new = make_notes(data, deck), make_notes(again, deck)
         assert [n.content for n in old] == [n.content for n in new]
         assert all(n.guid for n in new)
+
+
+def test_priority_survives_and_the_highest_wins():
+    b = Builder()
+    sky = b.concept("sky", en="sky", es="el cielo")
+    heaven = b.concept("heaven", en="sky", es="el cielo")
+    b.data.concepts[sky].priority = "3"
+    b.data.concepts[heaven].priority = "2"
+    data = data_files.from_files(data_files.to_files(b.data))
+    assert data.concepts[sky].priority == "3"
+    (note,) = make_notes(data, "deck")  # one note for both
+    assert note.priority == "2"

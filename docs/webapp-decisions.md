@@ -199,3 +199,20 @@ builds all decks in a temporary folder as a check.
 
 All other pages refuse unknown host names. The container checks its own health at `127.0.0.1`, and the answer has only
 the version and the number of concepts.
+
+## Data
+
+### 36. Three priorities per concept, the same in all languages
+
+`1_Essential` (166), `2_Useful` (288), `3_Later` (175). The question for each word was: "How soon does a beginner need it to
+speak, ask, eat, buy and find the way?" Word frequency in ten languages was only used to find mistakes: it is made from
+news and subtitles, where "king" and "election" are more frequent than "breakfast". Of the numbers with two parts, only
+"twenty-one" is useful, the others follow the same pattern.
+
+One value for all languages means one decision for 22 decks. Admins change it in the app (panel of the concept, filter
+"Priority"). Learners get it as a tag, not as an order of the cards: a tag does not change anything for people who already
+learn.
+
+**Effect on the next release:** the tag changes every note, so the update replaces all notes, and Anki removes tags that
+learners added themselves, also "marked" (tested with the Anki library). Learning progress stays. Any correction of a note
+already does this today, but only for that note. Mention it in the release notes.

@@ -19,14 +19,18 @@ from al_tools.model import (
     Word,
 )
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
+# From version n to n + 1. A new database gets the whole schema at once.
+MIGRATIONS = {
+    1: "ALTER TABLE concept ADD COLUMN priority TEXT NOT NULL DEFAULT ''",
+}
 
 # "" means "nothing" in all text columns, so that it can be in a primary key and in a comparison.
 SCHEMA = """
 CREATE TABLE concept(
     id TEXT PRIMARY KEY, label TEXT UNIQUE NOT NULL,
     clarification TEXT NOT NULL DEFAULT '', picture TEXT NOT NULL DEFAULT '',
-    picture_source TEXT NOT NULL DEFAULT '');
+    picture_source TEXT NOT NULL DEFAULT '', priority TEXT NOT NULL DEFAULT '');
 CREATE TABLE word(
     id TEXT PRIMARY KEY, locale TEXT NOT NULL, text TEXT NOT NULL,
     ipa TEXT NOT NULL DEFAULT '', ipa_for TEXT NOT NULL DEFAULT '',
@@ -138,6 +142,11 @@ def connect(path: Path) -> sqlite3.Connection:
         )
     elif version > SCHEMA_VERSION:
         raise RuntimeError(f"{path} is from a newer version of the app")
+    else:
+        for old in range(version, SCHEMA_VERSION):
+            conn.executescript(
+                f"BEGIN; {MIGRATIONS[old]}; PRAGMA user_version = {old + 1}; COMMIT;"
+            )
     return conn
 
 
@@ -348,7 +357,17 @@ def save_new(conn: sqlite3.Connection, data: Data, at: str) -> None:
         c = data.concepts.values()
         insert(
             "concept",
-            [(x.id, x.label, x.clarification, x.picture, x.picture_source) for x in c],
+            [
+                (
+                    x.id,
+                    x.label,
+                    x.clarification,
+                    x.picture,
+                    x.picture_source,
+                    x.priority,
+                )
+                for x in c
+            ],
         )
         insert("word", [tuple(vars(w).values()) for w in data.words.values()])
         insert(

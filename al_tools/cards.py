@@ -49,6 +49,7 @@ class Note:
     notes: str
     source: str  # source and license
     explanation: str
+    priority: str
     hints: dict[str, str] = field(default_factory=dict)
     # Why a card needs a hint: the other notes with the same question
     same_question: dict[str, list["Note"]] = field(default_factory=dict)
@@ -163,6 +164,7 @@ def _raw_notes(data: Data, deck: DeckData, also_correct: str) -> list[Note]:
                 (c.explanations.get(deck.source_locale, "") for c in owned), "; "
             ),
             "question": questions[0],
+            "priority": min((c.priority for c in owned if c.priority), default=""),
         }
         picture_source = with_picture.picture_source if with_picture else ""
         also = _joined((w.text for w in others.values()), ", ")

@@ -14,7 +14,7 @@ from typing import Annotated, Any, ClassVar, Literal, Union
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from al_tools.cards import Note
-from al_tools.model import EXTRA, MAIN, Data
+from al_tools.model import EXTRA, MAIN, PRIORITIES, Data
 from webapp.server.db import (
     Row,
     Transaction,
@@ -451,6 +451,7 @@ class CreateConcept(Op):
     op: Literal["create_concept"]
     label: ShortText
     clarification: Text = ""
+    priority: Literal["", "1", "2", "3"] = ""
     lists: list[Id] = []
     words: dict[Locale, ShortText] = {}
     explanations: dict[Locale, ShortText] = {}
@@ -463,6 +464,7 @@ class CreateConcept(Op):
             {"id": id_},
             label=label,
             clarification=_clean(self.clarification),
+            priority=self.priority,
         )
         for list_ in self.lists:
             ctx.row("list", "lists", id=list_)
@@ -494,7 +496,7 @@ def _free_label(ctx: Context, value: str, besides: str = "") -> str:
 class UpdateConcept(Op):
     op: Literal["update_concept"]
     concept: Id
-    field: Literal["label", "clarification", "picture", "picture_source"]
+    field: Literal["label", "clarification", "picture", "picture_source", "priority"]
     value: Text
     old: str
 
@@ -505,6 +507,8 @@ class UpdateConcept(Op):
             value = _free_label(ctx, value, besides=self.concept)
         if self.field == "picture" and value and not re.fullmatch(r"[\w.-]+", value):
             raise OpError("invalid", "this is not a file name", "value")
+        if self.field == "priority" and value not in ("", *PRIORITIES):
+            raise OpError("invalid", "the priority is 1, 2, 3 or empty", "value")
         ctx.tx.set("concept", {"id": self.concept}, **{self.field: value})
         return {}
 
@@ -551,6 +555,7 @@ class SplitConcept(Op):
             op="create_concept",
             label=self.label,
             clarification=self.clarification,
+            priority=old["priority"],
             explanations=self.explanations,
             lists=[
                 x["list_id"]

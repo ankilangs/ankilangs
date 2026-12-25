@@ -42,6 +42,7 @@ def to_files(data: Data) -> Files:
                     clarification=c.clarification,
                     picture=c.picture,
                     picture_source=c.picture_source,
+                    priority=c.priority,
                     explanations=dict(sorted(c.explanations.items())),
                     no_own_word=sorted(c.no_own_word),
                 )

@@ -82,6 +82,7 @@ def import_csv(
             clarification=row["clarification"],
             picture=_file_name(picture.get("picture", "")),
             picture_source=_plain(picture.get("picture source", "")),
+            priority=row.get("priority") or "",
         )
         data.links[id_] = {}
     data.lists[LIST_ID] = ConceptList(LIST_ID, LIST_NAME, list(ids.values()))

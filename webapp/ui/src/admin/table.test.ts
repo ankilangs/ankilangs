@@ -7,6 +7,7 @@ const row = (id: string, label: string, es: string, word: string) =>
     id,
     label,
     clarification: "",
+    priority: id === "c3" ? "1" : "",
     lists: [],
     cells: { es_es: [{ id: word, text: es, audio: "a.mp3" }] },
     explanations: {},
@@ -25,6 +26,13 @@ it("searches without accents, in the names and in the words", () => {
   expect(search("arbol")).toEqual(["c3"]);
   expect(search("cielo")).toEqual(["c1", "c2"]);
   expect(search("Heav")).toEqual(["c2"]);
+});
+
+it("filters by priority", () => {
+  const filter = (key: string) =>
+    ids(filterRows(rows, key, "", null, countUses(rows)));
+  expect(filter("priority_1")).toEqual(["c3"]);
+  expect(filter("priority_")).toEqual(["c1", "c2"]);
 });
 
 it("filters shared words and to-do lists, and keeps the current row", () => {

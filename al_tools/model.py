@@ -12,6 +12,9 @@ PRONUNCIATION, SPELLING = "Pronunciation", "Spelling"
 LISTENING, READING = "Listening", "Reading"
 CARDS = (PRONUNCIATION, SPELLING, LISTENING, READING)
 
+# How soon a beginner needs a word. The value is the end of the tag in Anki.
+PRIORITIES = {"1": "1_Essential", "2": "2_Useful", "3": "3_Later"}
+
 RTL_LOCALES = {"ar_xa", "fa_ir"}
 
 
@@ -22,6 +25,7 @@ class Concept:
     clarification: str = ""
     picture: str = ""  # file name
     picture_source: str = ""
+    priority: str = ""  # one of PRIORITIES, for all languages
     explanations: dict[str, str] = field(default_factory=dict)  # by locale
     no_own_word: set[str] = field(default_factory=set)  # locales
 

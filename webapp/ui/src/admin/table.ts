@@ -1,6 +1,12 @@
 /** The data of the table, and what the filters do. Without React, so that it can be tested. */
 import { plain } from "../lib/text";
-import type { Op, TableConcept, TableWord, TodoEntry } from "../lib/types";
+import type {
+  Op,
+  Priority,
+  TableConcept,
+  TableWord,
+  TodoEntry,
+} from "../lib/types";
 
 export const TODO: Record<string, string> = {
   audio_marked: "Audio marked by a reviewer",
@@ -43,8 +49,17 @@ const OTHER: Record<
   ],
 };
 
+export const PRIORITIES: [value: Priority, label: string][] = [
+  ["1", "1: essential"],
+  ["2", "2: useful"],
+  ["3", "3: later"],
+  ["", "Not set"],
+];
+const PRIORITY = "priority_";
+
 export const FILTERS: [group: string, [key: string, label: string][]][] = [
   ["To do", Object.entries(TODO)],
+  ["Priority", PRIORITIES.map(([key, label]) => [PRIORITY + key, label])],
   ["Other", Object.entries(OTHER).map(([key, [label]]) => [key, label])],
 ];
 
@@ -90,6 +105,8 @@ export function filterRows(
     if (row.id === keep) return true;
     const words = Object.values(row.cells).flat();
     if (marks && !marks.concepts.has(row.id)) return false;
+    if (filter.startsWith(PRIORITY) && filter !== PRIORITY + row.priority)
+      return false;
     if (test && !words.some((w) => test(w, uses))) return false;
     return (
       !q ||

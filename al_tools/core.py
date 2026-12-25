@@ -1184,9 +1184,13 @@ def csv2sqlite(
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS vocabulary (
             key TEXT PRIMARY KEY,
-            clarification TEXT
+            clarification TEXT,
+            priority TEXT
         )
     """)
+    columns = [r[1] for r in cursor.execute("PRAGMA table_info(vocabulary)")]
+    if "priority" not in columns:  # data.db of an older version
+        cursor.execute("ALTER TABLE vocabulary ADD COLUMN priority TEXT")
 
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS base_language (
@@ -1327,8 +1331,12 @@ def csv2sqlite(
             reader = csv.DictReader(f)
             for row in reader:
                 cursor.execute(
-                    "INSERT INTO vocabulary (key, clarification) VALUES (?, ?)",
-                    (row["key"], row.get("clarification", "")),
+                    "INSERT INTO vocabulary (key, clarification, priority) VALUES (?, ?, ?)",
+                    (
+                        row["key"],
+                        row.get("clarification", ""),
+                        row.get("priority") or "",
+                    ),
                 )
         print(f"Imported {vocab_file.name}")
 
@@ -1752,14 +1760,14 @@ def sqlite2csv(
 
     # Export vocabulary
     cursor.execute(
-        "SELECT key, clarification FROM vocabulary ORDER BY key COLLATE NOCASE"
+        "SELECT key, clarification, priority FROM vocabulary ORDER BY key COLLATE NOCASE"
     )
     rows = cursor.fetchall()
 
     csv_file = data_dir / "625_words-vocabulary.csv"
     with open(csv_file, "w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(
-            f, fieldnames=["key", "clarification"], lineterminator="\n"
+            f, fieldnames=["key", "clarification", "priority"], lineterminator="\n"
         )
         writer.writeheader()
         for row in rows:
@@ -1767,6 +1775,7 @@ def sqlite2csv(
                 {
                     "key": row["key"],
                     "clarification": row["clarification"] or "",
+                    "priority": row["priority"] or "",
                 }
             )
     print(f"Exported {csv_file.name} ({len(rows)} rows)")
