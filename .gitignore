@@ -8,3 +8,4 @@ __pycache__
 build/ankiweb_*
 build/review/
 /webapp-data/
+/webapp/deploy/app.env

@@ -1,0 +1,17 @@
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!al_tools
+!webapp/__init__.py
+!webapp/server
+!webapp/ui
+!src/note_models
+!src/data/i18n
+!src/media/_GentiumPlus-Regular.ttf
+webapp/ui/node_modules
+webapp/ui/dist
+webapp/ui/test-results
+webapp/ui/playwright-report
+**/__pycache__
+**/.env

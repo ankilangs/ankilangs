@@ -35,14 +35,15 @@ csv2sqlite input="src/data" db="data.db":
 sqlite2csv db="data.db" output="src/data":
     uv run al-tools sqlite2csv -d {{db}} -o {{output}}
 
-# Build all decks
-build: sqlite2csv
+# Build all decks, or only some: just build en_to_es_625
+build *decks:
+    @[ -f src/data/concepts.json ] || just sqlite2csv
     find src/media -name '.DS_Store' -delete
-    uv run al-tools build
+    uv run al-tools build {{decks}}
 
-# Prototype of the web app screens (throwaway). For a phone: just prototype --lan
-prototype *args: ensure-db
-    uv run python webapp/prototype/serve.py {{args}}
+# Get the newest data and audio from the web app
+pull:
+    uv run al-tools pull
 
 # Install the packages of the web app UI
 webapp-install:

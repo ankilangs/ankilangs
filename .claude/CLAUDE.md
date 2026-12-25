@@ -319,4 +319,4 @@ WHERE key = 'the bank'
 
 ## Documentation
 - `docs/development.md`: Workflows and instructions for developers
-- `docs/design-webapp.md`: Planned web app that replaces the CSV files (not built; the CSV workflow above is still valid)
+- `docs/design-webapp.md`: Web app that replaces the CSV files (built, not hosted yet; the CSV workflow above is valid until the change day, `docs/changeover.md`)

@@ -1,0 +1,47 @@
+# See docs/webapp-hosting.md
+name: ankilangs
+
+x-app: &app
+  image: ${AL_IMAGE:-ghcr.io/ankilangs/ankilangs-app:latest}
+  env_file: app.env
+  volumes:
+    - data:/data
+  restart: unless-stopped
+  read_only: true
+  tmpfs:
+    - /tmp
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+
+services:
+  app:
+    <<: *app
+    networks:
+      - traefik
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: ${TRAEFIK_NETWORK:-traefik}
+      traefik.http.routers.ankilangs.rule: Host(`${AL_HOST:-app.ankilangs.org}`)
+      traefik.http.routers.ankilangs.entrypoints: ${TRAEFIK_ENTRYPOINT:-websecure}
+      traefik.http.routers.ankilangs.tls.certresolver: ${TRAEFIK_CERTRESOLVER:-letsencrypt}
+      traefik.http.services.ankilangs.loadbalancer.server.port: "8000"
+
+  # Each day a copy of the database in /data/backups, for 14 days
+  backup:
+    <<: *app
+    network_mode: none
+    healthcheck:
+      disable: true
+    command: ["sh", "-c", "while true; do python -m webapp.server backup; sleep 86400; done"]
+    depends_on:
+      - app
+
+volumes:
+  data:
+
+networks:
+  traefik:
+    external: true
+    name: ${TRAEFIK_NETWORK:-traefik}

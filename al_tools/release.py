@@ -412,14 +412,22 @@ def update_decks_yaml_version(
     registry_path.write_text("\n".join(lines))
 
 
-def create_release_commit(deck: Deck, version: str) -> None:
+def create_release_commit(deck: Deck, version: str, details: str = "") -> None:
     """Create a release commit using jj or git.
 
     Commit message format: "release: TAG_NAME VERSION"
     Example: "release: EN_to_ES_625_Words 1.0.0"
     """
     commit_message = f"release: {deck.tag_name} {version}"
+    if details:
+        commit_message += f"\n\n{details}"
 
+    commit_all(commit_message)
+
+
+def commit_all(commit_message: str) -> None:
+    """Commit everything, also new files. The release started without other changes."""
+    title = commit_message.splitlines()[0]
     # Try jj first
     try:
         subprocess.run(
@@ -428,7 +436,7 @@ def create_release_commit(deck: Deck, version: str) -> None:
             text=True,
             check=True,
         )
-        print(f"  ✓ Created commit: {commit_message}")
+        print(f"  ✓ Created commit: {title}")
         return
     except FileNotFoundError:
         pass  # jj not available, try git
@@ -437,13 +445,14 @@ def create_release_commit(deck: Deck, version: str) -> None:
 
     # Fall back to git
     try:
+        subprocess.run(["git", "add", "--all"], capture_output=True, check=True)
         subprocess.run(
-            ["git", "commit", "-a", "-m", commit_message],
+            ["git", "commit", "-m", commit_message],
             capture_output=True,
             text=True,
             check=True,
         )
-        print(f"  ✓ Created commit: {commit_message}")
+        print(f"  ✓ Created commit: {title}")
     except subprocess.CalledProcessError as e:
         raise RuntimeError(f"Failed to create commit with git: {e.stderr}")
     except FileNotFoundError:
@@ -480,31 +489,4 @@ def create_post_release_commit(deck: Deck, next_dev_version: str) -> None:
     """
     commit_message = f"chore: bump {deck.deck_id} to {next_dev_version}"
 
-    # Try jj first
-    try:
-        subprocess.run(
-            ["jj", "commit", "-m", commit_message],
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-        print(f"  ✓ Created commit: {commit_message}")
-        return
-    except FileNotFoundError:
-        pass  # jj not available, try git
-    except subprocess.CalledProcessError as e:
-        raise RuntimeError(f"Failed to create post-release commit with jj: {e.stderr}")
-
-    # Fall back to git
-    try:
-        subprocess.run(
-            ["git", "commit", "-a", "-m", commit_message],
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-        print(f"  ✓ Created commit: {commit_message}")
-    except subprocess.CalledProcessError as e:
-        raise RuntimeError(f"Failed to create post-release commit with git: {e.stderr}")
-    except FileNotFoundError:
-        raise RuntimeError("Neither jj nor git is available")
+    commit_all(commit_message)

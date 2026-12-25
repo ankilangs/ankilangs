@@ -444,6 +444,17 @@ uv run al-tools audio -l es_es
 just sqlite2csv
 ```
 
+## Data from the Web App
+
+Not yet used: the CSV files are the source until the [change day](changeover.md). To try it, start the app
+([webapp/README.md](../webapp/README.md)) and set `AL_APP_URL=http://localhost:8000`.
+
+- `just pull` makes `src/data` (JSON) and `src/media/audio` equal to the app. It refuses to run while there are CSV files.
+- `uv run al-tools audio -l es_es --app` makes the audio that the app needs (missing, out of date, or marked by a
+  reviewer) and sends it to the app. It needs a key in `AL_API_KEY`, from the page "Accounts".
+- `al-tools release` gets the newest data, shows the open problems of the deck and asks if you want to release it. The
+  problems are saved in the release commit.
+
 ## Commit Message Conventions
 
 This project follows [Conventional Commits](https://www.conventionalcommits.org/):
@@ -568,6 +579,7 @@ For significant structural changes, please [open an issue](https://github.com/an
 - [ADR-005: Testing Strategy](adr-005-testing-strategy.md) - Testing strategy
 - [ADR-006: I18n CSV](adr-006-i18n-csv.md) - CSV-based internationalization
 - [ADR-007: Concept Model](adr-007-concept-model.md) - Concepts, words and card rules (not built)
-- [ADR-008: Web App](adr-008-webapp.md) - Hosted app with SQLite as the source (not built)
-- [Web App Requirements](requirements-webapp.md) and [Design](design-webapp.md) - What to build, and in which steps
+- [ADR-008: Web App](adr-008-webapp.md) - Hosted app with SQLite as the source
+- [Web App Requirements](requirements-webapp.md) and [Design](design-webapp.md) - What it does, and why
+- [Host the Web App](webapp-hosting.md) and [Change Day](changeover.md)
 - [Learning Hints Guide](learning-hints.md) - Complete guide to using hints

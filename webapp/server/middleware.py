@@ -73,7 +73,12 @@ class SecurityMiddleware:
         headers = {
             k.decode("latin-1"): v.decode("latin-1") for k, v in scope["headers"]
         }
-        refusal = self._refusal(scope["method"], headers)
+        # The container checks its own health, with another host name.
+        refusal = (
+            None
+            if path == "/api/health" and scope["method"] == "GET"
+            else self._refusal(scope["method"], headers)
+        )
         if refusal is None and scope["method"] not in SAFE_METHODS:
             limit = self.max_upload if path == self.upload_path else self.max_json
             body = await self._read_body(receive, limit, headers)

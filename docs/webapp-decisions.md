@@ -178,3 +178,24 @@ a mistake is easy to see and to correct.
 ### 31. To clear a cell does nothing
 
 To remove a word from a concept, use the panel of the concept. An empty cell is too often an accident.
+
+## `al-tools`, hosting
+
+### 32. Marked audio gets another voice
+
+A reviewer did not like the first voice, so `al-tools audio` chooses one of the others for this word. If all voices are
+wrong, only a recording or another TTS text helps.
+
+### 33. `al-tools pull` refuses to run while there are CSV files
+
+Two sources of the same data in one folder would be confusing. The move is one step on the change day.
+
+### 34. The daily job commits data, not `build/`
+
+`build/` of a deck changes only at its release. So the diff of the daily commit shows only what people changed. The job
+builds all decks in a temporary folder as a check.
+
+### 35. `/api/health` answers for every host name
+
+All other pages refuse unknown host names. The container checks its own health at `127.0.0.1`, and the answer has only
+the version and the number of concepts.

@@ -249,3 +249,8 @@ def test_no_other_files(server, path):
     http = server.visitor().http
     assert http.get(f"/media/audio/{path}").status_code == 404
     assert http.get(f"/assets/{path}", headers={"Host": URL[7:]}).status_code == 404
+
+
+def test_health_answers_the_container_itself(server):
+    answer = server.visitor().http.get("/api/health", headers={"Host": "127.0.0.1"})
+    assert answer.status_code == 200

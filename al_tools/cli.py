@@ -14,6 +14,13 @@ from al_tools.registry import DeckRegistry
 from al_tools.content import ContentGenerator, generate_deck_overview_page
 from al_tools.deck_creator import create_625_deck
 from al_tools import data_files
+from al_tools.app_client import (
+    AppClient,
+    AppError,
+    format_problems,
+    make_audio,
+    pull,
+)
 from al_tools.build import build_decks
 from al_tools.differences import report_differences
 from al_tools.import_csv import import_csv
@@ -82,6 +89,13 @@ def cli():
         type=float,
         default=1.0,
         help="Delay in seconds between TTS requests to avoid rate limiting (default: 1.0, accepts decimals like 0.5 or 1.5)",
+    )
+
+    audio_parser.add_argument(
+        "--app",
+        action="store_true",
+        help="Make the audio that the web app needs, and send it there (needs AL_API_KEY). "
+        "Always so if the app is the source of the data",
     )
 
     build_parser = subparsers.add_parser(
@@ -363,11 +377,22 @@ def cli():
     )
     apkg_parser.add_argument("old", type=str, nargs="+", help="Published .apkg files")
 
+    pull_parser = subparsers.add_parser(
+        "pull",
+        help="Get the newest data and audio from the web app",
+        description="Makes src/data and src/media/audio equal to the web app. "
+        "AL_APP_URL: another address of the app.",
+    )
+    pull_parser.add_argument("--source-dir", type=str, default="src")
+
     args = parser.parse_args()
 
     if args.command == "audio":
         # Normalize locale to lowercase
         locale = args.locale.lower()
+        if args.app or data_files.exists(Path(args.data_dir)):
+            make_audio_for_app(locale, args.limit, args.delay, args.seed)
+            return
 
         # Deduce output directory if not provided
         if args.output is None:
@@ -395,6 +420,17 @@ def cli():
             deck_ids=args.deck_ids or None,
             data=data_files.read(Path(args.concepts)) if args.concepts else None,
         )
+    elif args.command == "pull":
+        try:
+            pulled = pull(AppClient.from_env(), Path(args.source_dir))
+        except AppError as e:
+            raise SystemExit(f"❌ {e}") from e
+        for path in [*pulled.data, *pulled.audio]:
+            print(f"Changed: {path}")
+        for path in pulled.removed:
+            print(f"Removed: {path}")
+        if not pulled.anything:
+            print("Nothing new")
     elif args.command == "import-csv":
         decks = DeckRegistry().by_type("625")
         data, report = import_csv(
@@ -508,6 +544,41 @@ def cli():
         create_625_deck(args.source_locale, args.target_locale, args.version)
     else:
         parser.print_help()
+
+
+def make_audio_for_app(locale: str, limit: int | None, delay: float, seed: str) -> None:
+    from google.cloud import texttospeech
+
+    from al_tools.core import synthesize, voices_of
+
+    client = texttospeech.TextToSpeechClient()
+    try:
+        count = make_audio(
+            AppClient.from_env(),
+            locale,
+            voices_of(locale),
+            lambda text, ssml, voice: synthesize(client, locale, text, ssml, voice),
+            limit,
+            delay,
+            seed if seed == "random" else int(seed),
+        )
+    except (AppError, ValueError) as e:
+        raise SystemExit(f"❌ {e}") from e
+    print(f"Made {count} audio files. A reviewer can check them in the app now.")
+
+
+def _newest_data(deck_id: str) -> str | None:
+    """Gets the data from the app and shows the problems. None: the person said no."""
+    from al_tools.release import commit_all
+
+    app = AppClient.from_env()
+    print("Getting the newest data from the app...\n")
+    if pull(app, Path("src")).anything:
+        commit_all("chore: get the newest data from the app")
+    problems = format_problems(app.get(f"/api/decks/{deck_id}/problems"))
+    print(f"\n{problems}\n")
+    answer = input("Release with these problems? [y/N] ").strip().lower()
+    return problems if answer in ("y", "yes") else None
 
 
 def print_deck_list(registry: DeckRegistry, db_path: Path = Path("data.db")):
@@ -821,6 +892,15 @@ def run_release(
 
     # Perform the release
     try:
+        from_app = deck.deck_type == "625" and data_files.exists(Path("src/data"))
+        problems = ""
+        if from_app:
+            answer = _newest_data(deck_id)
+            if answer is None:
+                print("❌ Aborted.")
+                return
+            problems = answer
+
         # Step 2: Run pre-release checks
         print("[2/7] Running pre-release checks...\n")
         print("  • Running code checks...")
@@ -852,9 +932,11 @@ def run_release(
 
         # Step 4: Build
         print("[4/7] Running build...\n")
-        print("  • Running just build...")
+        # With data from the app, `build/` of a deck changes only when it is released.
+        command = ["just", "build", *([deck_id] if from_app else [])]
+        print(f"  • Running {' '.join(command)}...")
         result = subprocess.run(
-            ["just", "build"],
+            command,
             capture_output=True,
             text=True,
             check=False,
@@ -874,7 +956,7 @@ def run_release(
 
         # Step 6: Create release commit
         print("[6/7] Creating release commit...\n")
-        create_release_commit(deck, target_version)
+        create_release_commit(deck, target_version, problems)
         print()
 
         # Step 7: Create git tag

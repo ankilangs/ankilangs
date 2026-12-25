@@ -59,7 +59,9 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: astral-sh/setup-uv@v7
       - uses: extractions/setup-just@v4
+      # The CSV files. After the change day, the app shows these problems.
       - run: just check-data
+        if: hashFiles('src/data/concepts.json') == ''
 
   build:
     runs-on: ubuntu-latest
@@ -68,7 +70,11 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: astral-sh/setup-uv@v7
       - uses: extractions/setup-just@v4
+      # With data from the app, `build/` changes only at a release.
+      - run: uv run al-tools build --output "$RUNNER_TEMP/build"
+        if: hashFiles('src/data/concepts.json') != ''
       - run: just build
+        if: hashFiles('src/data/concepts.json') == ''
       - name: Check no files were modified
         run: |
           if [ -n "$(git status --porcelain)" ]; then

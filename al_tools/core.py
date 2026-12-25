@@ -253,6 +253,26 @@ _VOICE_MAP = {
 }
 
 
+def voices_of(locale: str) -> list[str]:
+    if locale not in _VOICE_MAP:
+        raise ValueError(f"There are no voices for {locale}")
+    return _VOICE_MAP[locale]
+
+
+def synthesize(client, locale: str, text: str, is_ssml: bool, voice: str) -> bytes:
+    """One MP3 file from Google Cloud."""
+    language, region = locale.split("_")
+    # Only the Gemini model has voices for these languages.
+    model = {"model_name": "gemini-2.5-pro-tts"} if locale in ("sq_al", "fa_ir") else {}
+    return client.synthesize_speech(
+        input=tts.SynthesisInput(**({"ssml": text} if is_ssml else {"text": text})),
+        voice=tts.VoiceSelectionParams(
+            language_code=f"{language}-{region.upper()}", name=voice, **model
+        ),
+        audio_config=tts.AudioConfig(audio_encoding=tts.AudioEncoding.MP3),
+    ).audio_content
+
+
 def generate_audio(
     db_path: Path,
     locale: str,
@@ -316,7 +336,6 @@ def generate_audio(
     audio_source_col = _get_audio_source_col(df)
 
     client = tts_client if tts_client is not None else tts.TextToSpeechClient()
-    audio_config = tts.AudioConfig(audio_encoding=tts.AudioEncoding.MP3)
 
     cursor = conn.cursor()
     generated_count = 0
@@ -365,41 +384,21 @@ def generate_audio(
                     raise FileExistsError(f"Audio file {audio_file} already exists")
 
             voice_name = random.choice(_VOICE_MAP[locale])
-            if locale in ("sq_al", "fa_ir"):
-                voice = tts.VoiceSelectionParams(
-                    language_code=f"{locale.split('_')[0]}-{locale.split('_')[1].upper()}",
-                    name=voice_name,
-                    model_name="gemini-2.5-pro-tts",
-                )
-            else:
-                voice = tts.VoiceSelectionParams(
-                    language_code=f"{locale.split('_')[0]}-{locale.split('_')[1].upper()}",
-                    name=voice_name,
-                )
 
             # Use TTS override if available, otherwise use regular text
             tts_text = row["tts_text"]
             is_ssml = row["is_ssml"]
 
-            if is_ssml:
-                synthesis_input = tts.SynthesisInput(ssml=tts_text)
-            else:
-                synthesis_input = tts.SynthesisInput(text=tts_text)
-
             # Avoid rate limit
             time.sleep(delay)
 
             try:
-                response = client.synthesize_speech(
-                    input=synthesis_input,
-                    voice=voice,
-                    audio_config=audio_config,
-                )
+                content = synthesize(client, locale, tts_text, is_ssml, voice_name)
             except Exception as e:
                 raise Exception(
                     f"Error for '{row[text_col]}' (TTS text: '{tts_text}'): {e}"
                 ) from e
-            audio_file.write_bytes(response.audio_content)
+            audio_file.write_bytes(content)
             df.at[rowindex, audio_col] = f"[sound:{audio_file.name}]"
             df.at[rowindex, audio_source_col] = (
                 f"Google Cloud TTS<br>Voice: {voice_name}"

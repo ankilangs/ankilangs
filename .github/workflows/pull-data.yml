@@ -1,0 +1,35 @@
+name: Data From The Web App
+
+# Off until the change day (docs/changeover.md): set the repository variable AL_APP_IS_SOURCE to "true".
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: pull-data
+
+jobs:
+  pull:
+    if: vars.AL_APP_IS_SOURCE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      AL_APP_URL: ${{ vars.AL_APP_URL || 'https://app.ankilangs.org' }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v7
+      - run: uv run al-tools pull
+      # A push with this token starts no other workflow, so the check is here.
+      - name: Check that all decks can be built
+        run: uv run al-tools build --output "$RUNNER_TEMP/build"
+      - name: Commit if something changed
+        run: |
+          git add src/data src/media/audio
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: get the newest data from the app"
+          git push

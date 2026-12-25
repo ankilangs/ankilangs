@@ -30,7 +30,7 @@ There is no access without an account in version 1.
 
 ### 2. Language review: is this the correct word, IPA and audio for the concept?
 
-**Listen.** Layout: [prototype](../webapp/prototype/README.md), "Stream".
+**Listen.** Layout: words scroll like lyrics.
 
 - The app plays one word after the other. The words scroll like song lyrics, with the current word large in
   the middle. Each line shows the word and the concept in a language that the reviewer knows. The progress
@@ -66,7 +66,7 @@ a link to this list.
 
 - **Table of concepts and languages** as a spreadsheet, with search, filters and keyboard control. The admin
   selects the languages. One key opens a concept with all its languages. On a phone: a list of concepts with
-  two selected languages, a tap opens all. Layout: [prototype](../webapp/prototype/README.md), "Spreadsheet".
+  two selected languages, a tap opens all. Layout: a spreadsheet with keyboard control.
 - Add, edit, split and merge concepts. Connect words to concepts.
 - **To-do lists** as filters of the table: audio marked or out of date, IPA missing or out of date, words
   missing, hints missing, texts that hold several words, open comments, hints that differ from the explanation.

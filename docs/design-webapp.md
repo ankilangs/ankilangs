@@ -201,17 +201,20 @@ Rules of [ADR-005](adr-005-testing-strategy.md): public interface, real SQLite, 
 
 ## 11. Steps
 
+**Status:** built, except step 6. Its instructions are in [webapp-hosting.md](webapp-hosting.md) and
+[changeover.md](changeover.md). Decisions during the work: [webapp-decisions.md](webapp-decisions.md).
+
 Each step is usable alone. The work of reviewers continues with Excel until step 6.
 
 1. **Own deck writer.** `deck.json` from today's data for all 23 decks, one shared template set. Remove
    brain-brew, `recipes/` and `src/data/generated/`. *Done when:* same content as before (#105).
 2. **Concept model.** Schema, `import-csv`, card rules, hints, second note type. *Done when:* the report of
    differences is accepted and a test update of a published deck keeps the learning progress.
-3. **Prototypes** of the listening screen and the table. *Decided:* stream and spreadsheet,
-   [webapp/prototype](../webapp/prototype/README.md). *Open:* test on real phones (section 5).
+3. **Prototypes** of the listening screen and the table. *Decided:* stream and spreadsheet.
+   *Open:* test on real phones ([list](webapp-hosting.md#before-reviewers-use-it)).
 4. **Server.** Changes, undo, accounts, rights, audio, export, GitHub job.
-5. **Review UI.** Pattern: the prototype. Listen, repair, confirm, hear again, deck review.
+5. **Review UI.** Listen, repair, confirm, hear again, deck review.
 6. **Host it and change over.** Last import, remove the CSV files and `data.db`, update `CONTRIBUTING.md`,
    `development.md` and `CLAUDE.md`. First review with one real reviewer, then the other languages.
 7. **UI of the admin.** Table, split and merge, to-do lists, changes, accounts. Until then: the API and a small
-   command for login links. Then delete `webapp/prototype/`.
+   command for login links.

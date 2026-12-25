@@ -607,6 +607,7 @@ def audio_needed(store: Store, locale: str) -> list[Row]:
                     "tts_text": word.tts_text,
                     "tts_is_ssml": word.tts_is_ssml,
                     "audio": word.audio,
+                    "audio_source": word.audio_source,
                     "reason": reason,
                 }
             )
