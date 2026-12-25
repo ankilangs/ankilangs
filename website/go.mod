@@ -1,5 +1,5 @@
 module github.com/ankilangs/ankilangs/website
 
-go 1.19
+go 1.25
 
-require github.com/alex-shpak/hugo-book v0.0.0-20260108111751-81a841c92d62 // indirect
+require github.com/alex-shpak/hugo-book v0.16.1-0.20261222213851-e6da6cbe5c28 // indirect
