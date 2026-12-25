@@ -1,0 +1,90 @@
+# ADR-007: Concepts, Words and Card Rules
+
+## Status
+Decided (2026-12-25), not built. Extends the storage part of [ADR-003](adr-003-sentences.md).
+
+## Context
+
+Today a `key` is already a concept (`old [opposite of "new"]`), but each concept has exactly one text per
+language, and its name is an English word. Words and concepts do not match one to one:
+
+- 212 of 629 concepts share a word with another concept in at least one language.
+- In 40 cases, both sides of the card are the same for two concepts: `Himmel` / `cielo` for "sky" and
+  "heaven" (#75).
+- 42 texts hold several words (`el barco; el buque`). The learner cannot learn them separately.
+- The 1,917 hints are written per deck, but only 478 are different per concept and source language.
+
+## Decision
+
+**A concept is what a person wants to say. Languages have words or phrases for it.** "Tengo frío" and "Mir
+ist kalt" are one concept, although no word matches.
+
+- **Concept:** neutral ID, English working name (only in the app), picture.
+- **Word:** a text with its sound in one language, with IPA and audio. It exists once, also if it has several
+  concepts. A phrase or sentence is a word in this sense. Gender forms (`el actor / la actriz`) are one word.
+- **Link:** one main word per concept and language, and any number of extra words.
+- **Explanation:** one short text per concept and language ("unit of length"). It is the source of the hints.
+- **Deck:** one list of concepts and two languages. Hints and duplicates are calculated only inside a deck.
+
+**Split a concept only if a deck needs the difference.** Categories are never exactly equal: an armchair is a
+chair, but in German a "Sessel" and not a "Stuhl". A beginner needs only chair → Stuhl. A later deck adds
+"armchair", and only there the difference matters. So the level of the learner needs no feature.
+
+### Card rules
+
+**Pronunciation and Spelling cards belong to the concept. Reading and Listening cards belong to the word.**
+
+| Case | Example | Result |
+|---|---|---|
+| Two concepts, same words in both languages | `Himmel` ↔ `cielo` | One note, no hint |
+| Two concepts, one language has two words | the sky, heaven ↔ `el cielo` | Two notes, hints where the word is unclear |
+| Extra word in the target language | the ship ↔ `el barco`, `el buque` | Full note for `el barco`, which shows "Also: el buque", and a small note (Reading, Listening) for `el buque` |
+| Rare extra word | an admin switches the test of `el buque` off | Full note only. It still shows "Also: el buque" |
+| No own word in both languages | "you two" (Arabic) in EN → ES | Not in the deck (#97) |
+
+An admin can override the result for one deck: exclude a concept, or keep two notes separate.
+
+### Hints
+
+- The app calculates which cards need a hint: another note of the deck has the same question.
+- The hint is the explanation in the source language. People can add text for one deck ("body part" + "below
+  the ankle"), replace it, or add a hint where the app sees no need.
+- Listening also counts words that sound the same. This finds 21 cards without a hint today, for example
+  `la mère` / `la mer`.
+
+### Limits from Anki
+
+- **Never change a GUID, and never change the fields or card templates of a published note type.** Otherwise
+  updates create duplicates or are ignored (tested in Ultimate History, `docs/deck-updates.md`).
+- So small notes get a **second note type** per deck, with the same fields and only two cards.
+- An update cannot delete notes. Learners keep the merged notes (22 in the 12 published 625-word decks). The
+  release notes list them.
+
+## Alternatives Considered
+
+- **Word pairs per deck,** as most dictionaries: simple, but each of the 22 decks repeats the same decisions,
+  and a new language starts from zero.
+- **All words of a concept on one card** (today): the learner sees `el barco; el buque` only together, and the
+  Spelling card is unclear.
+- **Extra words only shown, never tested:** fewer cards, but learners must understand the word that a speaker
+  selects.
+- **All combinations of words as cards:** many similar cards with little use.
+- **Existing concept lists** as the base (below): thousands of concepts with English definitions for research.
+  Too fine for beginners. A link to them can be added later.
+
+## Known approaches
+
+- [Interlingual Index](https://aclanthology.org/2016.gwc-1.9): a flat list of concepts that connects wordnets.
+- [Concepticon](https://concepticon.clld.org/about) and [CLICS](https://arxiv.org/html/2503.11377v2): concept
+  sets for word lists. One word for several concepts is called "colexification".
+- [Wikidata lexemes](https://www.wikidata.org/wiki/Wikidata:Lexicographical_data/Documentation): the sense of
+  a word can point to a concept.
+
+## Consequences
+
+- A correction of a word or an explanation improves all decks that use it.
+- A new deck between two existing languages needs mainly a review of its cards.
+- A split affects all languages, so only admins do it.
+- 19 texts with several words, which are not gender forms, need a decision by hand. Some are two concepts:
+  `die Fahrkarte / die Eintrittskarte` (travel, event), `hablar / decir` (to speak, to say).
+- Solves #15 (partly), #20, #56, #57, #75, #97. Decides #58 and #59: gender forms stay in one text.

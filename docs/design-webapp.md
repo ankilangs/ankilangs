@@ -1,0 +1,211 @@
+# Design: Web App for Review and Editing
+
+**Status:** Draft for the implementation (2026-12-25).
+What: [requirements-webapp.md](requirements-webapp.md). Why: [ADR-007](adr-007-concept-model.md),
+[ADR-008](adr-008-webapp.md). If they disagree, the ADRs and requirements win.
+
+`UH` is [Ultimate History](https://github.com/omarkohl/ultimate-history), another project of the maintainer. "Copy
+from UH" means: take the code and adapt it.
+
+## 1. Overview
+
+```
+ Reviewer, admin (browser)     Agent, al-tools
+            │  HTTP/JSON              │  HTTP/JSON, API key
+        ┌───▼─────────────────────────▼───┐
+        │ FastAPI app, one process        │  app.ankilangs.org, Docker, behind Traefik
+        │ SQLite + audio files (/data)    │  daily backup
+        └───────────────┬─────────────────┘
+                        │ GET /api/export (public data only)
+        ┌───────────────▼─────────────────┐
+        │ GitHub job, daily or by hand    │  checks and commits, if something changed
+        └───────────────┬─────────────────┘
+          src/data/*.json, src/media/
+                        │ al-tools build (local)
+          build/<deck>/deck.json → CrowdAnki → .apkg → al-tools release
+```
+
+- **One pure Python module makes notes from data** (card rules, hints, problems). The app uses it for the
+  preview and the problem lists, `al-tools` for the build. No I/O in it.
+- **Code:** `webapp/server` (Python), `webapp/ui` (React, TypeScript, Vite).
+
+## 2. Data model
+
+```sql
+concept(id TEXT PRIMARY KEY,            -- "c0001", never used again
+        label TEXT UNIQUE NOT NULL,     -- English working name, only in the app
+        clarification TEXT, picture TEXT, picture_source TEXT)
+
+word(id TEXT PRIMARY KEY, locale TEXT NOT NULL, text TEXT NOT NULL,
+     ipa TEXT, ipa_for TEXT,            -- the text that this IPA belongs to
+     audio TEXT, audio_for TEXT,        -- file name, and the text that it says
+     audio_source TEXT, tts_text TEXT, tts_is_ssml BOOLEAN)
+
+concept_word(concept_id, word_id, role TEXT)   -- 'main' (one per concept and locale), 'extra', 'shown'
+concept_locale(concept_id, locale, explanation TEXT, no_own_word BOOLEAN)
+
+list(id, name)                          -- "625 words"
+list_concept(list_id, concept_id)
+deck(id, list_id, source_locale, target_locale)          -- id as in decks.yaml, e.g. en_to_es_625
+deck_concept(deck_id, concept_id, excluded_reason TEXT, keep_separate BOOLEAN, notes TEXT)
+
+note(guid TEXT PRIMARY KEY, deck_id, concept_id, word_id)  -- word_id only for small notes
+hint(deck_id, concept_id, word_id, card TEXT, addition TEXT, replacement TEXT)
+
+checked(account_id, aspect TEXT, concept_id, word_id, deck_id, value TEXT, at TEXT)
+issue(id, account_id, kind TEXT, concept_id, word_id, deck_id, text TEXT, state TEXT)
+
+account(id, name, email UNIQUE NULL, password_hash NULL, role, locales, known_locales, can_read_ipa,
+        license_accepted_at, settings, last_visit)
+credential(token_hash PRIMARY KEY, account_id, kind TEXT, expires_at)   -- link, session, api key
+change(id TEXT PRIMARY KEY, account_id, at TEXT, title TEXT, ops JSON, inverse JSON)
+```
+
+- **"Out of date" is calculated, not stored:** `ipa_for <> text`, `audio_for <> text`. "Still right" sets the
+  field to the new text.
+- **"Checked" is calculated too:** `checked.value` is the content that the person checked (text, hash of the
+  audio file, IPA, content of the card). It is valid while it is equal to the current content. An undo makes it
+  valid again. Aspects: `word` (right word for this concept), `audio`, `ipa`, `card`.
+- **`issue`** has comments and marks: `text`, `audio`, `concept`, `comment`. States: `open`, `replaced` ("hear
+  again"), `closed`.
+- **GUIDs stay forever,** also for a note that is merged into another. If the notes separate again, the old GUID
+  comes back.
+- **All texts are plain text.** The export escapes them. (No text, hint or note has HTML today.)
+- Names, versions and AnkiWeb IDs of the decks stay in `decks.yaml`.
+
+## 3. Card rules
+
+Input: one deck with list L, source language S, target language T.
+
+1. Take the concepts of L. Leave out the excluded ones, and those with `no_own_word` in S and T.
+2. Group concepts with the same main word in S and the same main word in T, except `keep_separate`.
+3. Each group is one **full note**: GUID of the concept with the lowest ID, main words, other words of T in
+   `Notes` ("Also: …", translated for S).
+4. Each `extra` word of T is one **small note** with its own GUID. Same words in S and T: one note.
+5. **Hint needed:**
+   - Pronunciation: another full note has the same word in S.
+   - Reading: another note has the same word in T.
+   - Listening: another note has the same word or the same IPA in T.
+   - Spelling: never by rule.
+6. **Hint text:** `replacement`, or the explanation in S plus `addition`. If the rule needs no hint, only
+   `addition` or `replacement` is shown.
+7. **Problems** of the deck, as in the requirements (§6 Release).
+
+A small note uses a second note type of the deck: same fields and CSS, only Reading and Listening.
+
+All 22 template sets are equal except for the label (`Spanish | Reading`), so one set in `src/note_models/` with
+placeholders replaces them. The strings come from the i18n files. IDs and names of the published note types stay.
+
+## 4. API
+
+Copy from UH: sets of changes, test run, inverse, error format, version check, `/openapi.json`.
+
+```
+POST   /api/changes                {id, title, dry_run, ops: [...]} → result or all errors
+POST   /api/changes/{id}/undo      also: undo all changes of an account
+GET    /api/changes?account=&word=&concept=
+GET    /api/review/{locale}?known=en_us       concepts, words, status, position
+GET    /api/concepts?locales=&filter=         table and to-do lists
+GET    /api/decks/{id}/cards, /api/decks/{id}/problems
+POST   /api/audio                  recording or file → normalized MP3 to listen to, then used in a change
+GET    /api/export                 public: JSON, and names and hashes of the audio files
+       /api/session, /api/accounts, /api/issues, /media/{file}
+```
+
+- **Ops:** create, update, delete for concept and word; `set_word`, `set_explanation`, `set_hint`, `set_notes`,
+  `set_audio`, `confirm`, `split_concept`, `merge_concepts`, `exclude`, `open_issue`, `close_issue`.
+- **All ops or none.** The change `id` comes from the client, so sending it again after a bad connection is safe.
+- **Each op has the old value.** If it is not the current value, the server answers with a conflict and the
+  current value.
+- **Undo** of an old change fails for a field that somebody changed later. The app lists these fields.
+- **Rights are checked in one place** for each op: role, languages of the word or deck. New ops are closed for
+  reviewers by default.
+
+## 5. UI
+
+- Optimistic: the screen changes at once. Changes wait in a queue in the browser (IndexedDB) until the server
+  accepts them.
+- Copy from UH: key table, command palette (`Ctrl+K`), help (`?`), undo (`u`), card preview.
+- Listening screen: `X` wrong, `←` back, `Space` pause, `R` repeat. The next words load in advance.
+- **Test early on real phones,** above all iOS Safari: automatic play after the first tap, screen stays on
+  (Wake Lock), recording (MediaRecorder), sound with a locked screen.
+
+## 6. Audio
+
+- `ffmpeg` on the server: cut silence at both ends, equal loudness, mono MP3. Limits for size, length and time,
+  because the input is not trusted.
+- File names follow [ADR-002](adr-002-audio-filenames.md): `al_{locale}_{label}.mp3`, with `_2` if the name
+  exists. A name never changes, also if the label does.
+- `al-tools audio` reads the list "audio missing or out of date" from the API, uses `tts_text` if there is one,
+  and sends the files back.
+
+## 7. Export and Git
+
+```
+src/data/concepts.json            concepts, lists, explanations
+src/data/words/<locale>.json      words with IPA, audio, status
+src/data/decks/<deck>.json        GUIDs, hints, notes, exclusions
+src/media/audio/<locale>/         MP3 files
+```
+
+- Fixed order and format, so that a Git diff shows only real changes.
+- The GitHub job runs `al-tools pull`, then the data checks, then commits. A push with the token of the job
+  starts no other workflow, so the checks must run in the job.
+- The CI job that compares `build/` with the source must go: `build/` changes only at a release.
+- `minimal_pairs-*.csv` and `i18n/*.csv` stay as files and are edited in Git. Without `data.db`, the code reads
+  them directly ([ADR-006](adr-006-i18n-csv.md)).
+
+## 8. Move the data
+
+`al-tools import-csv` makes a new database from the CSV files. It can run many times. Until the change day, the
+CSV files are the source.
+
+| Today | New |
+|---|---|
+| 629 keys | 629 concepts in the list "625 words", key = label |
+| 11,322 texts | About 11,000 words: same language, text and IPA → one word, first audio file stays |
+| 11 texts with different IPA (`نه`, `die Erde`) | Separate words, on a list for the admin. Most are only two spellings of the same IPA |
+| 1,917 hints | Most frequent text per concept and source language = explanation. Others = `replacement` |
+| Hint where the rule needs none | `replacement`, so that learners see no change |
+| 45 cards that need a pronunciation or reading hint and have none | To-do list |
+| 77 TTS overrides | 25. The other 52 are equal to the text |
+| 13,838 GUIDs | All stay |
+| 19 texts with several words, no gender forms | Stay one word. An admin splits them later |
+
+## 9. Security
+
+- Sessions in `HttpOnly`, `Secure`, `SameSite=Lax` cookies. Tokens are stored only as hashes, passwords with
+  Argon2.
+- Login links open a page with a button. Only the click uses the token.
+- Limits for logins, e-mails and uploads. The same answer for known and unknown e-mail addresses.
+- Reject other origins and hosts, security headers, container without root (copy from UH).
+- Tests list all write routes and ops and check that a reviewer of another language cannot use them.
+
+## 10. Tests
+
+Rules of [ADR-005](adr-005-testing-strategy.md): public interface, real SQLite, no mocks inside.
+
+- **Card rules:** one test per row of the tables in ADR-007.
+- **Decks:** the output of our writer is equal to the output of brain-brew (step 1). After step 2, a report
+  explains each difference with a rule.
+- **Release file:** copy `check-apkg` from UH. It tests an update from the published version and that no
+  learning progress is lost, also with the second note type.
+- **Export and import:** a database restored from the export makes the same decks.
+- **E2E (few):** login link → listen → mark → record → confirm, on a phone-size screen.
+
+## 11. Steps
+
+Each step is usable alone. The work of reviewers continues with Excel until step 6.
+
+1. **Own deck writer.** `deck.json` from today's data for all 23 decks, one shared template set. Remove
+   brain-brew, `recipes/` and `src/data/generated/`. *Done when:* same content as before (#105).
+2. **Concept model.** Schema, `import-csv`, card rules, hints, second note type. *Done when:* the report of
+   differences is accepted and a test update of a published deck keeps the learning progress.
+3. **Prototype of the listening screen** with real audio, on a phone and a computer. Needs no server, so it can
+   start at any time. *Done when:* the [NEEDS PROTOTYPE] tags are decided.
+4. **Server.** Changes, undo, accounts, rights, audio, export, GitHub job.
+5. **Review UI.** Listen, repair, confirm, hear again, deck review.
+6. **Host it and change over.** Last import, remove the CSV files and `data.db`, update `CONTRIBUTING.md`,
+   `development.md` and `CLAUDE.md`. First review with one real reviewer, then the other languages.
+7. **UI of the admin.** Table, split and merge, to-do lists, changes, accounts. Until then: the API and a small
+   command for login links.

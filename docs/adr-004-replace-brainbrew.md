@@ -1,7 +1,9 @@
 # ADR-004: Replace Brain Brew with Direct SQLite to CrowdAnki Export
 
 ## Status
-Draft
+Partly accepted (2026-12-25). Accepted: our own CrowdAnki export and shared templates, as step 1 of
+[design-webapp.md](design-webapp.md). Replaced by [ADR-007](adr-007-concept-model.md) and
+[ADR-008](adr-008-webapp.md): the CSV structure, the status columns and the Excel workflow.
 
 ## Context
 

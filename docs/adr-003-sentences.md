@@ -1,7 +1,8 @@
 # ADR-003: Sentences for Vocabulary Reinforcement
 
 ## Status
-Draft
+Draft. The tables are replaced by [ADR-007](adr-007-concept-model.md): a sentence is a concept with a "word" per
+language. The links from sentences to words and the selection strategy are still open for later.
 
 ## Context
 

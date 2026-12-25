@@ -601,4 +601,7 @@ For significant structural changes, please [open an issue](https://github.com/an
 - [ADR-004: Replace BrainBrew](adr-004-replace-brainbrew.md) - Direct SQLite to CrowdAnki export
 - [ADR-005: Testing Strategy](adr-005-testing-strategy.md) - Testing strategy
 - [ADR-006: I18n CSV](adr-006-i18n-csv.md) - CSV-based internationalization
+- [ADR-007: Concept Model](adr-007-concept-model.md) - Concepts, words and card rules (not built)
+- [ADR-008: Web App](adr-008-webapp.md) - Hosted app with SQLite as the source (not built)
+- [Web App Requirements](requirements-webapp.md) and [Design](design-webapp.md) - What to build, and in which steps
 - [Learning Hints Guide](learning-hints.md) - Complete guide to using hints
