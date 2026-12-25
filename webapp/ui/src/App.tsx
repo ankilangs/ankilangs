@@ -1,0 +1,120 @@
+import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
+import { messageOf } from "./lib/api";
+import { loadSession, queue, session } from "./lib/app";
+import { usePath } from "./lib/router";
+import { useStore } from "./lib/store";
+import { ReviewPage } from "./review/ReviewPage";
+import { Questions } from "./ui/Dialog";
+import { Loading } from "./ui/Frame";
+import { Home } from "./ui/Home";
+import { LoginPage } from "./ui/Login";
+import { Privacy } from "./ui/Privacy";
+import { ProfilePage, Welcome } from "./ui/Profile";
+import { Toast } from "./ui/toast";
+
+// A reviewer on a phone does not load these.
+const DeckList = lazy(() => import("./decks/DeckList"));
+const DeckReview = lazy(() => import("./decks/DeckReview"));
+const ChangesPage = lazy(() => import("./admin/Changes"));
+const AccountsPage = lazy(() => import("./admin/Accounts"));
+const TablePage = lazy(() => import("./admin/Table"));
+
+export function App() {
+  const current = useStore(session);
+  const [problem, setProblem] = useState("");
+  useEffect(() => {
+    const load = () =>
+      loadSession()
+        .then(() => setProblem(""))
+        .catch((e) => setProblem(messageOf(e)));
+    void load();
+    const online = () => {
+      void queue.flush();
+      if (!session.get()) void load();
+    };
+    window.addEventListener("online", online);
+    return () => window.removeEventListener("online", online);
+  }, []);
+  // The browser asks before it closes a page with changes that are not sent.
+  useEffect(() => {
+    const listener = (event: BeforeUnloadEvent) => {
+      if (queue.state.get().failed.length) event.preventDefault();
+    };
+    window.addEventListener("beforeunload", listener);
+    return () => window.removeEventListener("beforeunload", listener);
+  }, []);
+  return (
+    <>
+      {current ? (
+        <Suspense fallback={<Loading />}>
+          <Page />
+        </Suspense>
+      ) : problem ? (
+        <main className="page">
+          <p role="alert">{problem}</p>
+          <button
+            type="button"
+            className="btn primary"
+            onClick={() => location.reload()}
+          >
+            Try again
+          </button>
+        </main>
+      ) : (
+        <Loading />
+      )}
+      <Questions />
+      <Toast />
+    </>
+  );
+}
+
+function Page(): ReactNode {
+  const account = useStore(session)?.account;
+  const url = new URL(usePath(), location.origin);
+  const [, page = "", id = ""] = url.pathname.split("/");
+  if (page === "privacy") return <Privacy />;
+  if (page === "login" || !account)
+    return (
+      <LoginPage
+        key={location.hash}
+        error={url.searchParams.get("error") ?? ""}
+      />
+    );
+  if (!account.license_accepted_at) {
+    if (account.role !== "admin") return <Welcome />;
+  }
+  const isAdmin = account.role === "admin";
+  switch (page) {
+    case "":
+      return <Home />;
+    case "review":
+      return (
+        <ReviewPage
+          key={id}
+          locale={id}
+          selection={url.searchParams.has("again") ? "again" : "open"}
+          startNow={url.searchParams.has("start")}
+        />
+      );
+    case "decks":
+      return id ? <DeckReview key={id} deckId={id} /> : <DeckList />;
+    case "profile":
+      return <ProfilePage />;
+    case "changes":
+      return <ChangesPage />;
+    case "accounts":
+      return isAdmin ? <AccountsPage /> : <NotFound />;
+    case "table":
+      return isAdmin ? <TablePage /> : <NotFound />;
+    default:
+      return <NotFound />;
+  }
+}
+
+const NotFound = () => (
+  <main className="page">
+    <h1>Not found</h1>
+    <a href="/">To the start</a>
+  </main>
+);

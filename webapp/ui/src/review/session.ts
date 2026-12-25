@@ -1,0 +1,334 @@
+import { Store } from "../lib/store";
+import { pair } from "../lib/text";
+import type { Op, Review, ReviewWord } from "../lib/types";
+
+/** The logic of the listening screen, without sound and without pages. */
+
+export type Phase = "playing" | "gap" | "paused" | "end";
+
+export interface Options {
+  pause: number; // seconds after a word
+  speed: number;
+  late: number; // a tap in the first seconds of a word is meant for the word before
+}
+export const DEFAULTS: Options = { pause: 1.5, speed: 1, late: 0.4 };
+
+export interface State {
+  words: ReviewWord[];
+  index: number;
+  phase: Phase;
+  marks: ReadonlySet<string>;
+  heard: ReadonlySet<string>;
+  /** Changes when the current word starts, for the bar of the time */
+  turn: number;
+}
+
+/** What stays on the device between two visits. */
+export interface Progress {
+  current: string;
+  heard: string[];
+  marks: string[];
+}
+
+export interface Player {
+  /** Resolves true if the word played to the end, false if something else came first. */
+  play(word: ReviewWord, speed: number): Promise<boolean>;
+  stop(): void;
+  prepare(words: ReviewWord[]): void;
+}
+
+export interface Clock {
+  now(): number;
+  after(ms: number, action: () => void): () => void;
+}
+
+const realClock: Clock = {
+  now: () => performance.now(),
+  after: (ms, action) => {
+    const timer = setTimeout(action, ms);
+    return () => clearTimeout(timer);
+  },
+};
+
+const PRELOAD = 8;
+/** "Back" moves a mark only if the mark is this new. */
+const MOVE_MS = 5000;
+
+export type Notice =
+  | { kind: "marked"; word: ReviewWord; before: boolean; canMove: boolean }
+  | { kind: "unmarked"; word: ReviewWord }
+  | { kind: "offline" };
+
+export class ReviewSession {
+  readonly state: Store<State>;
+  private cancelGap: () => void = () => undefined;
+  private startedAt = 0;
+  private automatic = false;
+  private lastMark: { index: number; at: number } | null = null;
+
+  constructor(
+    words: ReviewWord[],
+    private player: Player,
+    public options: Options = DEFAULTS,
+    saved?: Progress,
+    private notice: (notice: Notice) => void = () => undefined,
+    private clock: Clock = realClock,
+  ) {
+    const ids = new Set(words.map((w) => w.id));
+    const known = (list: string[] = []) =>
+      new Set(list.filter((id) => ids.has(id)));
+    const at = words.findIndex((w) => w.id === saved?.current);
+    this.state = new Store<State>({
+      words,
+      index: Math.max(0, at),
+      phase: "paused",
+      marks: known(saved?.marks),
+      heard: known(saved?.heard),
+      turn: 0,
+    });
+    player.prepare(words.slice(Math.max(0, at), Math.max(0, at) + 4));
+  }
+
+  get word(): ReviewWord | undefined {
+    const { words, index } = this.state.get();
+    return words[index];
+  }
+  get running(): boolean {
+    const { phase } = this.state.get();
+    return phase === "playing" || phase === "gap";
+  }
+
+  setOptions = (options: Options): void => {
+    this.options = options;
+  };
+
+  play = (index = this.state.get().index, automatic = false): void => {
+    void this.playNow(index, automatic);
+  };
+
+  private async playNow(index: number, automatic: boolean): Promise<void> {
+    const { words, turn } = this.state.get();
+    const word = words[index];
+    if (!word) return;
+    this.cancelGap();
+    this.player.stop();
+    const mine = turn + 1;
+    this.automatic = automatic;
+    this.startedAt = this.clock.now();
+    this.patch({ index, phase: "playing", turn: mine });
+    this.player.prepare(words.slice(index + 1, index + 1 + PRELOAD));
+    let complete: boolean;
+    try {
+      complete = await this.player.play(word, this.options.speed);
+    } catch {
+      if (this.state.get().turn !== mine) return;
+      this.patch({ phase: "paused" });
+      this.notice({ kind: "offline" });
+      return;
+    }
+    const now = this.state.get();
+    if (now.turn !== mine || now.phase !== "playing") return;
+    if (!complete) return this.patch({ phase: "paused" });
+    this.patch({ heard: new Set([...now.heard, word.id]) });
+    if (index === words.length - 1) return this.patch({ phase: "end" });
+    this.patch({ phase: "gap" });
+    this.cancelGap = this.clock.after(this.options.pause * 1000, () =>
+      this.play(index + 1, true),
+    );
+  }
+
+  pause = (): void => {
+    if (!this.running) return;
+    this.cancelGap();
+    this.patch({ phase: "paused", turn: this.state.get().turn + 1 });
+    this.player.stop();
+  };
+
+  toggle = (): void => {
+    if (this.running) return this.pause();
+    const { index, heard, words } = this.state.get();
+    // In the pause after a word: go on. In the middle of a word: play it from the start.
+    const over = heard.has(words[index]?.id ?? "") && this.cameToTheEnd();
+    this.play(over && index < words.length - 1 ? index + 1 : index);
+  };
+
+  private endedAt = -1;
+  private cameToTheEnd = (): boolean => this.endedAt >= this.startedAt;
+
+  repeat = (): void => this.play();
+  next = (): void => this.play(this.state.get().index + 1);
+
+  /** Just after a mark, "back" moves the mark. Otherwise it plays the word before. */
+  back = (): void => {
+    const last = this.lastMark;
+    if (last && this.clock.now() - last.at < MOVE_MS && last.index > 0)
+      this.moveMark(-1);
+    else this.play(Math.max(0, this.state.get().index - 1));
+  };
+
+  /** The key or button "wrong", for the word that plays. */
+  markCurrent = (): void => {
+    const { index, phase, marks, words } = this.state.get();
+    const late =
+      phase === "playing" &&
+      this.automatic &&
+      index > 0 &&
+      this.clock.now() - this.startedAt < this.options.late * 1000;
+    const target = late ? index - 1 : index;
+    const word = words[target];
+    if (!word) return;
+    if (!late && marks.has(word.id)) return this.toggleMark(target);
+    this.setMark(target, true);
+    this.lastMark = { index: target, at: this.clock.now() };
+    this.notice({ kind: "marked", word, before: late, canMove: target > 0 });
+  };
+
+  /** A tap on a line. */
+  toggleMark = (index: number): void => {
+    const { words, marks } = this.state.get();
+    const word = words[index];
+    if (!word) return;
+    const on = !marks.has(word.id);
+    this.setMark(index, on);
+    this.lastMark = null;
+    if (!on) this.notice({ kind: "unmarked", word });
+  };
+
+  moveMark = (step: 1 | -1): void => {
+    const last = this.lastMark;
+    const word = this.state.get().words[(last?.index ?? 0) + step];
+    if (!last || !word) return;
+    this.setMark(last.index, false);
+    this.setMark(last.index + step, true);
+    this.lastMark = { index: last.index + step, at: this.clock.now() };
+    this.notice({ kind: "marked", word, before: false, canMove: false });
+  };
+
+  unmark = (id: string): void => {
+    const marks = new Set(this.state.get().marks);
+    marks.delete(id);
+    this.patch({ marks });
+  };
+
+  /** After "confirm" or "repair": nothing more to do for these words. */
+  done = (ids: Iterable<string>): void => {
+    const gone = new Set(ids);
+    const { heard, marks } = this.state.get();
+    this.patch({
+      heard: new Set([...heard].filter((id) => !gone.has(id))),
+      marks: new Set([...marks].filter((id) => !gone.has(id))),
+    });
+  };
+
+  /** Shows a correction at once, before the server answers. */
+  update = (id: string, change: Partial<ReviewWord>): void => {
+    this.patch({
+      words: this.state
+        .get()
+        .words.map((w) => (w.id === id ? { ...w, ...change } : w)),
+    });
+  };
+
+  /** After the undo of a repair, the word is marked again. */
+  restore = (word: ReviewWord): void => {
+    this.update(word.id, word);
+    this.patch({ marks: new Set([...this.state.get().marks, word.id]) });
+  };
+
+  get progress(): Progress {
+    const { heard, marks } = this.state.get();
+    return {
+      current: this.word?.id ?? "",
+      heard: [...heard],
+      marks: [...marks],
+    };
+  }
+
+  private setMark(index: number, on: boolean): void {
+    const word = this.state.get().words[index];
+    if (!word) return;
+    const marks = new Set(this.state.get().marks);
+    if (on) marks.add(word.id);
+    else marks.delete(word.id);
+    this.patch({ marks });
+  }
+
+  private patch(change: Partial<State>): void {
+    if (change.phase === "gap" || change.phase === "end")
+      this.endedAt = this.clock.now();
+    this.state.set((s) => ({ ...s, ...change }));
+  }
+}
+
+// ---------------------------------------------------------------- Which words, and what to confirm
+
+const isChecked = (word: ReviewWord): boolean =>
+  !!word.checked?.includes("word") &&
+  (!word.audio || word.checked.includes("audio"));
+
+export type Selection = "open" | "all" | "again";
+
+export function selectWords(
+  review: Review,
+  selection: Selection,
+  progress?: Progress,
+): ReviewWord[] {
+  const again = (w: ReviewWord) =>
+    !!w.issues?.some((i) => i.state === "replaced");
+  if (selection === "again") return review.words.filter(again);
+  if (selection === "all") return review.words;
+  // Words of the last visit stay in the list until they are confirmed.
+  const last = new Set([
+    ...(progress?.heard ?? []),
+    ...(progress?.marks ?? []),
+  ]);
+  return review.words.filter(
+    (w) =>
+      last.has(w.id) ||
+      (!isChecked(w) && !w.issues?.some((i) => i.state === "open")),
+  );
+}
+
+/** The operations for "yes, this word is right". */
+export function confirmOps(word: ReviewWord, withIpa: boolean): Op[] {
+  const ops: Op[] = word.concepts.map((concept) => ({
+    op: "confirm",
+    aspect: "word",
+    concept,
+    word: word.id,
+    value: word.text,
+  }));
+  // The reviewer heard the audio and saw the text, so an old audio is right for the new text.
+  if (word.audio)
+    ops.push({
+      op: "confirm",
+      aspect: "audio",
+      word: word.id,
+      value: pair(word.text, word.audio),
+      still_right: true,
+    });
+  if (withIpa && word.ipa && !word.ipa_old)
+    ops.push({
+      op: "confirm",
+      aspect: "ipa",
+      word: word.id,
+      value: pair(word.text, word.ipa),
+    });
+  return ops;
+}
+
+/** Groups that are small enough for one request, so that one conflict stops only a few words. */
+export function groups<T>(list: T[], size: number): T[][] {
+  const out: T[][] = [];
+  for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size));
+  return out;
+}
+
+export const secondsLeft = (
+  state: Pick<State, "words" | "index" | "heard">,
+  options: Options,
+  secondsPerWord = 1,
+): number =>
+  state.words.filter((w, i) => i >= state.index && !state.heard.has(w.id))
+    .length *
+  (secondsPerWord / options.speed + options.pause);

@@ -1,0 +1,398 @@
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type ReactNode,
+} from "react";
+import {
+  change,
+  languageName,
+  textIn,
+  undoChange,
+  useAccount,
+  useDecks,
+} from "../lib/app";
+import { messageOf } from "../lib/api";
+import { editText } from "../lib/edit";
+import { useStore } from "../lib/store";
+import { pair, plural } from "../lib/text";
+import type { IssueKind, Op, Review, ReviewWord } from "../lib/types";
+import { Icon, IconButton, type IconName } from "../ui/Icon";
+import { IpaKeys } from "../ui/IpaKeys";
+import { useKeys } from "../ui/keys";
+import { toast } from "../ui/toast";
+import { knownText } from "./Listen";
+import { audioPath, playSound } from "./player";
+import type { ReviewSession } from "./session";
+import { SoundPanel, type Sound } from "./SoundPanel";
+
+/** The marked words, one after the other. */
+export function Repair({
+  session,
+  review,
+  onFinish,
+  onBack,
+}: {
+  session: ReviewSession;
+  review: Review;
+  onFinish: () => void;
+  onBack: () => void;
+}) {
+  const { words, marks } = useStore(session.state);
+  const [total] = useState(marks.size);
+  const word = words.find((w) => marks.has(w.id));
+  const nothingLeft = !word;
+  useEffect(() => {
+    if (nothingLeft) onFinish();
+  }, [nothingLeft, onFinish]);
+  if (!word) return null;
+  const done = total - marks.size;
+  return (
+    <div className="full">
+      <header className="top">
+        <button type="button" className="btn small" onClick={onBack}>
+          Listen
+        </button>
+        <div className="info">
+          Marked word {Math.min(done + 1, total)} of {total}
+          <progress max={total} value={done} aria-label="Progress" />
+        </div>
+        <button type="button" className="btn small" onClick={onFinish}>
+          Later
+        </button>
+      </header>
+      <RepairWord key={word.id} word={word} review={review} session={session} />
+    </div>
+  );
+}
+
+type Panel = "choices" | "text" | "ipa" | "meaning" | "sound" | "new sound";
+
+function RepairWord({
+  word: original,
+  review,
+  session,
+}: {
+  word: ReviewWord;
+  review: Review;
+  session: ReviewSession;
+}) {
+  const account = useAccount();
+  const decks = useDecks();
+  const { locale } = review;
+  const [word, setWord] = useState(original);
+  const [panel, setPanel] = useState<Panel>("choices");
+  const [inPlace, setInPlace] = useState(true);
+  // All changes of this repair, so that one undo takes back everything.
+  const changes = useRef<string[]>([]);
+  const known = knownText(review, word);
+
+  const say = () => {
+    if (word.audio)
+      playSound(audioPath(word.audio)).catch((e) => toast(messageOf(e)));
+  };
+  const played = useRef(false);
+  useEffect(() => {
+    if (played.current) return;
+    played.current = true;
+    if (original.audio)
+      playSound(audioPath(original.audio)).catch(() => undefined);
+  }, [original.audio]);
+
+  const send = (title: string, ops: Op[], files?: Record<number, Blob>) => {
+    const after = changes.current[0];
+    changes.current.push(change(title, ops, { after, files }));
+  };
+  const finish = (text: string) => {
+    const ids = [...changes.current].reverse();
+    session.done([word.id]);
+    toast(text, [
+      "Undo",
+      () => {
+        void (async () => {
+          try {
+            for (const id of ids) await undoChange(id);
+            session.restore(original);
+          } catch (error) {
+            toast(messageOf(error));
+          }
+        })();
+      },
+    ]);
+  };
+  const report = (kind: IssueKind, title: string, text = "") => {
+    const concept = word.concepts.length === 1 ? word.concepts[0] : "";
+    send(title, [{ op: "open_issue", kind, word: word.id, concept, text }]);
+    finish(title);
+  };
+
+  const saveText = async (text: string) => {
+    const concepts = word.concepts.map((id) => ({
+      id,
+      label: review.concepts[id]?.text ?? id,
+    }));
+    const edit = await editText(
+      { ...word, locale, concepts },
+      word.concepts[0] ?? "",
+      text,
+    );
+    if (!edit) return setPanel("choices");
+    send(`${word.text} → ${String(edit.op.text)}`, [edit.op]);
+    const next = { ...word, text: String(edit.op.text), audio_old: true };
+    if (edit.inPlace) session.update(word.id, next);
+    if (edit.existing?.audio) {
+      playSound(audioPath(edit.existing.audio)).catch(() => undefined);
+      return finish(`Corrected. “${next.text}” has audio already.`);
+    }
+    setInPlace(edit.inPlace);
+    setWord(next);
+    setPanel("new sound");
+  };
+
+  const saveSound = ({ blob, upload }: Sound) => {
+    const op = {
+      op: "set_audio",
+      word: word.id,
+      upload: upload ?? "",
+      old: inPlace ? (word.audio ?? "") : "",
+    };
+    send(`New recording: ${word.text}`, [op], upload ? undefined : { 0: blob });
+    finish("Recording saved. Thank you!");
+  };
+
+  const choices: [string, IconName, string, () => void][] = [
+    ["s", "sound", "The sound", () => setPanel("sound")],
+    ["t", "text", "The text", () => setPanel("text")],
+    ["m", "notEqual", "It does not fit the meaning", () => setPanel("meaning")],
+  ];
+  if (account.can_read_ipa)
+    choices.push(["i", "text", "The IPA", () => setPanel("ipa")]);
+  choices.push([
+    "n",
+    "check",
+    "Nothing, it is right",
+    () => session.unmark(word.id),
+  ]);
+  const count = decks.filter(
+    (d) => d.source === locale || d.target === locale,
+  ).length;
+
+  useKeys({
+    p: say,
+    ...(panel === "choices"
+      ? Object.fromEntries(choices.map(([key, , , action]) => [key, action]))
+      : { Escape: () => setPanel("choices") }),
+  });
+
+  return (
+    <main className="page">
+      <div className="head">
+        <IconButton
+          icon="play"
+          label="Play (P)"
+          className="big"
+          onClick={say}
+          disabled={!word.audio}
+        />
+        <div>
+          <div className="word" {...textIn(locale)}>
+            {word.text}
+          </div>
+          {word.ipa && !word.ipa_old && !word.audio_old && (
+            <div className="ipa">{word.ipa}</div>
+          )}
+          <div className="muted">{known}</div>
+        </div>
+      </div>
+      {original.issues?.some((i) => i.text) && (
+        <p className="muted">
+          Your comment: {original.issues.map((i) => i.text).join("; ")}
+        </p>
+      )}
+
+      {panel === "choices" && (
+        <div className="choices">
+          <h2>What is wrong?</h2>
+          {choices.map(([key, icon, label, action]) => (
+            <button key={key} type="button" className="choice" onClick={action}>
+              <Icon name={icon} />
+              <b>{label}</b>
+              <kbd>{key.toUpperCase()}</kbd>
+            </button>
+          ))}
+          <button
+            type="button"
+            className="btn quiet"
+            onClick={() => report("unclear", "Left to the admin")}
+          >
+            I do not know, leave it to the admin
+          </button>
+        </div>
+      )}
+      {panel === "text" && (
+        <TextForm
+          label="Correct text"
+          value={word.text}
+          attributes={textIn(locale)}
+          onSave={(text) => void saveText(text)}
+          onCancel={() => setPanel("choices")}
+        >
+          <p className="muted">
+            {languageName(locale)} is in {plural(count, "deck")}. The correction
+            is for all of them.
+          </p>
+        </TextForm>
+      )}
+      {panel === "ipa" && (
+        <TextForm
+          label="Correct IPA"
+          value={word.ipa ?? ""}
+          ipa
+          onSave={(value) => {
+            const old = word.ipa ?? "";
+            send(`IPA of ${word.text}`, [
+              { op: "update_word", word: word.id, field: "ipa", value, old },
+            ]);
+            session.update(word.id, { ipa: value, ipa_old: false });
+            finish("IPA saved. Thank you!");
+          }}
+          onCancel={() => setPanel("choices")}
+        />
+      )}
+      {panel === "meaning" && (
+        <TextForm
+          label={`Why does it not fit “${known}”?`}
+          value=""
+          long
+          placeholder="For example: this word is only for animals."
+          onSave={(text) => report("concept", "Comment sent. Thank you!", text)}
+          onCancel={() => setPanel("choices")}
+        />
+      )}
+      {(panel === "sound" || panel === "new sound") && (
+        <SoundPanel
+          onUse={saveSound}
+          onCancel={() =>
+            panel === "sound" ? setPanel("choices") : finish("Text corrected.")
+          }
+          note={
+            panel === "new sound" &&
+            (inPlace && word.audio
+              ? `Saved: ${word.text}. The audio belongs to the old text.`
+              : `Saved: ${word.text}. It has no audio yet.`)
+          }
+        >
+          {panel === "new sound" && inPlace && word.audio && (
+            <button
+              type="button"
+              className="btn"
+              onClick={() => {
+                const value = pair(word.text, word.audio ?? "");
+                send(`Audio of ${word.text} is right`, [
+                  {
+                    op: "confirm",
+                    aspect: "audio",
+                    word: word.id,
+                    value,
+                    still_right: true,
+                  },
+                ]);
+                finish("Text corrected.");
+              }}
+            >
+              The audio is right for the new text
+            </button>
+          )}
+          <button
+            type="button"
+            className="btn"
+            onClick={() =>
+              panel === "sound"
+                ? report("audio", "The admin will make new audio")
+                : finish("Text corrected. The admin will make new audio.")
+            }
+          >
+            Leave it to the admin
+          </button>
+        </SoundPanel>
+      )}
+    </main>
+  );
+}
+
+export function TextForm({
+  label,
+  value,
+  onSave,
+  onCancel,
+  attributes,
+  long,
+  ipa,
+  placeholder,
+  children,
+}: {
+  label: string;
+  value: string;
+  onSave: (value: string) => void;
+  onCancel: () => void;
+  attributes?: ReturnType<typeof textIn>;
+  long?: boolean;
+  ipa?: boolean;
+  placeholder?: string;
+  children?: ReactNode;
+}) {
+  const [text, setText] = useState(value);
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => input.current?.select(), []);
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!text.trim() || text.trim() === value) return onCancel();
+    onSave(text.trim());
+  };
+  const shared = {
+    placeholder,
+    onKeyDown: (e: { key: string }) => {
+      if (e.key === "Escape") onCancel();
+    },
+    ...attributes,
+  };
+  return (
+    <form className="panel" onSubmit={submit}>
+      <label>
+        {label}
+        {long ? (
+          <textarea
+            rows={3}
+            autoFocus
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            {...shared}
+          />
+        ) : (
+          <input
+            ref={input}
+            type="text"
+            className={ipa ? "ipa" : ""}
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            autoFocus
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="done"
+            {...shared}
+          />
+        )}
+      </label>
+      {ipa && <IpaKeys input={input} onChange={setText} />}
+      {children}
+      <div className="row">
+        <button className="btn primary">{long ? "Send" : "Save"}</button>
+        <button type="button" className="btn quiet" onClick={onCancel}>
+          Cancel
+        </button>
+      </div>
+    </form>
+  );
+}

@@ -55,7 +55,7 @@ def test_correct_a_shared_word_for_one_concept(server, ana):
 def test_text_that_exists_already_connects_to_that_word(server, ana):
     gato, barco = server.word("es_es", "el gato"), server.word("es_es", "el barco")
     result = ana.send(_set_word(CAT, gato, " el barco "))["results"][0]
-    assert result == {"word": barco.id, "connected": True}
+    assert result == {"word": barco.id, "connected": True, "audio": barco.audio}
     assert server.data.main_word(CAT, "es_es").id == barco.id
 
 
@@ -64,7 +64,7 @@ def test_same_text_with_different_sound_asks_which_word(server, admin):
     gato = server.word("es_es", "el gato")
     new = {**_set_word(CAT, gato, "el cielo"), "existing": "new"}
     result = admin.send(new)["results"][0]
-    assert result == {"word": gato.id, "connected": False}
+    assert result == {"word": gato.id, "connected": False, "audio": gato.audio}
     barco = server.word("es_es", "el barco")
     error = admin.fails(_set_word(SHIP, barco, "el cielo"))
     assert error["code"] == "several_words"

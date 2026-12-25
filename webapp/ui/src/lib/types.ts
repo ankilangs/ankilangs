@@ -1,0 +1,282 @@
+/** What the server sends. See `webapp/server/views.py`. */
+
+export interface Language {
+  locale: string;
+  name: string;
+  rtl: boolean;
+  tag: string;
+}
+
+export interface Deck {
+  id: string;
+  list: string;
+  source: string;
+  target: string;
+  builds_on: string;
+}
+
+export interface Settings {
+  pause?: number;
+  speed?: number;
+  late?: number;
+  show_ipa?: boolean;
+  table_locales?: string;
+}
+
+export interface Account {
+  id: string;
+  name: string;
+  credit_name: string;
+  email: string | null;
+  role: "reviewer" | "admin";
+  locales: string[];
+  known_locales: string[];
+  can_read_ipa: boolean;
+  license_accepted_at: string | null;
+  settings: Settings;
+  has_password: boolean;
+}
+
+export interface Session {
+  account: Account | null;
+  version: string;
+  logins: { github: boolean; email: boolean };
+  languages?: Language[];
+  decks?: Deck[];
+  lists?: { id: string; name: string; count: number }[];
+}
+
+export type Aspect = "word" | "audio" | "ipa";
+export type IssueKind = "text" | "audio" | "concept" | "comment" | "unclear";
+
+export interface MyIssue {
+  id: string;
+  kind: IssueKind;
+  text: string;
+  state: "open" | "replaced";
+}
+
+export interface BaseWord {
+  id: string;
+  text: string;
+  ipa?: string;
+  audio?: string;
+  ipa_old?: boolean;
+  audio_old?: boolean;
+  checked?: Aspect[];
+}
+
+export interface ReviewWord extends BaseWord {
+  concepts: string[];
+  issues?: MyIssue[];
+  extra?: boolean;
+}
+
+export interface ReviewConcept {
+  text: string;
+  locale?: string;
+  hint?: string;
+}
+
+export interface Review {
+  locale: string;
+  words: ReviewWord[];
+  concepts: Record<string, ReviewConcept>;
+}
+
+export type Role = "main" | "extra" | "rare";
+export type Card = "Pronunciation" | "Spelling" | "Listening" | "Reading";
+
+export interface TableWord extends BaseWord {
+  role?: Role;
+}
+
+export interface TableConcept {
+  id: string;
+  label: string;
+  clarification: string;
+  lists: string[];
+  cells: Record<string, TableWord[]>;
+  explanations: Record<string, string>;
+  none: string[];
+}
+
+export interface OwnHint {
+  concept: string;
+  word: string;
+  card: Card;
+  addition: string;
+  replacement: string;
+}
+
+export interface ConceptWord extends BaseWord {
+  locale: string;
+  role: Role;
+  checked: Aspect[];
+  audio_source: string;
+  tts_text: string;
+  tts_is_ssml: boolean;
+  also: { id: string; label: string }[];
+}
+
+export interface ConceptDeck extends Deck {
+  excluded: string;
+  keep_separate: boolean;
+  notes: string;
+  hints: OwnHint[];
+}
+
+export interface Issue {
+  id: string;
+  account_id: string;
+  name: string;
+  kind: IssueKind;
+  concept_id: string;
+  word_id: string;
+  deck_id: string;
+  text: string;
+  state: "open" | "replaced";
+  at: string;
+  locale: string;
+  word_text: string;
+  label: string;
+}
+
+export interface ConceptDetails {
+  id: string;
+  label: string;
+  clarification: string;
+  picture: string;
+  picture_source: string;
+  explanations: Record<string, string>;
+  no_own_word: string[];
+  lists: string[];
+  words: ConceptWord[];
+  decks: ConceptDeck[];
+  issues: Issue[];
+}
+
+export interface TodoEntry {
+  concept: string;
+  word?: string;
+  locale?: string;
+  deck?: string;
+  text?: string;
+  issue?: string;
+}
+
+export interface Problem {
+  level: "serious" | "info";
+  kind: string;
+  text: string;
+}
+
+export interface SameQuestion {
+  concept: string;
+  source: string;
+  target: string;
+  deck: string;
+}
+
+export interface DeckNote {
+  concept: string;
+  concepts: string[];
+  word: string;
+  target_word: string;
+  source_word: string;
+  small: boolean;
+  source_text: string;
+  target_text: string;
+  audio: string;
+  cards: Card[];
+  fields: string[];
+  explanation: string;
+  explanations: Record<string, string>;
+  hints: Partial<Record<Card, string>>;
+  own_hints: OwnHint[];
+  notes: Record<string, string>;
+  same: Partial<Record<Card, SameQuestion[]>>;
+  content: string;
+  checked: boolean;
+  several: boolean;
+  problems: Problem[];
+}
+
+export interface DeckCards {
+  deck: Deck;
+  model: {
+    css: string;
+    fields: string[];
+    templates: Record<Card, { front: string; back: string }>;
+  };
+  notes: DeckNote[];
+}
+
+export interface DeckSummary extends Deck {
+  notes: number;
+  checked: number;
+  serious: number;
+  excluded: number;
+}
+
+export interface ChangeDetail {
+  field: string;
+  old: string | number;
+  new: string | number;
+  concept: string;
+  label: string;
+  word: string;
+  locale: string;
+  deck: string;
+  card: string;
+}
+
+export interface Change {
+  id: string;
+  number: number;
+  account_id: string;
+  name: string;
+  by_agent: boolean;
+  at: string;
+  title: string;
+  undone_by: string;
+  details: ChangeDetail[];
+}
+
+export interface AccountRow extends Account {
+  last_visit: string | null;
+  created_at: string;
+  sessions: number;
+  changes: number;
+  checked: number;
+}
+
+/** One operation of a set of changes. See `webapp/server/ops.py`. */
+export type Op = { op: string } & Record<string, unknown>;
+
+export interface OpResult {
+  word?: string;
+  connected?: boolean;
+  audio?: string;
+  concept?: string;
+  issue?: string;
+  ipa?: string;
+}
+
+export interface ChangeResult {
+  id: string;
+  results: OpResult[];
+}
+
+export interface WordChoice extends BaseWord {
+  labels?: string[];
+}
+
+export interface ServerError {
+  op: number | null;
+  field: string;
+  code: string;
+  message: string;
+  current?: unknown;
+  choices?: WordChoice[];
+}

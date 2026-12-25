@@ -1,0 +1,106 @@
+import { expect, test } from "@playwright/test";
+import { info, saved, signIn } from "./helpers";
+
+test("login link → listen → mark → record → confirm", async ({ page }) => {
+  const reviewer = info().reviewers[0]!;
+  await page.goto(reviewer.link);
+  await page.getByRole("button", { name: "Start" }).click();
+  await expect(page.getByLabel("English")).toBeChecked();
+  await page.getByLabel("Name for the credits").fill("Ana M.");
+  await page.getByRole("button", { name: "Accept and start" }).click();
+
+  // The first word plays without another tap.
+  const lines = page.locator(".stream li");
+  await expect(page.getByRole("button", { name: "Pause" })).toBeVisible();
+  await expect(lines.nth(2)).toHaveClass(/now/, { timeout: 15_000 });
+  const second = lines.nth(1);
+  const text = await second.locator(".text").innerText();
+  await second.locator(".line").tap();
+  await expect(second).toHaveClass(/marked/);
+  await expect(lines.nth(3)).toHaveClass(/now/, { timeout: 15_000 });
+  await page.getByRole("button", { name: "Stop", exact: true }).click();
+
+  await expect(page.locator(".head .word")).toHaveText(text);
+  await page.getByRole("button", { name: "The sound" }).click();
+  await page.getByRole("button", { name: "Record it" }).click();
+  await page.waitForTimeout(1500);
+  await page.getByRole("button", { name: /Recording/ }).click();
+  await page.getByRole("button", { name: "Use it" }).click();
+
+  await expect(page.getByText("heard, 0 marked")).toBeVisible();
+  await page.getByRole("button", { name: /Yes, confirm/ }).click();
+  await expect(page.getByText(/Thank you! \d+ words confirmed/)).toBeVisible();
+  await saved(page);
+
+  await expect(page.getByText("not saved")).toHaveCount(0);
+  const changes = (await (await page.request.get("/api/changes")).json()) as {
+    title: string;
+  }[];
+  expect(changes.map((c) => c.title)).toEqual([
+    expect.stringMatching(/words checked/),
+    `New recording: ${text}`,
+  ]);
+  await page.getByRole("button", { name: "Finish" }).click();
+  await expect(page.getByText(/[1-9]\d* of \d+ words checked/)).toBeVisible();
+});
+
+test("corrections survive a lost connection and a reload", async ({
+  page,
+  context,
+}) => {
+  await signIn(page, info().reviewers[1]!);
+  await page.goto("/review/es_es");
+  await page.getByRole("button", { name: /^Start/ }).click();
+  const line = page.locator(".stream li").nth(3);
+  await line.locator(".line").tap();
+  const old = await line.locator(".text").innerText();
+  await page.getByRole("button", { name: "Stop", exact: true }).click();
+  await context.setOffline(true);
+  await page.getByRole("button", { name: "It does not fit" }).click();
+  await page.getByLabel(/Why does it not fit/).fill("only for animals");
+  await page.getByRole("button", { name: "Send" }).click();
+  await expect(page.getByText("1 change waiting")).toBeVisible();
+  await context.setOffline(false);
+  await page.reload();
+  await saved(page);
+  const issues = (await (await page.request.get("/api/issues")).json()) as {
+    word_text: string;
+    text: string;
+  }[];
+  expect(issues).toMatchObject([{ word_text: old, text: "only for animals" }]);
+});
+
+test("a corrected text asks for which meaning", async ({ page }) => {
+  await signIn(page, info().reviewers[2]!);
+  await page.goto("/review/es_es");
+  await page.getByRole("button", { name: /^Start/ }).click();
+  const cielo = page.locator(".stream li", { hasText: "el cielo" });
+  await cielo.locator(".line").tap();
+  await page.getByRole("button", { name: "Stop", exact: true }).click();
+  await page.getByRole("button", { name: "The text" }).click();
+  await page.getByLabel("Correct text").fill("el paraíso");
+  await page.getByRole("button", { name: "Save" }).click();
+  await page.getByRole("button", { name: /Only for/ }).click();
+  await expect(page.getByText(/Saved: el paraíso/)).toBeVisible();
+  await page.getByRole("button", { name: "Leave it to the admin" }).click();
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(page.getByText("1 marked word")).toBeVisible();
+  await saved(page);
+  const words = await page.request.get(
+    "/api/words?locale=es_es&text=el%20cielo",
+  );
+  expect(((await words.json()) as { labels: string[] }[])[0]?.labels).toEqual([
+    "heaven",
+    "the sky",
+  ]);
+});
+
+test("Persian is from right to left", async ({ page }) => {
+  await signIn(page, info().persian);
+  await page.goto("/review/fa_ir");
+  await page.getByRole("button", { name: /^Start/ }).click();
+  await expect(page.locator(".stream .text").first()).toHaveAttribute(
+    "dir",
+    "rtl",
+  );
+});

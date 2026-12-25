@@ -1,0 +1,59 @@
+import { readFileSync } from "node:fs";
+import { expect, type Page } from "@playwright/test";
+
+interface Person {
+  id: string;
+  link: string;
+}
+export interface Info {
+  url: string;
+  admin: Person;
+  reviewers: Person[];
+  persian: Person;
+}
+
+export const info = (): Info =>
+  JSON.parse(readFileSync(process.env.E2E_INFO ?? "", "utf8")) as Info;
+
+/** Without the welcome page and without the queue of the app. */
+export async function signIn(page: Page, person: Person): Promise<void> {
+  const token = person.link.split("#")[1];
+  await page.request.post("/api/login/link", { data: { token } });
+  await page.request.patch("/api/session", {
+    data: { accept_license: true, known_locales: ["en_us"] },
+  });
+}
+
+/** Waits until the server has all changes of the page. */
+export async function saved(page: Page): Promise<void> {
+  const waiting = () =>
+    page.evaluate(
+      () =>
+        new Promise<number>((resolve) => {
+          const open = indexedDB.open("ankilangs");
+          open.onsuccess = () => {
+            const count = open.result
+              .transaction("queue")
+              .objectStore("queue")
+              .count();
+            count.onsuccess = () => {
+              open.result.close();
+              resolve(count.result);
+            };
+          };
+        }),
+    );
+  await expect.poll(waiting).toBe(0);
+}
+
+export async function send(
+  page: Page,
+  ...ops: Record<string, unknown>[]
+): Promise<{ word?: string; concept?: string }[]> {
+  const id = `e2e-${Math.random().toString(16).slice(2, 14)}`;
+  const answer = await page.request.post("/api/changes", {
+    data: { id, title: "Test", ops },
+  });
+  if (!answer.ok()) throw new Error(await answer.text());
+  return ((await answer.json()) as { results: { word?: string }[] }).results;
+}

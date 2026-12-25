@@ -44,6 +44,30 @@ build: sqlite2csv
 prototype *args: ensure-db
     uv run python webapp/prototype/serve.py {{args}}
 
+# Install the packages of the web app UI
+webapp-install:
+    cd webapp/ui && npm ci
+
+# Web app for development: server on port 8000. In a second terminal: just webapp-ui
+webapp-dev *args:
+    uv run python -m webapp.server serve {{args}}
+
+# The UI with live reload on http://localhost:5173
+webapp-ui:
+    cd webapp/ui && npm run dev
+
+# Build the UI into webapp/ui/dist, where the server finds it
+webapp-build:
+    cd webapp/ui && npm run build
+
+# Format, lint, type check and unit tests of the UI
+webapp-check:
+    cd webapp/ui && npm run format && npm run check
+
+# Browser tests with a copy of the real data
+webapp-e2e *args: webapp-build
+    cd webapp/ui && npm run e2e -- {{args}}
+
 alias b := build
 alias c := check
 alias c2q := csv2sqlite

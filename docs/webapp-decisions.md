@@ -117,3 +117,39 @@ are refused with a reason.
 
 It has the credit names per language of people who checked or corrected words, for the deck pages. Only the name that the
 person entered for this. It disappears if they delete their account with the name.
+
+## Review UI
+
+### 20. Marked words stay on the device until the reviewer says what is wrong
+
+The mark alone does not tell the admin much, and most marks are repaired some minutes later. They survive a reload. With
+"Leave it to the admin", they go to the server and appear in the to-do list.
+
+### 21. The confirmation is one tap at the end, sent in groups of 40
+
+"You did not mark the other words. Are they right?" If somebody changed a word while the reviewer was listening, only
+that word is not confirmed. It comes back in the next review.
+
+### 22. A word without audio is shown for 2 seconds
+
+So the review does not stop, and missing audio is visible. Such a word can be marked like the others.
+
+### 23. IPA is only confirmed if the person ticks it
+
+"I can read IPA" in the profile only shows this extra tick at the end. To hear a word does not mean that somebody read
+its IPA.
+
+### 24. A hint is for all decks from this language, if the card rules need it
+
+The standard choice writes the explanation of the concept (one text, used in all decks from English, for example). "Only
+for this card" writes a special hint. If the rules do not need a hint on this card, only the special hint is possible.
+
+### 25. Reviewers propose to split or merge with a comment
+
+Split and merge have effects in all languages, so only admins do them. A form for the proposal would need the same
+explanation as the action. A comment is enough for the few cases.
+
+### 26. The cards in the app use the real templates
+
+A small renderer (`webapp/ui/src/decks/template.ts`) supports only what our templates use: fields and sections. The style
+of the cards is separate from the style of the page. Type-in-the-answer and other Anki features are not supported.

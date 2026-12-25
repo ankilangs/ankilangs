@@ -40,7 +40,7 @@ class Config:
 
         admins = env.get("AL_ADMINS", "").replace(",", " ").split()
         config = Config(
-            data_dir=Path(env.get("AL_DATA_DIR", "data")),
+            data_dir=Path(env.get("AL_DATA_DIR", "webapp-data")),
             public_url=env.get("AL_PUBLIC_URL", Config.public_url).rstrip("/"),
             admins=frozenset(a.lower() for a in admins),
             github_client_id=env.get("AL_GITHUB_CLIENT_ID", ""),

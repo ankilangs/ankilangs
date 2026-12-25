@@ -1,0 +1,613 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { get, messageOf } from "../lib/api";
+import {
+  change,
+  deckName,
+  languageName,
+  queue,
+  textIn,
+  undoChange,
+  useAccount,
+  useDecks,
+} from "../lib/app";
+import { editText } from "../lib/edit";
+import { link } from "../lib/router";
+import { plain, plural } from "../lib/text";
+import type { Card, DeckCards, DeckNote, Op } from "../lib/types";
+import { TextForm } from "../review/Repair";
+import { Frame, Loading } from "../ui/Frame";
+import { Icon } from "../ui/Icon";
+import { useKeys } from "../ui/keys";
+import { toast } from "../ui/toast";
+import { CardPreview } from "./CardPreview";
+
+type Filter = "unclear" | "problems" | "unchecked" | "all";
+const FILTERS: Record<Filter, [string, (note: DeckNote) => boolean]> = {
+  unclear: ["More than one meaning", (n) => n.several && !n.checked],
+  problems: ["Problems", (n) => n.problems.some((p) => p.level === "serious")],
+  unchecked: ["Not checked", (n) => !n.checked],
+  all: ["All", () => true],
+};
+
+const keyOf = (note: DeckNote) => `${note.concept} ${note.word}`;
+
+export default function DeckReview({ deckId }: { deckId: string }) {
+  const [loaded, setLoaded] = useState<DeckCards>();
+  // Confirmed here. An older answer of the server must not take it back.
+  const [confirmed, setConfirmed] = useState<ReadonlySet<string>>(new Set());
+  const cards = useMemo(
+    () =>
+      loaded && {
+        ...loaded,
+        notes: loaded.notes.map((n) =>
+          confirmed.has(n.content) ? { ...n, checked: true } : n,
+        ),
+      },
+    [loaded, confirmed],
+  );
+  const [problem, setProblem] = useState("");
+  const [filter, setFilter] = useState<Filter>("unclear");
+  const [query, setQuery] = useState("");
+  const [current, setCurrent] = useState("");
+  const [showList, setShowList] = useState(false);
+
+  const load = useCallback(async () => {
+    try {
+      await queue.flush();
+      setLoaded(await get<DeckCards>(`/api/decks/${deckId}/cards`));
+      setProblem("");
+    } catch (error) {
+      setProblem(messageOf(error));
+    }
+  }, [deckId]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- it waits for the server first
+    void load();
+  }, [load]);
+
+  const notes = useMemo(() => {
+    const q = plain(query.trim());
+    const wanted = FILTERS[filter][1];
+    const found = (cards?.notes ?? []).filter(
+      (n) =>
+        // The current card stays in the list after a click on "clear".
+        (wanted(n) || keyOf(n) === current) &&
+        (!q || plain(`${n.source_text} ${n.target_text}`).includes(q)),
+    );
+    // Cards that somebody compares are next to each other.
+    return filter === "unclear"
+      ? [...found].sort((a, b) => groupOf(a).localeCompare(groupOf(b)))
+      : found;
+  }, [cards, filter, query, current]);
+  const index = Math.max(
+    0,
+    notes.findIndex((n) => keyOf(n) === current),
+  );
+  const note = notes[index];
+  const select = (i: number) => {
+    const next = notes[i];
+    if (!next) return;
+    setCurrent(keyOf(next));
+    setShowList(false);
+    document.querySelector(".cardpage")?.scrollTo(0, 0);
+  };
+  const send = (title: string, ops: Op[]) => {
+    const id = change(title, ops);
+    toast(title, [
+      "Undo",
+      () => {
+        undoChange(id)
+          .then(load)
+          .catch((e) => toast(messageOf(e)));
+      },
+    ]);
+    void load();
+  };
+  const confirm = () => {
+    if (!cards || !note) return;
+    if (!note.checked) {
+      const { concept, word, content } = note;
+      change(`Card is clear: ${note.source_text} ↔ ${note.target_text}`, [
+        {
+          op: "confirm",
+          aspect: "card",
+          deck: deckId,
+          concept,
+          word,
+          value: content,
+        },
+      ]);
+      setConfirmed(new Set([...confirmed, content]));
+    }
+    // At the end, go back to the cards that are still open.
+    const next =
+      notes[index + 1] ?? notes.find((n) => n !== note && !n.checked);
+    if (next) select(notes.indexOf(next));
+    else if (filter !== "all") setCurrent("");
+  };
+  useKeys({
+    c: confirm,
+    ArrowRight: () => select(index + 1),
+    ArrowLeft: () => select(index - 1),
+    j: () => select(index + 1),
+    k: () => select(index - 1),
+  });
+
+  if (problem && !cards)
+    return (
+      <Frame>
+        <main className="page">
+          <p role="alert">{problem}</p>
+          <a {...link("/decks")}>All decks</a>
+        </main>
+      </Frame>
+    );
+  if (!cards) return <Loading />;
+  const open = notes.filter((n) => !n.checked).length;
+  return (
+    <Frame full>
+      <div className="tools">
+        <a {...link("/decks")} className="iconbtn plain" aria-label="All decks">
+          <Icon name="left" />
+        </a>
+        <b className="grow">{deckName(cards.deck)}</b>
+        <button
+          type="button"
+          className="btn small onlyphone"
+          aria-expanded={showList}
+          onClick={() => setShowList(!showList)}
+        >
+          List
+        </button>
+      </div>
+      <div className={`split ${showList ? "showlist" : ""}`}>
+        <aside aria-label="Cards">
+          <div className="asidetools">
+            <select
+              aria-label="Filter"
+              value={filter}
+              onChange={(e) => {
+                setFilter(e.target.value as Filter);
+                setCurrent("");
+              }}
+            >
+              {Object.entries(FILTERS).map(([key, [label, test]]) => (
+                <option key={key} value={key}>
+                  {label} ({cards.notes.filter(test).length})
+                </option>
+              ))}
+            </select>
+            <input
+              type="search"
+              placeholder="Search"
+              aria-label="Search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </div>
+          <ul className="list">
+            {notes.map((n, i) => (
+              <li key={keyOf(n)}>
+                <button
+                  type="button"
+                  className="item two"
+                  aria-current={n === note || undefined}
+                  onClick={() => select(i)}
+                >
+                  <span {...textIn(cards.deck.source)}>
+                    {n.checked && "✓ "}
+                    {n.source_text}
+                  </span>
+                  <span {...textIn(cards.deck.target)}>{n.target_text}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </aside>
+        <main className="cardpage">
+          {note ? (
+            <NoteReview
+              key={keyOf(note)}
+              cards={cards}
+              note={note}
+              send={send}
+            />
+          ) : (
+            <p className="empty huge">
+              {filter === "unclear" && !query
+                ? "All cards with more than one meaning are checked. Thank you!"
+                : "No cards here."}
+            </p>
+          )}
+        </main>
+      </div>
+      {note && (
+        <footer className="bottom">
+          <button
+            type="button"
+            className="btn"
+            disabled={index === 0}
+            onClick={() => select(index - 1)}
+          >
+            Back <kbd>←</kbd>
+          </button>
+          <span className="muted">{plural(open, "card")} left</span>
+          <button type="button" className="btn primary" onClick={confirm}>
+            {note.checked ? "Next" : "It is clear"}{" "}
+            <kbd>{note.checked ? "→" : "C"}</kbd>
+          </button>
+        </footer>
+      )}
+    </Frame>
+  );
+}
+
+const groupOf = (note: DeckNote): string =>
+  note.same.Reading || note.same.Listening
+    ? `1 ${note.target_text}`
+    : `0 ${note.source_text}`;
+
+type Editing = Card | "notes" | "source" | "target" | "comment" | null;
+
+function NoteReview({
+  cards,
+  note,
+  send,
+}: {
+  cards: DeckCards;
+  note: DeckNote;
+  send: (title: string, ops: Op[]) => void;
+}) {
+  const account = useAccount();
+  const { deck, model } = cards;
+  const [answer, setAnswer] = useState(false);
+  const [editing, setEditing] = useState<Editing>(null);
+  const close = () => setEditing(null);
+  const mayEdit = (locale: string) =>
+    account.role === "admin" || account.locales.includes(locale);
+  const mayHint = mayEdit(deck.source) || mayEdit(deck.target);
+  useKeys({ Space: () => setAnswer(!answer) });
+
+  const correct = async (side: "source" | "target", text: string) => {
+    const locale = deck[side];
+    const id = side === "source" ? note.source_word : note.target_word;
+    const details = await get<{
+      words: {
+        id: string;
+        text: string;
+        also: { id: string; label: string }[];
+      }[];
+      label: string;
+    }>(`/api/concepts/${note.concept}`).catch((e) => {
+      toast(messageOf(e));
+      return null;
+    });
+    const word = details?.words.find((w) => w.id === id);
+    if (!details || !word) return;
+    const concepts = [{ id: note.concept, label: details.label }, ...word.also];
+    const edit = await editText(
+      { id, text: word.text, locale, concepts },
+      note.concept,
+      text,
+    );
+    if (edit) send(`${word.text} → ${text}`, [edit.op]);
+    close();
+  };
+
+  const wrong: [Editing, string, string, string][] = [];
+  if (mayEdit(deck.target))
+    wrong.push([
+      "target",
+      `Correct the ${languageName(deck.target)} word`,
+      note.target_text,
+      deck.target,
+    ]);
+  if (mayEdit(deck.source) && !note.source_text.includes(" / "))
+    wrong.push([
+      "source",
+      `Correct the ${languageName(deck.source)} word`,
+      note.source_text,
+      deck.source,
+    ]);
+
+  return (
+    <div className="stack">
+      <div className="row">
+        <h1>
+          <span {...textIn(deck.source)}>{note.source_text}</span>
+          {" ↔ "}
+          <span {...textIn(deck.target)}>{note.target_text}</span>
+        </h1>
+        {note.checked && <span className="badge">checked</span>}
+        {note.small && <span className="badge">extra word: 2 cards</span>}
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={answer}
+            onChange={(e) => setAnswer(e.target.checked)}
+          />
+          Show the answers <kbd>Space</kbd>
+        </label>
+      </div>
+      {note.problems
+        .filter((p) => p.level === "serious")
+        .map((p) => (
+          <p key={p.text} className="problem">
+            {p.text}
+          </p>
+        ))}
+      <div className="cards">
+        {note.cards.map((card) => (
+          <section key={card} className="cardbox" aria-label={card}>
+            <h2>
+              {card}
+              {mayHint && (
+                <button
+                  type="button"
+                  className="btn small quiet"
+                  onClick={() => setEditing(card)}
+                >
+                  {note.hints[card] ? "Edit hint" : "Add hint"}
+                </button>
+              )}
+            </h2>
+            <CardPreview
+              model={model}
+              note={note}
+              card={card}
+              answer={answer}
+            />
+            {note.same[card] && (
+              <p className="muted same">
+                Same question:{" "}
+                {note.same[card]
+                  .map((o) => `${o.source} ↔ ${o.target}`)
+                  .join(", ")}
+              </p>
+            )}
+            {editing === card && (
+              <HintForm
+                cards={cards}
+                note={note}
+                card={card}
+                onSend={(ops) => {
+                  send(`Hint of ${note.source_text}`, ops);
+                  close();
+                }}
+                onCancel={close}
+              />
+            )}
+          </section>
+        ))}
+      </div>
+      {editing === "notes" ? (
+        <NotesForm cards={cards} note={note} send={send} onClose={close} />
+      ) : editing === "comment" ? (
+        <TextForm
+          label="Your comment for the admin"
+          value=""
+          long
+          placeholder="For example: “the sky” and “heaven” should be one card."
+          onSave={(text) => {
+            const { concept } = note;
+            const op = "open_issue";
+            send("Comment sent. Thank you!", [
+              { op, kind: "comment", deck: deck.id, concept, text },
+            ]);
+            close();
+          }}
+          onCancel={close}
+        />
+      ) : editing === "source" || editing === "target" ? (
+        wrong
+          .filter(([side]) => side === editing)
+          .map(([side, label, value, locale]) => (
+            <TextForm
+              key={side}
+              label={label}
+              value={value}
+              attributes={textIn(locale)}
+              onSave={(text) => void correct(editing, text)}
+              onCancel={close}
+            >
+              <Affected locale={locale} />
+            </TextForm>
+          ))
+      ) : (
+        <div className="row">
+          {wrong.map(([side, label]) => (
+            <button
+              key={side}
+              type="button"
+              className="btn"
+              onClick={() => setEditing(side)}
+            >
+              {label}
+            </button>
+          ))}
+          {mayHint && !note.small && (
+            <button
+              type="button"
+              className="btn"
+              onClick={() => setEditing("notes")}
+            >
+              Edit the note under the answer
+            </button>
+          )}
+          <button
+            type="button"
+            className="btn"
+            onClick={() => setEditing("comment")}
+          >
+            <Icon name="comment" /> Comment, or propose to split or merge
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Which other decks change with a correction */
+function Affected({ locale }: { locale: string }) {
+  const decks = useDecksWith(locale);
+  return (
+    <p className="muted">
+      This changes {plural(decks.length, "deck")}: {decks.join(", ")}
+    </p>
+  );
+}
+
+const useDecksWith = (locale: string): string[] =>
+  useDecks()
+    .filter((d) => d.source === locale || d.target === locale)
+    .map(deckName);
+
+function HintForm({
+  cards: { deck },
+  note,
+  card,
+  onSend,
+  onCancel,
+}: {
+  cards: DeckCards;
+  note: DeckNote;
+  card: Card;
+  onSend: (ops: Op[]) => void;
+  onCancel: () => void;
+}) {
+  const own = note.own_hints.find(
+    (h) => h.card === card && h.word === note.word,
+  );
+  const [text, setText] = useState(note.hints[card] ?? "");
+  // The explanation of a concept is shown only where the rules need a hint.
+  const canShare = !!note.same[card] && note.concepts.length === 1;
+  const [shared, setShared] = useState(canShare);
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => input.current?.focus(), []);
+  const { concept } = note;
+  const from = languageName(deck.source);
+  const save = () => {
+    const value = text.trim();
+    const hint = {
+      op: "set_hint",
+      deck: deck.id,
+      concept,
+      word: note.word,
+      card,
+      old_addition: own?.addition ?? "",
+      old_replacement: own?.replacement ?? "",
+    };
+    if (!shared) return onSend([{ ...hint, replacement: value }]);
+    const ops: Op[] = [
+      {
+        op: "set_explanation",
+        concept,
+        locale: deck.source,
+        value,
+        old: note.explanations[concept] ?? "",
+      },
+    ];
+    // A special hint of this card would hide the new one.
+    if (own) ops.push(hint);
+    onSend(ops);
+  };
+  return (
+    <form
+      className="panel"
+      onSubmit={(e) => {
+        e.preventDefault();
+        save();
+      }}
+    >
+      <label>
+        Hint for {card.toLowerCase()}, in {from}
+        <input
+          ref={input}
+          type="text"
+          value={text}
+          {...textIn(deck.source)}
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") onCancel();
+          }}
+        />
+      </label>
+      <p className="muted">
+        Short, and without the answer. It only helps to choose between the
+        meanings.
+      </p>
+      {canShare && (
+        <fieldset>
+          <label className="check">
+            <input
+              type="radio"
+              checked={shared}
+              onChange={() => setShared(true)}
+            />
+            For all decks from {from}
+          </label>
+          <label className="check">
+            <input
+              type="radio"
+              checked={!shared}
+              onChange={() => setShared(false)}
+            />
+            Only for this card in this deck
+          </label>
+        </fieldset>
+      )}
+      <div className="row">
+        <button className="btn primary">Save</button>
+        <button type="button" className="btn quiet" onClick={onCancel}>
+          Cancel
+        </button>
+      </div>
+    </form>
+  );
+}
+
+function NotesForm({
+  cards: { deck },
+  note,
+  send,
+  onClose,
+}: {
+  cards: DeckCards;
+  note: DeckNote;
+  send: (title: string, ops: Op[]) => void;
+  onClose: () => void;
+}) {
+  const { concept } = note;
+  const old = note.notes[concept] ?? "";
+  const [text, setText] = useState(old);
+  return (
+    <form
+      className="panel"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (text.trim() !== old)
+          send(`Note of ${note.source_text}`, [
+            { op: "set_notes", deck: deck.id, concept, value: text, old },
+          ]);
+        onClose();
+      }}
+    >
+      <label>
+        Note under the answer, only in this deck
+        <textarea
+          rows={3}
+          autoFocus
+          value={text}
+          {...textIn(deck.source)}
+          onChange={(e) => setText(e.target.value)}
+        />
+      </label>
+      <div className="row">
+        <button className="btn primary">Save</button>
+        <button type="button" className="btn quiet" onClick={onClose}>
+          Cancel
+        </button>
+      </div>
+    </form>
+  );
+}

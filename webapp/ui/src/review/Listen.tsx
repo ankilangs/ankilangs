@@ -1,0 +1,375 @@
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+import { textIn } from "../lib/app";
+import { useStore } from "../lib/store";
+import { minutes } from "../lib/text";
+import type { Review, ReviewWord } from "../lib/types";
+import { Dialog } from "../ui/Dialog";
+import { IconButton } from "../ui/Icon";
+import { useKeys } from "../ui/keys";
+import { toast } from "../ui/toast";
+import { averageSeconds, currentSeconds, keepAwake } from "./player";
+import { secondsLeft, type Options, type ReviewSession } from "./session";
+
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** The words scroll like song lyrics. A tap on a word marks it as wrong. */
+export function Listen({
+  session,
+  review,
+  showIpa,
+  onOptions,
+  onFinish,
+}: {
+  session: ReviewSession;
+  review: Review;
+  showIpa: boolean;
+  onOptions: (options: Partial<Options> & { show_ipa?: boolean }) => void;
+  onFinish: () => void;
+}) {
+  const state = useStore(session.state);
+  const { words, index, phase, marks, heard, turn } = state;
+  const [follow, setFollow] = useState(true);
+  const [settings, setSettings] = useState(false);
+  const list = useRef<HTMLOListElement>(null);
+  const running = phase === "playing" || phase === "gap";
+
+  const center = useCallback((smooth: boolean) => {
+    const row = list.current?.querySelector<HTMLElement>("li.now");
+    if (!list.current || !row) return;
+    const top =
+      row.offsetTop -
+      list.current.offsetTop -
+      list.current.clientHeight / 2 +
+      row.offsetHeight / 2;
+    list.current.scrollTo({ top, behavior: smooth ? "smooth" : "instant" });
+  }, []);
+  const first = useRef(true);
+  useLayoutEffect(() => {
+    if (follow) center(!first.current && !calm());
+    first.current = false;
+  }, [index, follow, center]);
+
+  useEffect(() => {
+    void keepAwake(running);
+    return () => void keepAwake(false);
+  }, [running]);
+  useEffect(() => {
+    if (phase === "end") onFinish();
+  }, [phase, onFinish]);
+  useEffect(() => {
+    const listener = () => {
+      if (document.hidden) session.pause();
+    };
+    document.addEventListener("visibilitychange", listener);
+    return () => document.removeEventListener("visibilitychange", listener);
+  }, [session]);
+
+  const openSettings = () => {
+    session.pause();
+    setSettings(true);
+  };
+  const changeSpeed = (step: number) => {
+    const speed = Math.min(
+      1.8,
+      Math.max(0.6, +(session.options.speed + step).toFixed(1)),
+    );
+    onOptions({ speed });
+    toast(`Speed: ${speed.toFixed(1)} ×`);
+  };
+  useKeys({
+    x: session.markCurrent,
+    Space: session.toggle,
+    r: session.repeat,
+    ArrowLeft: session.back,
+    ArrowRight: session.next,
+    s: openSettings,
+    "+": () => changeSpeed(0.1),
+    "-": () => changeSpeed(-0.1),
+  });
+  const playFrom = useCallback(
+    (i: number) => {
+      setFollow(true);
+      session.play(i);
+    },
+    [session],
+  );
+
+  const left = secondsLeft(state, session.options, averageSeconds());
+  return (
+    <div className="full">
+      <header className="top">
+        <button type="button" className="btn small" onClick={onFinish}>
+          Stop
+        </button>
+        <div className="info">
+          <span>
+            {index + 1} of {words.length} · {minutes(left)} left
+          </span>
+          <progress
+            max={words.length}
+            value={index + 1}
+            aria-label="Progress"
+          />
+        </div>
+        <IconButton
+          icon="gear"
+          label="Settings (S)"
+          className="plain"
+          onClick={openSettings}
+        />
+      </header>
+      <div className="stream">
+        <ol
+          ref={list}
+          onWheel={() => setFollow(false)}
+          onTouchMove={() => setFollow(false)}
+        >
+          {words.map((word, i) => (
+            <Line
+              key={word.id}
+              word={word}
+              index={i}
+              locale={review.locale}
+              known={knownText(review, word)}
+              knownLocale={review.concepts[word.concepts[0] ?? ""]?.locale}
+              showIpa={showIpa}
+              now={i === index}
+              marked={marks.has(word.id)}
+              heard={heard.has(word.id)}
+              onMark={session.toggleMark}
+              onPlay={playFrom}
+            />
+          ))}
+        </ol>
+        {!follow && (
+          <button
+            type="button"
+            className="btn primary follow"
+            onClick={() => setFollow(true)}
+          >
+            To the current word
+          </button>
+        )}
+        <div className="foot">
+          <TimeBar
+            key={`${turn}${phase}`}
+            phase={phase}
+            pause={session.options.pause}
+            speed={session.options.speed}
+          />
+          <div className="transport">
+            <IconButton icon="back" label="Back (←)" onClick={session.back} />
+            <IconButton
+              icon={running ? "pause" : "play"}
+              label={running ? "Pause (Space)" : "Play (Space)"}
+              className="big"
+              onClick={session.toggle}
+            />
+            <IconButton
+              icon="repeat"
+              label="Repeat (R)"
+              onClick={session.repeat}
+            />
+            <IconButton
+              icon="x"
+              label="Wrong (X)"
+              className="wrong"
+              onClick={session.markCurrent}
+            />
+          </div>
+        </div>
+      </div>
+      <div className="keys">
+        <span>
+          <kbd>X</kbd> wrong
+        </span>
+        <span>
+          <kbd>←</kbd> back, or move the mark
+        </span>
+        <span>
+          <kbd>Space</kbd> pause
+        </span>
+        <span>
+          <kbd>R</kbd> repeat
+        </span>
+        <span>
+          <kbd>+</kbd> <kbd>−</kbd> speed
+        </span>
+        <span>
+          <kbd>click</kbd> marks any word
+        </span>
+      </div>
+      {settings && (
+        <ListenSettings
+          options={session.options}
+          showIpa={showIpa}
+          left={(options) => secondsLeft(state, options, averageSeconds())}
+          onChange={onOptions}
+          onClose={() => setSettings(false)}
+        />
+      )}
+    </div>
+  );
+}
+
+export const knownText = (review: Review, word: ReviewWord): string =>
+  word.concepts
+    .map((id) => {
+      const concept = review.concepts[id];
+      if (!concept) return id;
+      return concept.hint ? `${concept.text} (${concept.hint})` : concept.text;
+    })
+    .join(" · ");
+
+const Line = memo(function Line(props: {
+  word: ReviewWord;
+  index: number;
+  locale: string;
+  known: string;
+  knownLocale: string | undefined;
+  showIpa: boolean;
+  now: boolean;
+  marked: boolean;
+  heard: boolean;
+  onMark: (index: number) => void;
+  onPlay: (index: number) => void;
+}) {
+  const { word, index, now, marked, heard } = props;
+  const state = `${now ? "now" : ""} ${marked ? "marked" : ""} ${heard ? "heard" : ""}`;
+  return (
+    <li className={state} aria-current={now || undefined}>
+      <button
+        type="button"
+        className="line"
+        aria-pressed={marked}
+        title={marked ? "Marked as wrong" : "Mark as wrong"}
+        onClick={() => {
+          props.onMark(index);
+          navigator.vibrate?.(20);
+        }}
+      >
+        <span className="state" />
+        <span className="text" {...textIn(props.locale)}>
+          {word.text}
+          {props.showIpa && word.ipa && !word.ipa_old && (
+            <span className="ipa" dir="ltr">
+              {word.ipa}
+            </span>
+          )}
+        </span>
+        <span
+          className="known"
+          {...(props.knownLocale ? textIn(props.knownLocale) : {})}
+        >
+          {props.known}
+        </span>
+      </button>
+      <IconButton
+        icon="play"
+        label={`Play from here: ${word.text}`}
+        className="plain from"
+        onClick={() => props.onPlay(index)}
+      />
+    </li>
+  );
+});
+
+/** Fills while the word plays, and empties in the pause after it. */
+function TimeBar({
+  phase,
+  pause,
+  speed,
+}: {
+  phase: string;
+  pause: number;
+  speed: number;
+}) {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (phase !== "playing" && phase !== "gap") return;
+    const seconds = phase === "gap" ? pause : currentSeconds() / speed;
+    const frames = [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }];
+    const animation = ref.current?.animate(
+      phase === "gap" ? frames.reverse() : frames,
+      { duration: calm() ? 0 : seconds * 1000, fill: "forwards" },
+    );
+    return () => animation?.cancel();
+  }, [phase, pause, speed]);
+  return (
+    <div className={`time ${phase}`} aria-hidden="true">
+      <i ref={ref} />
+    </div>
+  );
+}
+
+function ListenSettings({
+  options,
+  showIpa,
+  left,
+  onChange,
+  onClose,
+}: {
+  options: Options;
+  showIpa: boolean;
+  left: (options: Options) => number;
+  onChange: (options: Partial<Options> & { show_ipa?: boolean }) => void;
+  onClose: () => void;
+}) {
+  const slider = (
+    label: string,
+    key: keyof Options,
+    min: number,
+    max: number,
+    step: number,
+    show: (value: number) => string,
+  ) => (
+    <label>
+      {label}: {show(options[key])}
+      <input
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={options[key]}
+        onChange={(e) => onChange({ [key]: +e.target.value })}
+      />
+    </label>
+  );
+  return (
+    <Dialog title="Settings" onClose={onClose}>
+      <div className="stack">
+        {slider("Pause after a word", "pause", 0, 3, 0.25, (v) => `${v} s`)}
+        {slider("Speed", "speed", 0.6, 1.8, 0.1, (v) => `${v.toFixed(1)} ×`)}
+        {slider(
+          "A late tap on ✗ counts for the word before",
+          "late",
+          0,
+          1,
+          0.1,
+          (v) => (v ? `in the first ${v} s` : "never"),
+        )}
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={showIpa}
+            onChange={(e) => onChange({ show_ipa: e.target.checked })}
+          />
+          Show the IPA
+        </label>
+        <p className="muted">
+          With these settings: {minutes(left(options))} left.
+        </p>
+        <button type="button" className="btn primary" onClick={onClose}>
+          Done
+        </button>
+      </div>
+    </Dialog>
+  );
+}

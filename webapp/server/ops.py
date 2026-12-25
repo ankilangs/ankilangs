@@ -284,11 +284,13 @@ class SetWord(Op):
                 target = _find_or_create(ctx, row["locale"], text, self.existing)
                 for concept in concepts:
                     _relink(ctx, concept, self.word, target)
-        _resolve(ctx, self.word, "text", "concept", now=target)
+        _resolve(ctx, self.word, "text", "concept", "unclear", now=target)
         if ctx.knows(row["locale"]):
             for concept in concepts:
                 ctx.check("word", word_value(text), concept_id=concept, word_id=target)
-        return {"word": target, "connected": target != self.word and bool(same)}
+        audio = ctx.word(target)["audio"]
+        connected = target != self.word and bool(same)
+        return {"word": target, "connected": connected, "audio": audio}
 
 
 class UpdateWord(Op):
@@ -365,7 +367,7 @@ class SetAudio(Op):
             audio_for=row["text"],
             audio_source=source,
         )
-        _resolve(ctx, self.word, "audio")
+        _resolve(ctx, self.word, "audio", "unclear")
         if ctx.knows(row["locale"]):
             ctx.check("audio", audio_value(row["text"], name), word_id=self.word)
         return {"audio": name}
@@ -876,7 +878,7 @@ class Confirm(Op):
             ctx.row("concept_word", "concept", **key)
             expect(self, "text", word_value(text), self.value)
             ctx.check("word", self.value, **key)
-            kinds = ("text", "concept")
+            kinds = ("text", "concept", "unclear")
         else:
             current = row[self.aspect]
             if not current:
@@ -919,7 +921,7 @@ class OpenIssue(Op):
     """A mark or a comment. Everybody can comment on everything they see."""
 
     op: Literal["open_issue"]
-    kind: Literal["text", "audio", "concept", "comment"]
+    kind: Literal["text", "audio", "concept", "unclear", "comment"]
     concept: Id = ""
     word: Id = ""
     deck: Id = ""

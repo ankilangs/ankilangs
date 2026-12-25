@@ -291,7 +291,8 @@ def todo(store: Store, locales: list[str]) -> Row:
         out[name].append({"concept": concept, **more})
 
     for issue in issues(store):
-        names = {"audio": "audio_marked", "text": "text_marked"}
+        names = {"audio": "audio_marked"}
+        names |= {"text": "text_marked", "unclear": "text_marked"}
         name = names.get(issue["kind"], "comments")
         about = concepts_of.get(issue["word_id"]) or [issue["concept_id"]]
         concept = issue["concept_id"] or about[0]
