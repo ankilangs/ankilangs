@@ -27,6 +27,7 @@ from al_tools.crowdanki import (
 )
 from al_tools.i18n import get_card_type_name, get_language_name
 from al_tools.model import PRIORITIES, Data
+from al_tools.phrases import ensure_guids, import_phrases, phrase_decks
 from al_tools.registry import Deck, DeckRegistry
 
 CARD_TYPES = ("Pronunciation", "Spelling", "Listening", "Reading")
@@ -211,8 +212,13 @@ def build_decks(
     if data is None and data_files.exists(data_dir):
         data = data_files.read(data_dir)
     conn = None
+    phrases = Data()
     if data is None:
         conn = _open_csv_data(db_path, data_dir)
+        pairs = phrase_decks(DeckRegistry(registry_path))
+        if pairs and (created := ensure_guids(data_dir, pairs)):
+            print(f"Created {created} GUIDs for phrases")
+        import_phrases(phrases, data_dir, pairs)
     settings = yaml.safe_load((source_dir / "headers/default.yaml").read_text())
     try:
         for deck in decks:
@@ -220,6 +226,8 @@ def build_decks(
                 content = _minimal_pairs(deck, data_dir, source_dir)
             elif data is not None:
                 content = _from_concepts(data, deck, source_dir)
+            elif deck.deck_type == "phrases":
+                content = _from_concepts(phrases, deck, source_dir)
             else:
                 assert conn is not None
                 content = _from_csv(conn, deck, source_dir)

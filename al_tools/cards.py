@@ -316,6 +316,9 @@ def is_gender_pair(text: str) -> bool:
     if len(parts) != 2:
         return False
     first, second = parts
+    if text[-1] in ".!?":  # a phrase: `Obrigado. / Obrigada.`, `Enchanté. / Enchantée.`
+        first, second = first.rstrip(".!?"), second.rstrip(".!?")
+        return second == first + "e" or (first[-1], second) == ("o", first[:-1] + "a")
     if first.split()[0] in ("el", "o") and second.split()[0] in ("la", "a"):
         same_start = first.split()[-1][:3] == second.split()[-1][:3]
         return same_start

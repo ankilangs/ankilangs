@@ -6,7 +6,9 @@ test("deck review: a hint for all decks, then the next card", async ({
 }) => {
   await signIn(page, info().reviewers[3]!);
   await page.goto("/decks");
-  await page.getByRole("link", { name: /English → Spanish/ }).click();
+  await page
+    .getByRole("link", { name: /English → Spanish · 625 words/ })
+    .click();
   await page.getByLabel("Search").fill("heaven");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "heaven ↔ el cielo",

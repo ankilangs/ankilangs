@@ -1,7 +1,10 @@
 import argparse
+from functools import partial
 from pathlib import Path
 
 from al_tools.core import (
+    synthesize,
+    voices_of,
     generate_audio,
     AudioExistsAction,
     ambiguity_detection,
@@ -23,7 +26,7 @@ from al_tools.app_client import (
 )
 from al_tools.build import build_decks
 from al_tools.differences import report_differences
-from al_tools.import_csv import import_csv
+from al_tools.phrases import import_all, make_phrase_audio, phrase_status
 from al_tools.i18n import get_apkg_filename, get_language_name
 
 
@@ -402,7 +405,7 @@ def cli():
             output = Path(args.output)
 
         seed = args.seed if args.seed == "random" else int(args.seed)
-        generate_audio(
+        count = generate_audio(
             Path(args.database),
             locale,
             output,
@@ -411,6 +414,18 @@ def cli():
             seed=seed,
             limit=args.limit,
             delay=args.delay,
+        )
+        from google.cloud import texttospeech
+
+        make_phrase_audio(
+            Path(args.data_dir),
+            locale,
+            output,
+            voices_of(locale),
+            partial(synthesize, texttospeech.TextToSpeechClient(), locale),
+            limit=None if args.limit is None else max(0, args.limit - count),
+            delay=args.delay,
+            seed=seed,
         )
     elif args.command == "build":
         build_decks(
@@ -432,11 +447,8 @@ def cli():
         if not pulled.anything:
             print("Nothing new")
     elif args.command == "import-csv":
-        decks = DeckRegistry().by_type("625")
-        data, report = import_csv(
-            Path(args.data_dir),
-            {d.deck_id: (d.source_locale, d.target_locale) for d in decks},
-            Path(args.audio_dir),
+        data, report = import_all(
+            Path(args.data_dir), DeckRegistry(), Path(args.audio_dir)
         )
         data_files.write(Path(args.output), data_files.to_files(data))
         print(f"{len(data.concepts)} concepts, {len(data.words)} words")
@@ -548,8 +560,6 @@ def cli():
 
 def make_audio_for_app(locale: str, limit: int | None, delay: float, seed: str) -> None:
     from google.cloud import texttospeech
-
-    from al_tools.core import synthesize, voices_of
 
     client = texttospeech.TextToSpeechClient()
     try:
@@ -697,6 +707,9 @@ def print_deck_list(registry: DeckRegistry, db_path: Path = Path("data.db")):
                 audio_pct = "<1"
             else:
                 audio_pct = audio_pct_raw
+
+        elif deck.deck_type == "phrases":
+            translation_pct, audio_pct = phrase_status(data_dir, deck.target_locale)
 
         else:
             # Unknown deck type
@@ -892,7 +905,9 @@ def run_release(
 
     # Perform the release
     try:
-        from_app = deck.deck_type == "625" and data_files.exists(Path("src/data"))
+        from_app = deck.deck_type != "minimal_pairs" and data_files.exists(
+            Path("src/data")
+        )
         problems = ""
         if from_app:
             answer = _newest_data(deck_id)

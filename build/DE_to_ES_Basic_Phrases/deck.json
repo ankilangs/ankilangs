@@ -1,0 +1,2288 @@
+{
+    "__type__": "Deck",
+    "children": [],
+    "crowdanki_uuid": "e8450d02-cd52-4386-a076-1bcd0adba8b6",
+    "deck_config_uuid": "8f4be292-7dfd-4555-b6f7-a0bc9932560f",
+    "deck_configurations": [
+        {
+            "__type__": "DeckConfig",
+            "autoplay": true,
+            "buryInterdayLearning": true,
+            "crowdanki_uuid": "8f4be292-7dfd-4555-b6f7-a0bc9932560f",
+            "dyn": false,
+            "interdayLearningMix": 0,
+            "lapse": {
+                "delays": [
+                    10.0
+                ],
+                "leechAction": 1,
+                "leechFails": 8,
+                "minInt": 1,
+                "mult": 0.0
+            },
+            "maxTaken": 60,
+            "name": "AnkiLangs",
+            "new": {
+                "bury": true,
+                "delays": [
+                    1.0,
+                    10.0
+                ],
+                "initialFactor": 2500,
+                "ints": [
+                    1,
+                    4,
+                    0
+                ],
+                "order": 1,
+                "perDay": 20
+            },
+            "newGatherPriority": 0,
+            "newMix": 0,
+            "newPerDayMinimum": 0,
+            "newSortOrder": 0,
+            "replayq": true,
+            "rev": {
+                "bury": true,
+                "ease4": 1.3,
+                "hardFactor": 1.2,
+                "ivlFct": 1.0,
+                "maxIvl": 36500,
+                "perDay": 200
+            },
+            "reviewOrder": 0,
+            "timer": 0
+        }
+    ],
+    "desc": "84 Sätze für die ersten Tage mit Spanisch, wenn du schon Deutsch sprichst: grüßen, um Hilfe bitten, den Weg finden, bestellen und bezahlen. Beginne mit den Karten, die den Tag `AnkiLangs::Priority::1_Essential` haben.\n\nDieser Stapel ist noch nicht fertig! Er hat noch keine Audiodateien, und noch kein Muttersprachler hat ihn geprüft.  \nSiehe <a href=\"https://ankilangs.org/decks/de-to-es-phrases/\">die Seite dieses Stapels</a> für Updates, Dokumentation und um Probleme zu melden.  \nMehr Stapel auf <a href=\"https://ankilangs.org\">AnkiLangs.org</a>.  \n<b>Version: </b>0.1.0-dev\n",
+    "dyn": 0,
+    "extendNew": 0,
+    "extendRev": 0,
+    "md": true,
+    "newLimit": null,
+    "newLimitToday": null,
+    "reviewLimit": null,
+    "reviewLimitToday": null,
+    "media_files": [],
+    "name": "Spanisch (DE zu ES) | Erste Sätze | AnkiLangs.org",
+    "note_models": [
+        {
+            "__type__": "NoteModel",
+            "crowdanki_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "css": ".card {\n  padding: 1em 0;\n  background-color: white;\n  color: black;\n  font-family: Verdana;\n  font-size: 16px;\n  text-align: center;\n}\n\n.type {\n  margin-bottom: 0.25em;\n  color: #333;\n  font-size: 70%;\n  font-weight: bold;\n  text-transform: uppercase;\n}\n\n.info {\n  max-width: 30em;\n  margin: 0.75em auto;\n  color: #333;\n  font-size: 90%;\n  font-style: italic;\n}\n\n.value {\n  margin-top: 0.25em;\n  font-size: 150%;\n}\n\n.value--top {\n  margin-top: 1em;\n}\n\n.value--image {\n  margin-top: 0.75em;\n}\n\n.value > img,\n.value > .placeholder {\n  max-width: 100%;\n  height: auto;\n}\n\n/**\n * Apply shadow to images, notably to bring out white areas on flags.\n * Ignore images with non-rectangular outlines (e.g. flag of Nepal).\n */\n.value > img:not([src*=\"-nobox\"]) {\n  box-shadow: 0 1px 4px 1px rgba(0, 0, 0, 0.2);\n}\n\n/**\n * Some flags (e.g. Guam's) contain identifying words that can give away the answer.\n * If a blurred version is available, show it on the front but not on the back.\n */\n.value--front > img[src*=\"-blur\"] + img {\n  display: none;\n}\n\n.value--back > img[src*=\"-blur\"] {\n  display: none;\n}\n\n/**\n * Placeholder SVG to hint at the type of answer that is expected.\n * Used on \"Country - Flag\" and \"Country - Map\" templates.\n */\n.placeholder {\n  color: #333;\n}\n\n.placeholder > rect {\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 1;\n}\n\n.night_mode .info,\n.night_mode .type,\n.night_mode .placeholder,\n.nightMode .info,\n.nightMode .type,\n.nightMode .placeholder {\n  color: #ccc;\n}\n\n/**\n * Apply shadow to images, to bring out black areas on flags, in night\n   mode.\n */\n.nightMode .value > img:not([src*=\"-nobox\"]),\n.night_mode .value > img:not([src*=\"-nobox\"]) {\n  box-shadow: 0 0 4px 1px rgba(54, 54, 54, 0.9);\n}\n\nhr {\n  margin: 1.5em 0;\n}\n\n@font-face {\n  font-family: Gentium;\n  src: url(\"_GentiumPlus-Regular.ttf\");\n}\n\npre {\n  text-align: center;\n  font-family: Gentium, \"Times New Roman\", Arial;\n}\n",
+            "flds": [
+                {
+                    "font": "Liberation Sans",
+                    "media": [],
+                    "name": "Source Text",
+                    "ord": 0,
+                    "rtl": false,
+                    "size": 20,
+                    "sticky": false
+                },
+                {
+                    "font": "Arial",
+                    "media": [],
+                    "name": "Target Text",
+                    "ord": 1,
+                    "rtl": false,
+                    "size": 20,
+                    "sticky": false
+                },
+                {
+                    "font": "Arial",
+                    "media": [],
+                    "name": "Target IPA",
+                    "ord": 2,
+                    "rtl": false,
+                    "size": 20,
+                    "sticky": false
+                },
+                {
+                    "font": "Arial",
+                    "media": [],
+                    "name": "Target Audio",
+                    "ord": 3,
+                    "rtl": false,
+                    "size": 20,
+                    "sticky": false
+                },
+                {
+                    "font": "Arial",
+                    "media": [],
+                    "name": "Picture",
+                    "ord": 4,
+                    "rtl": false,
+                    "size": 20,
+                    "sticky": false
+                },
+                {
+                    "font": "Arial",
+                    "media": [],
+                    "name": "Notes",
+                    "ord": 5,
+                    "rtl": false,
+                    "size": 15,
+                    "sticky": false
+                },
+                {
+                    "font": "Arial",
+                    "media": [],
+                    "name": "Pronunciation Hint",
+                    "ord": 6,
+                    "rtl": false,
+                    "size": 15,
+                    "sticky": false
+                },
+                {
+                    "font": "Arial",
+                    "media": [],
+                    "name": "Spelling Hint",
+                    "ord": 7,
+                    "rtl": false,
+                    "size": 15,
+                    "sticky": false
+                },
+                {
+                    "font": "Arial",
+                    "media": [],
+                    "name": "Reading Hint",
+                    "ord": 8,
+                    "rtl": false,
+                    "size": 15,
+                    "sticky": false
+                },
+                {
+                    "font": "Arial",
+                    "media": [],
+                    "name": "Listening Hint",
+                    "ord": 9,
+                    "rtl": false,
+                    "size": 15,
+                    "sticky": false
+                },
+                {
+                    "font": "Arial",
+                    "media": [],
+                    "name": "Source & License",
+                    "ord": 10,
+                    "rtl": false,
+                    "size": 15,
+                    "sticky": false
+                }
+            ],
+            "latexPost": "\\end{document}",
+            "latexPre": "\\documentclass[12pt]{article}\n\\special{papersize=3in,5in}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amssymb,amsmath}\n\\pagestyle{empty}\n\\setlength{\\parindent}{0in}\n\\begin{document}\n",
+            "latexsvg": false,
+            "name": "DE to ES | Basic Phrases | AnkiLangs.org",
+            "req": [
+                [
+                    0,
+                    "any",
+                    [
+                        0,
+                        4,
+                        6
+                    ]
+                ],
+                [
+                    1,
+                    "any",
+                    [
+                        0,
+                        4,
+                        7
+                    ]
+                ],
+                [
+                    2,
+                    "any",
+                    [
+                        3,
+                        9
+                    ]
+                ],
+                [
+                    3,
+                    "any",
+                    [
+                        1,
+                        8
+                    ]
+                ]
+            ],
+            "sortf": 0,
+            "tags": [],
+            "tmpls": [
+                {
+                    "afmt": "<div class=\"value value--top\">{{Source Text}}</div>\n<div class=\"value value--image\">{{Picture}}</div>\n{{#Pronunciation Hint}}<div class=\"info\">{{Pronunciation Hint}}</div>{{/Pronunciation Hint}}\n\n<hr>\n\n<div class=\"type\">Spanisch | Aussprache</div>\n<div class=\"value\">{{Target Text}}</div>\n<pre class=\"value\">{{Target IPA}}</pre>\n<div class=\"value\">{{Target Audio}}</div>\n<div class=\"info\">{{Notes}}</div>\n",
+                    "bafmt": "",
+                    "bfont": "",
+                    "bqfmt": "",
+                    "bsize": 0,
+                    "did": null,
+                    "name": "Pronunciation",
+                    "ord": 0,
+                    "qfmt": "{{#Target Text}}\n<div class=\"value value--top\">{{Source Text}}</div>\n<div class=\"value value--image\">{{Picture}}</div>\n{{#Pronunciation Hint}}<div class=\"info\">{{Pronunciation Hint}}</div>{{/Pronunciation Hint}}\n\n<hr>\n\n<div class=\"type\">Spanisch | Aussprache</div>\n<div class=\"value\">?</div>\n\n{{/Target Text}}",
+                    "scratchPad": 0
+                },
+                {
+                    "afmt": "<div class=\"value value--top\">{{Source Text}}</div>\n<div class=\"value value--image\">{{Picture}}</div>\n{{#Spelling Hint}}<div class=\"info\">{{Spelling Hint}}</div>{{/Spelling Hint}}\n\n<hr>\n\n<div class=\"type\">Spanisch | Rechtschreibung</div>\n<div class=\"value\">{{Target Text}}</div>\n<pre class=\"value\">{{Target IPA}}</pre>\n<div class=\"value\">{{Target Audio}}</div>\n<div class=\"info\">{{Notes}}</div>\n",
+                    "bafmt": "",
+                    "bfont": "",
+                    "bqfmt": "",
+                    "bsize": 0,
+                    "did": null,
+                    "name": "Spelling",
+                    "ord": 1,
+                    "qfmt": "{{#Target Text}}\n<div class=\"value value--top\">{{Source Text}}</div>\n<div class=\"value value--image\">{{Picture}}</div>\n{{#Spelling Hint}}<div class=\"info\">{{Spelling Hint}}</div>{{/Spelling Hint}}\n\n<hr>\n\n<div class=\"type\">Spanisch | Rechtschreibung</div>\n<div class=\"value\">_ _ _ _ _ _ ?</div>\n<pre class=\"value\">{{Target IPA}}</pre>\n<div class=\"value\">{{Target Audio}}</div>\n\n{{/Target Text}}",
+                    "scratchPad": 0
+                },
+                {
+                    "afmt": "<div class=\"value value--top\">{{Source Text}}</div>\n{{#Picture}}\n  <div class=\"value value--image\">{{Picture}}</div>\n{{/Picture}}\n\n{{#Listening Hint}}<div class=\"info\">{{Listening Hint}}</div>{{/Listening Hint}}\n\n<hr>\n\n<div class=\"type\">Spanisch | Hörverständnis</div>\n<div class=\"value\">{{Target Text}}</div>\n<pre class=\"value\">{{Target IPA}}</pre>\n<div class=\"value\">{{Target Audio}}</div>\n<div class=\"info\">{{Notes}}</div>\n",
+                    "bafmt": "",
+                    "bfont": "",
+                    "bqfmt": "",
+                    "bsize": 0,
+                    "did": null,
+                    "name": "Listening",
+                    "ord": 2,
+                    "qfmt": "{{#Target Audio}}\n  <div class=\"value value--top\">?</div>\n  {{#Picture}}\n    <div class=\"value value--image\">\n      <svg\n        class=\"placeholder\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width=\"225\"\n        height=\"150\"\n        viewBox=\"0 0 225 150\"\n      >\n        <rect width=\"225\" height=\"150\" />\n      </svg>\n    </div>\n  {{/Picture}}\n\n  {{#Listening Hint}}<div class=\"info\">{{Listening Hint}}</div>{{/Listening Hint}}\n\n  <hr>\n\n  <div class=\"type\">Spanisch | Hörverständnis</div>\n  <div class=\"value\">{{Target Audio}}</div>\n{{/Target Audio}}",
+                    "scratchPad": 0
+                },
+                {
+                    "afmt": "<div class=\"value value--top\">{{Source Text}}</div>\n{{#Picture}}\n  <div class=\"value value--image\">{{Picture}}</div>\n{{/Picture}}\n\n{{#Reading Hint}}<div class=\"info\">{{Reading Hint}}</div>{{/Reading Hint}}\n\n<hr>\n\n<div class=\"type\">Spanisch | Leseverständnis</div>\n<div class=\"value\">{{Target Text}}</div>\n<pre class=\"value\">{{Target IPA}}</pre>\n<div class=\"value\">{{Target Audio}}</div>\n<div class=\"info\">{{Notes}}</div>\n",
+                    "bafmt": "",
+                    "bfont": "",
+                    "bqfmt": "",
+                    "bsize": 0,
+                    "did": null,
+                    "name": "Reading",
+                    "ord": 3,
+                    "qfmt": "{{#Target Text}}\n<div class=\"value value--top\">?</div>\n{{#Picture}}\n  <div class=\"value value--image\">\n    <svg\n      class=\"placeholder\"\n      xmlns=\"http://www.w3.org/2000/svg\"\n      width=\"225\"\n      height=\"150\"\n      viewBox=\"0 0 225 150\"\n    >\n      <rect width=\"225\" height=\"150\" />\n    </svg>\n  </div>\n{{/Picture}}\n\n{{#Reading Hint}}<div class=\"info\">{{Reading Hint}}</div>{{/Reading Hint}}\n\n<hr>\n\n<div class=\"type\">Spanisch | Leseverständnis</div>\n<div class=\"value\">{{Target Text}}</div>\n\n{{/Target Text}}",
+                    "scratchPad": 0
+                }
+            ],
+            "type": 0,
+            "vers": []
+        }
+    ],
+    "notes": [
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Hallo.",
+                "Hola.",
+                "/ˈo.la/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "h%2QCoBw.l",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Guten Morgen.",
+                "Buenos días.",
+                "/ˈbwe.nos ˈði.as/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "m=.m1UVM^T",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Guten Tag.",
+                "Buenas tardes.",
+                "/ˈbwe.nas ˈtaɾ.ðes/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "FsO2L@ae)^",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Guten Abend.",
+                "Buenas noches.",
+                "/ˈbwe.nas ˈno.tʃes/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "bei der Ankunft",
+                "bei der Ankunft",
+                ""
+            ],
+            "flags": 0,
+            "guid": "QIis|/_H[E",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Gute Nacht.",
+                "Buenas noches.",
+                "/ˈbwe.nas ˈno.tʃes/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "vor dem Schlafengehen",
+                "vor dem Schlafengehen",
+                ""
+            ],
+            "flags": 0,
+            "guid": "J[<x%AQM4A",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Auf Wiedersehen.",
+                "Adiós.",
+                "/aˈðjos/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "vy0B5H6v/S",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Bis später.",
+                "Hasta luego.",
+                "/ˈas.ta ˈlwe.ɣo/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "ELW}&<Li^f",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Bis morgen.",
+                "Hasta mañana.",
+                "/ˈas.ta maˈɲa.na/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "u|!N9S$1YJ",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Wie geht es dir?",
+                "¿Cómo estás?",
+                "/ˈko.mo esˈtas/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "HlG#@s:H70",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Wie geht es Ihnen?",
+                "¿Cómo está usted?",
+                "/ˈko.mo esˈta usˈteð/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "DT7ldy%BBE",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Mir geht es gut.",
+                "Estoy bien.",
+                "/esˈtoj bjen/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "i/Wk,=Y}!z",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Bitte.",
+                "Por favor.",
+                "/poɾ faˈβoɾ/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "q1bnJ^4dJ-",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Danke.",
+                "Gracias.",
+                "/ˈɡɾa.θjas/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "bM:)buh~:n",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Vielen Dank.",
+                "Muchas gracias.",
+                "/ˈmu.tʃas ˈɡɾa.θjas/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "tb2~:;Nxl-",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Gern geschehen.",
+                "De nada.",
+                "/de ˈna.ða/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "p[JCpyI^OS",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Entschuldigung.",
+                "Perdone.",
+                "/peɾˈðo.ne/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "OY-<%8vkeM",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Es tut mir leid.",
+                "Lo siento.",
+                "/lo ˈsjen.to/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "rMPbz%x=p=",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Kein Problem.",
+                "No hay problema.",
+                "/no aj pɾoˈβle.ma/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "e}@/v&nKRb",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Natürlich.",
+                "Por supuesto.",
+                "/poɾ suˈpwes.to/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "Q)c0$mkEIx",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Vielleicht.",
+                "Quizás.",
+                "/kiˈθas/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "yPCKru+<[?",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Ich bin einverstanden.",
+                "Estoy de acuerdo.",
+                "/esˈtoj ðe aˈkweɾ.ðo/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "AZvJd_UA!m",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::3_Later"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Wie heißt du?",
+                "¿Cómo te llamas?",
+                "/ˈko.mo te ˈʎa.mas/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "gK]ik<1wdi",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Wie heißen Sie?",
+                "¿Cómo se llama usted?",
+                "/ˈko.mo se ˈʎa.ma usˈteð/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "MR)K>x]9e,",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Ich heiße Anna.",
+                "Me llamo Anna.",
+                "/me ˈʎa.mo ˈa.na/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "rK}O8_#(-$",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Freut mich.",
+                "Mucho gusto.",
+                "/ˈmu.tʃo ˈɣus.to/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "n}Lq&I.S8Z",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Woher kommst du?",
+                "¿De dónde eres?",
+                "/de ˈðon.de ˈe.ɾes/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "j8[+y4.5`*",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Ich komme aus Deutschland.",
+                "Soy de Alemania.",
+                "/soj ðe a.leˈma.nja/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "r5aA?4,Im>",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Ich wohne in Berlin.",
+                "Vivo en Berlín.",
+                "/ˈbi.βo em beɾˈlin/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "f|`,8~6Tsy",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Wie alt bist du?",
+                "¿Cuántos años tienes?",
+                "/ˈkwan.tos ˈa.ɲos ˈtje.nes/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "u.Ejnb6wX)",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Ich bin dreißig Jahre alt.",
+                "Tengo treinta años.",
+                "/ˈten.ɡo ˈtɾejn.ta ˈa.ɲos/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "sIK)q{B<s+",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Was machst du beruflich?",
+                "¿A qué te dedicas?",
+                "/a ke te ðeˈði.kas/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "u11v=?OQ|J",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::3_Later"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Ich verstehe nicht.",
+                "No entiendo.",
+                "/no enˈtjen.do/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "MWjx~M)FQc",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Ich weiß es nicht.",
+                "No lo sé.",
+                "/no lo se/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "p~g.C?otJi",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Können Sie das bitte wiederholen?",
+                "¿Puede repetirlo, por favor?",
+                "/ˈpwe.ðe re.peˈtiɾ.lo poɾ faˈβoɾ/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "eG#~s#]Y8r",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Sprechen Sie bitte langsamer.",
+                "Hable más despacio, por favor.",
+                "/ˈa.βle mas ðesˈpa.θjo poɾ faˈβoɾ/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "KN.jvQqH4B",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Sprechen Sie Englisch?",
+                "¿Habla inglés?",
+                "/ˈa.βla inˈɡles/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "dns|m-K<_$",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Ich spreche nur ein bisschen.",
+                "Hablo solo un poco.",
+                "/ˈa.βlo ˈso.lo un ˈpo.ko/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "cnWA}=sQnG",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Was bedeutet das?",
+                "¿Qué significa esto?",
+                "/ke siɣ.niˈfi.ka ˈes.to/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "vDs@DI0z9g",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Wie sagt man das?",
+                "¿Cómo se dice eso?",
+                "/ˈko.mo se ˈði.θe ˈe.so/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "Nf%n=<:o.F",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Wie schreibt man das?",
+                "¿Cómo se escribe eso?",
+                "/ˈko.mo se esˈkɾi.βe ˈe.so/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "cirFG-+e-y",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::3_Later"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Was ist das?",
+                "¿Qué es esto?",
+                "/ke es ˈes.to/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": ">T.s<%cCb",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Wer ist das?",
+                "¿Quién es?",
+                "/kjen es/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "Bu%0Aj9{Zc",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Warum?",
+                "¿Por qué?",
+                "/poɾ ke/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "Jers;djTKA",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Wann?",
+                "¿Cuándo?",
+                "/ˈkwan.do/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "AOWrN{nUEi",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Wo ist die Toilette?",
+                "¿Dónde está el baño?",
+                "/ˈdon.de esˈta el ˈβa.ɲo/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "q[M.dcyw8N",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Wo ist der Bahnhof?",
+                "¿Dónde está la estación de tren?",
+                "/ˈdon.de esˈta la es.taˈθjon de tɾen/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "d*jOfQvkVk",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Wie komme ich dorthin?",
+                "¿Cómo llego allí?",
+                "/ˈko.mo ˈʎe.ɣo aˈʎi/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "tyo>PV8(iJ",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Ist es weit?",
+                "¿Está lejos?",
+                "/esˈta ˈle.xos/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "I<AwXly,f?",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Gehen Sie geradeaus.",
+                "Siga todo recto.",
+                "/ˈsi.ɣa ˈto.ðo ˈrek.to/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "fJCL>I@AUE",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Biegen Sie links ab.",
+                "Gire a la izquierda.",
+                "/ˈxi.ɾe a la iθˈkjeɾ.ða/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "hk9F%AY)an",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Ich habe mich verlaufen.",
+                "Me he perdido.",
+                "/me e peɾˈði.ðo/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "u4{Nl[x2f#",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Wie spät ist es?",
+                "¿Qué hora es?",
+                "/ke ˈo.ɾa es/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "vF.jMv)-iS",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Wann fährt der Zug ab?",
+                "¿Cuándo sale el tren?",
+                "/ˈkwan.do ˈsa.le el tɾen/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "NaiWvXwC:E",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Eine Fahrkarte nach Madrid, bitte.",
+                "Un billete para Madrid, por favor.",
+                "/un biˈʎe.te ˈpa.ɾa maˈðɾið poɾ faˈβoɾ/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "l*x7c]-Mh",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Wie viel kostet das?",
+                "¿Cuánto cuesta esto?",
+                "/ˈkwan.to ˈkwes.ta ˈes.to/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": ">JO+|756a",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Das ist zu teuer.",
+                "Es demasiado caro.",
+                "/es ðe.maˈsja.ðo ˈka.ɾo/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "r^=g|:+~zP",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Ich möchte das, bitte.",
+                "Quisiera esto, por favor.",
+                "/kiˈsje.ɾa ˈes.to poɾ faˈβoɾ/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "M-h*hmch`(",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Ich schaue mich nur um.",
+                "Solo estoy mirando.",
+                "/ˈso.lo esˈtoj miˈɾan.do/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "d>8Z~bZc#K",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::3_Later"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Kann ich mit Karte zahlen?",
+                "¿Puedo pagar con tarjeta?",
+                "/ˈpwe.ðo paˈɣaɾ kon taɾˈxe.ta/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "g+nRq=vB=b",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Einen Tisch für zwei, bitte.",
+                "Una mesa para dos, por favor.",
+                "/ˈu.na ˈme.sa ˈpa.ɾa ðos poɾ faˈβoɾ/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "l5odiG#?Dk",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Die Speisekarte, bitte.",
+                "La carta, por favor.",
+                "/la ˈkaɾ.ta poɾ faˈβoɾ/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "c5-+S;Wli&",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Einen Kaffee, bitte.",
+                "Un café, por favor.",
+                "/uŋ kaˈfe poɾ faˈβoɾ/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "qq:5SzFo,D",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Die Rechnung, bitte.",
+                "La cuenta, por favor.",
+                "/la ˈkwen.ta poɾ faˈβoɾ/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "jl{%I^aG++",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Ich esse kein Fleisch.",
+                "No como carne.",
+                "/no ˈko.mo ˈkaɾ.ne/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "cBko1YqD%d",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Das schmeckt sehr gut.",
+                "Está delicioso.",
+                "/esˈta ðe.liˈθjo.so/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "jI03Bl:xSL",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::3_Later"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Guten Appetit!",
+                "¡Que aproveche!",
+                "/ke a.pɾoˈβe.tʃe/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "nsX&WX`05`",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::3_Later"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Prost!",
+                "¡Salud!",
+                "/saˈluð/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "xnjiL0r}o.",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Ich habe Hunger.",
+                "Tengo hambre.",
+                "/ˈten.ɡo ˈam.bɾe/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "IAtHFl+m:1",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Ich habe Durst.",
+                "Tengo sed.",
+                "/ˈten.ɡo seð/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "Q`f%gP(HL!",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Mir ist kalt.",
+                "Tengo frío.",
+                "/ˈten.ɡo ˈfɾi.o/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "ENM[6!1/0Y",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Mir geht es nicht gut.",
+                "No me encuentro bien.",
+                "/no me eŋˈkwen.tɾo βjen/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "INYPhR#++M",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Es tut hier weh.",
+                "Me duele aquí.",
+                "/me ˈðwe.le aˈki/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "y)3<aspBcW",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Ich brauche einen Arzt.",
+                "Necesito un médico.",
+                "/ne.θeˈsi.to un ˈme.ði.ko/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "HuUe[1XBY<",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Hilfe!",
+                "¡Socorro!",
+                "/soˈko.ro/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "I/;Sv<gxpc",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Rufen Sie die Polizei!",
+                "¡Llame a la policía!",
+                "/ˈʎa.me a la po.liˈθi.a/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "D(NyM2toA`",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Können Sie mir helfen?",
+                "¿Puede ayudarme?",
+                "/ˈpwe.ðe a.ʝuˈðaɾ.me/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "po4{~Fmt$:",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Es gefällt mir.",
+                "Me gusta.",
+                "/me ˈɣus.ta/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "mi[&V0?+nr",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Ich liebe dich.",
+                "Te quiero.",
+                "/te ˈkje.ɾo/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "MPenC>J=i:",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Alles Gute zum Geburtstag!",
+                "¡Feliz cumpleaños!",
+                "/feˈliθ kum.pleˈa.ɲos/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "keaW%=|Vun",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::3_Later"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Gute Reise!",
+                "¡Buen viaje!",
+                "/bwem ˈbja.xe/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "A+eIlACNJb",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::3_Later"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Viel Glück!",
+                "¡Buena suerte!",
+                "/ˈbwe.na ˈsweɾ.te/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "A]6W6$W<wa",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::3_Later"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Einen Moment, bitte.",
+                "Un momento, por favor.",
+                "/um moˈmen.to poɾ faˈβoɾ/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "gspEFzi-x*",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Ich habe eine Reservierung.",
+                "Tengo una reserva.",
+                "/ˈten.ɡo ˈu.na reˈseɾ.βa/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "v__~Pso!~{",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Gibt es hier WLAN?",
+                "¿Hay wifi aquí?",
+                "/aj ˈwi.fi aˈki/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "nvbbE.&$mU",
+            "note_model_uuid": "b10375ec-d7c7-4950-bc09-29fc9bc7a983",
+            "tags": [
+                "AnkiLangs::ES",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        }
+    ]
+}

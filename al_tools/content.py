@@ -126,8 +126,8 @@ def generate_deck_overview_page(registry: DeckRegistry) -> str:
     # Group decks by source language
     decks_by_source: Dict[str, List[Deck]] = defaultdict(list)
     for deck in registry.all():
-        # Only include 625-word decks in the overview (not minimal pairs)
-        if deck.deck_type == "625":
+        # Not the minimal pairs
+        if deck.deck_type in ("625", "phrases"):
             decks_by_source[deck.source_locale].append(deck)
 
     # Build frontmatter and introductory content

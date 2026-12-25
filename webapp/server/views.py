@@ -43,10 +43,11 @@ def language(locale: str) -> Row:
     return {"locale": locale, "name": name, "rtl": locale in RTL_LOCALES, "tag": tag}
 
 
-def _deck(deck: Any) -> Row:
+def _deck(data: Data, deck: Any) -> Row:
     return {
         "id": deck.id,
         "list": deck.list,
+        "list_name": data.lists[deck.list].name,
         "source": deck.source_locale,
         "target": deck.target_locale,
         "builds_on": deck.builds_on,
@@ -58,7 +59,7 @@ def overview(store: Store) -> Row:
     data = store.data
     return {
         "languages": [language(x) for x in data.locales],
-        "decks": [_deck(d) for d in data.decks.values()],
+        "decks": [_deck(data, d) for d in data.decks.values()],
         "lists": [
             {"id": x.id, "name": x.name, "count": len(x.concepts)}
             for x in data.lists.values()
@@ -227,7 +228,7 @@ def concept_details(store: Store, id_: str) -> Row | None:
         if id_ in data.lists[deck.list].concepts:
             special = deck.concepts.get(id_)
             decks.append(
-                _deck(deck)
+                _deck(data, deck)
                 | {
                     "excluded": special.excluded_reason if special else "",
                     "keep_separate": bool(special and special.keep_separate),
@@ -427,7 +428,7 @@ def deck_cards(store: Store, source_dir: Path, deck_id: str) -> Row:
             }
         )
     return {
-        "deck": _deck(deck),
+        "deck": _deck(data, deck),
         "model": note_model(source_dir, store, deck_id),
         "notes": notes,
     }
@@ -443,7 +444,7 @@ def deck_list(store: Store) -> list[Row]:
         notes, problems = store.notes(deck.id), store.problems(deck.id)
         checked = store.data.checked
         out.append(
-            _deck(deck)
+            _deck(store.data, deck)
             | {
                 "notes": len(notes),
                 "checked": sum(

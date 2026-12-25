@@ -10,6 +10,7 @@ export interface Language {
 export interface Deck {
   id: string;
   list: string;
+  list_name: string;
   source: string;
   target: string;
   builds_on: string;

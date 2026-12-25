@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 from al_tools import data_files
-from al_tools.import_csv import import_csv
+from al_tools.phrases import import_all
 from al_tools.registry import DeckRegistry
 from webapp.server.accounts import Accounts
 from webapp.server.app import create_app
@@ -28,11 +28,7 @@ def _import(config: Config, source: Path, decks: Path) -> None:
     if data_files.exists(data_dir):
         data = data_files.read(data_dir)
     else:
-        pairs = {
-            d.deck_id: (d.source_locale, d.target_locale)
-            for d in DeckRegistry(decks).by_type("625")
-        }
-        data, _ = import_csv(data_dir, pairs, source / "media/audio")
+        data, _ = import_all(data_dir, DeckRegistry(decks), source / "media/audio")
     store.fill(data)
     for folder, target in (("audio", store.media.audio), ("imgs", store.media.images)):
         for file in sorted((source / "media" / folder).rglob("*")):

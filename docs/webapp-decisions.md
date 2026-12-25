@@ -216,3 +216,35 @@ learn.
 **Effect on the next release:** the tag changes every note, so the update replaces all notes, and Anki removes tags that
 learners added themselves, also "marked" (tested with the Anki library). Learning progress stays. Any correction of a note
 already does this today, but only for that note. Mention it in the release notes.
+
+### 37. Corrected words lose their recording until a new one exists
+
+61 words were clearly wrong ([data-review-2026-12.md](data-review-2026-12.md)). For 44 of them, the old recording says the
+wrong word. Silence is better than a wrong sound. Generate the audio before the next release of these decks.
+
+Wrong words are replaced, not added as a second word, and the GUID stays: learners keep their progress on the card and see
+the correct word.
+
+### 38. Basic phrases: 84 sentences, seven decks
+
+English → Spanish, French, German, Italian, Portuguese, and German → Spanish, French. Only languages where the text could
+be checked well: the IPA was compared with eSpeak. No native speaker has read them, so the decks say this and stay in
+development.
+
+- **Chosen by situation**: greet, get to know somebody, understand, find the way, buy, eat, emergency. The most important
+  ones (38) have the tag `1_Essential`.
+- **Polite form to strangers** ("¿Puede ayudarme?"). Only "How are you?" and "What's your name?" exist in both forms.
+  "Where are you from?" and "How old are you?" are informal.
+- **Two forms for men and women stay on one card**, with a note who says what ("Obrigado. / Obrigada.").
+- **Own note types**, not those of the 625 words: a published note type must never change because of another deck.
+- **Same four card types** as for words. If "Spelling" is too much for sentences, learners can suspend these cards. Open
+  question for you: should phrases have fewer card types?
+
+### 39. The phrases are three CSV files, not in `data.db`
+
+They already use the rules of the new model (hints, merged notes) and are imported into the app as a second list. To put
+them into the old tables would have been work for only the time until the change day.
+
+### 40. Deck names in the app include the list
+
+"English → Spanish · Basic phrases". Two decks had the same name otherwise.

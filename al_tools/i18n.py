@@ -161,7 +161,7 @@ def get_apkg_filename(
     Args:
         source_locale: Source language locale (e.g., "en_us")
         target_locale: Target language locale (e.g., "es_es")
-        deck_type: Deck type ("625" or "minimal_pairs")
+        deck_type: Deck type ("625", "phrases" or "minimal_pairs")
         version: Version string (e.g., "0.2.0")
 
     Returns:
@@ -192,6 +192,9 @@ def get_apkg_filename(
             word.capitalize() for word in minimal_pairs.split()
         )
         type_suffix = minimal_pairs_title
+    elif deck_type == "phrases":
+        words = get_ui_string(source_locale, "phrases").split()
+        type_suffix = ".".join(word.capitalize() for word in words)
     else:
         type_suffix = deck_type
 

@@ -90,7 +90,7 @@ def import_csv(
     old_hints = _import_decks(data, data_dir, ids, decks)
     _import_hints(data, report, old_hints)
     if audio_dir:
-        _hash_audio(data, audio_dir)
+        hash_audio(data, audio_dir)
     return data, report
 
 
@@ -197,7 +197,7 @@ def _source(data: Data, deck_id: str) -> str:
     return data.decks[deck_id].source_locale
 
 
-def _hash_audio(data: Data, audio_dir: Path) -> None:
+def hash_audio(data: Data, audio_dir: Path) -> None:
     files = {f.name: f for f in audio_dir.rglob("*.mp3")}
     for word in data.words.values():
         if not word.audio:

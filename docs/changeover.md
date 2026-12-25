@@ -11,7 +11,7 @@ change data only in the app. Do all steps on one day, and merge or close open pu
        **This deletes everything that people entered in the app before,** also accounts.
 5. [ ] Remove the old source and get the new one:
    ```bash
-   git rm src/data/625_words-*.csv && rm -f data.db
+   git rm -r src/data/625_words-*.csv src/data/phrases && rm -f data.db
    ```
    ```bash
    just pull
@@ -21,7 +21,7 @@ change data only in the app. Do all steps on one day, and merge or close open pu
    ```
    Keep `src/data/i18n/` and `src/data/minimal_pairs-*.csv`: they are not in the app.
 6. [ ] Remove what nobody needs any more: `csv2sqlite`, `sqlite2csv`, `check`, `export-review`, `import-review`,
-       `import-csv`, `report-differences` and the CSV part of `audio`, `build` and `create-deck` in `al_tools/`, with their
+       `import-csv`, `report-differences`, `phrases.py` and the CSV part of `audio`, `build` and `create-deck` in `al_tools/`, with their
        tests, the recipes in the `Justfile`, and the job `check-data` in CI.
 7. [ ] Documents: in `CONTRIBUTING.md`, replace the CSV, audio and Excel parts with a link to the app. In
        `development.md`, replace "Data Flow", "Working with the Data" and "Systematic Deck Review" with

@@ -21,15 +21,20 @@ Learn other languages if you speak English.
 - [Dutch (EN to NL) | 625 Words](en-to-nl-625) (unreleased)
 - [Farsi (EN to FA) | 625 Words](en-to-fa-625) (unreleased)
 - [French (EN to FR) | 625 Words](en-to-fr-625) (0.2.0 - 2025-01-22)
+- [French (EN to FR) | Basic Phrases](en-to-fr-phrases) (unreleased)
 - [German (EN to DE) | 625 Words](en-to-de-625) (0.2.0 - 2025-01-22)
+- [German (EN to DE) | Basic Phrases](en-to-de-phrases) (unreleased)
 - [Hindi (EN to HI) | 625 Words](en-to-hi-625) (1.0.0 - 2026-02-27)
 - [Italian (EN to IT) | 625 Words](en-to-it-625) (0.2.0 - 2025-01-22)
+- [Italian (EN to IT) | Basic Phrases](en-to-it-phrases) (unreleased)
 - [Kannada (EN to KN) | 625 Words](en-to-kn-625) (unreleased)
 - [Marathi (EN to MR) | 625 Words](en-to-mr-625) (unreleased)
 - [Norwegian (EN to NB) | 625 Words](en-to-nb-625) (unreleased)
 - [Portuguese (EN to PT) | 625 Words](en-to-pt-625) (1.0.0 - 2026-02-10)
+- [Portuguese (EN to PT) | Basic Phrases](en-to-pt-phrases) (unreleased)
 - [Russian (EN to RU) | 625 Words](en-to-ru-625) (1.0.0 - 2026-02-11)
 - [Spanish (EN to ES) | 625 Words](en-to-es-625) (1.0.0 - 2026-01-21)
+- [Spanish (EN to ES) | Basic Phrases](en-to-es-phrases) (unreleased)
 - [Swedish (EN to SV) | 625 Words](en-to-sv-625) (unreleased)
 - [Tamil (EN to TA) | 625 Words](en-to-ta-625) (1.0.0 - 2026-02-12)
 
@@ -39,8 +44,10 @@ Lerne andere Sprachen, wenn du Deutsch sprichst.
 
 - [Englisch (DE zu EN) | 625 Wörter](de-to-en-625) (0.2.0 - 2025-01-22)
 - [Französisch (DE zu FR) | 625 Wörter](de-to-fr-625) (0.2.0 - 2025-01-22)
+- [Französisch (DE zu FR) | Erste Sätze](de-to-fr-phrases) (unreleased)
 - [Latein (DE zu LA) | 625 Wörter](de-to-la-625) (unreleased)
 - [Spanisch (DE zu ES) | 625 Wörter](de-to-es-625) (1.0.0 - 2026-01-21)
+- [Spanisch (DE zu ES) | Erste Sätze](de-to-es-phrases) (unreleased)
 
 ## Mazos españoles
 

@@ -283,11 +283,11 @@ def generate_audio(
     limit: int = None,
     delay: float = 1.0,
     tts_client=None,
-):
+) -> int:
     """
     Generate audio via the Google Cloud TTS API.
     Reads from SQLite database and updates it with generated audio.
-    If the directory does not exist it will be created.
+    If the directory does not exist it will be created. Returns the number of new files.
 
     Args:
         seed: Random seed for voice selection. Use integer for reproducible results,
@@ -423,6 +423,7 @@ def generate_audio(
             generated_count += 1
 
         print(f"\nGenerated {generated_count} audio file(s).")
+        return generated_count
     finally:
         conn.close()
 

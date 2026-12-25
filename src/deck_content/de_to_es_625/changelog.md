@@ -1,3 +1,8 @@
+## Unreleased
+
+- Tags für die Wichtigkeit jedes Wortes, z. B. `AnkiLangs::Priority::1_Essential`
+- 1 falsches Wort korrigiert
+
 ## 1.0.0 - 2026-01-21
 
 - Vollständige Audio- und IPA-Daten für alle Wörter

@@ -46,7 +46,7 @@ export const textIn = (locale: string) => {
   return { lang: tag, dir: rtl ? ("rtl" as const) : ("ltr" as const) };
 };
 export const deckName = (deck: Deck): string =>
-  `${languageName(deck.source)} → ${languageName(deck.target)}`;
+  `${languageName(deck.source)} → ${languageName(deck.target)} · ${deck.list_name}`;
 
 /** Puts a change in the queue. Returns its ID for the undo. */
 export function change(

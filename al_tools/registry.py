@@ -17,7 +17,7 @@ class Deck:
     content_dir: str
     version: str
     ankiweb_id: Optional[str]
-    deck_type: str  # "625" or "minimal_pairs"
+    deck_type: str  # "625", "phrases" or "minimal_pairs"
     source_locale: str
     target_locale: str
     # Identity of the published deck and its note type in Anki. Never change them.
