@@ -129,7 +129,10 @@ GET    /api/export                 public: JSON, and names and hashes of the aud
 - Optimistic: the screen changes at once. Changes wait in a queue in the browser (IndexedDB) until the server
   accepts them.
 - Copy from UH: key table, command palette (`Ctrl+K`), help (`?`), undo (`u`), card preview.
-- Listening screen: `X` wrong, `←` back, `Space` pause, `R` repeat. The next words load in advance.
+- Listening screen (stream): tap or click marks a word. `X` wrong, `←` back or move the mark, `Space` pause, `R`
+  repeat. `X` in the first 0.4 s of a word counts for the word before. The next words load in advance.
+- Table (spreadsheet): draw only the visible rows. A move of the cursor redraws two cells, so it stays under 50 ms
+  with 18 languages.
 - **Test early on real phones,** above all iOS Safari: automatic play after the first tap, screen stays on
   (Wake Lock), recording (MediaRecorder), sound with a locked screen.
 
@@ -204,11 +207,11 @@ Each step is usable alone. The work of reviewers continues with Excel until step
    brain-brew, `recipes/` and `src/data/generated/`. *Done when:* same content as before (#105).
 2. **Concept model.** Schema, `import-csv`, card rules, hints, second note type. *Done when:* the report of
    differences is accepted and a test update of a published deck keeps the learning progress.
-3. **Prototype of the listening screen** with real audio, on a phone and a computer. Needs no server, so it can
-   start at any time. *Done when:* the [NEEDS PROTOTYPE] tags are decided.
+3. **Prototypes** of the listening screen and the table. *Decided:* stream and spreadsheet,
+   [webapp/prototype](../webapp/prototype/README.md). *Open:* test on real phones (section 5).
 4. **Server.** Changes, undo, accounts, rights, audio, export, GitHub job.
-5. **Review UI.** Listen, repair, confirm, hear again, deck review.
+5. **Review UI.** Pattern: the prototype. Listen, repair, confirm, hear again, deck review.
 6. **Host it and change over.** Last import, remove the CSV files and `data.db`, update `CONTRIBUTING.md`,
    `development.md` and `CLAUDE.md`. First review with one real reviewer, then the other languages.
 7. **UI of the admin.** Table, split and merge, to-do lists, changes, accounts. Until then: the API and a small
-   command for login links.
+   command for login links. Then delete `webapp/prototype/`.

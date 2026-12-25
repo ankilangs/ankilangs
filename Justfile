@@ -43,6 +43,10 @@ build: sqlite2csv
     uv run brainbrew run recipes/source_to_anki_minimal_pairs.yaml
     uv run al-tools csv2sqlite -i src/data -d data.db --force
 
+# Prototype of the web app screens (throwaway). For a phone: just prototype --lan
+prototype *args: ensure-db
+    uv run python webapp/prototype/serve.py {{args}}
+
 alias b := build
 alias c := check
 alias c2q := csv2sqlite

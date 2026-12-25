@@ -30,14 +30,17 @@ There is no access without an account in version 1.
 
 ### 2. Language review: is this the correct word, IPA and audio for the concept?
 
-**Listen.** [NEEDS PROTOTYPE: layout and feel of this screen]
+**Listen.** Layout: [prototype](../webapp/prototype/README.md), "Stream".
 
-- The app plays one word after the other. It shows the word, the concept in a language that the reviewer
-  knows, the picture and the progress.
-- One action, "Something is wrong", marks the current word. The audio continues. "Back" moves the mark one
-  word back.
+- The app plays one word after the other. The words scroll like song lyrics, with the current word large in
+  the middle. Each line shows the word and the concept in a language that the reviewer knows. The progress
+  is at the top.
+- A tap on a word marks it as wrong, also if it is already over. The audio continues. A second tap removes
+  the mark.
+- On a keyboard, one key marks the current word, and "back" moves the mark one word back.
+- If the reviewer scrolls, the list stops following the audio. One button goes back to the current word.
 - Pause, repeat, speed and the length of the pause are settings of the reviewer (start: normal speed,
-  1 second).
+  1.5 seconds).
 - The order starts with words that nobody checked. "All words" is an option.
 
 **Repair.** The marked words come one after the other. The reviewer says what is wrong:
@@ -61,11 +64,12 @@ a link to this list.
 
 ### 4. Work of the admin
 
-- **Table of concepts and languages** with search, filters and keyboard control. On a phone: a list of
-  concepts with two selected languages. [NEEDS PROTOTYPE: table, and how it becomes a list]
+- **Table of concepts and languages** as a spreadsheet, with search, filters and keyboard control. The admin
+  selects the languages. One key opens a concept with all its languages. On a phone: a list of concepts with
+  two selected languages, a tap opens all. Layout: [prototype](../webapp/prototype/README.md), "Spreadsheet".
 - Add, edit, split and merge concepts. Connect words to concepts.
-- **To-do lists:** audio marked or out of date, IPA missing or out of date, words missing, hints missing,
-  texts that hold several words, open comments, hints that differ from the explanation.
+- **To-do lists** as filters of the table: audio marked or out of date, IPA missing or out of date, words
+  missing, hints missing, texts that hold several words, open comments, hints that differ from the explanation.
 - **Changes:** all changes with name and time. Undo one change, or all changes of one person.
 - **Accounts:** create, change rights, copy a login link, cancel access, delete. The list shows the last
   visit.
@@ -117,8 +121,8 @@ blocks a release. The release records the problems that were open.
 
 - Everything works on phone and computer. The fastest way of working may need a keyboard.
 - From the login link to the first word in less than 1 minute on a phone.
-- One language in less than 30 minutes of listening. (All audio of German is 9.5 minutes, of Albanian
-  11 minutes.)
+- One language in less than 30 minutes of listening. (With a pause of 1.5 seconds: German 25 minutes, Italian
+  27 minutes.)
 - Each key or tap reacts in less than 50 ms, before the server answers.
 - A review loads only the languages that it needs (about 10 kB compressed for one language, without audio).
 - All actions work with the keyboard and with a screen reader. Undo is always possible.
@@ -151,7 +155,7 @@ blocks a release. The release records the problems that were open.
 
 ## Open questions
 
-None, except the prototypes.
+None.
 
-**[NEEDS PROTOTYPE]:** listening screen; table of the admin and its phone version.
+**[NEEDS PROTOTYPE]:** none. Both screens are decided.
 **[DEFERRED]:** see "Later".
