@@ -839,7 +839,7 @@
             "tags": [],
             "tmpls": [
                 {
-                    "afmt": "<div class=\"value value--top\">{{Source Text}}</div>\n<div class=\"value value--image\">{{Picture}}</div>\n{{#Pronunciation Hint}}<div class=\"info\">{{Pronunciation Hint}}</div>{{/Pronunciation Hint}}\n\n<hr>\n\n<div class=\"type\">Spanisch | Ausprache</div>\n<div class=\"value\">{{Target Text}}</div>\n<pre class=\"value\">{{Target IPA}}</pre>\n<div class=\"value\">{{Target Audio}}</div>\n<div class=\"info\">{{Notes}}</div>\n",
+                    "afmt": "<div class=\"value value--top\">{{Source Text}}</div>\n<div class=\"value value--image\">{{Picture}}</div>\n{{#Pronunciation Hint}}<div class=\"info\">{{Pronunciation Hint}}</div>{{/Pronunciation Hint}}\n\n<hr>\n\n<div class=\"type\">Spanisch | Aussprache</div>\n<div class=\"value\">{{Target Text}}</div>\n<pre class=\"value\">{{Target IPA}}</pre>\n<div class=\"value\">{{Target Audio}}</div>\n<div class=\"info\">{{Notes}}</div>\n",
                     "bafmt": "",
                     "bfont": "",
                     "bqfmt": "",
@@ -847,7 +847,7 @@
                     "did": null,
                     "name": "Pronunciation",
                     "ord": 0,
-                    "qfmt": "{{#Target Text}}\n<div class=\"value value--top\">{{Source Text}}</div>\n<div class=\"value value--image\">{{Picture}}</div>\n{{#Pronunciation Hint}}<div class=\"info\">{{Pronunciation Hint}}</div>{{/Pronunciation Hint}}\n\n<hr>\n\n<div class=\"type\">Spanisch | Ausprache</div>\n<div class=\"value\">?</div>\n\n{{/Target Text}}",
+                    "qfmt": "{{#Target Text}}\n<div class=\"value value--top\">{{Source Text}}</div>\n<div class=\"value value--image\">{{Picture}}</div>\n{{#Pronunciation Hint}}<div class=\"info\">{{Pronunciation Hint}}</div>{{/Pronunciation Hint}}\n\n<hr>\n\n<div class=\"type\">Spanisch | Aussprache</div>\n<div class=\"value\">?</div>\n\n{{/Target Text}}",
                     "scratchPad": 0
                 },
                 {
@@ -863,7 +863,7 @@
                     "scratchPad": 0
                 },
                 {
-                    "afmt": "<div class=\"value value--top\">{{Source Text}}</div>\n{{#Picture}}\n  <div class=\"value value--image\">{{Picture}}</div>\n{{/Picture}}\n\n{{#Listening Hint}}<div class=\"info\">{{Listening Hint}}</div>{{/Listening Hint}}\n\n<hr>\n\n<div class=\"type\">Spanisch | Hörverstehen</div>\n<div class=\"value\">{{Target Text}}</div>\n<pre class=\"value\">{{Target IPA}}</pre>\n<div class=\"value\">{{Target Audio}}</div>\n<div class=\"info\">{{Notes}}</div>\n",
+                    "afmt": "<div class=\"value value--top\">{{Source Text}}</div>\n{{#Picture}}\n  <div class=\"value value--image\">{{Picture}}</div>\n{{/Picture}}\n\n{{#Listening Hint}}<div class=\"info\">{{Listening Hint}}</div>{{/Listening Hint}}\n\n<hr>\n\n<div class=\"type\">Spanisch | Hörverständnis</div>\n<div class=\"value\">{{Target Text}}</div>\n<pre class=\"value\">{{Target IPA}}</pre>\n<div class=\"value\">{{Target Audio}}</div>\n<div class=\"info\">{{Notes}}</div>\n",
                     "bafmt": "",
                     "bfont": "",
                     "bqfmt": "",
@@ -871,7 +871,7 @@
                     "did": null,
                     "name": "Listening",
                     "ord": 2,
-                    "qfmt": "{{#Target Audio}}\n  <div class=\"value value--top\">?</div>\n  {{#Picture}}\n    <div class=\"value value--image\">\n      <svg\n        class=\"placeholder\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width=\"225\"\n        height=\"150\"\n        viewBox=\"0 0 225 150\"\n      >\n        <rect width=\"225\" height=\"150\" />\n      </svg>\n    </div>\n  {{/Picture}}\n\n  {{#Listening Hint}}<div class=\"info\">{{Listening Hint}}</div>{{/Listening Hint}}\n\n  <hr>\n\n  <div class=\"type\">Spanisch | Hörverstehen</div>\n  <div class=\"value\">{{Target Audio}}</div>\n{{/Target Audio}}",
+                    "qfmt": "{{#Target Audio}}\n  <div class=\"value value--top\">?</div>\n  {{#Picture}}\n    <div class=\"value value--image\">\n      <svg\n        class=\"placeholder\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        width=\"225\"\n        height=\"150\"\n        viewBox=\"0 0 225 150\"\n      >\n        <rect width=\"225\" height=\"150\" />\n      </svg>\n    </div>\n  {{/Picture}}\n\n  {{#Listening Hint}}<div class=\"info\">{{Listening Hint}}</div>{{/Listening Hint}}\n\n  <hr>\n\n  <div class=\"type\">Spanisch | Hörverständnis</div>\n  <div class=\"value\">{{Target Audio}}</div>\n{{/Target Audio}}",
                     "scratchPad": 0
                 },
                 {
