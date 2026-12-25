@@ -492,7 +492,6 @@
         "al_fa_ir_the_rain.mp3",
         "al_fa_ir_the_reporter.mp3",
         "al_fa_ir_the_restaurant.mp3",
-        "al_fa_ir_the_ring.mp3",
         "al_fa_ir_the_river.mp3",
         "al_fa_ir_the_roof.mp3",
         "al_fa_ir_the_room.mp3",
@@ -525,7 +524,6 @@
         "al_fa_ir_the_south.mp3",
         "al_fa_ir_the_spoon.mp3",
         "al_fa_ir_the_spring.mp3",
-        "al_fa_ir_the_square.mp3",
         "al_fa_ir_the_stain.mp3",
         "al_fa_ir_the_star.mp3",
         "al_fa_ir_the_store_shop.mp3",
@@ -1074,7 +1072,7 @@
             "fields": [
                 "big / large",
                 "بزرگ",
-                "/bozoɾg/",
+                "/bozoɾɡ/",
                 "[sound:al_fa_ir_big_large.mp3]",
                 "",
                 "",
@@ -1530,7 +1528,7 @@
             "fields": [
                 "death",
                 "مرگ",
-                "/mæɾg/",
+                "/mæɾɡ/",
                 "[sound:al_fa_ir_death.mp3]",
                 "",
                 "",
@@ -1746,7 +1744,7 @@
             "fields": [
                 "dust",
                 "گرد و خاک",
-                "/gæɾdo xɒːk/",
+                "/ɡæɾdo xɒːk/",
                 "[sound:al_fa_ir_dust.mp3]",
                 "",
                 "",
@@ -1986,7 +1984,7 @@
             "fields": [
                 "expensive",
                 "گران",
-                "/geɾɒːn/",
+                "/ɡeɾɒːn/",
                 "[sound:al_fa_ir_expensive.mp3]",
                 "",
                 "",
@@ -2754,7 +2752,7 @@
             "fields": [
                 "heavy",
                 "سنگین",
-                "/sængin/",
+                "/sænɡin/",
                 "[sound:al_fa_ir_heavy.mp3]",
                 "",
                 "",
@@ -4578,7 +4576,7 @@
             "fields": [
                 "sad",
                 "غمگین",
-                "/ɢæmgin/",
+                "/ɢæmɡin/",
                 "[sound:al_fa_ir_sad.mp3]",
                 "",
                 "",
@@ -5298,7 +5296,7 @@
             "fields": [
                 "stone",
                 "سنگ",
-                "/sæng/",
+                "/sænɡ/",
                 "[sound:al_fa_ir_stone.mp3]",
                 "",
                 "",
@@ -5586,7 +5584,7 @@
             "fields": [
                 "the actor",
                 "بازیگر",
-                "/bɒːzigeɾ/",
+                "/bɒːziɡeɾ/",
                 "[sound:al_fa_ir_the_actor.mp3]",
                 "",
                 "",
@@ -5634,7 +5632,7 @@
             "fields": [
                 "the adult",
                 "بزرگسال",
-                "/bozoɾgsɒːl/",
+                "/bozoɾɡsɒːl/",
                 "[sound:al_fa_ir_the_adult.mp3]",
                 "",
                 "",
@@ -5706,7 +5704,7 @@
             "fields": [
                 "the airport",
                 "فرودگاه",
-                "/foɾudgɒːh/",
+                "/foɾudɡɒːh/",
                 "[sound:al_fa_ir_the_airport.mp3]",
                 "",
                 "",
@@ -6066,7 +6064,7 @@
             "fields": [
                 "the band",
                 "گروه موسیقی",
-                "/goɾuhe musiɢi/",
+                "/ɡoɾuhe musiɢi/",
                 "[sound:al_fa_ir_the_band_music.mp3]",
                 "",
                 "",
@@ -6258,7 +6256,7 @@
             "fields": [
                 "the beef",
                 "گوشت گاو",
-                "/guʃte gɒːv/",
+                "/ɡuʃte ɡɒːv/",
                 "[sound:al_fa_ir_the_beef.mp3]",
                 "",
                 "",
@@ -6762,7 +6760,7 @@
             "fields": [
                 "the camp",
                 "اردوگاه",
-                "/oɾdugɒːh/",
+                "/oɾduɡɒːh/",
                 "[sound:al_fa_ir_the_camp.mp3]",
                 "",
                 "",
@@ -6834,7 +6832,7 @@
             "fields": [
                 "the cat",
                 "گربه",
-                "/goɾbe/",
+                "/ɡoɾbe/",
                 "[sound:al_fa_ir_the_cat.mp3]",
                 "",
                 "",
@@ -7146,7 +7144,7 @@
             "fields": [
                 "the club",
                 "باشگاه",
-                "/bɒːʃgɒːh/",
+                "/bɒːʃɡɒːh/",
                 "[sound:al_fa_ir_the_club.mp3]",
                 "",
                 "",
@@ -7194,7 +7192,7 @@
             "fields": [
                 "the color",
                 "رنگ",
-                "/ɾæng/",
+                "/ɾænɡ/",
                 "[sound:al_fa_ir_the_color.mp3]",
                 "",
                 "",
@@ -7314,7 +7312,7 @@
             "fields": [
                 "the corner",
                 "گوشه",
-                "/guʃe/",
+                "/ɡuʃe/",
                 "[sound:al_fa_ir_the_corner.mp3]",
                 "",
                 "",
@@ -7362,7 +7360,7 @@
             "fields": [
                 "the court",
                 "دادگاه",
-                "/dɒːdgɒːh/",
+                "/dɒːdɡɒːh/",
                 "[sound:al_fa_ir_the_court.mp3]",
                 "",
                 "",
@@ -7386,7 +7384,7 @@
             "fields": [
                 "the cow",
                 "گاو",
-                "/gɒːv/",
+                "/ɡɒːv/",
                 "[sound:al_fa_ir_the_cow.mp3]",
                 "",
                 "",
@@ -7578,7 +7576,7 @@
             "fields": [
                 "the dog",
                 "سگ",
-                "/sæg/",
+                "/sæɡ/",
                 "[sound:al_fa_ir_the_dog.mp3]",
                 "",
                 "",
@@ -7746,7 +7744,7 @@
             "fields": [
                 "the ear",
                 "گوش",
-                "/guʃ/",
+                "/ɡuʃ/",
                 "[sound:al_fa_ir_the_ear.mp3]",
                 "",
                 "",
@@ -8106,7 +8104,7 @@
             "fields": [
                 "the finger",
                 "انگشت",
-                "/ængʃot/",
+                "/ænɡoʃt/",
                 "[sound:al_fa_ir_the_finger.mp3]",
                 "",
                 "",
@@ -8202,7 +8200,7 @@
             "fields": [
                 "the flower",
                 "گل",
-                "/gol/",
+                "/ɡol/",
                 "[sound:al_fa_ir_the_flower.mp3]",
                 "",
                 "",
@@ -8274,7 +8272,7 @@
             "fields": [
                 "the forest",
                 "جنگل",
-                "/d͡ʒængæl/",
+                "/d͡ʒænɡæl/",
                 "[sound:al_fa_ir_the_forest.mp3]",
                 "",
                 "",
@@ -8298,7 +8296,7 @@
             "fields": [
                 "the fork",
                 "چنگال",
-                "/t͡ʃængɒːl/",
+                "/t͡ʃænɡɒːl/",
                 "[sound:al_fa_ir_the_fork.mp3]",
                 "",
                 "",
@@ -8490,7 +8488,7 @@
             "fields": [
                 "the grandfather",
                 "پدربزرگ",
-                "/pedæɾbozoɾg/",
+                "/pedæɾbozoɾɡ/",
                 "[sound:al_fa_ir_the_grandfather.mp3]",
                 "",
                 "",
@@ -8514,7 +8512,7 @@
             "fields": [
                 "the grandmother",
                 "مادربزرگ",
-                "/mɒːdæɾbozoɾg/",
+                "/mɒːdæɾbozoɾɡ/",
                 "[sound:al_fa_ir_the_grandmother.mp3]",
                 "",
                 "",
@@ -8586,7 +8584,7 @@
             "fields": [
                 "the gun",
                 "تفنگ",
-                "/tofæng/",
+                "/tofænɡ/",
                 "[sound:al_fa_ir_the_gun.mp3]",
                 "",
                 "",
@@ -8754,7 +8752,7 @@
             "fields": [
                 "the heat",
                 "گرما",
-                "/gæɾmɒː/",
+                "/ɡæɾmɒː/",
                 "[sound:al_fa_ir_the_heat.mp3]",
                 "",
                 "",
@@ -9210,7 +9208,7 @@
             "fields": [
                 "the kilogram",
                 "کیلوگرم",
-                "/kilogɾæm/",
+                "/kiloɡɾæm/",
                 "[sound:al_fa_ir_the_kilogram.mp3]",
                 "",
                 "",
@@ -9426,7 +9424,7 @@
             "fields": [
                 "the leaf",
                 "برگ",
-                "/bæɾg/",
+                "/bæɾɡ/",
                 "[sound:al_fa_ir_the_leaf.mp3]",
                 "",
                 "",
@@ -10002,7 +10000,7 @@
             "fields": [
                 "the neck",
                 "گردن",
-                "/gæɾdæn/",
+                "/ɡæɾdæn/",
                 "[sound:al_fa_ir_the_neck.mp3]",
                 "",
                 "",
@@ -10386,7 +10384,7 @@
             "fields": [
                 "the paint",
                 "رنگ",
-                "/ɾæng/",
+                "/ɾænɡ/",
                 "[sound:al_fa_ir_the_paint.mp3]",
                 "",
                 "",
@@ -10530,7 +10528,7 @@
             "fields": [
                 "the pattern",
                 "الگو",
-                "/olgu/",
+                "/olɡu/",
                 "[sound:al_fa_ir_the_pattern.mp3]",
                 "",
                 "",
@@ -10722,7 +10720,7 @@
             "fields": [
                 "the plant",
                 "گیاه",
-                "/gijɒːh/",
+                "/ɡijɒːh/",
                 "[sound:al_fa_ir_the_plant.mp3]",
                 "",
                 "",
@@ -10866,7 +10864,7 @@
             "fields": [
                 "the pork",
                 "گوشت خوک",
-                "/guʃte xuk/",
+                "/ɡuʃte xuk/",
                 "[sound:al_fa_ir_the_pork.mp3]",
                 "",
                 "",
@@ -11082,7 +11080,7 @@
             "fields": [
                 "the reporter",
                 "خبرنگار",
-                "/xæbæɾnegɒːɾ/",
+                "/xæbæɾneɡɒːɾ/",
                 "[sound:al_fa_ir_the_reporter.mp3]",
                 "",
                 "",
@@ -11129,16 +11127,16 @@
             "data": "",
             "fields": [
                 "the ring",
-                "حلقه",
-                "/hælɢe/",
-                "[sound:al_fa_ir_the_ring.mp3]",
+                "انگشتر",
+                "/ænɡoʃtæɾ/",
                 "",
                 "",
                 "",
                 "",
                 "",
                 "",
-                "Audio:<br>Google Cloud TTS<br>Voice: Achernar"
+                "",
+                ""
             ],
             "flags": 0,
             "guid": "JQn6Ug%qO3",
@@ -11778,7 +11776,7 @@
             "fields": [
                 "the song",
                 "آهنگ",
-                "/ɒːhæng/",
+                "/ɒːhænɡ/",
                 "[sound:al_fa_ir_the_song.mp3]",
                 "",
                 "",
@@ -11921,16 +11919,16 @@
             "data": "",
             "fields": [
                 "the square",
-                "میدان",
-                "/mejdɒːn/",
-                "[sound:al_fa_ir_the_square.mp3]",
+                "مربع",
+                "/moɾæbbæʔ/",
                 "",
                 "",
                 "",
                 "",
                 "",
                 "",
-                "Audio:<br>Google Cloud TTS<br>Voice: Achird"
+                "",
+                ""
             ],
             "flags": 0,
             "guid": "PGy~:E#jlD",
@@ -11994,7 +11992,7 @@
             "fields": [
                 "the store/shop",
                 "فروشگاه",
-                "/foɾuʃgɒːh/",
+                "/foɾuʃɡɒːh/",
                 "[sound:al_fa_ir_the_store_shop.mp3]",
                 "",
                 "",
@@ -12402,7 +12400,7 @@
             "fields": [
                 "the toe",
                 "انگشت پا",
-                "/ængʃote pɒː/",
+                "/ænɡʃote pɒː/",
                 "[sound:al_fa_ir_the_toe.mp3]",
                 "",
                 "",
@@ -12570,7 +12568,7 @@
             "fields": [
                 "the train station",
                 "ایستگاه قطار",
-                "/istgɒːhe ɢætɒːɾ/",
+                "/istɡɒːhe ɢætɒːɾ/",
                 "[sound:al_fa_ir_the_train_station.mp3]",
                 "",
                 "",
@@ -12642,7 +12640,7 @@
             "fields": [
                 "the university",
                 "دانشگاه",
-                "/dɒːneʃgɒːh/",
+                "/dɒːneʃɡɒːh/",
                 "[sound:al_fa_ir_the_university.mp3]",
                 "",
                 "",
@@ -13362,7 +13360,7 @@
             "fields": [
                 "tight",
                 "تنگ",
-                "/tæng/",
+                "/tænɡ/",
                 "[sound:al_fa_ir_tight.mp3]",
                 "",
                 "",
@@ -13578,7 +13576,7 @@
             "fields": [
                 "to catch",
                 "گرفتن",
-                "/geɾeftæn/",
+                "/ɡeɾeftæn/",
                 "[sound:al_fa_ir_to_catch.mp3]",
                 "",
                 "",
@@ -13698,7 +13696,7 @@
             "fields": [
                 "to cry",
                 "گریه کردن",
-                "/geɾje kæɾdæn/",
+                "/ɡeɾje kæɾdæn/",
                 "[sound:al_fa_ir_to_cry.mp3]",
                 "",
                 "",
@@ -13866,7 +13864,7 @@
             "fields": [
                 "to drive",
                 "رانندگی کردن",
-                "/ɾɒːnændegi kæɾdæn/",
+                "/ɾɒːnændeɡi kæɾdæn/",
                 "[sound:al_fa_ir_to_drive.mp3]",
                 "",
                 "",
@@ -13986,7 +13984,7 @@
             "fields": [
                 "to fight",
                 "جنگیدن",
-                "/d͡ʒængidæn/",
+                "/d͡ʒænɡidæn/",
                 "[sound:al_fa_ir_to_fight.mp3]",
                 "",
                 "",
@@ -14274,7 +14272,7 @@
             "fields": [
                 "to learn",
                 "یاد گرفتن",
-                "/jɒːd geɾeftæn/",
+                "/jɒːd ɡeɾeftæn/",
                 "[sound:al_fa_ir_to_learn.mp3]",
                 "",
                 "",
@@ -14346,7 +14344,7 @@
             "fields": [
                 "to listen",
                 "گوش دادن",
-                "/guʃ dɒːdæn/",
+                "/ɡuʃ dɒːdæn/",
                 "[sound:al_fa_ir_to_listen.mp3]",
                 "",
                 "",
@@ -15570,7 +15568,7 @@
             "fields": [
                 "war",
                 "جنگ",
-                "/d͡ʒæng/",
+                "/d͡ʒænɡ/",
                 "[sound:al_fa_ir_war.mp3]",
                 "",
                 "",
@@ -15594,7 +15592,7 @@
             "fields": [
                 "warm",
                 "گرم",
-                "/gæɾm/",
+                "/ɡæɾm/",
                 "[sound:al_fa_ir_warm.mp3]",
                 "",
                 "",

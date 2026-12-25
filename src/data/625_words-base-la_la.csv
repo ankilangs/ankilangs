@@ -28,7 +28,7 @@ deaf,surdus,/ˈsurdus/,,,AnkiLangs::LA
 death,mors,/mors/,,,AnkiLangs::LA
 December,December,/deˈkember/,,,AnkiLangs::LA
 deep,altus,/ˈaltus/,,,AnkiLangs::LA
-diamond,adamas,/ˈadamas/,,,AnkiLangs::LA
+diamond,adamās,/ˈadamaːs/,,,AnkiLangs::LA
 dinner,cēna,/ˈkeːna/,,,AnkiLangs::LA
 dirty,sordidus,/ˈsordidus/,,,AnkiLangs::LA
 disease,morbus,/ˈmorbus/,,,AnkiLangs::LA
@@ -139,12 +139,12 @@ orange,aurāntius,/au̯ˈraːntius/,,,AnkiLangs::LA
 pain,dolor,/ˈdolor/,,,AnkiLangs::LA
 peace,pāx,/paːks/,,,AnkiLangs::LA
 pink,roseus,/ˈroseus/,,,AnkiLangs::LA
-plastic,māteria plasticus,/maːˈteria ˈplastikus/,,,AnkiLangs::LA
+plastic,māteria plastica,/maːˈteria ˈplastika/,,,AnkiLangs::LA
 poison,venēnum,/weˈneːnum/,,,AnkiLangs::LA
 poor,pauper,/ˈpau̯per/,,,AnkiLangs::LA
 prison,carcer,/ˈkarker/,,,AnkiLangs::LA
 quiet,quiētus,/kʷiˈeːtus/,,,AnkiLangs::LA
-race [human group],gens,/ɡɛns/,,,AnkiLangs::LA
+race [human group],gēns,/ɡeːns/,,,AnkiLangs::LA
 race [sport],cursus,/ˈkursus/,,,AnkiLangs::LA
 red,ruber,/ˈruber/,,,AnkiLangs::LA
 relationship,relātiō,/reˈlaːtiː.oː/,,,AnkiLangs::LA
@@ -208,7 +208,7 @@ the army,exercitus,/ekˈserkitus/,,,AnkiLangs::LA
 the artist,artifex,/ˈartifeks/,,,AnkiLangs::LA
 the attack,impetus,/ˈimpetus/,,,AnkiLangs::LA
 the author,auctor,/ˈau̯ktor/,,,AnkiLangs::LA
-the baby,īnfāns,/iːnˈfaːns/,,,AnkiLangs::LA
+the baby,īnfāns,/ˈiːnfaːns/,,,AnkiLangs::LA
 the back [anatomy],dorsum,/ˈdorsum/,,,AnkiLangs::LA
 the back [location],tergum,/ˈterɡum/,,,AnkiLangs::LA
 the bag,saccus,/ˈsakːus/,,,AnkiLangs::LA
@@ -246,7 +246,7 @@ the camera,māchina photographica,/ˈmaːkina pʰotoˈɡrapʰika/,,,AnkiLangs::L
 the camp,castra,/ˈkastra/,,,AnkiLangs::LA
 the car,currus,/ˈkurrus/,,,AnkiLangs::LA
 the card,charta,/ˈkarta/,,,AnkiLangs::LA
-the cat,feles,/ˈfeles/,,,AnkiLangs::LA
+the cat,fēlēs,/ˈfeːleːs/,,,AnkiLangs::LA
 the ceiling,lacūnar,/laˈkuːnar/,,,AnkiLangs::LA
 the cell phone,telephōnium portābile,/telepʰoːnium porˈtaːbile/,,,AnkiLangs::LA
 the centimeter,centimetrum,/kentiˈmetrum/,,,AnkiLangs::LA
@@ -268,7 +268,7 @@ the contract,pactum,/ˈpaktum/,,,AnkiLangs::LA
 the corn,frūmentum,/fruːˈmentum/,,,AnkiLangs::LA
 the corner,angulus,/ˈaŋɡulus/,,,AnkiLangs::LA
 the country,patria,/ˈpatria/,,,AnkiLangs::LA
-the court,aula,/ˈau̯la/,,,AnkiLangs::LA
+the court,tribūnal,/triˈbuːnal/,,,AnkiLangs::LA
 the cow,vacca,/ˈwakka/,,,AnkiLangs::LA
 the crowd,turba,/ˈturba/,,,AnkiLangs::LA
 the cup,pōculum,/ˈpoːkulum/,,,AnkiLangs::LA
@@ -286,7 +286,7 @@ the dress,stola,/ˈstola/,,,AnkiLangs::LA
 the drug,medicāmentum,/medikaːˈmentum/,,,AnkiLangs::LA
 the ear,auris,/ˈau̯ris/,,,AnkiLangs::LA
 the east,oriēns,/oriˈeːns/,,,AnkiLangs::LA
-the edge,acies,/ˈakieːs/,,,AnkiLangs::LA
+the edge,aciēs,/ˈakieːs/,,,AnkiLangs::LA
 the egg,ōvum,/ˈoːwum/,,,AnkiLangs::LA
 the election,ēlectiō,/eːˈlektiː.oː/,,,AnkiLangs::LA
 the engine,māchina,/ˈmaːkina/,,,AnkiLangs::LA
@@ -312,7 +312,7 @@ the friend,amīcus,/aˈmiːkus/,,,AnkiLangs::LA
 the front,frōns,/froːns/,,,AnkiLangs::LA
 the game,lūdus,/ˈluːdus/,,,AnkiLangs::LA
 the garden,hortus,/ˈhortus/,,,AnkiLangs::LA
-the gasoline,petrol,/ˈpetrol/,,,AnkiLangs::LA
+the gasoline,benzīnum,/benˈziːnum/,,,AnkiLangs::LA
 the gift,dōnum,/ˈdoːnum/,,,AnkiLangs::LA
 the girl,puella,/puˈelːa/,,,AnkiLangs::LA
 the grandfather,avus,/ˈawus/,,,AnkiLangs::LA
@@ -375,11 +375,11 @@ the moon,lūna,/ˈluːna/,,,AnkiLangs::LA
 the morning,māne,/ˈmaːne/,,,AnkiLangs::LA
 the mother,māter,/ˈmaːter/,,,AnkiLangs::LA
 the mountain,mōns,/moːns/,,,AnkiLangs::LA
-the mouse,mus,/mus/,,,AnkiLangs::LA
+the mouse,mūs,/muːs/,,,AnkiLangs::LA
 the mouth,ōs,/oːs/,,,AnkiLangs::LA
 the movie,cīnēma,/kiːˈneːma/,,,AnkiLangs::LA
 the neck,collum,/ˈkolːum/,,,AnkiLangs::LA
-the needle,ācus,/ˈaːkus/,,,AnkiLangs::LA
+the needle,acus,/ˈakus/,,,AnkiLangs::LA
 the neighbor,vīcīnus,/wiːˈkiːnus/,,,AnkiLangs::LA
 the network,rēte,/ˈreːte/,,,AnkiLangs::LA
 the newspaper,ācta diurna,/ˈaːkta diˈurna/,,,AnkiLangs::LA
@@ -394,7 +394,7 @@ the office,officīna,/offiˈkiːna/,,,AnkiLangs::LA
 the orange,aurāntium,/au̯ˈraːntium/,,,AnkiLangs::LA
 the outside,extrīnsecus,/ekˈstriːnsekus/,,,AnkiLangs::LA
 the page,pāgina,/ˈpaːɡina/,,,AnkiLangs::LA
-the paint,pictrīna,/pikˈtriːna/,,,AnkiLangs::LA
+the paint,pigmentum,/piɡˈmentum/,,,AnkiLangs::LA
 the pants,bracae,/ˈbrakae̯/,,,AnkiLangs::LA
 the paper,charta,/ˈkarta/,,,AnkiLangs::LA
 the parent,parēns,/ˈpareːns/,,,AnkiLangs::LA
@@ -406,7 +406,7 @@ the pencil,stylus,/ˈstylus/,,,AnkiLangs::LA
 the person,persōna,/perˈsoːna/,,,AnkiLangs::LA
 the photograph,imāgō photographica,/iˈmaːɡoː pʰotoˈɡrapʰika/,,,AnkiLangs::LA
 the piece,fragmentum,/fraɡˈmentum/,,,AnkiLangs::LA
-the pig,sus,/sus/,,,AnkiLangs::LA
+the pig,sūs,/suːs/,,,AnkiLangs::LA
 the plane,āeroplānum,/ae̯roˈplaːnum/,,,AnkiLangs::LA
 the plant,planta,/ˈplanta/,,,AnkiLangs::LA
 the plate,patina,/ˈpatina/,,,AnkiLangs::LA
@@ -416,7 +416,7 @@ the police,vigiles,/wiˈɡileːs/,,,AnkiLangs::LA
 the pool,piscīna,/pisˈkiːna/,,,AnkiLangs::LA
 the pork,porcīna,/porˈkiːna/,,,AnkiLangs::LA
 the pound,pondō,/ˈpondoː/,,,AnkiLangs::LA
-the president,praesidens,/prae̯ˈsideːns/,,,AnkiLangs::LA
+the president,praesidēns,/ˈprae̯sideːns/,,,AnkiLangs::LA
 the price,pretium,/ˈpretium/,,,AnkiLangs::LA
 the priest,sacerdōs,/sakerˈdoːs/,,,AnkiLangs::LA
 the program,prōgramma,/proːˈɡramːa/,,,AnkiLangs::LA
@@ -484,8 +484,8 @@ the tool,īnstrūmentum,/iːnstruːˈmentum/,,,AnkiLangs::LA
 the tooth,dēns,/deːns/,,,AnkiLangs::LA
 the top,culmen,/ˈkulmen/,,,AnkiLangs::LA
 the town,oppidum,/ˈopːidum/,,,AnkiLangs::LA
-the train,hamaxostichum,/hamaksoˈstikum/,,,AnkiLangs::LA
-the train station,statiō hamaxostichī,/ˈstatiː.oː hamaksoˈstiːkiː/,,,AnkiLangs::LA
+the train,hamaxostichus,/hamakˈsostikus/,,,AnkiLangs::LA
+the train station,statiō hamaxostichī,/ˈstatioː hamakˈsostikiː/,,,AnkiLangs::LA
 the tree,arbor,/ˈarbor/,,,AnkiLangs::LA
 the truck,plaustrum,/ˈplau̯strum/,,,AnkiLangs::LA
 the university,ūniversitās,/uːniwerˈsitaːs/,,,AnkiLangs::LA
@@ -498,7 +498,7 @@ the waiter,minister,/miˈnister/,,,AnkiLangs::LA
 the wall,mūrus,/ˈmuːrus/,,,AnkiLangs::LA
 the wave,unda,/ˈunda/,,,AnkiLangs::LA
 the week,hebdomas,/ˈhebdomas/,,,AnkiLangs::LA
-the west,occidens,/okˈkideːns/,,,AnkiLangs::LA
+the west,occidēns,/ˈokkideːns/,,,AnkiLangs::LA
 the wife,uxor,/ˈuksor/,,,AnkiLangs::LA
 the wind,ventus,/ˈwentus/,,,AnkiLangs::LA
 the window,fenestra,/feˈnestra/,,,AnkiLangs::LA

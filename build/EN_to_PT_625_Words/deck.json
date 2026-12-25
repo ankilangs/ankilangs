@@ -525,7 +525,6 @@
         "al_pt_pt_the_south.mp3",
         "al_pt_pt_the_spoon.mp3",
         "al_pt_pt_the_spring.mp3",
-        "al_pt_pt_the_square.mp3",
         "al_pt_pt_the_stain.mp3",
         "al_pt_pt_the_star.mp3",
         "al_pt_pt_the_store_shop.mp3",
@@ -1770,7 +1769,7 @@
             "fields": [
                 "Earth",
                 "Terra",
-                "/'tɛʁɐ/",
+                "/ˈtɛʁɐ/",
                 "[sound:al_pt_pt_earth.mp3]",
                 "<img src=\"al_earth.jpg\">",
                 "",
@@ -8538,7 +8537,7 @@
             "fields": [
                 "the grass",
                 "a erva",
-                "/ˈɛɾvɐ/",
+                "/ɐ ˈɛɾvɐ/",
                 "[sound:al_pt_pt_the_grass.mp3]",
                 "",
                 "",
@@ -8586,7 +8585,7 @@
             "fields": [
                 "the gun",
                 "a arma",
-                "/ˈaɾmɐ/",
+                "/ɐ ˈaɾmɐ/",
                 "[sound:al_pt_pt_the_gun.mp3]",
                 "",
                 "",
@@ -11921,16 +11920,16 @@
             "data": "",
             "fields": [
                 "the square",
-                "a praça",
-                "/ɐ ˈpɾasɐ/",
-                "[sound:al_pt_pt_the_square.mp3]",
+                "o quadrado",
+                "/u kwɐˈdɾadu/",
                 "",
                 "",
                 "",
                 "",
                 "",
                 "",
-                "Audio:<br>Google Cloud TTS<br>Voice: pt-PT-Standard-F"
+                "",
+                ""
             ],
             "flags": 0,
             "guid": "Aatqs~LTlM",

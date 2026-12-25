@@ -48,7 +48,7 @@ expensive,dyr,/dyːʁ/,[sound:al_nb_no_expensive.mp3],Google Cloud TTS<br>Voice:
 famous,berømt,/bəˈrømt/,[sound:al_nb_no_famous.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
 fast,rask,/rɑsk/,[sound:al_nb_no_fast.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
 February,februar,/febʉˈɑːʁ/,[sound:al_nb_no_february.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
-female,kvinne,/ˈkvɪnːə/,[sound:al_nb_no_female.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
+female,kvinnelig,/ˈkvɪnːəli/,,,AnkiLangs::NB
 fifteen,femten,/ˈfɛmtən/,[sound:al_nb_no_fifteen_15.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
 fifth,femte,/ˈfɛmtə/,[sound:al_nb_no_fifth_5th.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
 fifty,femti,/ˈfɛmti/,[sound:al_nb_no_fifty_50.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
@@ -65,13 +65,13 @@ four,fire,/ˈfiːrə/,[sound:al_nb_no_four_4.mp3],Google Cloud TTS<br>Voice: nb-
 fourteen,fjorten,/ˈfjuːʈən/,[sound:al_nb_no_fourteen_14.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
 fourth,fjerde,/ˈfjæːɖə/,[sound:al_nb_no_fourth_4th.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
 Friday,fredag,/ˈfreːdɑː/,[sound:al_nb_no_friday.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
-glass [material],glass,/glɑsː/,[sound:al_nb_no_glass.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
-God,Gud,/gʉː/,[sound:al_nb_no_god.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
-gold,gull,/gʉlː/,[sound:al_nb_no_gold.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
-good,god,/guː/,[sound:al_nb_no_good.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
-gray,grå,/groː/,[sound:al_nb_no_gray.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
-green,grønn,/grønː/,[sound:al_nb_no_green.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
-happy,glad,/glɑː/,[sound:al_nb_no_happy.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
+glass [material],glass,/ɡlɑsː/,[sound:al_nb_no_glass.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
+God,Gud,/ɡʉː/,[sound:al_nb_no_god.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
+gold,gull,/ɡʉlː/,[sound:al_nb_no_gold.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
+good,god,/ɡuː/,[sound:al_nb_no_good.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
+gray,grå,/ɡroː/,[sound:al_nb_no_gray.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
+green,grønn,/ɡrønː/,[sound:al_nb_no_green.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
+happy,glad,/ɡlɑː/,[sound:al_nb_no_happy.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
 hard,hard,/hɑːɖ/,[sound:al_nb_no_hard.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
 he,han,/hɑn/,[sound:al_nb_no_he.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
 healthy,frisk,/frɪsk/,[sound:al_nb_no_healthy.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
@@ -95,7 +95,7 @@ loose,løs,/løːs/,[sound:al_nb_no_loose.mp3],Google Cloud TTS<br>Voice: nb-NO-
 loud,høy,/høy/,[sound:al_nb_no_loud.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
 low,lav,/lɑːv/,[sound:al_nb_no_low.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
 lunch,lunsj,/lʉnʃ/,[sound:al_nb_no_lunch.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
-male,mann,/mɑnː/,[sound:al_nb_no_male.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
+male,mannlig,/ˈmɑnːli/,,,AnkiLangs::NB
 March,mars,/mɑʂː/,[sound:al_nb_no_march.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
 marriage,ekteskap,/ˈɛktəskɑːp/,[sound:al_nb_no_marriage.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
 material,materiale,/mɑtəriˈɑːlə/,[sound:al_nb_no_material.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
@@ -165,7 +165,7 @@ seventy-one,syttién,/ˌsʏtːiˈeːn/,[sound:al_nb_no_seventy_one_71.mp3],Googl
 seventy-two,syttito,/ˌsʏtːiˈtuː/,[sound:al_nb_no_seventy_two_72.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
 sex [gender],kjønn,/çønː/,[sound:al_nb_no_sex_gender.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
 sex [the act],sex,/sɛks/,[sound:al_nb_no_sex_the_act.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
-shallow,grunn,/grʉnː/,[sound:al_nb_no_shallow.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
+shallow,grunn,/ɡrʉnː/,[sound:al_nb_no_shallow.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
 she,hun,/hʉn/,[sound:al_nb_no_she.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
 "short [opposite of ""long""]",kort,/kɔʈː/,[sound:al_nb_no_short_opposite_of_long.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
 "short [opposite of ""tall""]",lav,/lɑːv/,[sound:al_nb_no_short_opposite_of_tall.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
@@ -309,7 +309,7 @@ the foot [measurement],foten,/ˈfuːtən/,[sound:al_nb_no_the_foot_measurement.m
 the forest,skogen,/ˈskuːɡən/,[sound:al_nb_no_the_forest.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
 the fork,gaffelen,/ˈɡɑfːələn/,[sound:al_nb_no_the_fork.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
 the friend,vennen,/ˈvɛnːən/,[sound:al_nb_no_the_friend.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
-the front,fronten,/ˈfrɔntən/,[sound:al_nb_no_the_front.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
+the front,forsiden,/ˈfɔʂːiːdən/,,,AnkiLangs::NB
 the game,spillet,/ˈspɪlːət/,[sound:al_nb_no_the_game.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
 the garden,hagen,/ˈhɑːɡən/,[sound:al_nb_no_the_garden.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
 the gasoline,bensinen,/bɛnˈsiːnən/,[sound:al_nb_no_the_gasoline.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
@@ -360,7 +360,7 @@ the lemon,sitronen,/sɪˈtruːnən/,[sound:al_nb_no_the_lemon.mp3],Google Cloud 
 the letter,brevet,/ˈbreːvət/,[sound:al_nb_no_the_letter.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
 the library,biblioteket,/bɪblɪʊˈteːkət/,[sound:al_nb_no_the_library.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
 the light,lyset,/ˈlyːsət/,[sound:al_nb_no_the_light.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
-the lip,lep pen,/ˈleːpən/,[sound:al_nb_no_the_lip.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
+the lip,leppen,/ˈlɛpːən/,,,AnkiLangs::NB
 the location,stedet,/ˈsteːdət/,[sound:al_nb_no_the_location.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
 the lock,låsen,/ˈlɔːsən/,[sound:al_nb_no_the_lock.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
 the magazine,magasinet,/mɑɡɑˈsiːnət/,[sound:al_nb_no_the_magazine.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
@@ -434,7 +434,7 @@ the sand,sanden,/ˈsɑndən/,[sound:al_nb_no_the_sand.mp3],Google Cloud TTS<br>V
 the school,skolen,/ˈskuːlən/,[sound:al_nb_no_the_school.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
 the screen,skjermen,/ˈʃærmən/,[sound:al_nb_no_the_screen.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
 the sea,havet,/ˈhɑːvət/,[sound:al_nb_no_the_sea.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
-the season,sesongen,/sɛˈsɔŋːən/,[sound:al_nb_no_the_season.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
+the season,årstiden,/ˈɔːʂˌtiːdən/,,,AnkiLangs::NB
 the second,sekundet,/sɛˈkʉndət/,[sound:al_nb_no_the_second.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
 the secretary,sekretæren,/sɛkrɛˈtæːrən/,[sound:al_nb_no_the_secretary.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
 the seed,frøet,/ˈfrøːət/,[sound:al_nb_no_the_seed.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
@@ -458,13 +458,13 @@ the soup,suppa,/ˈsʉpːɑ/,[sound:al_nb_no_the_soup.mp3],Google Cloud TTS<br>Vo
 the south,sør,/søːʁ/,[sound:al_nb_no_the_south.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
 the spoon,skjeen,/ˈʃeːən/,[sound:al_nb_no_the_spoon.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
 the Spring,våren,/ˈvɔːrən/,[sound:al_nb_no_the_spring.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
-the square,torget,/ˈtɔrɡət/,[sound:al_nb_no_the_square.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
+the square,kvadratet,/kvɑˈdrɑːtət/,,,AnkiLangs::NB
 the stain,flekken,/ˈflɛkːən/,[sound:al_nb_no_the_stain.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
 the star,stjernen,/ˈʃæːɳən/,[sound:al_nb_no_the_star.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
 the store/shop,butikken,/bʉˈtɪkːən/,[sound:al_nb_no_the_store_shop.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
 the street/road,gata,/ˈɡɑːtɑ/,[sound:al_nb_no_the_street_road.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
 the student,studenten,/stʉˈdɛntən/,[sound:al_nb_no_the_student.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
-the suit,drakten,/ˈdrɑktən/,[sound:al_nb_no_the_suit.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-F,AnkiLangs::NB
+the suit,dressen,/ˈdrɛsːən/,,,AnkiLangs::NB
 the Summer,sommeren,/ˈsɔmːərən/,[sound:al_nb_no_the_summer.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
 the sun,sola,/ˈsuːlɑ/,[sound:al_nb_no_the_sun.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB
 the T-shirt,T-skjorten,/ˈteːˌʃøːʈən/,[sound:al_nb_no_the_t_shirt.mp3],Google Cloud TTS<br>Voice: nb-NO-Standard-G,AnkiLangs::NB

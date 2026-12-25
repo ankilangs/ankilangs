@@ -48,7 +48,7 @@ expensive,dyr,/dŷːr/,[sound:al_sv_se_expensive.mp3],Google Cloud TTS<br>Voice:
 famous,berömd,/bɛˈrœ̂md/,[sound:al_sv_se_famous.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-B,AnkiLangs::SV
 fast,snabb,/snǎbː/,[sound:al_sv_se_fast.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
 February,februari,/fɛbrʉˈɑ̌ːrɪ/,[sound:al_sv_se_february.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
-female,kvinna,/ˈkvɪ̌nːa/,[sound:al_sv_se_female.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
+female,kvinnlig,/ˈkvɪ̌nːlɪɡ/,,,AnkiLangs::SV
 fifteen,femton,/ˈfɛ̌mtɔn/,[sound:al_sv_se_fifteen_15.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
 fifth,femte,/ˈfɛ̌mtɛ/,[sound:al_sv_se_fifth_5th.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-B,AnkiLangs::SV
 fifty,femtio,/ˈfɛ̌mtɪʊ/,[sound:al_sv_se_fifty_50.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
@@ -95,7 +95,7 @@ loose,lös,/lœ̂ːs/,[sound:al_sv_se_loose.mp3],Google Cloud TTS<br>Voice: sv-S
 loud,hög,/hœ̂ː/,[sound:al_sv_se_loud.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-B,AnkiLangs::SV
 low,låg,/lɔ̂ː/,[sound:al_sv_se_low.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
 lunch,lunch,/lʉ̌nɧ/,[sound:al_sv_se_lunch.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
-male,man,/mǎn/,[sound:al_sv_se_male.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-B,AnkiLangs::SV
+male,manlig,/ˈmǎnːlɪɡ/,,,AnkiLangs::SV
 March,mars,/mâʂː/,[sound:al_sv_se_march.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
 marriage,äktenskap,/ˈɛ̌ktɛnskɑːp/,[sound:al_sv_se_marriage.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
 material,material,/matɛrɪˈɑ̌ːl/,[sound:al_sv_se_material.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
@@ -168,7 +168,7 @@ sex [the act],sex,/sɛ̌ks/,[sound:al_sv_se_sex_the_act.mp3],Google Cloud TTS<br
 shallow,grund,/ɡrʉ̌nd/,[sound:al_sv_se_shallow.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
 she,hon,/hɔ̌n/,[sound:al_sv_se_she.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-B,AnkiLangs::SV
 "short [opposite of ""long""]",kort,/kɔ̂ʈː/,[sound:al_sv_se_short_opposite_of_long.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
-"short [opposite of ""tall""]",låg,/lɔ̂ː/,[sound:al_sv_se_short_opposite_of_tall.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
+"short [opposite of ""tall""]",kort,/kɔ̂ʈː/,,,AnkiLangs::SV
 sick,sjuk,/ɧʉ̂ːk/,[sound:al_sv_se_sick.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-B,AnkiLangs::SV
 silver,silver,/ˈsɪ̌lvɛr/,[sound:al_sv_se_silver.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-B,AnkiLangs::SV
 six,sex,/sɛ̌ks/,[sound:al_sv_se_six_6.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
@@ -196,7 +196,7 @@ ten,tio,/ˈtîːʊ/,[sound:al_sv_se_ten_10.mp3],Google Cloud TTS<br>Voice: sv-SE
 ten thousand,tiotusen,/ˌtiːʊˈtʉ̌ːsɛn/,[sound:al_sv_se_ten_thousand_10_000.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
 the actor,skådespelaren,/ˈɧɔːdɛˌspeːlarɛn/,[sound:al_sv_se_the_actor.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
 the adjective,adjektivet,/adjɛkˈtîːvɛt/,[sound:al_sv_se_the_adjective.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-B,AnkiLangs::SV
-the adult,vuxna,/ˈvʉ̌ksːna/,[sound:al_sv_se_the_adult.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
+the adult,den vuxna,/dɛn ˈvʉ̌ksːna/,,,AnkiLangs::SV
 the afternoon,eftermiddagen,/ˈɛ̌ftɛrˌmɪdːɑːɡɛn/,[sound:al_sv_se_the_afternoon.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-B,AnkiLangs::SV
 the air,luften,/ˈlʉ̌ftɛn/,[sound:al_sv_se_the_air.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-B,AnkiLangs::SV
 the airport,flygplatsen,/ˈflŷːɡˌplatsɛn/,[sound:al_sv_se_the_airport.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
@@ -345,7 +345,7 @@ the instrument,instrumentet,/ɪnstrʉˈmɛ̌ntɛt/,[sound:al_sv_se_the_instrumen
 the island,ön,/œ̂ːn/,[sound:al_sv_se_the_island.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
 the job,jobbet,/ˈjɔ̌bːɛt/,[sound:al_sv_se_the_job.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
 the key,nyckeln,/ˈnŷkːɛln/,[sound:al_sv_se_the_key.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
-the kilogram,kilogramet,/ɕɪlʊˈɡrǎmːɛt/,[sound:al_sv_se_the_kilogram.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-B,AnkiLangs::SV
+the kilogram,kilogrammet,/ɕɪlʊˈɡrǎmːɛt/,[sound:al_sv_se_the_kilogram.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-B,AnkiLangs::SV
 the king,kungen,/ˈkʉ̌ŋːɛn/,[sound:al_sv_se_the_king.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-B,AnkiLangs::SV
 the kitchen,köket,/ˈɕœ̂ːkɛt/,[sound:al_sv_se_the_kitchen.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-B,AnkiLangs::SV
 the knee,knäet,/ˈknɛ̂ːɛt/,[sound:al_sv_se_the_knee.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
@@ -402,7 +402,7 @@ the park,parken,/ˈpǎrkɛn/,[sound:al_sv_se_the_park.mp3],Google Cloud TTS<br>V
 the patient,patienten,/pasɪˈɛ̌ntɛn/,[sound:al_sv_se_the_patient.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-B,AnkiLangs::SV
 the pattern,mönstret,/ˈmœ̌nstrɛt/,[sound:al_sv_se_the_pattern.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
 the pen,pennan,/ˈpɛ̌nːan/,[sound:al_sv_se_the_pen.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-B,AnkiLangs::SV
-the pencil,pennan,/ˈpɛ̌nːan/,[sound:al_sv_se_the_pencil.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
+the pencil,blyertspennan,/ˈbly̌ːɛʈʂˌpɛnːan/,,,AnkiLangs::SV
 the person,personen,/pæˈʂûːnɛn/,[sound:al_sv_se_the_person.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
 the photograph,fotografiet,/fʊtʊɡraˈfîːɛt/,[sound:al_sv_se_the_photograph.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-B,AnkiLangs::SV
 the piece,biten,/ˈbîːtɛn/,[sound:al_sv_se_the_piece.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-B,AnkiLangs::SV
@@ -434,7 +434,7 @@ the sand,sanden,/ˈsǎndɛn/,[sound:al_sv_se_the_sand.mp3],Google Cloud TTS<br>V
 the school,skolan,/ˈskûːlan/,[sound:al_sv_se_the_school.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
 the screen,skärmen,/ˈɧæ̌rmɛn/,[sound:al_sv_se_the_screen.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
 the sea,havet,/ˈhâːvɛt/,[sound:al_sv_se_the_sea.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
-the season,säsongen,/sɛˈsɔ̌ŋːɛn/,[sound:al_sv_se_the_season.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-B,AnkiLangs::SV
+the season,årstiden,/ˈɔ̌ːʂˌtiːdɛn/,,,AnkiLangs::SV
 the second,sekunden,/sɛˈkʉ̌ndɛn/,[sound:al_sv_se_the_second.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
 the secretary,sekreteraren,/sɛkrɛˈtɛ̌ːrarɛn/,[sound:al_sv_se_the_secretary.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-B,AnkiLangs::SV
 the seed,fröet,/ˈfrœ̂ːɛt/,[sound:al_sv_se_the_seed.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-B,AnkiLangs::SV
@@ -458,7 +458,7 @@ the soup,soppan,/ˈsɔ̌pːan/,[sound:al_sv_se_the_soup.mp3],Google Cloud TTS<br
 the south,söder,/ˈsœ̂ːdɛr/,[sound:al_sv_se_the_south.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-B,AnkiLangs::SV
 the spoon,skeden,/ˈɧêːdɛn/,[sound:al_sv_se_the_spoon.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-B,AnkiLangs::SV
 the Spring,våren,/ˈvɔ̂ːrɛn/,[sound:al_sv_se_the_spring.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
-the square,torget,/ˈtɔ̌rjɛt/,[sound:al_sv_se_the_square.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
+the square,kvadraten,/kvaˈdrɑ̂ːtɛn/,,,AnkiLangs::SV
 the stain,fläcken,/ˈflɛ̌kːɛn/,[sound:al_sv_se_the_stain.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
 the star,stjärnan,/ˈɧæ̌ːɳan/,[sound:al_sv_se_the_star.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-A,AnkiLangs::SV
 the store/shop,affären,/afˈfæ̌ːrɛn/,[sound:al_sv_se_the_store_shop.mp3],Google Cloud TTS<br>Voice: sv-SE-Standard-B,AnkiLangs::SV

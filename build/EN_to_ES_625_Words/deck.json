@@ -372,7 +372,6 @@
         "al_es_es_the_forest.mp3",
         "al_es_es_the_fork.mp3",
         "al_es_es_the_friend.mp3",
-        "al_es_es_the_front.mp3",
         "al_es_es_the_game.mp3",
         "al_es_es_the_garden.mp3",
         "al_es_es_the_gasoline.mp3",
@@ -2217,7 +2216,7 @@
             "data": "",
             "fields": [
                 "first",
-                "primero",
+                "primero / primera",
                 "/pɾiˈme.ɾo/ /pɾiˈme.ɾa/",
                 "[sound:al_es_es_first_1st.mp3]",
                 "",
@@ -8337,16 +8336,16 @@
             "data": "",
             "fields": [
                 "the front",
-                "el frente",
-                "/el ˈfɾen.te/",
-                "[sound:al_es_es_the_front.mp3]",
+                "la parte delantera",
+                "/la ˈpaɾ.te de.lanˈte.ɾa/",
                 "",
                 "",
                 "",
                 "",
                 "",
                 "",
-                "Audio:<br>Google Cloud TTS<br>Voice: es-ES-Studio-F"
+                "",
+                ""
             ],
             "flags": 0,
             "guid": "wfu,*SUEp6",
@@ -13185,7 +13184,7 @@
             "data": "",
             "fields": [
                 "third",
-                "tercero",
+                "tercero / tercera",
                 "/teɾˈθe.ɾo/ /teɾˈθe.ɾa/",
                 "[sound:al_es_es_third_3rd.mp3]",
                 "",

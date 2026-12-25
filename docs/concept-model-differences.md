@@ -6,10 +6,10 @@ GUIDs stay. A difference that no rule explains is an error.
 
 | Rule | Cards | Why |
 |---|---|---|
-| Merged | 149 | Two concepts with the same words in both languages are one note, without a hint (rule 2). Learners keep the old second note, it only gets no updates. |
+| Merged | 153 | Two concepts with the same words in both languages are one note, without a hint (rule 2). Learners keep the old second note, it only gets no updates. |
 | New hint | 43 | The card had no hint, but another card has the same question (rule 5). The text is the explanation of the concept. |
 | Hint in another language | 20 | The hint was in English in a deck for speakers of another language. Now it is the explanation in their language. |
-| Audio | 266 | The same word had two recordings, the first one stays. |
+| Audio | 260 | The same word had two recordings, the first one stays. |
 
 ## Import
 
@@ -29,7 +29,7 @@ Each is two or more words now. Most are only two spellings of the same sound. An
 - sq_al: ora
 - sq_al: mëngjesi
 
-### Texts with several words (15)
+### Texts with several words (17)
 
 Not split by the import. An admin splits them with the to-do list.
 
@@ -39,12 +39,14 @@ Not split by the import. An admin splits them with the to-do list.
 - en_us: small / little
 - en_us: to mix / to stir
 - en_us: to speak / to say
+- es_es: primero / primera
 - es_es: eso / esto
 - es_es: el barco; el bote
 - es_es: la tarde / la noche
 - es_es: el barco; el buque
 - es_es: el billete / la entrada
 - es_es: el pueblo; la ciudad pequeña
+- es_es: tercero / tercera
 - es_es: hablar / decir
 - it_it: il paese; la nazione
 - it_it: la cittadina; il paese
@@ -491,14 +493,14 @@ English hints in decks for speakers of another language. They are not used as an
 - to watch ↔ देखना: [sound:al_hi_in_to_watch.mp3] → [sound:al_hi_in_to_see.mp3]
 - up ↔ ऊपर: [sound:al_hi_in_up.mp3] → [sound:al_hi_in_the_top.mp3]
 
-## en_to_kn_625 (19)
+## en_to_kn_625 (18)
 
 **New hint** (2)
 
 - you ↔ ನೀವು: (none) → multiple people (Pronunciation)
 - you ↔ ನೀನು: (none) → one person (Pronunciation)
 
-**Audio** (17)
+**Audio** (16)
 
 - cool ↔ ತಂಪಾದ: [sound:al_kn_in_cool.mp3] → [sound:al_kn_in_cold.mp3]
 - nice ↔ ಒಳ್ಳೆಯ: [sound:al_kn_in_nice.mp3] → [sound:al_kn_in_good.mp3]
@@ -515,7 +517,6 @@ English hints in decks for speakers of another language. They are not used as an
 - the voice ↔ ಧ್ವನಿ: [sound:al_kn_in_the_voice.mp3] → [sound:al_kn_in_the_sound.mp3]
 - the wind ↔ ಗಾಳಿ: [sound:al_kn_in_the_wind.mp3] → [sound:al_kn_in_the_air.mp3]
 - to sing ↔ ಹಾಡು: [sound:al_kn_in_to_sing.mp3] → [sound:al_kn_in_the_song.mp3]
-- ugly ↔ ಕೊಳಕು: [sound:al_kn_in_ugly.mp3] → [sound:al_kn_in_dirty.mp3]
 - wedding ↔ ಮದುವೆ: [sound:al_kn_in_wedding.mp3] → [sound:al_kn_in_marriage.mp3]
 
 ## en_to_nl_625 (27)
@@ -556,14 +557,14 @@ English hints in decks for speakers of another language. They are not used as an
 - they ↔ zij: [sound:al_nl_nl_they.mp3] → [sound:al_nl_nl_she.mp3]
 - to wear ↔ dragen: [sound:al_nl_nl_to_wear.mp3] → [sound:al_nl_nl_to_carry.mp3]
 
-## en_to_ta_625 (29)
+## en_to_ta_625 (28)
 
 **New hint** (2)
 
 - the human ↔ மனிதன்: (none) → species (Listening)
 - the human ↔ மனிதன்: (none) → species (Reading)
 
-**Audio** (27)
+**Audio** (26)
 
 - nice ↔ நல்ல: [sound:al_ta_in_nice.mp3] → [sound:al_ta_in_good.mp3]
 - short ↔ குறுகிய: [sound:al_ta_in_short_opposite_of_long.mp3] → [sound:al_ta_in_narrow.mp3]
@@ -577,7 +578,6 @@ English hints in decks for speakers of another language. They are not used as an
 - the hand ↔ கை: [sound:al_ta_in_the_hand.mp3] → [sound:al_ta_in_the_arm.mp3]
 - the light ↔ விளக்கு: [sound:al_ta_in_the_light.mp3] → [sound:al_ta_in_the_lamp.mp3]
 - the man ↔ மனிதன்: [sound:al_ta_in_the_man.mp3] → [sound:al_ta_in_the_human.mp3]
-- the mountain ↔ மலை: [sound:al_ta_in_the_mountain.mp3] → [sound:al_ta_in_the_hill.mp3]
 - the orange ↔ ஆரஞ்சு: [sound:al_ta_in_the_orange.mp3] → [sound:al_ta_in_orange.mp3]
 - the river ↔ ஆறு: [sound:al_ta_in_the_river.mp3] → [sound:al_ta_in_six_6.mp3]
 - the roof ↔ கூரை: [sound:al_ta_in_the_roof.mp3] → [sound:al_ta_in_the_ceiling.mp3]
@@ -630,14 +630,14 @@ English hints in decks for speakers of another language. They are not used as an
 - to walk ↔ gå: [sound:al_nb_no_to_walk.mp3] → [sound:al_nb_no_to_go.mp3]
 - wood ↔ tre: [sound:al_nb_no_wood.mp3] → [sound:al_nb_no_three_3.mp3]
 
-## en_to_mr_625 (28)
+## en_to_mr_625 (27)
 
 **New hint** (2)
 
 - you ↔ तुम्ही: (none) → multiple people (Pronunciation)
 - you ↔ तू: (none) → one person (Pronunciation)
 
-**Audio** (26)
+**Audio** (25)
 
 - loud ↔ मोठा: [sound:al_mr_in_loud.mp3] → [sound:al_mr_in_big_large.mp3]
 - small / little ↔ लहान: [sound:al_mr_in_small_little.mp3] → [sound:al_mr_in_short_opposite_of_long.mp3]
@@ -650,7 +650,6 @@ English hints in decks for speakers of another language. They are not used as an
 - the leg ↔ पाय: [sound:al_mr_in_the_leg.mp3] → [sound:al_mr_in_the_foot.mp3]
 - the page ↔ पान: [sound:al_mr_in_the_page.mp3] → [sound:al_mr_in_the_leaf.mp3]
 - the paint ↔ रंग: [sound:al_mr_in_the_paint.mp3] → [sound:al_mr_in_the_color.mp3]
-- the pool ↔ तलाव: [sound:al_mr_in_the_pool.mp3] → [sound:al_mr_in_the_lake.mp3]
 - the snow ↔ बर्फ: [sound:al_mr_in_the_snow.mp3] → [sound:al_mr_in_the_ice.mp3]
 - the son ↔ मुलगा: [sound:al_mr_in_the_son.mp3] → [sound:al_mr_in_the_boy.mp3]
 - the tool ↔ साधन: [sound:al_mr_in_the_tool.mp3] → [sound:al_mr_in_the_instrument.mp3]
@@ -666,14 +665,18 @@ English hints in decks for speakers of another language. They are not used as an
 - to watch ↔ पाहणे: [sound:al_mr_in_to_watch.mp3] → [sound:al_mr_in_to_see.mp3]
 - up ↔ वर: [sound:al_mr_in_up.mp3] → [sound:al_mr_in_the_top.mp3]
 
-## en_to_sv_625 (26)
+## en_to_sv_625 (28)
 
-**Merged** (8)
+**Merged** (12)
 
 - old ↔ gammal: old [opposite of "new"], old [opposite of "young"]
 - old ↔ gammal: not recently made → (none) (Pronunciation)
 - old ↔ gammal: not new → (none) (Listening)
 - old ↔ gammal: not new → (none) (Reading)
+- short ↔ kort: short [opposite of "long"], short [opposite of "tall"]
+- short ↔ kort: length → (none) (Pronunciation)
+- short ↔ kort: not long → (none) (Listening)
+- short ↔ kort: not long → (none) (Reading)
 - the foot ↔ foten: the foot, the foot [measurement]
 - the foot ↔ foten: body part → (none) (Pronunciation)
 - the foot ↔ foten: body part → (none) (Listening)
@@ -685,16 +688,14 @@ English hints in decks for speakers of another language. They are not used as an
 - you ↔ ni: (none) → multiple people (Pronunciation)
 - you ↔ du: (none) → one person (Pronunciation)
 
-**Audio** (15)
+**Audio** (13)
 
 - death ↔ död: [sound:al_sv_se_death.mp3] → [sound:al_sv_se_dead.mp3]
 - loud ↔ hög: [sound:al_sv_se_loud.mp3] → [sound:al_sv_se_high.mp3]
-- short ↔ låg: [sound:al_sv_se_short_opposite_of_tall.mp3] → [sound:al_sv_se_low.mp3]
 - six ↔ sex: [sound:al_sv_se_six_6.mp3] → [sound:al_sv_se_sex_the_act.mp3]
 - tall ↔ lång: [sound:al_sv_se_tall.mp3] → [sound:al_sv_se_long.mp3]
 - the leg ↔ benet: [sound:al_sv_se_the_leg.mp3] → [sound:al_sv_se_the_bone.mp3]
 - the paint ↔ färgen: [sound:al_sv_se_the_paint.mp3] → [sound:al_sv_se_the_color.mp3]
-- the pencil ↔ pennan: [sound:al_sv_se_the_pencil.mp3] → [sound:al_sv_se_the_pen.mp3]
 - the roof ↔ taket: [sound:al_sv_se_the_roof.mp3] → [sound:al_sv_se_the_ceiling.mp3]
 - the side ↔ sidan: [sound:al_sv_se_the_side.mp3] → [sound:al_sv_se_the_page.mp3]
 - the town ↔ staden: [sound:al_sv_se_the_town.mp3] → [sound:al_sv_se_the_city.mp3]
@@ -703,7 +704,7 @@ English hints in decks for speakers of another language. They are not used as an
 - to walk ↔ gå: [sound:al_sv_se_to_walk.mp3] → [sound:al_sv_se_to_go.mp3]
 - to wear ↔ bära: [sound:al_sv_se_to_wear.mp3] → [sound:al_sv_se_to_carry.mp3]
 
-## en_to_ru_625 (17)
+## en_to_ru_625 (16)
 
 **New hint** (3)
 
@@ -711,9 +712,8 @@ English hints in decks for speakers of another language. They are not used as an
 - you ↔ вы: (none) → multiple people (Pronunciation)
 - you ↔ ты: (none) → one person (Pronunciation)
 
-**Audio** (14)
+**Audio** (13)
 
-- lunch ↔ обед: [sound:al_ru_ru_lunch.mp3] → [sound:al_ru_ru_dinner.mp3]
 - short ↔ низкий: [sound:al_ru_ru_short_opposite_of_tall.mp3] → [sound:al_ru_ru_low.mp3]
 - tall ↔ высокий: [sound:al_ru_ru_tall.mp3] → [sound:al_ru_ru_high.mp3]
 - the child ↔ ребёнок: [sound:al_ru_ru_the_child.mp3] → [sound:al_ru_ru_the_baby.mp3]

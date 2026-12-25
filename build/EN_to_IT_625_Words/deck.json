@@ -89,7 +89,6 @@
         "al_it_it_copper.mp3",
         "al_it_it_curved.mp3",
         "al_it_it_dark.mp3",
-        "al_it_it_dark_blue.mp3",
         "al_it_it_dead.mp3",
         "al_it_it_deaf.mp3",
         "al_it_it_death.mp3",
@@ -1457,16 +1456,16 @@
             "data": "",
             "fields": [
                 "dark blue",
-                "azzurro scuro",
-                "/adˈdzurro ˈskuːro/",
-                "[sound:al_it_it_dark_blue.mp3]",
+                "blu scuro",
+                "/blu ˈskuːro/",
                 "",
                 "",
                 "",
                 "",
                 "",
                 "",
-                "Audio:<br>Google Cloud TTS<br>Voice: it-IT-Journey-F"
+                "",
+                ""
             ],
             "flags": 0,
             "guid": "nf-0]x_NN(",
