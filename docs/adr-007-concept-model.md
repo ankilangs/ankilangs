@@ -38,17 +38,27 @@ chair, but in German a "Sessel" and not a "Stuhl". A beginner needs only chair �
 |---|---|---|
 | Two concepts, same words in both languages | `Himmel` ↔ `cielo` | One note, no hint |
 | Two concepts, one language has two words | the sky, heaven ↔ `el cielo` | Two notes, hints where the word is unclear |
-| Extra word in the target language | the ship ↔ `el barco`, `el buque` | Full note for `el barco`, which shows "Also: el buque", and a small note (Reading, Listening) for `el buque` |
-| Rare extra word | an admin switches the test of `el buque` off | Full note only. It still shows "Also: el buque" |
+| Extra word in the target language | the ship ↔ `el barco`, `el buque` | Full note for `el barco`. Its answer says "Also correct: el buque". Small note (Reading, Listening) for `el buque` |
+| Rare extra word | an admin switches the test of `el buque` off | Full note only. It still says "Also correct: el buque" |
 | No own word in both languages | "you two" (Arabic) in EN → ES | Not in the deck (#97) |
 
-An admin can override the result for one deck: exclude a concept, or keep two notes separate.
+- **Speaking:** each word of the concept is a correct answer.
+- **Reading and Listening:** one word of the target language at a time, never two together. The second word would
+  give too much context.
+- **Source language:** the learner knows it, so all words of the concept are shown together, except rare ones
+  ("big / large" → `groß`). In the other direction, `big` and `large` each have their own Reading and Listening
+  cards.
+- An admin can override the result for one deck: exclude a concept, or keep two notes separate.
 
 ### Hints
 
 - The app calculates which cards need a hint: another note of the deck has the same question.
 - The hint is the explanation in the source language. People can add text for one deck ("body part" + "below
   the ankle"), replace it, or add a hint where the app sees no need.
+- **A deck can build on another deck** with the same languages. Its hints then also consider the words of that
+  deck, which does not change. Example: `la carta` is "the letter" in the first deck, without a hint. A later
+  deck adds "the menu", also `la carta`, with the hint "in a restaurant". No hint means: the word from the basic
+  deck.
 - Listening also counts words that sound the same. This finds 21 cards without a hint today, for example
   `la mère` / `la mer`.
 
@@ -69,6 +79,8 @@ An admin can override the result for one deck: exclude a concept, or keep two no
 - **Extra words only shown, never tested:** fewer cards, but learners must understand the word that a speaker
   selects.
 - **All combinations of words as cards:** many similar cards with little use.
+- **Hints calculated across all decks:** beginners get hints about words that they never saw, and old cards change
+  with each new deck.
 - **Existing concept lists** as the base (below): thousands of concepts with English definitions for research.
   Too fine for beginners. A link to them can be added later.
 
@@ -85,6 +97,7 @@ An admin can override the result for one deck: exclude a concept, or keep two no
 - A correction of a word or an explanation improves all decks that use it.
 - A new deck between two existing languages needs mainly a review of its cards.
 - A split affects all languages, so only admins do it.
-- 19 texts with several words, which are not gender forms, need a decision by hand. Some are two concepts:
+- 19 texts with several words, which are not gender forms, must be split by hand. Until then, their words are
+  tested together. Some are two concepts:
   `die Fahrkarte / die Eintrittskarte` (travel, event), `hablar / decir` (to speak, to say).
 - Solves #15 (partly), #20, #56, #57, #75, #97. Decides #58 and #59: gender forms stay in one text.

@@ -41,12 +41,13 @@ word(id TEXT PRIMARY KEY, locale TEXT NOT NULL, text TEXT NOT NULL,
      audio TEXT, audio_for TEXT,        -- file name, and the text that it says
      audio_source TEXT, tts_text TEXT, tts_is_ssml BOOLEAN)
 
-concept_word(concept_id, word_id, role TEXT)   -- 'main' (one per concept and locale), 'extra', 'shown'
+concept_word(concept_id, word_id, role TEXT)   -- 'main' (one per concept and locale), 'extra', 'rare'
 concept_locale(concept_id, locale, explanation TEXT, no_own_word BOOLEAN)
 
 list(id, name)                          -- "625 words"
 list_concept(list_id, concept_id)
-deck(id, list_id, source_locale, target_locale)          -- id as in decks.yaml, e.g. en_to_es_625
+deck(id, list_id, source_locale, target_locale,           -- id as in decks.yaml, e.g. en_to_es_625
+     builds_on TEXT NULL)                                 -- deck with the same languages, used by the hints
 deck_concept(deck_id, concept_id, excluded_reason TEXT, keep_separate BOOLEAN, notes TEXT)
 
 note(guid TEXT PRIMARY KEY, deck_id, concept_id, word_id)  -- word_id only for small notes
@@ -79,11 +80,13 @@ Input: one deck with list L, source language S, target language T.
 
 1. Take the concepts of L. Leave out the excluded ones, and those with `no_own_word` in S and T.
 2. Group concepts with the same main word in S and the same main word in T, except `keep_separate`.
-3. Each group is one **full note**: GUID of the concept with the lowest ID, main words, other words of T in
-   `Notes` ("Also: …", translated for S).
+3. Each group is one **full note**: GUID of the concept with the lowest ID.
+   - `Source Text`: main word of S, then its `extra` words ("big / large"), not the `rare` ones.
+   - `Target Text`: only the main word of T. All its other words are in `Notes` ("Also correct: …", translated
+     for S).
 4. Each `extra` word of T is one **small note** with its own GUID. Same words in S and T: one note.
-5. **Hint needed:**
-   - Pronunciation: another full note has the same word in S.
+5. **Hint needed,** compared with this deck and the decks that it builds on:
+   - Pronunciation: another full note has the same main word in S.
    - Reading: another note has the same word in T.
    - Listening: another note has the same word or the same IPA in T.
    - Spelling: never by rule.
@@ -170,7 +173,7 @@ CSV files are the source.
 | 45 cards that need a pronunciation or reading hint and have none | To-do list |
 | 77 TTS overrides | 25. The other 52 are equal to the text |
 | 13,838 GUIDs | All stay |
-| 19 texts with several words, no gender forms | Stay one word. An admin splits them later |
+| 19 texts with several words, no gender forms | Stay one word and go on a to-do list. An admin splits them |
 
 ## 9. Security
 

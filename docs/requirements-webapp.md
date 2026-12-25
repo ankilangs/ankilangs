@@ -65,7 +65,7 @@ a link to this list.
   concepts with two selected languages. [NEEDS PROTOTYPE: table, and how it becomes a list]
 - Add, edit, split and merge concepts. Connect words to concepts.
 - **To-do lists:** audio marked or out of date, IPA missing or out of date, words missing, hints missing,
-  open comments, hints that differ from the explanation.
+  texts that hold several words, open comments, hints that differ from the explanation.
 - **Changes:** all changes with name and time. Undo one change, or all changes of one person.
 - **Accounts:** create, change rights, copy a login link, cancel access, delete. The list shows the last
   visit.
@@ -151,10 +151,7 @@ blocks a release. The release records the problems that were open.
 
 ## Open questions
 
-- Learners can study two decks with the same target language. Should the hints of the later deck know the
-  words of the first one?
-- Should the question side show more than one word of the source language ("big / large")? Until this is
-  decided, such texts stay one entry.
+None, except the prototypes.
 
 **[NEEDS PROTOTYPE]:** listening screen; table of the admin and its phone version.
 **[DEFERRED]:** see "Later".
