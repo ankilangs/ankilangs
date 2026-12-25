@@ -55,3 +55,65 @@ The requirements name only cards without a hint. The same hint on both cards doe
 
 Anki stores all fields as NFC. Four Portuguese IPAs were not. With one form everywhere, "this text already exists" finds
 each word.
+
+## Server
+
+### 9. A login link works on several devices, for 14 days
+
+A reviewer may open it on the phone and later on the computer. A one-time link would fail there, and also if the person
+opens it first in the browser of the chat app. The token is after the `#`, so it is never in a log and chat previews
+do not even send it. Links from an e-mail work only once, for 2 hours. If a link gets into wrong hands: "Cancel access"
+and "Undo all changes".
+
+*Cost to change:* one line in `accounts.py`.
+
+### 10. E-mail address and password need a mail server
+
+An address counts only after a click in an e-mail. Otherwise a typo could give somebody else access. Without `AL_SMTP_URL`
+the app does not show these fields, and reviewers use login links only.
+
+### 11. Admins are in the settings of the server, not in the app
+
+`AL_ADMINS` has GitHub names. An admin who is removed there loses access at once. Admins cannot make other admins in the
+app, and an API key can neither manage accounts nor make keys.
+
+### 12. The work of a reviewer in their language counts as checked
+
+If Ana (Spanish) corrects a word, the new text is checked. A new recording by her is checked too. Work of agents, and of
+admins in languages that are not on their own list, is not checked. Admins can set their own languages.
+
+### 13. Words are never deleted automatically
+
+If no concept uses a word any more, it stays in the database, with audio and GUID. If somebody connects it again,
+learners keep their progress. An admin can delete it.
+
+### 14. A corrected text keeps the word
+
+`el gato` → `la gata` changes the word for all its concepts. If the new text exists already, the concept is connected to
+that word. If the reviewer says "only here", there is a new word for this concept. If several words have the new text
+(same text, different sound), the app asks which one.
+
+### 15. Undo is a change like the others
+
+It is in the history, and can be undone. "Undo all changes of a person" skips values that somebody else changed later, and
+lists them. Undo of one change does nothing if there is such a value. New GUIDs stay after an undo, because a learner
+may have the note already.
+
+### 16. After each set of changes: exactly one main word per concept and language
+
+The server checks this after each set of changes, so an agent cannot make cards with two main words.
+
+### 17. Old audio files stay on the server
+
+A new recording gets a new name (`_2`), so that Anki updates it, and undo works. Only files that a card uses are in the
+copy for Git and in the decks.
+
+### 18. Loudness −18.5 dB, cut at both ends
+
+This is the average of the Google files. Recordings that are almost silent, shorter than 0.15 s or longer than 10 s (after the cut)
+are refused with a reason.
+
+### 19. The copy in Git has a file `credits.json`
+
+It has the credit names per language of people who checked or corrected words, for the deck pages. Only the name that the
+person entered for this. It disappears if they delete their account with the name.

@@ -21,8 +21,16 @@ dev = [
     "openpyxl>=3.1.5",
     "pytest-cov>=7.0.0",
     "pytest-xdist>=3.9.0",
+    "httpx2>=2.14.0",
 ]
 
+# The web app (webapp/server). Its container installs only this group.
+server = [
+    "argon2-cffi>=25.1.0",
+    "fastapi>=0.120.0",
+    "pyyaml>=6.0",
+    "uvicorn>=0.38.0",
+]
 # Only for `al-tools check-apkg`
 anki = [
     "anki>=25.9",
@@ -32,7 +40,13 @@ anki = [
 al-tools = "al_tools.cli:cli"
 
 [tool.pytest.ini_options]
-addopts = "--cov=al_tools --cov-report=term-missing --cov-fail-under=50"
+addopts = "--cov=al_tools --cov=webapp/server --cov-report=term-missing --cov-fail-under=50"
+
+[tool.uv]
+default-groups = ["dev", "server"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["al_tools"]
 
 [build-system]
 requires = ["hatchling"]

@@ -3,8 +3,7 @@
 from collections import defaultdict
 from pathlib import Path
 
-from al_tools.cards import Note, make_notes
-from al_tools.i18n import get_ui_string
+from al_tools.cards import Note, deck_notes
 from al_tools.import_csv import ImportReport, csv_rows, import_csv
 from al_tools.model import CARDS, Data
 from al_tools.registry import Deck, DeckRegistry
@@ -61,10 +60,9 @@ Row = tuple[str, str]  # rule, description
 
 def compare(data: Data, deck: Deck, data_dir: Path) -> list[Row]:
     old = _old_notes(data_dir, deck)
-    also_correct = get_ui_string(deck.source_locale, "also_correct")
     out: list[Row] = []
     seen = set()
-    for note in make_notes(data, deck.deck_id, also_correct):
+    for note in deck_notes(data, deck.deck_id):
         name = f"{note.source_text} ↔ {note.target_text}"
         before, after = old[note.guid], _new_note(note)
         seen.add(note.guid)

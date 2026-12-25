@@ -1,0 +1,251 @@
+"""Who may do what. The lists here must name each route and each operation."""
+
+import pytest
+from fastapi.routing import APIRoute
+
+from tests.webapp.conftest import URL
+from webapp.server.ops import ALL_OPS
+
+PUBLIC = {
+    "GET /api/session",
+    "GET /api/export",
+    "GET /api/health",
+    "GET /api/privacy",
+    "GET /api/decks/{deck_id}/problems",
+    "GET /auth/github",
+    "GET /auth/callback",
+    "GET /media/audio/{name}",
+    "GET /media/images/{name}",
+    "GET /{path:path}",
+    "POST /api/login/look",
+    "POST /api/login/link",
+    "POST /api/login/password",
+    "POST /api/login/email",
+    "POST /api/logout",
+}
+SIGNED_IN = {
+    "PATCH /api/session",
+    "DELETE /api/session",
+    "GET /api/review/{locale}",
+    "GET /api/concepts",
+    "GET /api/concepts/{concept_id}",
+    "GET /api/words",
+    "GET /api/decks",
+    "GET /api/decks/{deck_id}/cards",
+    "GET /api/issues",
+    "GET /api/changes",
+    "POST /api/changes",
+    "POST /api/changes/{change_id}/undo",
+    "POST /api/audio",
+    "GET /media/uploads/{sha256}.mp3",
+}
+ADMIN = {"GET /api/todo", "GET /api/audio/needed/{locale}"}
+ADMIN_IN_BROWSER = {
+    "GET /api/accounts",
+    "POST /api/accounts",
+    "PATCH /api/accounts/{account_id}",
+    "DELETE /api/accounts/{account_id}",
+    "POST /api/accounts/{account_id}/link",
+    "POST /api/accounts/{account_id}/cancel",
+    "POST /api/accounts/{account_id}/undo",
+    "GET /api/keys",
+    "POST /api/keys",
+    "DELETE /api/keys/{key_id}",
+}
+
+CAT = "c0004"
+# One valid operation of each kind, for Spanish where a language matters.
+OPS = {
+    "set_word": {"concept": CAT, "word": "w00010", "text": "x", "old": "el gato"},
+    "update_word": {"word": "w00010", "field": "ipa", "value": "x", "old": ""},
+    "set_audio": {"word": "w00010", "upload": "", "old": "w00010.mp3"},
+    "set_explanation": {
+        "concept": CAT,
+        "locale": "es_es",
+        "value": "x",
+        "old": "",
+    },
+    "set_hint": {"deck": "deck", "concept": CAT, "card": "Reading", "addition": "x"},
+    "set_notes": {"deck": "deck", "concept": CAT, "value": "x", "old": ""},
+    "confirm": {"aspect": "word", "concept": CAT, "word": "w00010", "value": "el gato"},
+    "open_issue": {"kind": "comment", "concept": CAT, "text": "x"},
+    "add_word": {"concept": CAT, "locale": "es_es", "text": "x"},
+    "set_role": {"concept": CAT, "word": "w00010", "role": "main", "old": "main"},
+    "delete_word": {"word": "w00010"},
+    "create_concept": {"label": "x"},
+    "update_concept": {
+        "concept": CAT,
+        "field": "clarification",
+        "value": "",
+        "old": "",
+    },
+    "delete_concept": {"concept": CAT},
+    "split_concept": {"concept": CAT, "label": "x"},
+    "merge_concepts": {"concept": CAT, "other": "c0003"},
+    "set_no_own_word": {"concept": CAT, "locale": "es_es", "value": True, "old": False},
+    "exclude": {"deck": "deck", "concept": CAT, "reason": "x", "old": ""},
+    "keep_separate": {"deck": "deck", "concept": CAT, "value": True, "old": False},
+    "create_list": {"id": "x", "name": "x"},
+    "set_in_list": {"list": "words", "concept": CAT, "value": True},
+    "create_deck": {
+        "id": "x",
+        "list": "words",
+        "source_locale": "de_de",
+        "target_locale": "en_us",
+    },
+}
+FOR_REVIEWERS = {
+    "set_word",
+    "update_word",
+    "set_audio",
+    "set_explanation",
+    "set_hint",
+    "set_notes",
+    "confirm",
+    "open_issue",
+    "close_issue",
+}
+
+
+def _name(op_class):
+    return op_class.model_fields["op"].annotation.__args__[0]
+
+
+def _routes(server):
+    return {
+        f"{method} {route.path}"
+        for route in server.app.routes
+        if isinstance(route, APIRoute)
+        for method in route.methods
+    }
+
+
+def _call(person, route):
+    method, path = route.split(" ", 1)
+    path = path.replace("{", "").replace("}", "")
+    return person.http.request(method, path, json={}).status_code
+
+
+def test_each_route_has_a_level(server):
+    levels = [PUBLIC, SIGNED_IN, ADMIN, ADMIN_IN_BROWSER]
+    assert set().union(*levels) == _routes(server)
+    assert sum(map(len, levels)) == len(_routes(server))
+
+
+def test_routes_refuse_others(server, ana):
+    visitor = server.visitor()
+    for route in SIGNED_IN | ADMIN | ADMIN_IN_BROWSER:
+        assert _call(visitor, route) == 401, route
+    for route in ADMIN | ADMIN_IN_BROWSER:
+        assert _call(ana, route) == 403, route
+
+
+def test_api_key_cannot_manage_accounts(server, admin):
+    key = admin.http.post("/api/keys", json={"label": "agent"}).json()["key"]
+    agent = server.visitor()
+    agent.http.headers["Authorization"] = f"Bearer {key}"
+    assert agent.get("todo")
+    for route in ADMIN_IN_BROWSER | {"PATCH /api/session", "DELETE /api/session"}:
+        assert _call(agent, route) == 403, route
+    op = {"op": "set_word"} | OPS["set_word"]
+    agent.send(op)
+    assert admin.get("changes")[0]["by_agent"] is True
+    assert server.data.checked == set()
+    confirm = {"op": "confirm"} | OPS["confirm"] | {"value": "x"}
+    assert agent.fails(confirm)["code"] == "not_for_agents"
+    (info,) = admin.get("keys")
+    admin.http.delete(f"/api/keys/{info['id']}")
+    assert agent.http.get("/api/todo").status_code == 401
+
+
+def test_each_op_is_listed():
+    assert {_name(op) for op in ALL_OPS} == OPS.keys() | {"close_issue"}
+    assert {_name(op) for op in ALL_OPS if op.reviewer} == FOR_REVIEWERS
+
+
+@pytest.mark.parametrize("name", OPS)
+def test_op_rights(server, ana, name):
+    """Ana reviews Spanish. Ben reviews a language that these ops do not touch."""
+    op = {"op": name} | OPS[name]
+    ben = server.person("Ben", "fr_fr")
+    if name not in FOR_REVIEWERS:
+        assert ana.fails(op, status=403)["code"] == "forbidden"
+    elif name == "open_issue":
+        ben.send(op)  # everybody can comment
+    else:
+        assert ben.fails(op, status=403)["code"] == "forbidden"
+        ana.send(op)
+
+
+def test_admin_may_use_each_op(server, admin):
+    assert server.word("es_es", "el gato").id == "w00010"
+    for name, op in OPS.items():
+        body = {"op": name} | op
+        if name == "delete_word":
+            assert admin.send(body, dry_run=True, status=422)["errors"][0]["code"] == (
+                "in_use"
+            )
+        else:
+            admin.send(body, dry_run=True)
+
+
+def test_reviewers_close_only_their_own_comments(server, admin, ana):
+    comment = {"op": "open_issue", "kind": "comment", "concept": CAT, "text": "?"}
+    close = {"op": "close_issue"}
+    of_admin = admin.send(comment)["results"][0]["issue"]
+    assert ana.fails(close | {"issue": of_admin}, status=403)
+    ana.send(close | {"issue": ana.send(comment)["results"][0]["issue"]})
+    assert len(admin.get("issues")) == 1
+
+
+def test_reviewers_cannot_change_the_text_for_the_voice(server, ana):
+    op = {"op": "update_word"} | OPS["update_word"] | {"field": "tts_text"}
+    assert ana.fails(op, status=403)["code"] == "forbidden"
+
+
+def test_reviewers_undo_only_their_own_changes(server, admin, ana):
+    change = admin.send({"op": "set_word"} | OPS["set_word"])
+    assert ana.undo(change["id"], status=403)
+    assert ana.get("changes") == []
+
+
+def test_license_comes_before_the_first_change(server, admin):
+    link = admin.http.post(
+        "/api/accounts", json={"name": "Eva", "locales": ["es_es"]}
+    ).json()
+    eva = type(admin)(server, link["id"])
+    op = {"op": "set_word"} | OPS["set_word"]
+    assert eva.send(op, status=403)["errors"][0]["code"] == "forbidden"
+    eva.http.patch("/api/session", json={"accept_license": True})
+    eva.send(op)
+
+
+def test_other_origins_and_hosts_are_refused(server, ana):
+    body = {"id": "change-12345", "title": "x", "ops": [{"op": "x"}]}
+    foreign = {"Origin": "https://evil.example"}
+    answer = ana.http.post("/api/changes", json=body, headers=foreign)
+    assert (answer.status_code, answer.json()["errors"][0]["code"]) == (
+        403,
+        "forbidden_origin",
+    )
+    answer = ana.http.get("/api/session", headers={"Host": "evil.example"})
+    assert answer.status_code == 403
+
+
+def test_security_headers(server):
+    headers = server.visitor().http.get("/api/session").headers
+    assert "frame-ancestors 'none'" in headers["content-security-policy"]
+    assert headers["x-content-type-options"] == "nosniff"
+    assert headers["cache-control"] == "no-store"
+
+
+def test_too_large_requests_are_refused(ana):
+    body = b"x" * 2_100_000
+    assert ana.http.post("/api/changes", content=body).status_code == 413
+
+
+@pytest.mark.parametrize("path", ["..%2f..%2fankilangs.sqlite", "%2e%2e%2fx.mp3"])
+def test_no_other_files(server, path):
+    http = server.visitor().http
+    assert http.get(f"/media/audio/{path}").status_code == 404
+    assert http.get(f"/assets/{path}", headers={"Host": URL[7:]}).status_code == 404

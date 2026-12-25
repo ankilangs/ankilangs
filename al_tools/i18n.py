@@ -121,6 +121,13 @@ def get_ui_string(locale: str, key: str, *args) -> str:
     return string
 
 
+def get_ui_string_or_english(locale: str, key: str) -> str:
+    """For texts that exist only in the source languages of the decks."""
+    _ensure_loaded()
+    assert _ui_strings is not None
+    return _ui_strings.get(locale, {}).get(key) or _ui_strings["en_us"][key]
+
+
 def get_card_type_name(locale: str, card_type: str) -> str:
     """Get the name of a card type in the specified locale.
 

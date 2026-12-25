@@ -5,7 +5,6 @@ import json
 import random
 import time
 from typing import List, Tuple, Dict, Set
-import unicodedata
 import csv
 import sqlite3
 from datetime import datetime, timezone
@@ -17,6 +16,8 @@ import re
 
 from google.cloud import texttospeech as tts
 import xlsxwriter
+
+from al_tools.filenames import create_mp3_filename
 
 
 def _ensure_db_exists(db_path: Path, data_dir: Path = Path("src/data")):
@@ -115,32 +116,6 @@ class AudioExistsAction(Enum):
     SKIP = "skip"
     OVERWRITE = "overwrite"
     RAISE = "raise"
-
-
-def _remove_diacritics(s: str) -> str:
-    # Convert fancy characters to their most basic form and then split up all
-    # combining parts.
-    decomposed = unicodedata.normalize("NFKD", s)
-
-    # Keep only the base characters, except if the combining ones are their own
-    # letters (Mc) (which do not occur in European languages).
-    return "".join(x for x in decomposed if unicodedata.category(x) not in ["Mn", "Me"])
-
-
-def create_mp3_filename(text: str, prefix: str = "") -> str:
-    """
-    Create a valid filename for the given text.
-    """
-    clean_name = text
-
-    clean_name = _remove_diacritics(clean_name)
-    clean_name = clean_name.lower()
-    clean_name = re.sub(r"[^a-z0-9]+", "_", clean_name)
-    clean_name = clean_name.strip("_")
-
-    if not clean_name:
-        raise ValueError(f"Invalid text '{text}'")
-    return f"{prefix}{clean_name}.mp3"
 
 
 def _get_text_col(df: pd.DataFrame) -> str:

@@ -1,0 +1,612 @@
+"""What the pages of the app show. Only reads."""
+
+import json
+from collections import defaultdict
+from collections.abc import Iterable
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from al_tools import data_files
+from al_tools.cards import (
+    has_several_words,
+    included_concepts,
+    is_gender_pair,
+    note_fields,
+)
+from al_tools.i18n import get_card_type_name, get_language_name
+from al_tools.model import (
+    MAIN,
+    RARE,
+    RTL_LOCALES,
+    Check,
+    Concept,
+    Data,
+    Word,
+)
+from webapp.server.db import Row
+from webapp.server.store import Store
+
+HISTORY_LENGTH = 200
+
+
+def language(locale: str) -> Row:
+    try:
+        name = get_language_name("en_us", locale)
+    except (KeyError, ValueError):
+        name = locale
+    code, _, region = locale.partition("_")
+    # `ar_xa` is a voice name of Google, not a region.
+    tag = code if region == "xa" else f"{code}-{region.upper()}"
+    return {"locale": locale, "name": name, "rtl": locale in RTL_LOCALES, "tag": tag}
+
+
+def _deck(deck: Any) -> Row:
+    return {
+        "id": deck.id,
+        "list": deck.list,
+        "source": deck.source_locale,
+        "target": deck.target_locale,
+        "builds_on": deck.builds_on,
+    }
+
+
+def overview(store: Store) -> Row:
+    """Languages, decks and lists: the same for everybody."""
+    data = store.data
+    return {
+        "languages": [language(x) for x in data.locales],
+        "decks": [_deck(d) for d in data.decks.values()],
+        "lists": [
+            {"id": x.id, "name": x.name, "count": len(x.concepts)}
+            for x in data.lists.values()
+        ],
+    }
+
+
+def _word(word: Word) -> Row:
+    """Empty and default values are left out: a review page must stay small."""
+    row = {
+        "id": word.id,
+        "text": word.text,
+        "ipa": word.ipa,
+        "audio": word.audio,
+        "ipa_old": word.ipa_outdated,
+        "audio_old": word.audio_outdated,
+    }
+    return {k: v for k, v in row.items() if v}
+
+
+# ---------------------------------------------------------------- Language review
+
+
+def review(store: Store, account: Row, locale: str, known: list[str]) -> Row:
+    """All words of a language, with the concepts in languages that the reviewer knows."""
+    data = store.data
+    issues: dict[str, list[Row]] = defaultdict(list)
+    for issue in store.rows(
+        "SELECT id, kind, word_id, text, state FROM issue "
+        "WHERE account_id = ? AND state <> 'closed' AND word_id <> '' "
+        "AND kind <> 'comment'",
+        account["id"],
+    ):
+        issues[issue.pop("word_id")].append(issue)
+    concepts_of = data.concepts_by_word()
+    words, concepts = [], {}
+    for word in data.words.values():
+        if word.locale != locale or not concepts_of[word.id]:
+            continue
+        ids = concepts_of[word.id]
+        row = _word(word) | {"concepts": ids}
+        checked = [
+            a for a in ("audio", "ipa") if Check(a, word=word.id) in data.checked
+        ]
+        if all(Check("word", c, word.id) in data.checked for c in ids):
+            checked.append("word")
+        if checked:
+            row["checked"] = checked
+        if word.id in issues:
+            row["issues"] = issues[word.id]
+        if any(data.links[c][word.id] != MAIN for c in ids):
+            row["extra"] = True
+        words.append(row)
+        for id_ in ids:
+            if id_ not in concepts:
+                concepts[id_] = _concept_for(data, data.concepts[id_], known)
+    words.sort(key=lambda w: w["concepts"][0])
+    return {"locale": locale, "words": words, "concepts": concepts}
+
+
+def _concept_for(data: Data, concept: Concept, known: Iterable[str]) -> Row:
+    """The meaning, in the first known language that has a word."""
+    for locale in known:
+        words = [w.text for w in data.words_of(concept.id, locale)]
+        if words:
+            row = {"text": " / ".join(words[:3]), "locale": locale}
+            hint = concept.explanations.get(locale) or concept.explanations.get("en_us")
+            break
+    else:
+        row, hint = {"text": concept.label}, concept.explanations.get("en_us")
+    if hint := hint or concept.clarification:
+        row["hint"] = hint
+    return row
+
+
+def same_text(store: Store, locale: str, text: str) -> list[Row]:
+    data = store.data
+    return [
+        _word(w) | {"labels": [data.concepts[c].label for c in data.concepts_of(w.id)]}
+        for w in data.words.values()
+        if w.locale == locale and w.text == text
+    ]
+
+
+# ---------------------------------------------------------------- Table
+
+
+def table(store: Store, locales: list[str]) -> Row:
+    data = store.data
+    lists_of: dict[str, list[str]] = defaultdict(list)
+    for list_ in data.lists.values():
+        for id_ in list_.concepts:
+            lists_of[id_].append(list_.id)
+    wanted = set(locales)
+    rows = []
+    for concept in data.concepts.values():
+        cells: dict[str, list[Row]] = {}
+        for word_id, role in data.links[concept.id].items():
+            word = data.words[word_id]
+            if word.locale not in wanted:
+                continue
+            row = _word(word)
+            if role != MAIN:
+                row["role"] = role
+            checked = {
+                "word": Check("word", concept.id, word_id),
+                "audio": Check("audio", word=word_id),
+                "ipa": Check("ipa", word=word_id),
+            }
+            if names := [k for k, c in checked.items() if c in data.checked]:
+                row["checked"] = names
+            cells.setdefault(word.locale, []).append(row)
+        for words in cells.values():
+            words.sort(key=lambda w: (w.get("role", MAIN) != MAIN, w["id"]))
+        rows.append(
+            {
+                "id": concept.id,
+                "label": concept.label,
+                "clarification": concept.clarification,
+                "lists": lists_of[concept.id],
+                "cells": cells,
+                "explanations": {
+                    k: v for k, v in concept.explanations.items() if k in wanted
+                },
+                "none": sorted(concept.no_own_word & wanted),
+            }
+        )
+    rows.sort(key=lambda r: r["label"].lower())
+    return {"locales": locales, "concepts": rows}
+
+
+def concept_details(store: Store, id_: str) -> Row | None:
+    data = store.data
+    concept = data.concepts.get(id_)
+    if concept is None:
+        return None
+    concepts_of = data.concepts_by_word()
+    words = []
+    for word_id, role in data.links[id_].items():
+        word = data.words[word_id]
+        checked = {
+            "word": Check("word", id_, word_id),
+            "audio": Check("audio", word=word_id),
+            "ipa": Check("ipa", word=word_id),
+        }
+        words.append(
+            _word(word)
+            | {
+                "locale": word.locale,
+                "role": role,
+                "checked": [k for k, c in checked.items() if c in data.checked],
+                "audio_source": word.audio_source,
+                "tts_text": word.tts_text,
+                "tts_is_ssml": word.tts_is_ssml,
+                "also": [
+                    {"id": c, "label": data.concepts[c].label}
+                    for c in concepts_of[word_id]
+                    if c != id_
+                ],
+            }
+        )
+    words.sort(key=lambda w: (w["locale"], w["role"] != MAIN, w["id"]))
+    decks = []
+    for deck in data.decks.values():
+        if id_ in data.lists[deck.list].concepts:
+            special = deck.concepts.get(id_)
+            decks.append(
+                _deck(deck)
+                | {
+                    "excluded": special.excluded_reason if special else "",
+                    "keep_separate": bool(special and special.keep_separate),
+                    "notes": special.notes if special else "",
+                    "hints": _hints(data, deck.id, id_),
+                }
+            )
+    return {
+        "id": id_,
+        "label": concept.label,
+        "clarification": concept.clarification,
+        "picture": concept.picture,
+        "picture_source": concept.picture_source,
+        "explanations": concept.explanations,
+        "no_own_word": sorted(concept.no_own_word),
+        "lists": [x.id for x in data.lists.values() if id_ in x.concepts],
+        "words": words,
+        "decks": decks,
+        "issues": issues(store, concept=id_, words=[w["id"] for w in words]),
+    }
+
+
+def _hints(data: Data, deck: str, *concepts: str) -> list[Row]:
+    return [
+        {
+            "concept": concept,
+            "word": word,
+            "card": card,
+            "addition": hint.addition,
+            "replacement": hint.replacement,
+        }
+        for (concept, word, card), hint in data.decks[deck].hints.items()
+        if concept in concepts
+    ]
+
+
+# ---------------------------------------------------------------- To-do lists
+
+
+def todo(store: Store, locales: list[str]) -> Row:
+    """Each list has entries with `concept`, and `locale`, `word`, `deck`, `text` if there are."""
+    data, wanted = store.data, set(locales)
+    out: dict[str, list[Row]] = {
+        name: []
+        for name in (
+            "audio_marked",
+            "text_marked",
+            "audio_outdated",
+            "audio_missing",
+            "ipa_outdated",
+            "ipa_missing",
+            "word_missing",
+            "hint_missing",
+            "hint_same",
+            "several_words",
+            "comments",
+            "hint_differs",
+        )
+    }
+    concepts_of = data.concepts_by_word()
+
+    def add(name: str, concept: str, **more: str) -> None:
+        out[name].append({"concept": concept, **more})
+
+    for issue in issues(store):
+        names = {"audio": "audio_marked", "text": "text_marked"}
+        name = names.get(issue["kind"], "comments")
+        about = concepts_of.get(issue["word_id"]) or [issue["concept_id"]]
+        concept = issue["concept_id"] or about[0]
+        if issue["locale"] and issue["locale"] not in wanted:
+            continue
+        if issue["state"] == "open" and concept:
+            text = issue["text"] or f"marked by {issue['name']}"
+            add(
+                name,
+                concept,
+                word=issue["word_id"],
+                locale=issue["locale"],
+                text=text,
+                issue=issue["id"],
+            )
+    with_audio = {w.locale for w in data.words.values() if w.audio}
+    for word in data.words.values():
+        if word.locale not in wanted or not concepts_of[word.id]:
+            continue
+        at = {"word": word.id, "locale": word.locale}
+        concept = concepts_of[word.id][0]
+        if word.audio_outdated:
+            add("audio_outdated", concept, **at, text=f"says: {word.audio_for}")
+        elif not word.audio and word.locale in with_audio:
+            add("audio_missing", concept, **at)
+        if word.ipa_outdated:
+            add("ipa_outdated", concept, **at, text=f"for: {word.ipa_for}")
+        elif not word.ipa:
+            add("ipa_missing", concept, **at)
+        if has_several_words(word.text) and not is_gender_pair(word.text):
+            add("several_words", concept, **at, text=word.text)
+    needed: dict[tuple[str, str], None] = {}
+    for deck in data.decks.values():
+        if not wanted & {deck.source_locale, deck.target_locale}:
+            continue
+        for id_ in included_concepts(data, deck):
+            for locale in {deck.source_locale, deck.target_locale} & wanted:
+                none = data.concepts[id_].no_own_word
+                if not data.main_word(id_, locale) and locale not in none:
+                    needed[id_, locale] = None
+        for problem in store.problems(deck.id):
+            if problem.kind in ("hint_missing", "hint_same"):
+                add(problem.kind, problem.concept, deck=deck.id, text=problem.text)
+        for (id_, word_id, card), hint in deck.hints.items():
+            explanation = data.concepts[id_].explanations.get(deck.source_locale, "")
+            if hint.replacement and hint.replacement != explanation:
+                text = f"{card}: {hint.replacement!r} instead of {explanation!r}"
+                add("hint_differs", id_, deck=deck.id, word=word_id, text=text)
+    for id_, locale in needed:
+        add("word_missing", id_, locale=locale)
+    return out
+
+
+# ---------------------------------------------------------------- Decks
+
+
+def note_model(source_dir: Path, store: Store, deck_id: str) -> Row:
+    """The real templates, so that the preview looks like Anki."""
+    deck = store.data.decks[deck_id]
+    folder = source_dir / "note_models/vocabulary"
+    model = yaml.safe_load((folder / "note_model.yaml").read_text())
+    name = get_language_name(deck.source_locale, deck.target_locale)
+    templates = {}
+    for template in model["templates"]:
+        card = template["name"]
+        label = f"{name} | {get_card_type_name(deck.source_locale, card.lower())}"
+        text = (folder / template["file"]).read_text().replace("%LABEL%", label)
+        front, _, back = text.partition("\n--\n")
+        templates[card] = {"front": front.strip(), "back": back.strip()}
+    return {
+        "css": (folder / "style.css").read_text(),
+        "fields": [f["name"] for f in model["fields"]],
+        "templates": templates,
+    }
+
+
+def deck_cards(store: Store, source_dir: Path, deck_id: str) -> Row:
+    data = store.data
+    deck = data.decks[deck_id]
+    problems: dict[str, list[Row]] = defaultdict(list)
+    for p in store.problems(deck_id):
+        problems[p.word or p.concept].append(
+            {"level": p.level, "kind": p.kind, "text": p.text}
+        )
+    notes = []
+    for note in store.notes(deck_id):
+        same = {
+            card: [
+                {
+                    "concept": o.concept,
+                    "source": o.source_text,
+                    "target": o.target_text,
+                    "deck": o.deck,
+                }
+                for o in others
+            ]
+            for card, others in note.same_question.items()
+        }
+        source = data.main_word(note.concept, deck.source_locale)
+        notes.append(
+            {
+                "concept": note.concept,
+                "concepts": note.concepts,
+                "word": note.word if note.small else "",
+                "target_word": note.word,
+                "source_word": source.id if source else "",
+                "small": note.small,
+                "source_text": note.source_text,
+                "target_text": note.target_text,
+                "audio": note.audio,
+                "cards": list(note.cards),
+                "fields": note_fields(note),
+                "explanation": note.explanation,
+                "explanations": {
+                    c: data.concepts[c].explanations.get(deck.source_locale, "")
+                    for c in note.concepts
+                },
+                "hints": note.hints,
+                "own_hints": _hints(data, deck_id, note.concept),
+                "notes": {
+                    c: deck.concepts[c].notes if c in deck.concepts else ""
+                    for c in note.concepts
+                },
+                "same": same,
+                "content": note.content,
+                "checked": Check("card", *note.key, deck_id) in data.checked,
+                "several": len(note.concepts) > 1 or bool(note.same_question),
+                "problems": problems.get(note.concept, [])
+                + problems.get(note.word, []),
+            }
+        )
+    return {
+        "deck": _deck(deck),
+        "model": note_model(source_dir, store, deck_id),
+        "notes": notes,
+    }
+
+
+def deck_problems(store: Store, deck_id: str) -> list[Row]:
+    return [dict(vars(p)) for p in store.problems(deck_id)]
+
+
+def deck_list(store: Store) -> list[Row]:
+    out = []
+    for deck in store.data.decks.values():
+        notes, problems = store.notes(deck.id), store.problems(deck.id)
+        checked = store.data.checked
+        out.append(
+            _deck(deck)
+            | {
+                "notes": len(notes),
+                "checked": sum(
+                    Check("card", *n.key, deck.id) in checked for n in notes
+                ),
+                "serious": sum(p.level == "serious" for p in problems),
+                "excluded": sum(
+                    bool(c.excluded_reason) for c in deck.concepts.values()
+                ),
+            }
+        )
+    return out
+
+
+# ---------------------------------------------------------------- Issues and changes
+
+
+def issues(
+    store: Store, concept: str = "", words: list[str] | None = None
+) -> list[Row]:
+    data = store.data
+    rows = store.rows(
+        "SELECT i.*, a.name FROM issue i JOIN account a ON a.id = i.account_id "
+        "WHERE state <> 'closed' ORDER BY at DESC"
+    )
+    if concept:
+        rows = [
+            r
+            for r in rows
+            if r["concept_id"] == concept or r["word_id"] in (words or [])
+        ]
+    for row in rows:
+        word = data.words.get(row["word_id"])
+        label = data.concepts.get(row["concept_id"])
+        row["locale"] = word.locale if word else ""
+        row["word_text"] = word.text if word else ""
+        row["label"] = label.label if label else ""
+        if not label and word:
+            labels = [data.concepts[c].label for c in data.concepts_of(word.id)]
+            row["label"] = ", ".join(labels)
+    return rows
+
+
+def changes(
+    store: Store, account: str = "", about: str = "", before: int | None = None
+) -> list[Row]:
+    sql = (
+        "SELECT c.id, c.number, c.account_id, a.name, c.by_agent, c.at, c.title, "
+        "c.inverse, c.undone_by FROM change c JOIN account a ON a.id = c.account_id "
+        "WHERE 1"
+    )
+    values: list[Any] = []
+    if account:
+        sql += " AND c.account_id = ?"
+        values.append(account)
+    if about:
+        sql += " AND c.id IN (SELECT change_id FROM change_about WHERE about = ?)"
+        values.append(about)
+    if before:
+        sql += " AND c.number < ?"
+        values.append(before)
+    rows = store.rows(f"{sql} ORDER BY c.number DESC LIMIT {HISTORY_LENGTH}", *values)
+    for row in rows:
+        row["by_agent"] = bool(row["by_agent"])
+        row["details"] = _details(store.data, json.loads(row.pop("inverse")))
+    return rows
+
+
+_SHOWN = {
+    "word": ("text", "ipa", "audio", "tts_text"),
+    "concept": ("label", "clarification", "picture"),
+    "concept_locale": ("explanation", "no_own_word"),
+    "concept_word": ("role",),
+    "deck_concept": ("excluded_reason", "keep_separate", "notes"),
+    "hint": ("addition", "replacement"),
+}
+MAX_DETAILS = 60
+
+
+def _details(data: Data, patches: list[Row]) -> list[Row]:
+    """Old and new values that a person understands."""
+    out: list[Row] = []
+    for patch in patches:
+        table_, key = patch["table"], patch["key"]
+        before, after = patch["before"] or {}, patch["after"] or {}
+        word = data.words.get(key.get("word_id") or key.get("id", ""))
+        concept = data.concepts.get(key.get("concept_id") or key.get("id", ""))
+        for name in _SHOWN.get(table_, ()):
+            old, new = before.get(name, ""), after.get(name, "")
+            if old == new or (not old and not new):
+                continue
+            if len(out) >= MAX_DETAILS:
+                return out
+            row = {"field": name, "old": old, "new": new}
+            row["concept"] = concept.id if concept else ""
+            row["label"] = concept.label if concept else ""
+            row["word"] = word.text if word else ""
+            row["locale"] = key.get("locale") or (word.locale if word else "")
+            row["deck"], row["card"] = key.get("deck_id", ""), key.get("card", "")
+            out.append(row)
+    return out
+
+
+# ---------------------------------------------------------------- Export and audio list
+
+
+def export(store: Store) -> Row:
+    """The copy for Git. No personal data, except the names for the credits."""
+    files = {
+        path: data_files.render(content)
+        for path, content in data_files.to_files(store.data).items()
+    }
+    files["credits.json"] = data_files.render(credits(store))
+    return {"files": files, "media": store.data.media}
+
+
+def credits(store: Store) -> dict[str, Any]:
+    """Who reviewed or changed a language, for the pages of the decks."""
+    data, names = store.data, defaultdict(set)
+    rows = store.rows(
+        "SELECT DISTINCT a.credit_name AS name, c.word_id AS id FROM checked c "
+        "JOIN account a ON a.id = c.account_id WHERE a.credit_name <> '' "
+        "UNION SELECT DISTINCT a.credit_name, x.about FROM change c "
+        "JOIN change_about x ON x.change_id = c.id "
+        "JOIN account a ON a.id = c.account_id "
+        "WHERE a.credit_name <> '' AND c.undone_by = ''"
+    )
+    for row in rows:
+        if word := data.words.get(row["id"]):
+            names[word.locale].add(row["name"])
+    return {k: sorted(v, key=str.lower) for k, v in sorted(names.items())}
+
+
+def audio_needed(store: Store, locale: str) -> list[Row]:
+    """For `al-tools audio`: words without audio, out of date, or marked as wrong."""
+    data = store.data
+    marked = {
+        r["word_id"]
+        for r in store.rows(
+            "SELECT word_id FROM issue WHERE kind = 'audio' AND state = 'open'"
+        )
+    }
+    out = []
+    concepts_of = data.concepts_by_word()
+    for word in data.words.values():
+        used = any(data.links[c][word.id] != RARE for c in concepts_of[word.id])
+        if word.locale != locale or not used:
+            continue
+        reason = (
+            "missing"
+            if not word.audio
+            else "out of date"
+            if word.audio_outdated
+            else "marked"
+            if word.id in marked
+            else ""
+        )
+        if reason:
+            out.append(
+                {
+                    "word": word.id,
+                    "text": word.text,
+                    "tts_text": word.tts_text,
+                    "tts_is_ssml": word.tts_is_ssml,
+                    "audio": word.audio,
+                    "reason": reason,
+                }
+            )
+    return out

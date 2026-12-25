@@ -12,7 +12,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from al_tools.cards import has_several_words, make_notes
+from al_tools.cards import has_several_words, is_gender_pair, make_notes
 from al_tools.model import (
     CARDS,
     MAIN,
@@ -60,18 +60,6 @@ def _file_name(text: str) -> str:
 
 def _concept_id(number: int) -> str:
     return f"c{number:04}"
-
-
-def is_gender_pair(text: str) -> bool:
-    """`el actor / la actriz`, `nosotros / nosotras`."""
-    parts = re.split(r"\s*[;/]\s*", text)
-    if len(parts) != 2:
-        return False
-    first, second = parts
-    if first.split()[0] in ("el", "o") and second.split()[0] in ("la", "a"):
-        same_start = first.split()[-1][:3] == second.split()[-1][:3]
-        return same_start
-    return first[:-2] == second[:-2] and first[-2:] in ("os", "to", "do")
 
 
 def import_csv(

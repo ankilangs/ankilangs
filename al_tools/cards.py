@@ -12,6 +12,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Any, Callable, Iterable
 
+from al_tools.i18n import get_ui_string_or_english
 from al_tools.model import (
     CARDS,
     EXTRA,
@@ -233,6 +234,12 @@ def _earlier_notes(data: Data, deck: DeckData) -> list[Note]:
     return out
 
 
+def deck_notes(data: Data, deck_id: str) -> list[Note]:
+    """All notes of a deck, with the fixed texts in its source language."""
+    locale = data.decks[deck_id].source_locale
+    return make_notes(data, deck_id, get_ui_string_or_english(locale, "also_correct"))
+
+
 def make_notes(
     data: Data, deck_id: str, also_correct: str = "Also correct: {}"
 ) -> list[Note]:
@@ -301,6 +308,18 @@ def has_several_words(text: str) -> bool:
     return re.search(r";| / ", text) is not None
 
 
+def is_gender_pair(text: str) -> bool:
+    """`el actor / la actriz`, `nosotros / nosotras`."""
+    parts = re.split(r"\s*[;/]\s*", text)
+    if len(parts) != 2:
+        return False
+    first, second = parts
+    if first.split()[0] in ("el", "o") and second.split()[0] in ("la", "a"):
+        same_start = first.split()[-1][:3] == second.split()[-1][:3]
+        return same_start
+    return first[:-2] == second[:-2] and first[-2:] in ("os", "to", "do")
+
+
 def find_problems(
     data: Data,
     deck_id: str,
@@ -309,7 +328,7 @@ def find_problems(
 ) -> list[Problem]:
     """Rule 7: what the maintainer should know before a release. Serious problems first."""
     deck = data.decks[deck_id]
-    notes = make_notes(data, deck_id) if notes is None else notes
+    notes = deck_notes(data, deck_id) if notes is None else notes
     target_words = {n.word: data.words[n.word] for n in notes}
     has_audio = any(w.audio for w in target_words.values())
     in_list = set(data.lists[deck.list].concepts)

@@ -8,7 +8,7 @@ from typing import Any
 import yaml
 
 from al_tools import data_files
-from al_tools.cards import SMALL_NOTE_CARDS, make_notes, note_fields
+from al_tools.cards import SMALL_NOTE_CARDS, deck_notes, note_fields
 from al_tools.core import (
     _check_db_freshness,
     _ensure_db_exists,
@@ -25,7 +25,7 @@ from al_tools.crowdanki import (
     new_guid,
     write_deck,
 )
-from al_tools.i18n import get_card_type_name, get_language_name, get_ui_string
+from al_tools.i18n import get_card_type_name, get_language_name
 from al_tools.model import Data
 from al_tools.registry import Deck, DeckRegistry
 
@@ -58,8 +58,7 @@ def _tag(deck: Deck) -> str:
 
 
 def _from_concepts(data: Data, deck: Deck, source_dir: Path) -> Content:
-    also_correct = get_ui_string(deck.source_locale, "also_correct")
-    notes = make_notes(data, deck.deck_id, also_correct)
+    notes = deck_notes(data, deck.deck_id)
     if missing := [n.target_text for n in notes if not n.guid]:
         raise ValueError(f"{deck.deck_id}: no GUID for {', '.join(missing)}")
     labels = card_labels(deck.source_locale, deck.target_locale)
