@@ -129,3 +129,21 @@ Requirements:
 **Copyrighted content cannot be accepted.**
 
 Not sure what this means? Check out https://choosealicense.com/
+
+### Where to find pictures
+
+The license of each picture must allow everybody to share and change it, also for money: public domain, CC0, CC BY or CC BY-SA.
+Licenses with NC (not commercial) or ND (no changes) do not fit.
+
+| Source | License |
+|---|---|
+| [Openverse](https://openverse.org/) | Searches many sites. Filter by license |
+| [Wikimedia Commons](https://commons.wikimedia.org/) | Different for each picture, mostly fine |
+| [NASA](https://www.nasa.gov/nasa-brand-center/images-and-media/) | Mostly public domain. Not the logos |
+| [The Met](https://www.metmuseum.org/art/collection) | CC0 if marked "Open Access" |
+| [OpenMoji](https://openmoji.org/) | CC BY-SA 4.0. Simple drawings in one style |
+| [Openclipart](https://openclipart.org/) | CC0 |
+
+**Take care with Pixabay, Pexels and Unsplash:** free to use, but with their own licenses, which are not Creative Commons and
+limit sharing of the pictures. Always read the license on the page of the picture, and send us that link together with the name
+of the author and the license.
