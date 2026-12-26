@@ -23,7 +23,8 @@ export default function DeckList() {
         <h1>Are the cards clear?</h1>
         <p className="muted">
           Here you see the cards as learners see them. First come the words with
-          more than one meaning.
+          more than one meaning. In a deck made of sentences, you check each
+          note.
         </p>
         {problem && <p role="alert">{problem}</p>}
         {!decks && !problem && <p role="status">Loading …</p>}
@@ -34,6 +35,11 @@ export default function DeckList() {
               {deck.serious > 0 && (
                 <span className="badge warn">
                   {plural(deck.serious, "problem")}
+                </span>
+              )}
+              {!!deck.comments && (
+                <span className="badge">
+                  {plural(deck.comments, "card")} with comments
                 </span>
               )}
               <span className="muted">

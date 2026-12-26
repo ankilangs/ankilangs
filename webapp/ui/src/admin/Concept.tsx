@@ -13,7 +13,7 @@ import {
   queue,
   session,
   textIn,
-  useDecks,
+  useConceptDecks,
   useLanguages,
 } from "../lib/app";
 import { go, link } from "../lib/router";
@@ -37,7 +37,7 @@ export function ConceptPanel({
   const [details, setDetails] = useState<ConceptDetails>();
   const [problem, setProblem] = useState("");
   const [dialog, setDialog] = useState<"" | "split" | "merge">("");
-  const sources = [...new Set(useDecks().map((d) => d.source))];
+  const sources = [...new Set(useConceptDecks().map((d) => d.source))];
 
   const load = useCallback(async () => {
     try {

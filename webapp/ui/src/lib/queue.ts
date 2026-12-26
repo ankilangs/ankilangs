@@ -178,7 +178,7 @@ export class Queue {
         "/api/audio",
         file,
       );
-      ops[Number(index)] = { ...ops[Number(index)], op: "set_audio", upload };
+      ops[Number(index)] = { op: "set_audio", ...ops[Number(index)], upload };
     }
     const { id, title } = change;
     return this.send<ChangeResult>("POST", "/api/changes", { id, title, ops });

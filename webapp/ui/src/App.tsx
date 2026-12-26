@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { messageOf } from "./lib/api";
-import { loadSession, queue, session } from "./lib/app";
+import { loadSession, queue, session, useDecks } from "./lib/app";
 import { usePath } from "./lib/router";
 import { useStore } from "./lib/store";
 import { ReviewPage } from "./review/ReviewPage";
@@ -16,6 +16,7 @@ import { Toast } from "./ui/toast";
 // A reviewer on a phone does not load these.
 const DeckList = lazy(() => import("./decks/DeckList"));
 const DeckReview = lazy(() => import("./decks/DeckReview"));
+const SentenceReview = lazy(() => import("./decks/SentenceReview"));
 const ChangesPage = lazy(() => import("./admin/Changes"));
 const AccountsPage = lazy(() => import("./admin/Accounts"));
 const Palette = lazy(() => import("./admin/Palette"));
@@ -115,7 +116,7 @@ function CurrentPage({ url, isAdmin }: { url: URL; isAdmin: boolean }) {
         />
       );
     case "decks":
-      return id ? <DeckReview key={id} deckId={id} /> : <DeckList />;
+      return id ? <DeckPage key={id} id={id} /> : <DeckList />;
     case "profile":
       return <ProfilePage />;
     case "changes":
@@ -127,6 +128,15 @@ function CurrentPage({ url, isAdmin }: { url: URL; isAdmin: boolean }) {
     default:
       return <NotFound />;
   }
+}
+
+function DeckPage({ id }: { id: string }) {
+  const deck = useDecks().find((d) => d.id === id);
+  return !deck || deck.kind === "concepts" ? (
+    <DeckReview deckId={id} />
+  ) : (
+    <SentenceReview deckId={id} />
+  );
 }
 
 const NotFound = () => (

@@ -1,0 +1,666 @@
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { get, messageOf } from "../lib/api";
+import {
+  change,
+  deckName,
+  languageName,
+  queue,
+  textIn,
+  undoChange,
+  useAccount,
+} from "../lib/app";
+import { link } from "../lib/router";
+import { plain, plural, when } from "../lib/text";
+import type { Deck, Op, SentenceCards, SentenceNote } from "../lib/types";
+import { audioPath, playSound } from "../review/player";
+import { TextForm } from "../review/Repair";
+import { SoundPanel, type Sound } from "../review/SoundPanel";
+import { ask } from "../ui/Dialog";
+import { Frame, Loading } from "../ui/Frame";
+import { Icon } from "../ui/Icon";
+import { IpaKeys } from "../ui/IpaKeys";
+import { useKeys } from "../ui/keys";
+import { toast } from "../ui/toast";
+import { CardPreview } from "./CardPreview";
+import { editOps, FIELDS, whyWrong } from "./sentences";
+
+type Filter = "unchecked" | "problems" | "comments" | "all";
+const FILTERS: Record<Filter, [string, (note: SentenceNote) => boolean]> = {
+  unchecked: ["Not checked", (n) => !n.checked],
+  problems: ["Problems", (n) => n.problems.some((p) => p.level === "serious")],
+  comments: ["With comments", (n) => n.issues.length > 0],
+  all: ["All", () => true],
+};
+
+type Send = (title: string, ops: Op[], files?: Record<number, Blob>) => string;
+
+/** A deck made of sentences: read the cards, correct them, confirm them. */
+export default function SentenceReview({ deckId }: { deckId: string }) {
+  const account = useAccount();
+  const [loaded, setLoaded] = useState<SentenceCards>();
+  // Confirmed here. An older answer of the server must not take it back.
+  const [confirmed, setConfirmed] = useState<ReadonlySet<string>>(new Set());
+  const [problem, setProblem] = useState("");
+  const [filter, setFilter] = useState<Filter>("unchecked");
+  const [query, setQuery] = useState("");
+  const [current, setCurrent] = useState(
+    () => new URLSearchParams(location.search).get("note") ?? "",
+  );
+  const [showList, setShowList] = useState(false);
+  const [adding, setAdding] = useState(false);
+
+  const load = useCallback(async () => {
+    try {
+      await queue.flush();
+      setLoaded(await get<SentenceCards>(`/api/decks/${deckId}/cards`));
+      setProblem("");
+    } catch (error) {
+      setProblem(messageOf(error));
+    }
+  }, [deckId]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- it waits for the server first
+    void load();
+  }, [load]);
+
+  const cards = useMemo(
+    () =>
+      loaded && {
+        ...loaded,
+        notes: loaded.notes.map((n) =>
+          confirmed.has(n.id + n.content) ? { ...n, checked: true } : n,
+        ),
+      },
+    [loaded, confirmed],
+  );
+  const notes = useMemo(() => {
+    const q = plain(query.trim());
+    return (cards?.notes ?? []).filter(
+      (n) =>
+        // The current note stays in the list after a click on "It is right".
+        (FILTERS[filter][1](n) || n.id === current) &&
+        (!q || plain(Object.values(n.values).join(" ")).includes(q)),
+    );
+  }, [cards, filter, query, current]);
+  const index = Math.max(
+    0,
+    notes.findIndex((n) => n.id === current),
+  );
+  const note = notes[index];
+
+  const select = (i: number) => {
+    const next = notes[i];
+    if (!next) return;
+    setAdding(false);
+    setCurrent(next.id);
+    setShowList(false);
+    document.querySelector(".cardpage")?.scrollTo(0, 0);
+  };
+  const send: Send = (title, ops, files) => {
+    const id = change(title, ops, { files });
+    toast(title, [
+      "Undo",
+      () => {
+        undoChange(id)
+          .then(() => {
+            setConfirmed(new Set());
+            return load();
+          })
+          .catch((e) => toast(messageOf(e)));
+      },
+    ]);
+    void load();
+    return id;
+  };
+  const confirm = () => {
+    if (!note || adding) return;
+    if (!note.checked) {
+      send(`Checked: ${note.title}`, [
+        {
+          op: "confirm",
+          aspect: "card",
+          deck: deckId,
+          concept: note.id,
+          value: note.content,
+        },
+      ]);
+      setConfirmed(new Set([...confirmed, note.id + note.content]));
+    }
+    // At the end, go back to the notes that are still open.
+    const next =
+      notes[index + 1] ?? notes.find((n) => n !== note && !n.checked);
+    if (next) select(notes.indexOf(next));
+    else if (filter !== "all") setCurrent("");
+  };
+  useKeys({
+    c: confirm,
+    ArrowRight: () => select(index + 1),
+    ArrowLeft: () => select(index - 1),
+    j: () => select(index + 1),
+    k: () => select(index - 1),
+  });
+
+  if (problem && !cards)
+    return (
+      <Frame>
+        <main className="page">
+          <p role="alert">{problem}</p>
+          <a {...link("/decks")}>All decks</a>
+        </main>
+      </Frame>
+    );
+  if (!cards) return <Loading />;
+  const { deck } = cards;
+  const open = notes.filter((n) => !n.checked).length;
+  const mayEdit =
+    account.role === "admin" ||
+    [deck.source, deck.target].some((l) => account.locales.includes(l));
+  const add = (values: Record<string, string>) => {
+    const fields = Object.fromEntries(
+      Object.entries(values).filter(([, text]) => text.trim()),
+    );
+    const id = send("New note", [
+      { op: "create_sentence_note", deck: deckId, fields },
+    ]);
+    const stop = queue.onSent((sent, result) => {
+      if (sent.id !== id) return;
+      stop();
+      setCurrent(result.results[0]?.note ?? "");
+    });
+    setAdding(false);
+  };
+  return (
+    <Frame full>
+      <div className="tools">
+        <a {...link("/decks")} className="iconbtn plain" aria-label="All decks">
+          <Icon name="left" />
+        </a>
+        <b className="grow">{deckName(deck)}</b>
+        {account.role === "admin" && (
+          <button
+            type="button"
+            className="btn small"
+            onClick={() => {
+              setAdding(true);
+              setShowList(false);
+            }}
+          >
+            Add a note
+          </button>
+        )}
+        <button
+          type="button"
+          className="btn small onlyphone"
+          aria-expanded={showList}
+          onClick={() => setShowList(!showList)}
+        >
+          List
+        </button>
+      </div>
+      <div className={`split ${showList ? "showlist" : ""}`}>
+        <aside aria-label="Notes">
+          <div className="asidetools">
+            <select
+              aria-label="Filter"
+              value={filter}
+              onChange={(e) => {
+                setFilter(e.target.value as Filter);
+                setCurrent("");
+              }}
+            >
+              {Object.entries(FILTERS).map(([key, [label, test]]) => (
+                <option key={key} value={key}>
+                  {label} ({cards.notes.filter(test).length})
+                </option>
+              ))}
+            </select>
+            <input
+              type="search"
+              placeholder="Search"
+              aria-label="Search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </div>
+          <ul className="list">
+            {notes.map((n, i) => (
+              <li key={n.id}>
+                <button
+                  type="button"
+                  className="item"
+                  aria-current={(!adding && n === note) || undefined}
+                  onClick={() => select(i)}
+                >
+                  <span {...textIn(deck.target)}>
+                    {n.checked && "✓ "}
+                    {n.title}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </aside>
+        <main className="cardpage">
+          {adding ? (
+            <>
+              <h1>New note</h1>
+              <NoteForm
+                cards={cards}
+                values={{}}
+                onSave={add}
+                onCancel={() => setAdding(false)}
+              />
+            </>
+          ) : note ? (
+            <NoteReview
+              key={note.id}
+              cards={cards}
+              note={note}
+              send={send}
+              mayEdit={mayEdit}
+              onDeleted={() => setCurrent("")}
+            />
+          ) : (
+            <p className="empty huge">
+              {filter === "unchecked" && !query
+                ? "All notes are checked. Thank you!"
+                : "No notes here."}
+            </p>
+          )}
+        </main>
+      </div>
+      {note && !adding && (
+        <footer className="bottom">
+          <button
+            type="button"
+            className="btn"
+            disabled={index === 0}
+            onClick={() => select(index - 1)}
+          >
+            Back <kbd>←</kbd>
+          </button>
+          <span className="muted">{plural(open, "note")} left</span>
+          {mayEdit ? (
+            <button type="button" className="btn primary" onClick={confirm}>
+              {note.checked ? "Next" : "It is right"}{" "}
+              <kbd>{note.checked ? "→" : "C"}</kbd>
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="btn primary"
+              onClick={() => select(index + 1)}
+            >
+              Next <kbd>→</kbd>
+            </button>
+          )}
+        </footer>
+      )}
+    </Frame>
+  );
+}
+
+function NoteReview({
+  cards,
+  note,
+  send,
+  mayEdit,
+  onDeleted,
+}: {
+  cards: SentenceCards;
+  note: SentenceNote;
+  send: Send;
+  mayEdit: boolean;
+  onDeleted: () => void;
+}) {
+  const account = useAccount();
+  const isAdmin = account.role === "admin";
+  const { deck, model } = cards;
+  const [answer, setAnswer] = useState(true);
+  const [shown, setShown] = useState(0);
+  const [panel, setPanel] = useState<"" | "edit" | "sound" | "comment">("");
+  const close = () => setPanel("");
+  const mayRecord = isAdmin || account.locales.includes(deck.target);
+  useKeys({
+    Space: () => setAnswer(!answer),
+    ...(mayEdit && !panel ? { e: () => setPanel("edit") } : {}),
+  });
+
+  const saveSound = ({ blob, upload }: Sound) => {
+    send(
+      `New recording: ${note.title}`,
+      [
+        {
+          op: "set_sentence_audio",
+          note: note.id,
+          upload: upload ?? "",
+          old: note.audio,
+        },
+      ],
+      upload ? undefined : { 0: blob },
+    );
+    close();
+  };
+  const remove = async () => {
+    const yes = await ask(
+      "Delete this note?",
+      [{ value: "yes", label: "Delete", bad: true }],
+      <p>{note.title}</p>,
+    );
+    if (!yes) return;
+    send(`Deleted: ${note.title}`, [
+      { op: "delete_sentence_note", note: note.id },
+    ]);
+    onDeleted();
+  };
+
+  return (
+    <div className="stack">
+      <div className="row">
+        <h1 {...textIn(deck.target)}>{note.title}</h1>
+        {note.checked && <span className="badge">checked</span>}
+        {note.values.tags && <span className="badge">{note.values.tags}</span>}
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={answer}
+            onChange={(e) => setAnswer(e.target.checked)}
+          />
+          Show the answers <kbd>Space</kbd>
+        </label>
+      </div>
+      {note.sentences > 1 && (
+        <label className="row middle">
+          Anki shows another sentence from day to day. Show day
+          <select
+            value={shown}
+            onChange={(e) => setShown(Number(e.target.value))}
+          >
+            {Array.from({ length: note.sentences }, (_, i) => (
+              <option key={i} value={i}>
+                {i + 1}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {note.problems
+        .filter((p) => p.level === "serious")
+        .map((p) => (
+          <p key={p.kind + p.text} className="problem">
+            {p.text}
+          </p>
+        ))}
+      {note.issues.map((issue) => (
+        <div key={issue.id} className="row">
+          <p className="grow">
+            <Icon name="comment" /> {issue.text}{" "}
+            <span className="muted">
+              {issue.name}, {when(issue.at)}
+            </span>
+          </p>
+          <button
+            type="button"
+            className="btn small"
+            onClick={() =>
+              send("Comment closed", [{ op: "close_issue", issue: issue.id }])
+            }
+          >
+            Close comment
+          </button>
+        </div>
+      ))}
+      <div className="cards">
+        {note.cards.map((card) => (
+          <section key={card} className="cardbox" aria-label={card}>
+            <h2>{card}</h2>
+            <CardPreview
+              model={model}
+              note={note}
+              card={card}
+              answer={answer}
+              shown={shown}
+            />
+          </section>
+        ))}
+      </div>
+      {panel === "edit" ? (
+        <NoteForm
+          cards={cards}
+          values={note.values}
+          onSave={(values) => {
+            const ops = editOps(note, values);
+            if (ops.length) send(`Corrected: ${note.title}`, ops);
+            close();
+          }}
+          onCancel={close}
+        />
+      ) : panel === "comment" ? (
+        <TextForm
+          label="Your comment for the admin"
+          value=""
+          long
+          placeholder="For example: nobody says this in Mexico."
+          onSave={(text) => {
+            send("Comment sent. Thank you!", [
+              {
+                op: "open_issue",
+                kind: "comment",
+                deck: deck.id,
+                concept: note.id,
+                text,
+              },
+            ]);
+            close();
+          }}
+          onCancel={close}
+        />
+      ) : panel === "sound" ? (
+        <SoundPanel
+          note={`It says: ${note.title}`}
+          onUse={saveSound}
+          onCancel={close}
+        >
+          {note.audio && (
+            <button
+              type="button"
+              className="btn"
+              onClick={() => {
+                send(`Audio removed: ${note.title}`, [
+                  {
+                    op: "set_sentence_audio",
+                    note: note.id,
+                    upload: "",
+                    old: note.audio,
+                  },
+                ]);
+                close();
+              }}
+            >
+              Remove the audio
+            </button>
+          )}
+        </SoundPanel>
+      ) : (
+        <div className="row">
+          {mayEdit && (
+            <button
+              type="button"
+              className="btn"
+              onClick={() => setPanel("edit")}
+            >
+              Edit <kbd>E</kbd>
+            </button>
+          )}
+          {note.audio && (
+            <button
+              type="button"
+              className="btn"
+              onClick={() => {
+                playSound(audioPath(note.audio)).catch((e) =>
+                  toast(messageOf(e)),
+                );
+              }}
+            >
+              <Icon name="play" /> Play
+            </button>
+          )}
+          {mayRecord && (
+            <button
+              type="button"
+              className="btn"
+              onClick={() => setPanel("sound")}
+            >
+              <Icon name="mic" /> {note.audio ? "Change audio" : "Add audio"}
+            </button>
+          )}
+          <button
+            type="button"
+            className="btn"
+            onClick={() => setPanel("comment")}
+          >
+            <Icon name="comment" /> Comment
+          </button>
+          {isAdmin && (
+            <>
+              <a className="btn" {...link(`/changes?about=${note.id}`)}>
+                History
+              </a>
+              <button
+                type="button"
+                className="btn quiet"
+                onClick={() => void remove()}
+              >
+                Delete
+              </button>
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function NoteForm({
+  cards: { deck, names, required },
+  values: before,
+  onSave,
+  onCancel,
+}: {
+  cards: SentenceCards;
+  values: Record<string, string>;
+  onSave: (values: Record<string, string>) => void;
+  onCancel: () => void;
+}) {
+  const [values, setValues] = useState<Record<string, string>>(() =>
+    Object.fromEntries(names.map((name) => [name, before[name] ?? ""])),
+  );
+  const [problem, setProblem] = useState("");
+  const set = (name: string, text: string) =>
+    setValues((v) => ({ ...v, [name]: text }));
+  return (
+    <form
+      className="panel"
+      aria-label="Note"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") onCancel();
+        if (e.key === "Enter" && (e.ctrlKey || e.metaKey))
+          e.currentTarget.requestSubmit();
+      }}
+      onSubmit={(e) => {
+        e.preventDefault();
+        const wrong = whyWrong(deck.kind, required, values);
+        setProblem(wrong);
+        if (!wrong) onSave(values);
+      }}
+    >
+      <p className="muted">
+        In a sentence, put the words that the card asks for in braces:{" "}
+        {"{like this}"}.
+      </p>
+      {names.map((name, i) => (
+        <NoteField
+          key={name}
+          name={name}
+          deck={deck}
+          value={values[name] ?? ""}
+          focus={i === 0}
+          required={required.includes(name)}
+          onChange={(text) => set(name, text)}
+        />
+      ))}
+      {problem && (
+        <p role="alert" className="problem">
+          {problem}
+        </p>
+      )}
+      <div className="row">
+        <button className="btn primary">Save</button>
+        <button type="button" className="btn quiet" onClick={onCancel}>
+          Cancel
+        </button>
+      </div>
+    </form>
+  );
+}
+
+function NoteField({
+  name,
+  deck,
+  value,
+  focus,
+  required,
+  onChange,
+}: {
+  name: string;
+  deck: Deck;
+  value: string;
+  focus: boolean;
+  required: boolean;
+  onChange: (text: string) => void;
+}): ReactNode {
+  const input = useRef<HTMLInputElement>(null);
+  const info = FIELDS[name] ?? { label: name, side: "source" as const };
+  const locale = deck[info.side];
+  const isPlain = name === "ipa" || name === "tags";
+  const language =
+    deck.source === deck.target || isPlain ? "" : `, ${languageName(locale)}`;
+  const shared = {
+    autoFocus: focus,
+    value,
+    ...(isPlain ? {} : textIn(locale)),
+  };
+  return (
+    <>
+      <label>
+        {info.label}
+        {language}
+        {required && " *"}
+        {info.long ? (
+          <textarea
+            rows={2}
+            {...shared}
+            onChange={(e) => onChange(e.target.value)}
+          />
+        ) : (
+          <input
+            ref={input}
+            type="text"
+            className={name === "ipa" ? "ipa" : ""}
+            {...shared}
+            onChange={(e) => onChange(e.target.value)}
+          />
+        )}
+        {info.help && <span className="muted">{info.help}</span>}
+      </label>
+      {name === "ipa" && <IpaKeys input={input} onChange={onChange} />}
+    </>
+  );
+}

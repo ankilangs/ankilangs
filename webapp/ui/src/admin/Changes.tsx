@@ -30,6 +30,10 @@ const NAMES: Record<string, string> = {
   notes: "note",
   addition: "hint, added",
   replacement: "hint",
+  part_of_speech: "part of speech",
+  say_it: "help for the pronunciation",
+  also_correct: "also correct",
+  value: "text",
 };
 
 export default function ChangesPage() {
@@ -205,7 +209,7 @@ function Details({ details }: { details: ChangeDetail[] }) {
       d.locale && languageName(d.locale),
       deck && deckName(deck),
       d.card,
-      NAMES[d.field] ?? d.field,
+      NAMES[d.field] ?? d.field.replace("_", " "),
     ];
     return (
       <li key={i}>

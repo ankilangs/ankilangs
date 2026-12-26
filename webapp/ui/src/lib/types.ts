@@ -9,6 +9,8 @@ export interface Language {
 
 export interface Deck {
   id: string;
+  /** "word" and "gap": a deck made of sentences, without concepts */
+  kind: "concepts" | SentenceKind;
   list: string;
   list_name: string;
   source: string;
@@ -207,13 +209,43 @@ export interface DeckNote {
   problems: Problem[];
 }
 
+export interface NoteModel {
+  css: string;
+  fields: string[];
+  templates: Record<string, { front: string; back: string }>;
+}
+
+export type SentenceKind = "word" | "gap";
+
+export interface SentenceNote {
+  id: string;
+  title: string;
+  /** What a person edits. Empty ones are left out. */
+  values: Record<string, string>;
+  /** The fields of the Anki note */
+  fields: string[];
+  sentences: number;
+  cards: string[];
+  audio: string;
+  audio_old: boolean;
+  content: string;
+  checked: boolean;
+  problems: Problem[];
+  issues: Pick<Issue, "id" | "kind" | "text" | "name" | "at">[];
+}
+
+/** The answer for a deck of the kinds `SentenceKind` */
+export interface SentenceCards {
+  deck: Deck & { kind: SentenceKind };
+  model: NoteModel;
+  names: string[];
+  required: string[];
+  notes: SentenceNote[];
+}
+
 export interface DeckCards {
   deck: Deck;
-  model: {
-    css: string;
-    fields: string[];
-    templates: Record<Card, { front: string; back: string }>;
-  };
+  model: NoteModel;
   notes: DeckNote[];
 }
 
@@ -222,6 +254,7 @@ export interface DeckSummary extends Deck {
   checked: number;
   serious: number;
   excluded: number;
+  comments?: number;
 }
 
 export interface ChangeDetail {
@@ -266,6 +299,7 @@ export interface OpResult {
   concept?: string;
   issue?: string;
   ipa?: string;
+  note?: string;
 }
 
 export interface ChangeResult {

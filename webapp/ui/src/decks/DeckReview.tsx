@@ -8,7 +8,7 @@ import {
   textIn,
   undoChange,
   useAccount,
-  useDecks,
+  useConceptDecks,
 } from "../lib/app";
 import { editText } from "../lib/edit";
 import { link } from "../lib/router";
@@ -458,7 +458,7 @@ function Affected({ locale }: { locale: string }) {
 }
 
 const useDecksWith = (locale: string): string[] =>
-  useDecks()
+  useConceptDecks()
     .filter((d) => d.source === locale || d.target === locale)
     .map(deckName);
 

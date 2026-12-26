@@ -136,3 +136,83 @@ test("invite a reviewer, and undo all their changes", async ({
     .click();
   await expect(page.getByText("1 change undone")).toBeVisible();
 });
+
+test("sentence deck: edit, undo, comment, confirm, record", async ({
+  page,
+}) => {
+  await signIn(page, info().reviewers[4]!);
+  await page.goto("/decks");
+  await page.getByRole("link", { name: /Grammar in Sentences/ }).click();
+  const title = page.getByRole("heading", { level: 1 });
+  await expect(title).toHaveText("Madrid es la capital de España.");
+  await expect(page.getByRole("button", { name: "Add a note" })).toHaveCount(0);
+
+  await page.keyboard.press("e");
+  const form = page.getByRole("form", { name: "Note" });
+  const sentence = form.getByLabel("Sentence, Spanish");
+  await sentence.fill("Lima es la capital de Perú.");
+  await form.getByRole("button", { name: "Save" }).click();
+  await expect(form.getByRole("alert")).toContainText("in braces");
+  await sentence.fill("Lima {es} la capital de Perú.");
+  await form.getByRole("button", { name: "Save" }).click();
+  await expect(title).toHaveText("Lima es la capital de Perú.");
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(title).toHaveText("Madrid es la capital de España.");
+
+  const card = page.getByRole("region", { name: "Gap" });
+  await expect(card.locator("hr")).toHaveCount(1);
+  await page.keyboard.press("Space");
+  await expect(card.getByText("…", { exact: true })).toBeVisible();
+
+  await page.getByRole("button", { name: "Comment", exact: true }).click();
+  await page.getByLabel("Your comment for the admin").fill("Too easy");
+  await page.getByRole("button", { name: "Send" }).click();
+  await expect(page.getByText("Too easy")).toBeVisible();
+
+  await page.getByRole("button", { name: "Add audio" }).click();
+  await page.getByRole("button", { name: /Record it/ }).click();
+  await page.waitForTimeout(1200);
+  await page.getByRole("button", { name: /Recording/ }).click();
+  await page.getByRole("button", { name: "Use it" }).click();
+  await expect(
+    page.getByRole("button", { name: "Change audio" }),
+  ).toBeVisible();
+
+  await page.keyboard.press("c");
+  await expect(title).toHaveText("La sopa está fría.");
+  await saved(page);
+  await page.reload();
+  await expect(title).toHaveText("La sopa está fría.");
+  await page.getByLabel("Filter").selectOption("comments");
+  await expect(page.getByText("checked", { exact: true })).toBeVisible();
+});
+
+test("sentence deck: the admin adds and deletes a note", async ({ page }) => {
+  await signIn(page, info().admin);
+  await page.goto("/decks/en_to_en_natural_english");
+  await page.getByRole("button", { name: "Add a note" }).click();
+  const form = page.getByRole("form", { name: "Note" });
+  await form.getByLabel("Word or expression").fill("to give up");
+  await form.getByLabel("Explanation").fill("to stop trying");
+  await form.getByLabel("Sentence 1").fill("Don't {give up} now.");
+  await form.getByLabel("Sentence 2").fill("She never {gave up}.");
+  await form.getByRole("button", { name: "Save" }).click();
+  const title = page.getByRole("heading", { level: 1 });
+  await expect(title).toHaveText("to give up");
+
+  const meaning = page.getByRole("region", { name: "Meaning" });
+  const first = meaning.locator(".value--top").getByText("Don't give up now.");
+  await expect(first).toBeVisible();
+  await page
+    .getByLabel(/another sentence from day to day/)
+    .selectOption({ label: "2" });
+  await expect(first).toBeHidden();
+
+  await page.getByRole("button", { name: "Delete" }).click();
+  const question = page.getByRole("dialog", { name: "Delete this note?" });
+  await question.getByRole("button", { name: "Delete" }).click();
+  await expect(title).not.toHaveText("to give up");
+  await page.getByRole("button", { name: "Undo" }).click();
+  await page.getByLabel("Search").fill("give up");
+  await expect(title).toHaveText("to give up");
+});

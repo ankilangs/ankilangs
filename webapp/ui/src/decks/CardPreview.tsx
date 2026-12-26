@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef } from "react";
 import { messageOf } from "../lib/api";
-import type { Card, DeckCards, DeckNote } from "../lib/types";
+import type { NoteModel } from "../lib/types";
 import { audioPath, playSound } from "../review/player";
 import { toast } from "../ui/toast";
-import { render, withMedia } from "./template";
+import { render, showOne, withMedia } from "./template";
 
 const EXTRA_CSS = `
 :host { display: block; }
@@ -21,18 +21,21 @@ export function CardPreview({
   note,
   card,
   answer,
+  shown = 0,
 }: {
-  model: DeckCards["model"];
-  note: DeckNote;
-  card: Card;
+  model: NoteModel;
+  note: { fields: string[] };
+  card: string;
   answer: boolean;
+  /** Which sentence, if the card shows another one from day to day */
+  shown?: number;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const html = useMemo(() => {
     const fields = Object.fromEntries(
       model.fields.map((name, i) => [name, note.fields[i] ?? ""]),
     );
-    const { front, back } = model.templates[card];
+    const { front, back } = model.templates[card] ?? { front: "", back: "" };
     const side = answer ? back : front;
     // Our own styles come after, so that a card fits into the page.
     return `<style>${model.css}${EXTRA_CSS}</style><div class="card">${withMedia(
@@ -45,6 +48,7 @@ export function CardPreview({
     // The style of the cards must not change the page, and the other way round.
     const root = element.shadowRoot ?? element.attachShadow({ mode: "open" });
     root.innerHTML = html;
+    showOne(root, shown);
     const play = (event: Event) => {
       const button =
         event.target instanceof Element && event.target.closest(".sound");
@@ -53,6 +57,6 @@ export function CardPreview({
     };
     root.addEventListener("click", play);
     return () => root.removeEventListener("click", play);
-  }, [html]);
+  }, [html, shown]);
   return <div ref={host} />;
 }

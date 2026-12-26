@@ -11,7 +11,7 @@ import {
   textIn,
   undoChange,
   useAccount,
-  useDecks,
+  useConceptDecks,
 } from "../lib/app";
 import { messageOf } from "../lib/api";
 import { editText } from "../lib/edit";
@@ -79,7 +79,7 @@ function RepairWord({
   session: ReviewSession;
 }) {
   const account = useAccount();
-  const decks = useDecks();
+  const decks = useConceptDecks();
   const { locale } = review;
   const [word, setWord] = useState(original);
   const [panel, setPanel] = useState<Panel>("choices");

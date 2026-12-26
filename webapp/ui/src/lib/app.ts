@@ -31,6 +31,9 @@ export function useAccount(): Account {
 export const useLanguages = (): Language[] =>
   useStore(session)?.languages ?? [];
 export const useDecks = (): Deck[] => useStore(session)?.decks ?? [];
+/** The decks that use the words of the table */
+export const useConceptDecks = (): Deck[] =>
+  useDecks().filter((d) => d.kind === "concepts");
 
 export const languageOf = (locale: string): Language =>
   session.get()?.languages?.find((l) => l.locale === locale) ?? {
@@ -46,7 +49,9 @@ export const textIn = (locale: string) => {
   return { lang: tag, dir: rtl ? ("rtl" as const) : ("ltr" as const) };
 };
 export const deckName = (deck: Deck): string =>
-  `${languageName(deck.source)} → ${languageName(deck.target)} · ${deck.list_name}`;
+  deck.kind === "concepts"
+    ? `${languageName(deck.source)} → ${languageName(deck.target)} · ${deck.list_name}`
+    : deck.list_name.replace(/ \| AnkiLangs\.org$/, "");
 
 /** Puts a change in the queue. Returns its ID for the undo. */
 export function change(

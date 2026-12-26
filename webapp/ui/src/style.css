@@ -894,6 +894,9 @@ dialog input[type="range"] {
   font-size: 1.4rem;
   overflow-wrap: anywhere;
 }
+.cardpage label.row select {
+  width: auto;
+}
 .cards {
   display: grid;
   gap: 0.8rem;

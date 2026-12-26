@@ -13,7 +13,7 @@ import {
   languageName,
   saveSettings,
   textIn,
-  useDecks,
+  useConceptDecks,
   useLanguages,
 } from "../lib/app";
 import { go, usePath } from "../lib/router";
@@ -664,7 +664,7 @@ function Inspector({
   onOpen: () => void;
   onNextMark?: () => void;
 }) {
-  const decks = useDecks().filter(
+  const decks = useConceptDecks().filter(
     (d) => d.source === locale || d.target === locale,
   ).length;
   const others = place?.concepts.filter((c) => c.id !== concept.id) ?? [];

@@ -35,3 +35,15 @@ export const withMedia = (html: string): string =>
     /<img src="([^"/:]+)"/g,
     (_all, file: string) => `<img alt="" src="/media/images/${file}"`,
   );
+
+/** The same as `src/note_models/rotate.js` in Anki. Scripts do not run in the preview. */
+export function showOne(root: ParentNode, shown: number): void {
+  for (const box of root.querySelectorAll<HTMLElement>(".changing")) {
+    const texts = [...box.children] as HTMLElement[];
+    const chosen = (shown + Number(box.dataset.shift ?? 0)) % texts.length;
+    const others = box.classList.contains("others");
+    texts.forEach((text, i) => {
+      text.style.display = (i === chosen) !== others ? "block" : "none";
+    });
+  }
+}
