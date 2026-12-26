@@ -41,6 +41,9 @@ addopts = "--cov=al_tools --cov=webapp/server --cov-report=term-missing --cov-fa
 
 [tool.uv]
 default-groups = ["dev", "server"]
+# Never install orjson: it has known vulnerabilities without a fix (GHSA-gxwc-9pfr-x84p and others).
+# Only anki asks for it, and anki uses the json module when it is missing.
+override-dependencies = ["orjson; python_version < '0'"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["al_tools"]
