@@ -120,3 +120,19 @@ def test_no_issues_when_consistent(tmp_path):
     output = ambiguity_detection(db_path, data_dir, media_dir=media_dir)
 
     assert "AUDIO FILES" not in output
+
+
+def test_auto_fix_keeps_recordings_of_phrases_and_letters(tmp_path):
+    """Their decks have own CSV files, so the database does not know them."""
+    db_path, data_dir, media_dir = _setup(tmp_path)
+    audio_dir = media_dir / "hi_IN"
+    audio_dir.mkdir(parents=True)
+    names = ["phrase_001", "letter_0915", "alphabet_0928_093e_092e"]
+    files = [audio_dir / f"al_hi_in_{name}.mp3" for name in names]
+    for file in files:
+        file.write_bytes(b"fake")
+
+    output = ambiguity_detection(db_path, data_dir, media_dir=media_dir, auto_fix=True)
+
+    assert "al_hi_in" not in output
+    assert all(f.exists() for f in files)

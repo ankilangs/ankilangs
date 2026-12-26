@@ -19,6 +19,11 @@ import xlsxwriter
 
 from al_tools.filenames import create_mp3_filename
 
+# Recordings of phrases and letters. Their decks have own CSV files, so they are not in data.db.
+OTHER_DECKS_AUDIO = re.compile(
+    r"al_[a-z]{2}_[a-z]{2}_(phrase|letter|alphabet)_[0-9a-f_]+\.mp3"
+)
+
 
 def _ensure_db_exists(db_path: Path, data_dir: Path = Path("src/data")):
     """Check if database exists, create automatically from CSV if not."""
@@ -852,7 +857,8 @@ def _check_audio_files(
             disk_files_by_locale[locale_name] = set()
 
             for audio_file in locale_dir.glob("*.mp3"):
-                disk_files_by_locale[locale_name].add(audio_file.name)
+                if not OTHER_DECKS_AUDIO.match(audio_file.name):
+                    disk_files_by_locale[locale_name].add(audio_file.name)
 
     # Find files on disk but not in DB
     unreferenced_files = []
