@@ -42,6 +42,12 @@ def card_labels(source_locale: str, target_locale: str) -> dict[str, str]:
     }
 
 
+def _ipa_font(source_dir: Path) -> dict[str, Path]:
+    """The font that the style of the vocabulary cards uses for IPA."""
+    name = "_al_ipa_regular.woff2"
+    return {name: source_dir / "note_models/ipa/fonts" / name}
+
+
 def _media_of_folders(*folders: Path) -> dict[str, Path]:
     return {
         f.name: f
@@ -83,6 +89,7 @@ def _from_concepts(data: Data, deck: Deck, source_dir: Path) -> Content:
     media |= {
         n.picture: source_dir / "media/imgs" / n.picture for n in notes if n.picture
     }
+    media |= _ipa_font(source_dir)
     return (
         models,
         [
@@ -116,7 +123,7 @@ def _folder_media(deck: Deck, source_dir: Path) -> dict[str, Path]:
     return _media_of_folders(
         source_dir / "media/audio" / _locale_to_directory(deck.target_locale),
         source_dir / "media/imgs",
-    )
+    ) | _ipa_font(source_dir)
 
 
 def _from_csv(conn: sqlite3.Connection, deck: Deck, source_dir: Path) -> Content:

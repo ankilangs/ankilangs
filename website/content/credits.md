@@ -13,6 +13,7 @@ aliases:
 
 # Credits
 
-* Gentium font for IPA text (https://software.sil.org/gentium/)
+* Noto Serif font for IPA text on the cards (https://fonts.google.com/noto/specimen/Noto+Serif)
+* Gentium font for IPA text in the review app (https://software.sil.org/gentium/)
 * Ultimate Geography for the basis of the card templates (https://github.com/anki-geo/ultimate-geography)
 * Logo free with attribution from [flaticon.com](https://www.flaticon.com/free-icon/languages_3898082)

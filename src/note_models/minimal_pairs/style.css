@@ -99,11 +99,11 @@ hr {
 }
 
 @font-face {
-  font-family: Gentium;
-  src: url("_GentiumPlus-Regular.ttf");
+  font-family: "AL IPA";
+  src: url("_al_ipa_regular.woff2");
 }
 
 pre {
   text-align: center;
-  font-family: Gentium, "Times New Roman", Arial;
+  font-family: "AL IPA", "Times New Roman", Arial;
 }

@@ -94,8 +94,10 @@ def test_media_folder_has_only_current_files(project):
     (media / "old.mp3").write_bytes(b"old")
     (media / "al_es_es_el_gato.mp3").write_bytes(b"other recording")
     deck = _build(project)
-    assert deck["media_files"] == ["al_es_es_el_gato.mp3"]
-    assert [f.name for f in media.iterdir()] == ["al_es_es_el_gato.mp3"]
+    # The style of the cards needs the font for IPA.
+    assert deck["media_files"] == ["_al_ipa_regular.woff2", "al_es_es_el_gato.mp3"]
+    assert sorted(f.name for f in media.iterdir()) == deck["media_files"]
+    assert 'url("_al_ipa_regular.woff2")' in deck["note_models"][0]["css"]
     assert (media / "al_es_es_el_gato.mp3").read_bytes() == b"meow"
 
 
