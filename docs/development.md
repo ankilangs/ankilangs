@@ -182,6 +182,8 @@ ankilangs/
 
 **`src/data/phrases/`** - The phrases decks: `phrases.csv` (key, priority, explanation for hints), `words.csv` (text, IPA, audio per language) and `notes.csv` (GUID and notes per deck). They are not in `data.db`: edit these files directly. `just build` adds GUIDs and hints, `al-tools audio -l <locale>` makes missing audio.
 
+**`src/data/ipa/`** - The IPA decks: one row per sound, with three example words (keys of the 625 words). Not in `data.db`: edit directly. `just build` adds GUIDs.
+
 **`src/note_models/`** - Defines how Anki cards look and behave. All 625-word decks share one set of HTML templates and one CSS file. `%LABEL%` is replaced by the language and the card type ("Spanish | Reading"), from `src/data/i18n/`. The names and IDs of the published note types are in `decks.yaml`. Never change them, or the fields and card templates: Anki would then ignore updates.
 
 **`src/media/`** - All audio files and images. Audio files are named systematically (e.g., `al_es_es_the_house.mp3` for Spanish "la casa").
@@ -430,6 +432,10 @@ This automatically:
 - Adds the deck to `decks.yaml`, with new IDs for the deck and its note type
 
 After creating, add vocabulary data to the new CSV file.
+
+To create an IPA deck for another language: add `src/data/ipa/<source>-to-<target>.csv` (without GUIDs) and a deck with
+`deck_type: ipa` and new IDs to `decks.yaml`. For a new source language, also translate `ipa`, `usual_spellings` and the
+`ipa_…` card types in `src/data/i18n/` (through `data.db`).
 
 To try a new *kind* of deck, use [prototypes/](../prototypes/README.md).
 

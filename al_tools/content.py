@@ -127,7 +127,7 @@ def generate_deck_overview_page(registry: DeckRegistry) -> str:
     decks_by_source: Dict[str, List[Deck]] = defaultdict(list)
     for deck in registry.all():
         # Not the minimal pairs
-        if deck.deck_type in ("625", "phrases"):
+        if deck.deck_type != "minimal_pairs":
             decks_by_source[deck.source_locale].append(deck)
 
     # Build frontmatter and introductory content

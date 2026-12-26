@@ -60,18 +60,6 @@ def gap(sentence: str, first_letter: bool = False) -> str:
     return ASKED.sub(hide, sentence)
 
 
-def ipa_gap(ipa: str, symbol: str) -> str:
-    """`/lə vɛ̃/` without /ɛ̃/. Only the last word counts, not the article before it.
-
-    A vowel with a tilde is another sound than the one without.
-    """
-    article, space, word = ipa.rpartition(" ")
-    pattern = re.escape(symbol) + "(?!\u0303)"
-    if len(re.findall(pattern, word)) != 1:
-        raise ValueError(f"{symbol!r} must be once in {word}")
-    return article + space + re.sub(pattern, '<span class="gap">?</span>', word)
-
-
 def _look_up(words: Vocabulary, key: str) -> dict[str, str]:
     if key not in words:
         raise ValueError(f"{key!r} is not one of the 625 words")
@@ -104,12 +92,6 @@ def _fields(
         fields["Gap"] = gap(row["Sentence"])
     elif note_type == "sentence" and row.get("Words"):
         fields["Words"] = _word_table(row, source, target)
-    elif note_type == "sound":
-        for i in "123":
-            word = _look_up(target, row[f"Word {i}"])
-            fields |= {f"Word {i}": word["text"], f"IPA {i}": word["ipa"]}
-            fields |= {f"Audio {i}": word["audio"]}
-            fields[f"Gap {i}"] = ipa_gap(word["ipa"], row["Symbol"])
     return fields
 
 
@@ -131,7 +113,7 @@ def build_prototype(root: Path, name: str, source_dir: Path, output: Path) -> Pa
         css="".join(s.read_text(encoding="utf-8") for s in styles),
     )
     source = target = {}
-    if kind in ("sentence", "sound"):
+    if kind == "sentence":
         source = read_vocabulary(source_dir / "data", config["source_locale"])
         target = read_vocabulary(source_dir / "data", target_locale)
     columns = [f["name"] for f in model["flds"]]
@@ -174,7 +156,7 @@ def make_prototype_apkg(deck_file: Path, out: Path) -> str:
     media = deck_file.parent / "media"
     with collection(out) as col:
         cards = [col.get_card(i) for i in sorted(col.find_cards(""))]
-        style = cards[0].note_type()["css"]
+        style = embed_fonts(cards[0].note_type()["css"], media)
         parts = []
         for card in cards:
             sides = [
@@ -196,12 +178,25 @@ def make_prototype_apkg(deck_file: Path, out: Path) -> str:
     )
 
 
+def _base64(file: Path) -> str:
+    return base64.b64encode(file.read_bytes()).decode()
+
+
+def embed_fonts(css: str, media: Path) -> str:
+    """The vocabulary style names a font that is not in the decks: that one stays as it is."""
+
+    def data(match: re.Match[str]) -> str:
+        file = media / match[1]
+        return f"url(data:;base64,{_base64(file)})" if file.is_file() else match[0]
+
+    return re.sub(r'url\("(_.+?)"\)', data, css)
+
+
 def _with_audio(text: str, tags: list[Any], media: Path) -> str:
     text = re.sub(r"<style>.*?</style>", "", text, flags=re.DOTALL)
 
     def data(file: str) -> str:
-        content = base64.b64encode((media / file).read_bytes()).decode()
-        return f'src="data:audio/mpeg;base64,{content}"'
+        return f'src="data:audio/mpeg;base64,{_base64(media / file)}"'
 
     def player(match: re.Match[str]) -> str:
         source = data(tags[int(match[1])].filename)

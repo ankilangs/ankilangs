@@ -253,6 +253,24 @@ them into the old tables would have been work for only the time until the change
 
 ### 41. Prototypes live in their own folder
 
-`prototypes/` has six small decks with four new note types, see [its README](../prototypes/README.md). They are not in
+`prototypes/` has small decks with new note types, see [its README](../prototypes/README.md). They are not in
 `decks.yaml`, so they cannot be released by accident, and the review app does not have to support shapes that may
 disappear. The price: a prototype that becomes a real deck needs a place in the data model first.
+
+### 42. French IPA: a real deck, with 36 sounds
+
+- **All sounds** of the French words, not only the difficult ones: a gap would hurt when you use a dictionary. 14 easy sounds
+  (`3_Later`) have no listening card, because to hear an English "m" is no exercise. /ŋ/ is missing: no word with a
+  recording has it.
+- **Example words are references** to the 625 words. If a word gets a better recording, this deck gets it too. If a word
+  changes and no longer has the sound, the build stops and says which row needs another word. After the change day, that
+  also stops the nightly job until somebody fixes the row.
+- **An empty field `Symbol Audio`** for the sound alone. Fields cannot be added after the first release, and a good
+  recording of single sounds would help later.
+- **Own font in the deck** (75 KB): without it, some devices put the tilde of /ɛ̃/ on the next letter. The other decks name a
+  font "Gentium" in their style, but do not contain it, so they have this problem. Open question for you: add the same font
+  there? It is only a change of the style, which Anki updates.
+- **Not in the review app**, like the minimal pairs. The recordings are, as part of the words.
+- **Order**: pairs that are easy to confuse come together, vowels first.
+
+**Before the release:** a native speaker should listen to the 108 examples. The descriptions are for American speakers.

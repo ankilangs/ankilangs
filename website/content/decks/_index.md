@@ -22,6 +22,7 @@ Learn other languages if you speak English.
 - [Farsi (EN to FA) | 625 Words](en-to-fa-625) (unreleased)
 - [French (EN to FR) | 625 Words](en-to-fr-625) (0.2.0 - 2025-01-22)
 - [French (EN to FR) | Basic Phrases](en-to-fr-phrases) (unreleased)
+- [French (EN to FR) | Sounds and IPA](en-to-fr-ipa) (unreleased)
 - [German (EN to DE) | 625 Words](en-to-de-625) (0.2.0 - 2025-01-22)
 - [German (EN to DE) | Basic Phrases](en-to-de-phrases) (unreleased)
 - [Hindi (EN to HI) | 625 Words](en-to-hi-625) (1.0.0 - 2026-02-27)

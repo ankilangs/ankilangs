@@ -1,25 +1,27 @@
+# Never change the fields or the card templates: Anki then ignores updates (ADR-007).
+# Symbol Audio is the sound alone. No deck has it yet, but a field cannot be added later.
 fields:
 - {name: Symbol}
+- {name: Symbol Audio}
 - {name: Sound}
 - {name: Spellings}
 - {name: Tip}
 - {name: Word 1}
 - {name: IPA 1}
 - {name: Audio 1}
-- {name: Gap 1}
+- {name: Gap}
 - {name: Word 2}
 - {name: IPA 2}
 - {name: Audio 2}
-- {name: Gap 2}
 - {name: Word 3}
 - {name: IPA 3}
 - {name: Audio 3}
-- {name: Gap 3}
+- {name: Source & License}
 templates:
 - {name: Symbol, file: symbol.html}
 - {name: Listening, file: listening.html}
 - {name: Reading, file: reading.html}
 req:
 - [0, any, [0]]
-- [1, any, [6]]
-- [2, any, [9]]
+- [1, any, [8]]
+- [2, any, [10]]

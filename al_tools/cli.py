@@ -738,6 +738,10 @@ def print_deck_list(registry: DeckRegistry, db_path: Path = Path("data.db")):
             else:
                 audio_pct = audio_pct_raw
 
+        elif deck.deck_type == "ipa":
+            # The build stops if a sound has no word with audio.
+            translation_pct = audio_pct = 100
+
         elif deck.deck_type == "phrases":
             translation_pct, audio_pct = phrase_status(data_dir, deck.target_locale)
 
@@ -935,7 +939,7 @@ def run_release(
 
     # Perform the release
     try:
-        from_app = deck.deck_type != "minimal_pairs" and data_files.exists(
+        from_app = deck.deck_type in ("625", "phrases") and data_files.exists(
             Path("src/data")
         )
         problems = ""

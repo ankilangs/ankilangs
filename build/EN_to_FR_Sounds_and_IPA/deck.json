@@ -1,0 +1,1435 @@
+{
+    "__type__": "Deck",
+    "children": [],
+    "crowdanki_uuid": "02eccf57-92e7-40c6-99cc-010a234d3614",
+    "deck_config_uuid": "8f4be292-7dfd-4555-b6f7-a0bc9932560f",
+    "deck_configurations": [
+        {
+            "__type__": "DeckConfig",
+            "autoplay": true,
+            "buryInterdayLearning": true,
+            "crowdanki_uuid": "8f4be292-7dfd-4555-b6f7-a0bc9932560f",
+            "dyn": false,
+            "interdayLearningMix": 0,
+            "lapse": {
+                "delays": [
+                    10.0
+                ],
+                "leechAction": 1,
+                "leechFails": 8,
+                "minInt": 1,
+                "mult": 0.0
+            },
+            "maxTaken": 60,
+            "name": "AnkiLangs",
+            "new": {
+                "bury": true,
+                "delays": [
+                    1.0,
+                    10.0
+                ],
+                "initialFactor": 2500,
+                "ints": [
+                    1,
+                    4,
+                    0
+                ],
+                "order": 1,
+                "perDay": 20
+            },
+            "newGatherPriority": 0,
+            "newMix": 0,
+            "newPerDayMinimum": 0,
+            "newSortOrder": 0,
+            "replayq": true,
+            "rev": {
+                "bury": true,
+                "ease4": 1.3,
+                "hardFactor": 1.2,
+                "ivlFct": 1.0,
+                "maxIvl": 36500,
+                "perDay": 200
+            },
+            "reviewOrder": 0,
+            "timer": 0
+        }
+    ],
+    "desc": "The 36 sounds of French and how dictionaries write them (IPA), if you already speak English. After this deck, you can look up any French word and know how to say it.\n\nYou see a symbol and say the sound, you hear a word and find the missing sound, and you read a word in IPA and say it. Always speak aloud, then compare with the recording. All example words are also in the deck with 625 French words.\n\nStart with the cards that have the tag `AnkiLangs::Priority::1_Essential`: sounds that are new or easy to get wrong. `3_Later` are sounds that you can already say. The sound /ŋ/ is missing: it is only in words from English, like \"parking\".\n\nNote that this deck is not finished! No native speaker has checked it.  \nCheck <a href=\"https://ankilangs.org/decks/en-to-fr-ipa/\">this deck's page</a> for updates, documentation, and to report issues.  \nCheck <a href=\"https://ankilangs.org\">AnkiLangs.org</a> for more decks.  \n<b>Version: </b>0.1.0-dev\n",
+    "dyn": 0,
+    "extendNew": 0,
+    "extendRev": 0,
+    "md": true,
+    "newLimit": null,
+    "newLimitToday": null,
+    "reviewLimit": null,
+    "reviewLimitToday": null,
+    "media_files": [
+        "_al_ipa_bold.woff2",
+        "_al_ipa_regular.woff2",
+        "al_fr_fr_art.mp3",
+        "al_fr_fr_beautiful.mp3",
+        "al_fr_fr_beer.mp3",
+        "al_fr_fr_black.mp3",
+        "al_fr_fr_blue.mp3",
+        "al_fr_fr_coffee.mp3",
+        "al_fr_fr_deaf.mp3",
+        "al_fr_fr_eight_8.mp3",
+        "al_fr_fr_first_1st.mp3",
+        "al_fr_fr_forty_one_41.mp3",
+        "al_fr_fr_good.mp3",
+        "al_fr_fr_gray.mp3",
+        "al_fr_fr_green.mp3",
+        "al_fr_fr_heavy.mp3",
+        "al_fr_fr_hot.mp3",
+        "al_fr_fr_juice.mp3",
+        "al_fr_fr_left.mp3",
+        "al_fr_fr_loose.mp3",
+        "al_fr_fr_loud.mp3",
+        "al_fr_fr_milk.mp3",
+        "al_fr_fr_monday.mp3",
+        "al_fr_fr_music.mp3",
+        "al_fr_fr_nine_9.mp3",
+        "al_fr_fr_one_1.mp3",
+        "al_fr_fr_one_thousand_1000.mp3",
+        "al_fr_fr_pink.mp3",
+        "al_fr_fr_red.mp3",
+        "al_fr_fr_salt.mp3",
+        "al_fr_fr_seven_7.mp3",
+        "al_fr_fr_she.mp3",
+        "al_fr_fr_tea.mp3",
+        "al_fr_fr_ten_10.mp3",
+        "al_fr_fr_the_apple.mp3",
+        "al_fr_fr_the_arm.mp3",
+        "al_fr_fr_the_bag.mp3",
+        "al_fr_fr_the_beach.mp3",
+        "al_fr_fr_the_bed.mp3",
+        "al_fr_fr_the_bone.mp3",
+        "al_fr_fr_the_bread.mp3",
+        "al_fr_fr_the_bridge.mp3",
+        "al_fr_fr_the_cake.mp3",
+        "al_fr_fr_the_cat.mp3",
+        "al_fr_fr_the_chair.mp3",
+        "al_fr_fr_the_city.mp3",
+        "al_fr_fr_the_cow.mp3",
+        "al_fr_fr_the_date.mp3",
+        "al_fr_fr_the_daughter.mp3",
+        "al_fr_fr_the_day.mp3",
+        "al_fr_fr_the_dress.mp3",
+        "al_fr_fr_the_egg.mp3",
+        "al_fr_fr_the_finger.mp3",
+        "al_fr_fr_the_fire.mp3",
+        "al_fr_fr_the_foot.mp3",
+        "al_fr_fr_the_hand.mp3",
+        "al_fr_fr_the_heart.mp3",
+        "al_fr_fr_the_key.mp3",
+        "al_fr_fr_the_king.mp3",
+        "al_fr_fr_the_kitchen.mp3",
+        "al_fr_fr_the_knee.mp3",
+        "al_fr_fr_the_leg.mp3",
+        "al_fr_fr_the_moon.mp3",
+        "al_fr_fr_the_mountain.mp3",
+        "al_fr_fr_the_mouth.mp3",
+        "al_fr_fr_the_neck.mp3",
+        "al_fr_fr_the_night.mp3",
+        "al_fr_fr_the_nose.mp3",
+        "al_fr_fr_the_note.mp3",
+        "al_fr_fr_the_page.mp3",
+        "al_fr_fr_the_pocket.mp3",
+        "al_fr_fr_the_sea.mp3",
+        "al_fr_fr_the_sign.mp3",
+        "al_fr_fr_the_skin.mp3",
+        "al_fr_fr_the_snow.mp3",
+        "al_fr_fr_the_soup.mp3",
+        "al_fr_fr_the_street_road.mp3",
+        "al_fr_fr_the_theater.mp3",
+        "al_fr_fr_the_tongue.mp3",
+        "al_fr_fr_the_tooth.mp3",
+        "al_fr_fr_the_train_station.mp3",
+        "al_fr_fr_the_voice.mp3",
+        "al_fr_fr_the_wall.mp3",
+        "al_fr_fr_the_week.mp3",
+        "al_fr_fr_the_wife.mp3",
+        "al_fr_fr_the_wind.mp3",
+        "al_fr_fr_the_world.mp3",
+        "al_fr_fr_to_taste.mp3",
+        "al_fr_fr_to_win.mp3",
+        "al_fr_fr_twelve_12.mp3",
+        "al_fr_fr_twenty_20.mp3",
+        "al_fr_fr_two_2.mp3",
+        "al_fr_fr_water.mp3",
+        "al_fr_fr_we.mp3",
+        "al_fr_fr_white.mp3",
+        "al_fr_fr_wine.mp3",
+        "al_fr_fr_yellow.mp3",
+        "al_fr_fr_yes.mp3"
+    ],
+    "name": "French (EN to FR) | Sounds and IPA | AnkiLangs.org",
+    "note_models": [
+        {
+            "__type__": "NoteModel",
+            "crowdanki_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "css": "@font-face {\n  font-family: \"AL IPA\";\n  src: url(\"_al_ipa_regular.woff2\");\n}\n\n@font-face {\n  font-family: \"AL IPA\";\n  font-weight: bold;\n  src: url(\"_al_ipa_bold.woff2\");\n}\n\n.card {\n  padding: 1em 0;\n  background-color: white;\n  color: black;\n  font-family: \"AL IPA\", \"Noto Serif\", serif;\n  font-size: 16px;\n  text-align: center;\n}\n\n.type {\n  margin-bottom: 0.25em;\n  color: #333;\n  font-size: 70%;\n  font-weight: bold;\n  text-transform: uppercase;\n}\n\n.info {\n  max-width: 30em;\n  margin: 0.75em auto;\n  color: #333;\n  font-size: 90%;\n  font-style: italic;\n}\n\n.value {\n  margin-top: 0.25em;\n  font-size: 150%;\n}\n\n.value--top {\n  margin-top: 1em;\n}\n\n.night_mode .info,\n.night_mode .type,\n.nightMode .info,\n.nightMode .type {\n  color: #ccc;\n}\n\nhr {\n  margin: 1.5em 0;\n}\n\npre {\n  text-align: center;\n  font-family: inherit;\n}\n\n.small {\n  max-width: 30em;\n  margin: 0.75em auto;\n  line-height: 1.5;\n}\n\ntable.words {\n  margin: 0.75em auto;\n  text-align: left;\n}\n\ntable.words td {\n  padding: 0.15em 0.6em;\n}\n\ntable.words .ipa {\n  font-size: 120%;\n}\n\n/* The sound that the card is about. A question does not point at it. */\n.gap,\npre b,\n.ipa b {\n  color: #0a6b74;\n}\n\n.question b {\n  color: inherit;\n  font-weight: normal;\n}\n\n.gap {\n  padding: 0 0.3em;\n  border-bottom: 2px solid #0a6b74;\n}\n\n.night_mode .gap,\n.night_mode pre b,\n.night_mode .ipa b,\n.nightMode .gap,\n.nightMode pre b,\n.nightMode .ipa b {\n  border-color: #6fd0d8;\n  color: #6fd0d8;\n}\n\n.night_mode .question b,\n.nightMode .question b {\n  color: inherit;\n}\n",
+            "flds": [
+                {
+                    "font": "Liberation Sans",
+                    "media": [],
+                    "name": "Symbol",
+                    "ord": 0,
+                    "rtl": false,
+                    "size": 20,
+                    "sticky": false
+                },
+                {
+                    "font": "Liberation Sans",
+                    "media": [],
+                    "name": "Symbol Audio",
+                    "ord": 1,
+                    "rtl": false,
+                    "size": 20,
+                    "sticky": false
+                },
+                {
+                    "font": "Liberation Sans",
+                    "media": [],
+                    "name": "Sound",
+                    "ord": 2,
+                    "rtl": false,
+                    "size": 20,
+                    "sticky": false
+                },
+                {
+                    "font": "Liberation Sans",
+                    "media": [],
+                    "name": "Spellings",
+                    "ord": 3,
+                    "rtl": false,
+                    "size": 20,
+                    "sticky": false
+                },
+                {
+                    "font": "Liberation Sans",
+                    "media": [],
+                    "name": "Tip",
+                    "ord": 4,
+                    "rtl": false,
+                    "size": 20,
+                    "sticky": false
+                },
+                {
+                    "font": "Liberation Sans",
+                    "media": [],
+                    "name": "Word 1",
+                    "ord": 5,
+                    "rtl": false,
+                    "size": 20,
+                    "sticky": false
+                },
+                {
+                    "font": "Liberation Sans",
+                    "media": [],
+                    "name": "IPA 1",
+                    "ord": 6,
+                    "rtl": false,
+                    "size": 20,
+                    "sticky": false
+                },
+                {
+                    "font": "Liberation Sans",
+                    "media": [],
+                    "name": "Audio 1",
+                    "ord": 7,
+                    "rtl": false,
+                    "size": 20,
+                    "sticky": false
+                },
+                {
+                    "font": "Liberation Sans",
+                    "media": [],
+                    "name": "Gap",
+                    "ord": 8,
+                    "rtl": false,
+                    "size": 20,
+                    "sticky": false
+                },
+                {
+                    "font": "Liberation Sans",
+                    "media": [],
+                    "name": "Word 2",
+                    "ord": 9,
+                    "rtl": false,
+                    "size": 20,
+                    "sticky": false
+                },
+                {
+                    "font": "Liberation Sans",
+                    "media": [],
+                    "name": "IPA 2",
+                    "ord": 10,
+                    "rtl": false,
+                    "size": 20,
+                    "sticky": false
+                },
+                {
+                    "font": "Liberation Sans",
+                    "media": [],
+                    "name": "Audio 2",
+                    "ord": 11,
+                    "rtl": false,
+                    "size": 20,
+                    "sticky": false
+                },
+                {
+                    "font": "Liberation Sans",
+                    "media": [],
+                    "name": "Word 3",
+                    "ord": 12,
+                    "rtl": false,
+                    "size": 20,
+                    "sticky": false
+                },
+                {
+                    "font": "Liberation Sans",
+                    "media": [],
+                    "name": "IPA 3",
+                    "ord": 13,
+                    "rtl": false,
+                    "size": 20,
+                    "sticky": false
+                },
+                {
+                    "font": "Liberation Sans",
+                    "media": [],
+                    "name": "Audio 3",
+                    "ord": 14,
+                    "rtl": false,
+                    "size": 20,
+                    "sticky": false
+                },
+                {
+                    "font": "Liberation Sans",
+                    "media": [],
+                    "name": "Source & License",
+                    "ord": 15,
+                    "rtl": false,
+                    "size": 20,
+                    "sticky": false
+                }
+            ],
+            "latexPost": "\\end{document}",
+            "latexPre": "\\documentclass[12pt]{article}\n\\special{papersize=3in,5in}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amssymb,amsmath}\n\\pagestyle{empty}\n\\setlength{\\parindent}{0in}\n\\begin{document}\n",
+            "latexsvg": false,
+            "name": "EN to FR | Sounds and IPA | AnkiLangs.org",
+            "req": [
+                [
+                    0,
+                    "any",
+                    [
+                        0
+                    ]
+                ],
+                [
+                    1,
+                    "any",
+                    [
+                        8
+                    ]
+                ],
+                [
+                    2,
+                    "any",
+                    [
+                        10
+                    ]
+                ]
+            ],
+            "sortf": 0,
+            "tags": [],
+            "tmpls": [
+                {
+                    "afmt": "<div class=\"type\">French | Say this sound</div>\n<pre class=\"value value--top\">/{{Symbol}}/</pre>\n{{#Symbol Audio}}<div class=\"value\">{{Symbol Audio}}</div>{{/Symbol Audio}}\n\n<hr>\n\n<div class=\"small\">{{Sound}}</div>\n<table class=\"words\">\n<tr><td>{{Word 1}}</td><td class=\"ipa\">{{IPA 1}}</td><td>{{Audio 1}}</td></tr>\n<tr><td>{{Word 2}}</td><td class=\"ipa\">{{IPA 2}}</td><td>{{Audio 2}}</td></tr>\n<tr><td>{{Word 3}}</td><td class=\"ipa\">{{IPA 3}}</td><td>{{Audio 3}}</td></tr>\n</table>\n{{#Spellings}}<div class=\"small\">{{Spellings}}</div>{{/Spellings}}\n{{#Tip}}<div class=\"info\">{{Tip}}</div>{{/Tip}}\n",
+                    "bafmt": "",
+                    "bfont": "",
+                    "bqfmt": "",
+                    "bsize": 0,
+                    "did": null,
+                    "name": "Symbol",
+                    "ord": 0,
+                    "qfmt": "{{#Symbol}}\n<div class=\"type\">French | Say this sound</div>\n<pre class=\"value value--top\">/{{Symbol}}/</pre>\n{{/Symbol}}",
+                    "scratchPad": 0
+                },
+                {
+                    "afmt": "<div class=\"type\">French | Which sound is missing?</div>\n<div class=\"value value--top\">{{Audio 1}}</div>\n<pre class=\"value\">{{IPA 1}}</pre>\n<div class=\"value\">{{Word 1}}</div>\n\n<hr>\n\n<pre class=\"value\">/{{Symbol}}/</pre>\n<div class=\"small\">{{Sound}}</div>\n{{#Tip}}<div class=\"info\">{{Tip}}</div>{{/Tip}}\n",
+                    "bafmt": "",
+                    "bfont": "",
+                    "bqfmt": "",
+                    "bsize": 0,
+                    "did": null,
+                    "name": "Listening",
+                    "ord": 1,
+                    "qfmt": "{{#Gap}}\n<div class=\"type\">French | Which sound is missing?</div>\n<div class=\"value value--top\">{{Audio 1}}</div>\n<pre class=\"value\">{{Gap}}</pre>\n{{/Gap}}",
+                    "scratchPad": 0
+                },
+                {
+                    "afmt": "<div class=\"type\">French | Say this word</div>\n<pre class=\"value value--top\">{{IPA 2}}</pre>\n\n<hr>\n\n<div class=\"value\">{{Audio 2}}</div>\n<div class=\"value\">{{Word 2}}</div>\n<div class=\"small\"><span class=\"ipa\">/{{Symbol}}/</span> {{Sound}}</div>\n{{#Spellings}}<div class=\"small\">{{Spellings}}</div>{{/Spellings}}\n",
+                    "bafmt": "",
+                    "bfont": "",
+                    "bqfmt": "",
+                    "bsize": 0,
+                    "did": null,
+                    "name": "Reading",
+                    "ord": 2,
+                    "qfmt": "{{#IPA 2}}\n<div class=\"type\">French | Say this word</div>\n<pre class=\"value value--top question\">{{IPA 2}}</pre>\n{{/IPA 2}}",
+                    "scratchPad": 0
+                }
+            ],
+            "type": 0,
+            "vers": []
+        }
+    ],
+    "notes": [
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "y",
+                "",
+                "say \"ee\" and round your lips as for \"oo\"",
+                "Usual spellings: <b>u, û</b>",
+                "The tongue stays in front. Compare tu /ty/ and tout /tu/.",
+                "le jus",
+                "/lə ʒ<b>y</b>/",
+                "[sound:al_fr_fr_juice.mp3]",
+                "/lə ʒ<span class=\"gap\">?</span>/",
+                "la lune",
+                "/la l<b>y</b>n/",
+                "[sound:al_fr_fr_the_moon.mp3]",
+                "le mur",
+                "/lə m<b>y</b>ʁ/",
+                "[sound:al_fr_fr_the_wall.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-A"
+            ],
+            "flags": 0,
+            "guid": "dmxHs9on6Z",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "u",
+                "",
+                "like \"oo\" in \"food\", but short, with very round lips",
+                "Usual spellings: <b>ou, où, oû</b>",
+                "The tongue is far back. Compare tout /tu/ and tu /ty/.",
+                "le cou",
+                "/lə k<b>u</b>/",
+                "[sound:al_fr_fr_the_neck.mp3]",
+                "/lə k<span class=\"gap\">?</span>/",
+                "rouge",
+                "/ʁ<b>u</b>ʒ/",
+                "[sound:al_fr_fr_red.mp3]",
+                "la bouche",
+                "/la b<b>u</b>ʃ/",
+                "[sound:al_fr_fr_the_mouth.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-D<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-A"
+            ],
+            "flags": 0,
+            "guid": "bmB?HOzCkS",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "i",
+                "",
+                "like \"ee\" in \"see\", but short, with a smile",
+                "Usual spellings: <b>i, î, y</b>",
+                "",
+                "le lit",
+                "/lə l<b>i</b>/",
+                "[sound:al_fr_fr_the_bed.mp3]",
+                "/lə l<span class=\"gap\">?</span>/",
+                "la ville",
+                "/la v<b>i</b>l/",
+                "[sound:al_fr_fr_the_city.mp3]",
+                "gris",
+                "/ɡʁ<b>i</b>/",
+                "[sound:al_fr_fr_gray.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-D<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-A"
+            ],
+            "flags": 0,
+            "guid": "BG7X7KrdhH",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "e",
+                "",
+                "like the start of \"ay\" in \"say\", without the glide to \"ee\"",
+                "Usual spellings: <b>é, -er, -ez</b>",
+                "The endings -er and -ez are /e/ in verbs: parler, parlez.",
+                "le nez",
+                "/lə n<b>e</b>/",
+                "[sound:al_fr_fr_the_nose.mp3]",
+                "/lə n<span class=\"gap\">?</span>/",
+                "le thé",
+                "/lə t<b>e</b>/",
+                "[sound:al_fr_fr_tea.mp3]",
+                "la clé",
+                "/la kl<b>e</b>/",
+                "[sound:al_fr_fr_the_key.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-D<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-A"
+            ],
+            "flags": 0,
+            "guid": "kwb]FT$yL`",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "ɛ",
+                "",
+                "like \"e\" in \"bed\"",
+                "Usual spellings: <b>è, ê, ai, ei, e before two consonants</b>",
+                "",
+                "le lait",
+                "/lə l<b>ɛ</b>/",
+                "[sound:al_fr_fr_milk.mp3]",
+                "/lə l<span class=\"gap\">?</span>/",
+                "vert",
+                "/v<b>ɛ</b>ʁ/",
+                "[sound:al_fr_fr_green.mp3]",
+                "la chaise",
+                "/la ʃ<b>ɛ</b>z/",
+                "[sound:al_fr_fr_the_chair.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-A"
+            ],
+            "flags": 0,
+            "guid": "o;9oYxhtYM",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "ø",
+                "",
+                "say /e/ and round your lips",
+                "Usual spellings: <b>eu, œu at the end of a word</b>",
+                "Lips as for \"oh\", tongue as for \"ay\".",
+                "deux",
+                "/d<b>ø</b>/",
+                "[sound:al_fr_fr_two_2.mp3]",
+                "/d<span class=\"gap\">?</span>/",
+                "le feu",
+                "/lə f<b>ø</b>/",
+                "[sound:al_fr_fr_the_fire.mp3]",
+                "bleu",
+                "/bl<b>ø</b>/",
+                "[sound:al_fr_fr_blue.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-A<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-D"
+            ],
+            "flags": 0,
+            "guid": "v$ezR7M*h)",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "œ",
+                "",
+                "say /ɛ/ and round your lips",
+                "Usual spellings: <b>eu, œu before a consonant that you hear</b>",
+                "More open than /ø/. Compare un œuf /œf/ and des œufs /ø/.",
+                "le cœur",
+                "/lə k<b>œ</b>ʁ/",
+                "[sound:al_fr_fr_the_heart.mp3]",
+                "/lə k<span class=\"gap\">?</span>ʁ/",
+                "l'œuf",
+                "/l<b>œ</b>f/",
+                "[sound:al_fr_fr_the_egg.mp3]",
+                "neuf",
+                "/n<b>œ</b>f/",
+                "[sound:al_fr_fr_nine_9.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-A"
+            ],
+            "flags": 0,
+            "guid": "hWkKo?~kdj",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "ə",
+                "",
+                "a short, weak vowel, like \"a\" in \"about\", but with round lips",
+                "Usual spellings: <b>e without an accent</b>",
+                "Often dropped in fast speech: la semaine /la smɛn/.",
+                "premier",
+                "/pʁ<b>ə</b>mje/",
+                "[sound:al_fr_fr_first_1st.mp3]",
+                "/pʁ<span class=\"gap\">?</span>mje/",
+                "le genou",
+                "/lə ʒ<b>ə</b>nu/",
+                "[sound:al_fr_fr_the_knee.mp3]",
+                "la semaine",
+                "/la s<b>ə</b>mɛn/",
+                "[sound:al_fr_fr_the_week.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-A<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-D"
+            ],
+            "flags": 0,
+            "guid": "k*T[$2c$kk",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "a",
+                "",
+                "between \"a\" in \"cat\" and \"ah\"",
+                "Usual spellings: <b>a, à, â</b>",
+                "",
+                "le chat",
+                "/lə ʃ<b>a</b>/",
+                "[sound:al_fr_fr_the_cat.mp3]",
+                "/lə ʃ<span class=\"gap\">?</span>/",
+                "le sac",
+                "/lə s<b>a</b>k/",
+                "[sound:al_fr_fr_the_bag.mp3]",
+                "la vache",
+                "/la v<b>a</b>ʃ/",
+                "[sound:al_fr_fr_the_cow.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-D<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-A"
+            ],
+            "flags": 0,
+            "guid": "mYW~G~^0d)",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "ɔ",
+                "",
+                "like \"o\" in British \"hot\"",
+                "Usual spellings: <b>o before a consonant that you hear</b>",
+                "",
+                "fort",
+                "/f<b>ɔ</b>ʁ/",
+                "[sound:al_fr_fr_loud.mp3]",
+                "/f<span class=\"gap\">?</span>ʁ/",
+                "la pomme",
+                "/la p<b>ɔ</b>m/",
+                "[sound:al_fr_fr_the_apple.mp3]",
+                "la robe",
+                "/la ʁ<b>ɔ</b>b/",
+                "[sound:al_fr_fr_the_dress.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-D<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-A"
+            ],
+            "flags": 0,
+            "guid": "CxKBD+1j5i",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "o",
+                "",
+                "like \"o\" in \"go\", without the glide to \"oo\"",
+                "Usual spellings: <b>o, ô, au, eau</b>",
+                "",
+                "l'eau",
+                "/l<b>o</b>/",
+                "[sound:al_fr_fr_water.mp3]",
+                "/l<span class=\"gap\">?</span>/",
+                "jaune",
+                "/ʒ<b>o</b>n/",
+                "[sound:al_fr_fr_yellow.mp3]",
+                "gauche",
+                "/ɡ<b>o</b>ʃ/",
+                "[sound:al_fr_fr_left.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-A<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-D"
+            ],
+            "flags": 0,
+            "guid": "L1wulf+K`v",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "ɛ̃",
+                "",
+                "say /ɛ/ through your nose",
+                "Usual spellings: <b>in, im, ain, ein, en after i</b>",
+                "There is no \"n\" at the end: the tongue does not touch anything.",
+                "le vin",
+                "/lə v<b>ɛ̃</b>/",
+                "[sound:al_fr_fr_wine.mp3]",
+                "/lə v<span class=\"gap\">?</span>/",
+                "la main",
+                "/la m<b>ɛ̃</b>/",
+                "[sound:al_fr_fr_the_hand.mp3]",
+                "vingt",
+                "/v<b>ɛ̃</b>/",
+                "[sound:al_fr_fr_twenty_20.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-D<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-A"
+            ],
+            "flags": 0,
+            "guid": "j8QTq^Z2xZ",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "ɑ̃",
+                "",
+                "say \"ah\" through your nose",
+                "Usual spellings: <b>an, am, en, em</b>",
+                "Compare sans /sɑ̃/ and son /sɔ̃/.",
+                "la dent",
+                "/la d<b>ɑ̃</b>/",
+                "[sound:al_fr_fr_the_tooth.mp3]",
+                "/la d<span class=\"gap\">?</span>/",
+                "blanc",
+                "/bl<b>ɑ̃</b>/",
+                "[sound:al_fr_fr_white.mp3]",
+                "la jambe",
+                "/la ʒ<b>ɑ̃</b>b/",
+                "[sound:al_fr_fr_the_leg.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-A"
+            ],
+            "flags": 0,
+            "guid": "HMBMdFf+C_",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "ɔ̃",
+                "",
+                "say \"oh\" through your nose, with round lips",
+                "Usual spellings: <b>on, om</b>",
+                "Rounder than /ɑ̃/. Compare son /sɔ̃/ and sans /sɑ̃/.",
+                "bon",
+                "/b<b>ɔ̃</b>/",
+                "[sound:al_fr_fr_good.mp3]",
+                "/b<span class=\"gap\">?</span>/",
+                "le monde",
+                "/lə m<b>ɔ̃</b>d/",
+                "[sound:al_fr_fr_the_world.mp3]",
+                "le pont",
+                "/lə p<b>ɔ̃</b>/",
+                "[sound:al_fr_fr_the_bridge.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-D<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-A"
+            ],
+            "flags": 0,
+            "guid": "BQi5cm`KFA",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "œ̃",
+                "",
+                "say /œ/ through your nose",
+                "Usual spellings: <b>un, um</b>",
+                "Many people in France say /ɛ̃/ instead. Both are fine.",
+                "un",
+                "/<b>œ̃</b>/",
+                "[sound:al_fr_fr_one_1.mp3]",
+                "/<span class=\"gap\">?</span>/",
+                "lundi",
+                "/l<b>œ̃</b>di/",
+                "[sound:al_fr_fr_monday.mp3]",
+                "quarante et un",
+                "/kaʁɑ̃t e <b>œ̃</b>/",
+                "[sound:al_fr_fr_forty_one_41.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-D<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-A"
+            ],
+            "flags": 0,
+            "guid": "sj[=yG}40`",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "ʁ",
+                "",
+                "a soft scratch at the back of the throat, like a gentle gargle",
+                "Usual spellings: <b>r, rr, rh</b>",
+                "The tip of the tongue stays down. Many dictionaries simply write /r/.",
+                "la rue",
+                "/la <b>ʁ</b>y/",
+                "[sound:al_fr_fr_the_street_road.mp3]",
+                "/la <span class=\"gap\">?</span>y/",
+                "le bras",
+                "/lə b<b>ʁ</b>a/",
+                "[sound:al_fr_fr_the_arm.mp3]",
+                "l'art",
+                "/la<b>ʁ</b>/",
+                "[sound:al_fr_fr_art.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-A<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-D"
+            ],
+            "flags": 0,
+            "guid": "f$/rC4&tZO",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "ɥ",
+                "",
+                "say /y/, then go quickly to the next vowel",
+                "Usual spellings: <b>u before a vowel, mostly ui</b>",
+                "Not /w/: compare lui /lɥi/ and Louis /lwi/.",
+                "huit",
+                "/<b>ɥ</b>it/",
+                "[sound:al_fr_fr_eight_8.mp3]",
+                "/<span class=\"gap\">?</span>it/",
+                "la nuit",
+                "/la n<b>ɥ</b>i/",
+                "[sound:al_fr_fr_the_night.mp3]",
+                "la cuisine",
+                "/la k<b>ɥ</b>izin/",
+                "[sound:al_fr_fr_the_kitchen.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-D<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-A"
+            ],
+            "flags": 0,
+            "guid": "h<A}f4[OQZ",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "w",
+                "",
+                "like \"w\" in \"we\"",
+                "Usual spellings: <b>ou before a vowel, w</b>",
+                "The spelling oi is /wa/.",
+                "oui",
+                "/<b>w</b>i/",
+                "[sound:al_fr_fr_yes.mp3]",
+                "/<span class=\"gap\">?</span>i/",
+                "noir",
+                "/n<b>w</b>aʁ/",
+                "[sound:al_fr_fr_black.mp3]",
+                "le roi",
+                "/lə ʁ<b>w</b>a/",
+                "[sound:al_fr_fr_the_king.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-A<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-D"
+            ],
+            "flags": 0,
+            "guid": "Gib<q|LCT>",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "j",
+                "",
+                "like \"y\" in \"yes\"",
+                "Usual spellings: <b>i before a vowel, y, ill, il after a vowel</b>",
+                "Not \"j\" as in \"jam\": that letter is /ʒ/ in French.",
+                "le pied",
+                "/lə p<b>j</b>e/",
+                "[sound:al_fr_fr_the_foot.mp3]",
+                "/lə p<span class=\"gap\">?</span>e/",
+                "la fille",
+                "/la fi<b>j</b>/",
+                "[sound:al_fr_fr_the_daughter.mp3]",
+                "la bière",
+                "/la b<b>j</b>ɛʁ/",
+                "[sound:al_fr_fr_beer.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-A"
+            ],
+            "flags": 0,
+            "guid": "r._ElqGXe&",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "ʒ",
+                "",
+                "like \"s\" in \"vision\"",
+                "Usual spellings: <b>j, g before e, i, y</b>",
+                "Not \"dj\" as in \"jam\".",
+                "le jour",
+                "/lə <b>ʒ</b>uʁ/",
+                "[sound:al_fr_fr_the_day.mp3]",
+                "/lə <span class=\"gap\">?</span>uʁ/",
+                "la plage",
+                "/la pla<b>ʒ</b>/",
+                "[sound:al_fr_fr_the_beach.mp3]",
+                "la page",
+                "/la pa<b>ʒ</b>/",
+                "[sound:al_fr_fr_the_page.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-A"
+            ],
+            "flags": 0,
+            "guid": "MIHhH}@MZ-",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "ʃ",
+                "",
+                "like \"sh\" in \"ship\"",
+                "Usual spellings: <b>ch</b>",
+                "Not \"tch\" as in \"chip\".",
+                "chaud",
+                "/<b>ʃ</b>o/",
+                "[sound:al_fr_fr_hot.mp3]",
+                "/<span class=\"gap\">?</span>o/",
+                "la poche",
+                "/la pɔ<b>ʃ</b>/",
+                "[sound:al_fr_fr_the_pocket.mp3]",
+                "gauche",
+                "/ɡo<b>ʃ</b>/",
+                "[sound:al_fr_fr_left.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-A<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-D"
+            ],
+            "flags": 0,
+            "guid": "J^vXZ-~n80",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "ɲ",
+                "",
+                "like \"ny\" in \"canyon\", but one sound",
+                "Usual spellings: <b>gn</b>",
+                "",
+                "gagner",
+                "/ɡa<b>ɲ</b>e/",
+                "[sound:al_fr_fr_to_win.mp3]",
+                "/ɡa<span class=\"gap\">?</span>e/",
+                "la montagne",
+                "/la mɔ̃ta<b>ɲ</b>/",
+                "[sound:al_fr_fr_the_mountain.mp3]",
+                "le signe",
+                "/lə si<b>ɲ</b>/",
+                "[sound:al_fr_fr_the_sign.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-A<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-D"
+            ],
+            "flags": 0,
+            "guid": "iWeXS`8,3C",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "ɑ",
+                "",
+                "like \"a\" in \"father\"",
+                "Usual spellings: <b>â, sometimes a</b>",
+                "Most people in France say /a/ instead.",
+                "le gâteau",
+                "/lə ɡ<b>ɑ</b>to/",
+                "[sound:al_fr_fr_the_cake.mp3]",
+                "",
+                "lâche",
+                "/l<b>ɑ</b>ʃ/",
+                "[sound:al_fr_fr_loose.mp3]",
+                "le théâtre",
+                "/lə te.<b>ɑ</b>tʁ/",
+                "[sound:al_fr_fr_the_theater.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-D<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-A"
+            ],
+            "flags": 0,
+            "guid": "G,)F.NdMdm",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::3_Later"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "p",
+                "",
+                "like \"p\" in \"spin\", without a puff of air",
+                "Usual spellings: <b>p, pp</b>",
+                "",
+                "la peau",
+                "/la <b>p</b>o/",
+                "[sound:al_fr_fr_the_skin.mp3]",
+                "",
+                "le pain",
+                "/lə <b>p</b>ɛ̃/",
+                "[sound:al_fr_fr_the_bread.mp3]",
+                "la soupe",
+                "/la su<b>p</b>/",
+                "[sound:al_fr_fr_the_soup.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-D<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-A"
+            ],
+            "flags": 0,
+            "guid": "J>1f]tm0_O",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::3_Later"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "t",
+                "",
+                "like \"t\" in \"stop\", without a puff of air",
+                "Usual spellings: <b>t, tt, th</b>",
+                "The tongue touches the upper teeth.",
+                "le thé",
+                "/lə <b>t</b>e/",
+                "[sound:al_fr_fr_tea.mp3]",
+                "",
+                "la date",
+                "/la da<b>t</b>/",
+                "[sound:al_fr_fr_the_date.mp3]",
+                "sept",
+                "/sɛ<b>t</b>/",
+                "[sound:al_fr_fr_seven_7.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-A<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-D"
+            ],
+            "flags": 0,
+            "guid": "F~V{m~SghN",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::3_Later"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "k",
+                "",
+                "like \"k\" in \"sky\", without a puff of air",
+                "Usual spellings: <b>c before a, o, u; qu; k</b>",
+                "",
+                "le café",
+                "/lə <b>k</b>afe/",
+                "[sound:al_fr_fr_coffee.mp3]",
+                "",
+                "la clé",
+                "/la <b>k</b>le/",
+                "[sound:al_fr_fr_the_key.mp3]",
+                "le sac",
+                "/lə sa<b>k</b>/",
+                "[sound:al_fr_fr_the_bag.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-A<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-D"
+            ],
+            "flags": 0,
+            "guid": "qR`nULX{:S",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::3_Later"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "b",
+                "",
+                "like \"b\" in \"bed\"",
+                "Usual spellings: <b>b, bb</b>",
+                "",
+                "beau",
+                "/<b>b</b>o/",
+                "[sound:al_fr_fr_beautiful.mp3]",
+                "",
+                "la bouche",
+                "/la <b>b</b>uʃ/",
+                "[sound:al_fr_fr_the_mouth.mp3]",
+                "la robe",
+                "/la ʁɔ<b>b</b>/",
+                "[sound:al_fr_fr_the_dress.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-A<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-D"
+            ],
+            "flags": 0,
+            "guid": "y+U^%$`9|E",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::3_Later"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "d",
+                "",
+                "like \"d\" in \"day\"",
+                "Usual spellings: <b>d, dd</b>",
+                "The tongue touches the upper teeth.",
+                "dix",
+                "/<b>d</b>is/",
+                "[sound:al_fr_fr_ten_10.mp3]",
+                "",
+                "le doigt",
+                "/lə <b>d</b>wa/",
+                "[sound:al_fr_fr_the_finger.mp3]",
+                "douze",
+                "/<b>d</b>uz/",
+                "[sound:al_fr_fr_twelve_12.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-A<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-D"
+            ],
+            "flags": 0,
+            "guid": "m]sq9Fvb9U",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::3_Later"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "ɡ",
+                "",
+                "like \"g\" in \"go\"",
+                "Usual spellings: <b>g before a, o, u; gu before e, i, y</b>",
+                "",
+                "la gare",
+                "/la <b>ɡ</b>aʁ/",
+                "[sound:al_fr_fr_the_train_station.mp3]",
+                "",
+                "goûter",
+                "/<b>ɡ</b>ute/",
+                "[sound:al_fr_fr_to_taste.mp3]",
+                "la langue",
+                "/la lɑ̃<b>ɡ</b>/",
+                "[sound:al_fr_fr_the_tongue.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-A<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-D"
+            ],
+            "flags": 0,
+            "guid": "gBG@%Z@ald",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::3_Later"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "f",
+                "",
+                "like \"f\" in \"fish\"",
+                "Usual spellings: <b>f, ff, ph</b>",
+                "",
+                "neuf",
+                "/nœ<b>f</b>/",
+                "[sound:al_fr_fr_nine_9.mp3]",
+                "",
+                "la femme",
+                "/la <b>f</b>am/",
+                "[sound:al_fr_fr_the_wife.mp3]",
+                "la fille",
+                "/la <b>f</b>ij/",
+                "[sound:al_fr_fr_the_daughter.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-A"
+            ],
+            "flags": 0,
+            "guid": "H(jG7*ijN%",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::3_Later"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "v",
+                "",
+                "like \"v\" in \"very\"",
+                "Usual spellings: <b>v</b>",
+                "",
+                "la ville",
+                "/la <b>v</b>il/",
+                "[sound:al_fr_fr_the_city.mp3]",
+                "",
+                "le vent",
+                "/lə <b>v</b>ɑ̃/",
+                "[sound:al_fr_fr_the_wind.mp3]",
+                "la voix",
+                "/la <b>v</b>wa/",
+                "[sound:al_fr_fr_the_voice.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-D<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-A"
+            ],
+            "flags": 0,
+            "guid": "LasW^K<b2A",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::3_Later"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "s",
+                "",
+                "like \"s\" in \"sun\"",
+                "Usual spellings: <b>s, ss, ç, c before e, i, y</b>",
+                "",
+                "le sel",
+                "/lə <b>s</b>ɛl/",
+                "[sound:al_fr_fr_salt.mp3]",
+                "",
+                "sourd",
+                "/<b>s</b>uʁ/",
+                "[sound:al_fr_fr_deaf.mp3]",
+                "l'os",
+                "/lɔ<b>s</b>/",
+                "[sound:al_fr_fr_the_bone.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-D<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-A"
+            ],
+            "flags": 0,
+            "guid": "G/@P?vg@:D",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::3_Later"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "z",
+                "",
+                "like \"z\" in \"zoo\"",
+                "Usual spellings: <b>z, s between two vowels</b>",
+                "Compare poisson /pwasɔ̃/ and poison /pwazɔ̃/.",
+                "rose",
+                "/ʁo<b>z</b>/",
+                "[sound:al_fr_fr_pink.mp3]",
+                "",
+                "douze",
+                "/du<b>z</b>/",
+                "[sound:al_fr_fr_twelve_12.mp3]",
+                "la musique",
+                "/la my<b>z</b>ik/",
+                "[sound:al_fr_fr_music.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-A<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-D"
+            ],
+            "flags": 0,
+            "guid": "QCLGpo^oUb",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::3_Later"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "m",
+                "",
+                "like \"m\" in \"man\"",
+                "Usual spellings: <b>m, mm</b>",
+                "",
+                "la mer",
+                "/la <b>m</b>ɛʁ/",
+                "[sound:al_fr_fr_the_sea.mp3]",
+                "",
+                "mille",
+                "/<b>m</b>il/",
+                "[sound:al_fr_fr_one_thousand_1000.mp3]",
+                "la femme",
+                "/la fa<b>m</b>/",
+                "[sound:al_fr_fr_the_wife.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-D<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-A"
+            ],
+            "flags": 0,
+            "guid": "v,<P8h!:;{",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::3_Later"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "n",
+                "",
+                "like \"n\" in \"no\"",
+                "Usual spellings: <b>n, nn</b>",
+                "The tongue touches the upper teeth.",
+                "nous",
+                "/<b>n</b>u/",
+                "[sound:al_fr_fr_we.mp3]",
+                "",
+                "la note",
+                "/la <b>n</b>ɔt/",
+                "[sound:al_fr_fr_the_note.mp3]",
+                "la neige",
+                "/la <b>n</b>ɛʒ/",
+                "[sound:al_fr_fr_the_snow.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-A<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-D"
+            ],
+            "flags": 0,
+            "guid": "O4%qSG!^j9",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::3_Later"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "l",
+                "",
+                "like \"l\" in \"light\"",
+                "Usual spellings: <b>l, ll</b>",
+                "At the end of a word too: not the dark \"l\" of \"full\".",
+                "elle",
+                "/ɛ<b>l</b>/",
+                "[sound:al_fr_fr_she.mp3]",
+                "",
+                "la lune",
+                "/la <b>l</b>yn/",
+                "[sound:al_fr_fr_the_moon.mp3]",
+                "lourd",
+                "/<b>l</b>uʁ/",
+                "[sound:al_fr_fr_heavy.mp3]",
+                "Audio:<br>Google Cloud TTS<br>Voice: fr-FR-Studio-D<br><br>Google Cloud TTS<br>Voice: fr-FR-Studio-A"
+            ],
+            "flags": 0,
+            "guid": "AjofZ<:HMN",
+            "note_model_uuid": "b38cd414-46e1-4a11-97af-ecd88648e0a3",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::3_Later"
+            ]
+        }
+    ]
+}

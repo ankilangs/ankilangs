@@ -6,11 +6,17 @@ from pathlib import Path
 
 import pytest
 
-from al_tools.prototypes import build_prototype, build_prototypes, gap, ipa_gap, names
+from al_tools.prototypes import (
+    build_prototype,
+    build_prototypes,
+    embed_fonts,
+    gap,
+    names,
+)
 
 REPO = Path(__file__).parents[2]
 ROOT = REPO / "prototypes"
-WORDS = REPO / "src/data/625_words-base-fr_fr.csv"
+WORDS = REPO / "src/data/625_words-base-es_es.csv"
 
 pytestmark = pytest.mark.skipif(not WORDS.is_file(), reason="the CSV files are gone")
 
@@ -63,13 +69,12 @@ def test_gap_with_first_letter():
     assert "p…" not in gap("a {pecuniary} penalty")
 
 
-def test_ipa_gap_does_not_confuse_nasal_vowels():
-    assert ipa_gap("/lə pɔ̃/", "ɔ̃").count("gap") == 1
-    assert ipa_gap("/lə ʒənu/", "ə").startswith("/lə ʒ<")
-    with pytest.raises(ValueError, match="must be once"):
-        ipa_gap("/lə pɔ̃/", "ɔ")
-
-
 def test_unknown_word_or_deck_stops_the_build(tmp_path):
     with pytest.raises(ValueError, match="Unknown: nothing"):
         build_prototypes(ROOT, REPO / "src", tmp_path, ["nothing"], apkg=False)
+
+
+def test_preview_embeds_only_fonts_that_the_deck_has(tmp_path):
+    (tmp_path / "_a.woff2").write_bytes(b"font")
+    css = embed_fonts('src: url("_a.woff2"); src: url("_b.ttf");', tmp_path)
+    assert css == 'src: url(data:;base64,Zm9udA==); src: url("_b.ttf");'

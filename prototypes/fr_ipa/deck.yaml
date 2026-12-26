@@ -1,9 +1,0 @@
-name: "French (EN to FR) | Sounds and IPA | Prototype"
-note_type: sound
-source_locale: en_us
-target_locale: fr_fr
-description: "The French sounds that English does not have, or writes differently. After this deck, you can read the pronunciation in a dictionary."
-labels:
-  Symbol: "French | Say this sound"
-  Listening: "French | Which sound is missing?"
-  Reading: "French | Say this word"

@@ -419,3 +419,16 @@ decks:
     note_model_uuid: a327d6fd-08a4-4881-8fae-85a09bad901d
     note_model_name: DE to FR | Basic Phrases | AnkiLangs.org
     small_note_model_uuid: 0c7509e1-1268-4c08-9f6b-8fb7479b76cb
+  en_to_fr_ipa:
+    name: French (EN to FR) | Sounds and IPA | AnkiLangs.org
+    tag_name: EN_to_FR_Sounds_and_IPA
+    description_file: src/headers/description_en_to_fr_ipa.html
+    content_dir: src/deck_content/en_to_fr_ipa
+    version: 0.1.0-dev
+    ankiweb_id: null
+    deck_type: ipa
+    source_locale: en_us
+    target_locale: fr_fr
+    crowdanki_uuid: 02eccf57-92e7-40c6-99cc-010a234d3614
+    note_model_uuid: b38cd414-46e1-4a11-97af-ecd88648e0a3
+    note_model_name: EN to FR | Sounds and IPA | AnkiLangs.org

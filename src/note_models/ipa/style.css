@@ -1,0 +1,111 @@
+@font-face {
+  font-family: "AL IPA";
+  src: url("_al_ipa_regular.woff2");
+}
+
+@font-face {
+  font-family: "AL IPA";
+  font-weight: bold;
+  src: url("_al_ipa_bold.woff2");
+}
+
+.card {
+  padding: 1em 0;
+  background-color: white;
+  color: black;
+  font-family: "AL IPA", "Noto Serif", serif;
+  font-size: 16px;
+  text-align: center;
+}
+
+.type {
+  margin-bottom: 0.25em;
+  color: #333;
+  font-size: 70%;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.info {
+  max-width: 30em;
+  margin: 0.75em auto;
+  color: #333;
+  font-size: 90%;
+  font-style: italic;
+}
+
+.value {
+  margin-top: 0.25em;
+  font-size: 150%;
+}
+
+.value--top {
+  margin-top: 1em;
+}
+
+.night_mode .info,
+.night_mode .type,
+.nightMode .info,
+.nightMode .type {
+  color: #ccc;
+}
+
+hr {
+  margin: 1.5em 0;
+}
+
+pre {
+  text-align: center;
+  font-family: inherit;
+}
+
+.small {
+  max-width: 30em;
+  margin: 0.75em auto;
+  line-height: 1.5;
+}
+
+table.words {
+  margin: 0.75em auto;
+  text-align: left;
+}
+
+table.words td {
+  padding: 0.15em 0.6em;
+}
+
+table.words .ipa {
+  font-size: 120%;
+}
+
+/* The sound that the card is about. A question does not point at it. */
+.gap,
+pre b,
+.ipa b {
+  color: #0a6b74;
+}
+
+.question b {
+  color: inherit;
+  font-weight: normal;
+}
+
+.gap {
+  padding: 0 0.3em;
+  border-bottom: 2px solid #0a6b74;
+}
+
+.night_mode .gap,
+.night_mode pre b,
+.night_mode .ipa b,
+.nightMode .gap,
+.nightMode pre b,
+.nightMode .ipa b {
+  border-color: #6fd0d8;
+  color: #6fd0d8;
+}
+
+.night_mode .question b,
+.nightMode .question b {
+  color: inherit;
+}

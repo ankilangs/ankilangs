@@ -17,7 +17,6 @@ does not move to a later real deck: it gets new IDs.
 | `de_en_word_partners` | B1 | 28 | Gaps, where German misleads: "make a decision" |
 | `es_grammar_gaps` | A2–B2 | 36 | Grammar as gaps in sentences, one reason per card |
 | `es_sentences` | A1–A2 | 30 | Sentences from the 625 words, and at most one new thing |
-| `fr_ipa` | all | 66 | Say, hear and read IPA. Has audio today: words and recordings come from the 625 words |
 
 ## Why they look like this
 
@@ -35,15 +34,15 @@ Mostly from [Antimoon](https://www.antimoon.com/how/usingsm-makeitems.htm):
 ## Add or change cards
 
 Edit `notes.csv`. The text in braces is what the card is about: `Madrid {es} la capital de España.` The other columns are
-the fields of the note type in `note_types/`. `Word 1` to `Word 3` (`fr_ipa`) and `Words` (`es_sentences`) are keys of the 625
+the fields of the note type in `note_types/`. `Words` (`es_sentences`) are keys of the 625
 words. The build stops if a key does not exist.
 
-A new deck: copy a folder and change `deck.yaml`. It needs no Python code if it uses one of the four note types.
+A new deck: copy a folder and change `deck.yaml`. It needs no Python code if it uses one of the three note types.
 
 ## Questions for you
 
-1. Which kinds should become real decks? My order: `fr_ipa` (cheap for all languages with IPA and audio), `es_sentences`
-   (continues the 625 words), `es_grammar_gaps`.
+1. Which kinds should become real decks? The French IPA prototype already is one
+   (`en_to_fr_ipa`). My order for the others: `es_sentences` (continues the 625 words), `es_grammar_gaps`.
 2. Is the first letter in "Which word?" too much help?
 3. Should the word that a sentence card is about be marked? Antimoon does not mark it, so that you look at the whole sentence.
 4. Single words in `es_sentences` play only after a tap. The sentences need their own audio.
@@ -59,6 +58,7 @@ A new deck: copy a folder and change `deck.yaml`. It needs no Python code if it 
 
 - **False friends**: "bekommen" is not "become". Two cards that show the difference.
 - **Hear the difference in a sentence**: minimal pairs in context, "Is it *ship* or *sheep*?"
+- **From spelling to sound**: "eau" is /o/, with the exceptions. A partner for the IPA decks.
 - **Verb forms by frequency**: only the 50 most used irregular forms, each in a sentence.
 - **Answer the question**: the front is a question from a conversation, you say any good answer, the back has two.
 - **Formal or informal**: "Give me a hand" ↔ "Could you please assist me?"
