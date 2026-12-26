@@ -27,7 +27,17 @@ FOLDER = "alphabet"
 TEMPLATES = ("Letter", "Reading", "Listening", "Writing")
 CIRCLE = "\u25cc"  # shows where the letter is, for signs that cannot stand alone
 VIRAMA, NUKTA = "\u094d", "\u093c"
-NO_READING = 2  # the first letters are not enough for a word
+NO_READING = {"hi_in": 2, "ar_xa": 3}  # the first letters are not enough for a word
+FONTS = {
+    "hi_in": "_al_devanagari_regular.woff2",
+    "ar_xa": "_al_arabic_regular.woff2",
+}
+
+# Arabic letters have up to four shapes. The line ـ shows on which side a letter is joined.
+LINE, JOINER = "\u0640", "\u200d"
+MARK = "[\u064b-\u0652]"
+JOINED_ON_BOTH_SIDES = set("بتثجحخسشصضطظعغفقكلمنهيئ")
+JOINED_TO_THE_LETTER_BEFORE = JOINED_ON_BOTH_SIDES | set("اأإآدذرزوؤةى")
 
 # Simple Latin letters for the IPA of the words. It has the silent "a" already right, other than a
 # conversion of the letters.
@@ -66,12 +76,34 @@ ROMANIZATION = {
         "ʱ": "h",
         "\u0303": "ⁿ",
         "/": "",
-    }
+    },
+    "ar_xa": {
+        "aː": "ā",
+        "iː": "ī",
+        "uː": "ū",
+        "oː": "ō",
+        "ðˤ": "ẓ",
+        "dˤ": "ḍ",
+        "tˤ": "ṭ",
+        "sˤ": "ṣ",
+        "θ": "th",
+        "ð": "dh",
+        "ʃ": "sh",
+        "x": "kh",
+        "ɣ": "gh",
+        "ħ": "ḥ",
+        "ʕ": "ʿ",
+        "ʔ": "ʾ",
+        "ʤ": "j",
+        "j": "y",
+        "/": "",
+    },
 }
 CONSONANT = f"[क-ह]{NUKTA}?"
 SYLLABLE = re.compile(
     f"(?:{CONSONANT}{VIRAMA})*{CONSONANT}[\u093e-\u094c]*[\u0901-\u0903]*"
     "|[\u0904-\u0914][\u0901-\u0903]*"
+    f"|ل{MARK}*[اأإآ]{MARK}*|[ء-ي]{MARK}*"  # Arabic: one letter, but لا is one shape
 )
 
 
@@ -93,15 +125,50 @@ def labels(source_locale: str, target_locale: str) -> dict[str, str]:
 
 
 def _split(text: str) -> str:
-    """One code point per part, so that ज़ (one or two code points) is always the same."""
-    return unicodedata.normalize("NFD", text)
+    """The same letter always has the same code points, for example ज़ or أ."""
+    return unicodedata.normalize("NFC", text)
 
 
 def letters(text: str) -> list[str]:
     return re.findall(f".{NUKTA}?", _split(text))
 
 
+def _joined(text: str, start: int, end: int) -> tuple[bool, bool]:
+    """If the Arabic letters from start to end are joined to the ones before and after."""
+    first, last = (re.sub(MARK, "", t)[-1:] for t in (text[:start], text[start:end]))
+    before = (
+        first in JOINED_ON_BOTH_SIDES and text[start] in JOINED_TO_THE_LETTER_BEFORE
+    )
+    after = last in JOINED_ON_BOTH_SIDES and text[end : end + 1] in tuple(
+        JOINED_TO_THE_LETTER_BEFORE
+    )
+    return before, after
+
+
+def _shapes(text: str) -> list[str]:
+    """The Arabic letters of a word as they look in it: هُم is هـ and ـم."""
+    shapes = []
+    for match in re.finditer(f"([ء-ي]){MARK}*", text):
+        before, after = _joined(text, *match.span())
+        shapes.append(LINE * before + match[1] + LINE * after)
+    return shapes
+
+
+def forms(letter: str) -> str:
+    """How an Arabic letter looks at the start, in the middle and at the end of a word."""
+    base = letter.strip(LINE)
+    if base == "لا":
+        return f"{base} {LINE}{base}"
+    if base in JOINED_ON_BOTH_SIDES:
+        return f"{base}{LINE} {LINE}{base}{LINE} {LINE}{base}"
+    return f"{base} {LINE}{base}" if base in JOINED_TO_THE_LETTER_BEFORE else ""
+
+
 def _has(text: str, letter: str) -> bool:
+    if LINE in letter:
+        return letter in _shapes(_split(text))
+    if not re.search(MARK, letter):  # لَا has a mark between the two letters
+        text = re.sub(MARK, "", _split(text))
     parts, wanted = letters(text), letters(letter)
     n = len(wanted)
     return any(parts[i : i + n] == wanted for i in range(len(parts) - n + 1))
@@ -130,19 +197,34 @@ def show(letter: str) -> str:
 def mark(text: str, letter: str) -> str:
     """Marks the syllable with the letter. A part of a syllable cannot have its own color."""
 
-    def color(match: re.Match[str]) -> str:
-        return f"<b>{match[0]}</b>" if _has(match[0], letter) else match[0]
+    text = _split(text)
 
-    marked = SYLLABLE.sub(color, _split(text))
+    def color(match: re.Match[str]) -> str:
+        if LINE in letter:
+            shape = _shapes(text)[len(_shapes(text[: match.start()]))]
+            found = shape == letter
+        else:
+            found = _has(match[0], letter)
+        if not found:
+            return match[0]
+        # Some browsers do not join letters across a tag. The joiner keeps their shape.
+        before, after = (j * JOINER for j in _joined(text, *match.span()))
+        return f"{before}<b>{before}{match[0]}{after}</b>{after}"
+
+    marked = SYLLABLE.sub(color, text)
     if "<b>" not in marked:
         raise ValueError(f"{letter} is not in {text}")
     return unicodedata.normalize("NFC", marked)
 
 
-def romanize(ipa: str, locale: str) -> str:
+def romanize(ipa: str, locale: str, text: str = "") -> str:
     table = ROMANIZATION[locale]
     pattern = "|".join(map(re.escape, sorted(table, key=len, reverse=True)))
     ipa = unicodedata.normalize("NFD", ipa).replace("\u0303ː", "ː\u0303")
+    if locale == "ar_xa":
+        ipa = ipa.removeprefix("/ʔ")  # every word that starts with a vowel has it
+        if text.startswith("ال"):  # the article: al-bayt, an-nār
+            ipa = re.sub("^/?(a.ˤ?)", r"\1-", ipa)
     return re.sub(pattern, lambda m: table[m[0]], ipa)
 
 
@@ -278,10 +360,11 @@ def alphabet_notes(
         letter_audio = _sound(audio_name(locale, "letter", row["say"]), audio_folder)
         write = "" if row["romanization"] == "–" else row["romanization"]
         fields = [show(letter), letter_audio, row["romanization"], row["ipa"]]
-        fields += [row["group"], row["sound"], row["tip"], row["hint"], "", write]
+        fields += [row["group"], row["sound"], row["tip"], row["hint"]]
+        fields += [forms(letter).replace(" ", " &nbsp; "), "", write]
 
         reading = ""
-        if found and number >= NO_READING:
+        if found and number >= NO_READING[locale]:
             word = found[0]
             if new := unknown_letters(word.text, known, order):
                 raise ValueError(
@@ -293,7 +376,8 @@ def alphabet_notes(
             reading = word.text
         fields.append(reading)
         for word in found:
-            fields += [mark(word.text, letter), romanize(word.ipa, locale), word.ipa]
+            fields += [mark(word.text, letter)]
+            fields += [romanize(word.ipa, locale, word.text), word.ipa]
             fields += [_sound(word.audio, audio_folder), word.meaning]
         fields += [""] * (5 * (3 - len(found)))
 
@@ -301,7 +385,7 @@ def alphabet_notes(
             word = _word(row["listen to"], locale, words, meanings)
             found.append(word)
             fields += _listening(row, word, _sound(word.audio, audio_folder))
-            fields += [f"{romanize(word.ipa, locale)}: {word.meaning}"]
+            fields += [f"{romanize(word.ipa, locale, word.text)}: {word.meaning}"]
         else:
             fields += [""] * 5
         sources = dict.fromkeys(w.source for w in found if w.source)

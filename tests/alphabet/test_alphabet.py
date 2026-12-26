@@ -11,6 +11,7 @@ from al_tools import data_files
 from al_tools.alphabet import (
     alphabet_notes,
     ensure_guids,
+    forms,
     make_alphabet_audio,
     mark,
     romanize,
@@ -26,34 +27,54 @@ from al_tools.registry import DeckRegistry
 REPO = Path(__file__).parents[2]
 REGISTRY = DeckRegistry(REPO / "decks.yaml")
 DECK = REGISTRY.get("en_to_hi_alphabet")
+ARABIC = REGISTRY.get("en_to_ar_alphabet")
 LETTERS = REPO / "src/data/alphabet/en_us-to-hi_in.csv"
 pytestmark = pytest.mark.skipif(
     data_files.exists(REPO / "src/data"), reason="the CSV files are gone"
 )
 
 
-def _build(tmp: Path, data=None) -> dict:
+def _build(tmp: Path, data=None, deck=DECK) -> dict:
     build_decks(
         tmp / "test.db",
         REPO / "src/data",
         REPO / "src",
         tmp / "build",
         REPO / "decks.yaml",
-        deck_ids=[DECK.deck_id],
+        deck_ids=[deck.deck_id],
         data=data,
     )
-    return json.loads((tmp / "build" / DECK.tag_name / "deck.json").read_text())
+    return json.loads((tmp / "build" / deck.tag_name / "deck.json").read_text())
 
 
 @pytest.fixture(scope="module")
-def deck(tmp_path_factory):
+def database(tmp_path_factory):
     tmp = tmp_path_factory.mktemp("alphabet")
     csv2sqlite(REPO / "src/data", tmp / "test.db", force=True)
-    return _build(tmp)
+    return tmp
+
+
+@pytest.fixture(scope="module")
+def deck(database):
+    return _build(database)
+
+
+@pytest.fixture(scope="module")
+def arabic_deck(database):
+    return _build(database, deck=ARABIC)
 
 
 @pytest.fixture(scope="module")
 def notes(deck):
+    return _by_letter(deck)
+
+
+@pytest.fixture(scope="module")
+def arabic(arabic_deck):
+    return _by_letter(arabic_deck)
+
+
+def _by_letter(deck: dict) -> dict:
     names = [f["name"] for f in deck["note_models"][0]["flds"]]
     return {
         n["fields"][0]: dict(zip(names, n["fields"], strict=True)) | {"tags": n["tags"]}
@@ -93,20 +114,26 @@ def test_signs_have_a_circle_and_similar_letters_a_listening_card(notes):
     assert (tta["Listening Answer"], tta["Listening Word"]) == ("त", "रा<b>त</b>")
 
 
-def test_the_answer_of_listening_cards_is_not_always_the_new_letter(notes):
+@pytest.mark.parametrize("fixture", ["notes", "arabic"])
+def test_the_answer_of_listening_cards_is_not_always_the_new_letter(fixture, request):
+    notes = request.getfixturevalue(fixture)
     cards = [n for n in notes.values() if n["Listening Audio"]]
     new = sum(n["Listening Answer"] == n["Letter"] for n in cards)
     assert len(cards) / 4 < new < len(cards) * 3 / 4
 
 
-def test_all_letters_of_the_625_words_are_in_the_deck():
-    order = [r["letter"] for r in csv_rows(LETTERS)]
+@pytest.mark.parametrize("locale", ["hi_in", "ar_xa"])
+def test_all_letters_of_the_625_words_are_in_the_deck(locale):
+    rows = csv_rows(LETTERS.with_name(f"en_us-to-{locale}.csv"))
+    order = [r["letter"] for r in rows]
     assert len(set(order)) == len(order)
-    for word in examples_from_csv(REPO / "src/data", "hi_in").values():
+    for word in examples_from_csv(REPO / "src/data", locale).values():
         assert unknown_letters(word.text.replace("-", ""), order, order) == []
 
 
-def test_fonts_are_in_the_deck(deck):
+@pytest.mark.parametrize("fixture", ["deck", "arabic_deck"])
+def test_fonts_are_in_the_deck(fixture, request):
+    deck = request.getfixturevalue(fixture)
     fonts = re.findall(r'url\("(.+?)"\)', deck["note_models"][0]["css"])
     assert len(fonts) == 2 and set(fonts) <= set(deck["media_files"])
 
@@ -161,7 +188,7 @@ def test_marks_the_whole_syllable():
         ("/sət̪rəh/", "satrah"),
     ],
 )
-def test_romanization(ipa, expected):
+def test_romanization_of_hindi(ipa, expected):
     assert romanize(ipa, "hi_in") == expected
 
 
@@ -188,3 +215,55 @@ def test_new_letter_gets_a_guid_that_stays(tmp_path, copy):
     assert ensure_guids(tmp_path, DECK) == 1
     assert csv_rows(copy)[1:] == rows[1:]
     assert ensure_guids(tmp_path, DECK) == 0
+
+
+# ---------------------------------------------------------------- Arabic
+
+
+def test_arabic_letter_shows_its_shapes(arabic):
+    note = arabic["ب"]
+    assert note["Forms"].split(" &nbsp; ") == ["بـ", "ـبـ", "ـب"]
+    assert (note["Read"], note["Romanization 1"]) == ("بَاب", "bāb")
+    assert arabic["◌َ"]["Forms"] == ""
+
+
+@pytest.mark.parametrize(
+    "letter, expected",
+    [("د", "د ـد"), ("ـعـ", "عـ ـعـ ـع"), ("لا", "لا ـلا"), ("ء", "")],
+)
+def test_shapes(letter, expected):
+    assert forms(letter) == expected
+
+
+def test_shape_with_an_own_card_is_not_known_before():
+    known, order = list("نعمَْ"), [*"نعمَْ", "ـعـ"]
+    assert unknown_letters("نَعَم", known, order) == ["ـعـ"]
+    assert unknown_letters("نَعَم", order, order) == []
+    assert unknown_letters("عَم", known, order) == []  # here it is at the start
+
+
+def test_joined_lam_and_alef_are_found_in_spite_of_vowel_marks():
+    assert unknown_letters("لَا", ["ل", "ا", "َ"], ["ل", "ا", "َ", "لا"]) == ["لا"]
+
+
+def test_marked_arabic_letters_keep_their_shape():
+    """The invisible joiner on both sides of the tag, only where the letters are joined."""
+    j = "\u200d"
+    assert mark("كِتَاب", "ت") == f"كِ{j}<b>{j}تَ{j}</b>{j}اب"
+    assert mark("كِتَاب", "ب") == "كِتَا<b>ب</b>"
+    assert mark("ثَلَاثَة", "ا") == f"ثَ{j}<b>{j}لَا</b>ثَة"  # one shape, one color
+    assert mark("نَعَم", "ـعـ") == f"نَ{j}<b>{j}عَ{j}</b>{j}م"
+
+
+@pytest.mark.parametrize(
+    "ipa, text, expected",
+    [
+        ("/albajt/", "الْبَيْت", "al-bayt"),
+        ("/atˤtˤabiːb/", "الطَّبِيب", "aṭ-ṭabīb"),
+        ("/aððahab/", "الذَّهَب", "adh-dhahab"),
+        ("/ʔalf/", "أَلْف", "alf"),
+        ("/naʕam/", "نَعَم", "naʿam"),
+    ],
+)
+def test_romanization_of_arabic(ipa, text, expected):
+    assert romanize(ipa, "ar_xa", text) == expected

@@ -9,6 +9,7 @@ fields:
 - {name: Sound}
 - {name: Tip}
 - {name: Hint}
+- {name: Forms}
 - {name: Drawing}
 - {name: Write}
 - {name: Read}
@@ -40,6 +41,6 @@ templates:
 - {name: Writing, file: writing.html}
 req:
 - [0, any, [0]]
-- [1, any, [10]]
-- [2, any, [26]]
-- [3, any, [9]]
+- [1, any, [11]]
+- [2, any, [27]]
+- [3, any, [10]]

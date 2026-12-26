@@ -441,8 +441,9 @@ To create an IPA deck for another language: add `src/data/ipa/<source>-to-<targe
 `ipa_…` card types in `src/data/i18n/` (through `data.db`).
 
 To create an alphabet deck for another language: add `src/data/alphabet/<source>-to-<target>.csv` (without GUIDs) and a deck with
-`deck_type: alphabet` and new IDs to `decks.yaml`. In `al_tools/alphabet.py`, add the language to `ROMANIZATION`, and for scripts other
-than Devanagari a rule for `SYLLABLE`. Add the font of the script to `src/note_models/alphabet/`.
+`deck_type: alphabet` and new IDs to `decks.yaml`. In `al_tools/alphabet.py`, add the language to `ROMANIZATION`, the font
+to `FONTS` and the number of letters before the first word to `NO_READING`. Other scripts than Devanagari and Arabic also need a rule
+in `SYLLABLE`. Put the font into `src/note_models/alphabet/fonts/`.
 
 To make the screenshots of a deck for the website and AnkiWeb (needs Chromium or Chrome, and fonts for the language):
 

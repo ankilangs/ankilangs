@@ -4,15 +4,16 @@
 }
 
 @font-face {
-  font-family: "AL Devanagari";
-  src: url("_al_devanagari_regular.woff2");
+  font-family: "AL Script";
+  src: url("%SCRIPT_FONT%");
+  size-adjust: 120%; /* the letters are small next to Latin ones */
 }
 
 .card {
   padding: 1em 0;
   background-color: white;
   color: black;
-  font-family: "AL Latin", "AL Devanagari", "Noto Serif", serif;
+  font-family: "AL Latin", "AL Script", "Noto Serif", serif;
   font-size: 16px;
   text-align: center;
 }
@@ -78,7 +79,7 @@ table.words .ipa {
 }
 
 .script {
-  font-family: "AL Devanagari", "Noto Sans Devanagari", sans-serif;
+  font-family: "AL Script", "Noto Sans Devanagari", "Noto Naskh Arabic", sans-serif;
   line-height: 1.6;
 }
 
@@ -90,8 +91,23 @@ table.words .ipa {
   font-size: 250%;
 }
 
+.forms {
+  color: #555;
+  font-size: 200%;
+}
+
+.night_mode .forms,
+.nightMode .forms {
+  color: #bbb;
+}
+
 table.words .script {
   font-size: 150%;
+}
+
+/* No line break in "al-bayt". */
+table.words td:nth-child(2) {
+  white-space: nowrap;
 }
 
 .meaning {

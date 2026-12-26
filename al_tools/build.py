@@ -174,8 +174,10 @@ def _alphabet(
     notes, files = alphabet.alphabet_notes(
         data_dir, deck, words, meanings, audio, _tags(deck, "")
     )
-    fonts = (folder / "fonts").glob("_*.woff2")
-    return [model], notes, {f: audio / f for f in files} | {f.name: f for f in fonts}
+    font = alphabet.FONTS[deck.target_locale]
+    model["css"] = model["css"].replace("%SCRIPT_FONT%", font)
+    fonts = {f: folder / "fonts" / f for f in (font, "_al_alphabet_latin.woff2")}
+    return [model], notes, {f: audio / f for f in files} | fonts
 
 
 def _ensure_guids(conn: sqlite3.Connection) -> int:

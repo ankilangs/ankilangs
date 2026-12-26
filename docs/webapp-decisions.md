@@ -309,6 +309,21 @@ deck, because Anki on many computers has no Gentium.
 
 **Before the release:** a native speaker should check the sounds, the tips and the 12 words that are not among the 625.
 
-### 46. `al-tools check --auto-fix` keeps the recordings of phrases and letters
+### 46. Arabic alphabet: shapes of letters, vowel marks, standard Arabic
+
+Same card types as Hindi (decision 45), with these additions:
+
+- **Shapes:** the answer shows the letter at the start, in the middle and at the end of a word. Only ـعـ and ـهـ have their own cards, because
+  they look very different. Four cards for each letter would be a lot of work for little: most shapes differ only in the tail.
+- **لا is a card of its own**, because its shape does not show the two letters.
+- **All words have vowel marks**, like in the 625 words. Real texts mostly leave them out. The description says so.
+- **Modern Standard Arabic.** The tips mention frequent differences, for example ج as "g" in Egypt.
+- **Romanization** with ʿ and ʾ and with the article: "an-nār". The ʾ at the start of a word is left out.
+- **Recordings of letters say the name** ("bāʾ"), because many of them cannot be spoken alone.
+- **Missing:** the digits ٠ to ٩, which many Arab countries use. They need another kind of card. Also the Persian letters, for a Persian deck.
+
+**Before the release:** a native speaker should check the sounds, the tips and the 9 words that are not among the 625.
+
+### 47. `al-tools check --auto-fix` keeps the recordings of phrases and letters
 
 It deletes audio files that are not in `data.db`. The phrases and letters are never there, so it would have deleted them.
