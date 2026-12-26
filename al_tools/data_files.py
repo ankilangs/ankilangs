@@ -16,11 +16,15 @@ from al_tools.model import (
     DeckConcept,
     DeckData,
     Hint,
+    SentenceDeck,
+    SentenceNote,
     Word,
 )
+from al_tools.sentences import KINDS, audio_outdated, spoken
 
 Files = dict[str, Any]  # path below src/data: content
 CONCEPTS_FILE = "concepts.json"
+FOLDERS = ("words", "decks", "sentences")
 CONTAINERS = ("concepts", "lists", "notes")
 
 
@@ -80,7 +84,30 @@ def to_files(data: Data) -> Files:
             )
     for id_, deck in sorted(data.decks.items()):
         files[f"decks/{id_}.json"] = _deck(data, deck)
+    for id_, sentences in sorted(data.sentence_decks.items()):
+        files[f"sentences/{id_}.json"] = _sentence_deck(data, sentences)
     return files
+
+
+def _sentence_deck(data: Data, deck: SentenceDeck) -> dict[str, Any]:
+    return {
+        "kind": deck.kind,
+        "name": deck.name,
+        "source_locale": deck.source_locale,
+        "target_locale": deck.target_locale,
+        "notes": {
+            id_: _filled(
+                guid=n.guid,
+                **{k: n.fields.get(k, "") for k in KINDS[deck.kind]},
+                audio=n.audio,
+                audio_for=n.audio_for if audio_outdated(deck, n) else "",
+                audio_source=n.audio_source,
+                sha256=data.media.get(n.audio, ""),
+                checked=Check("card", id_, deck=deck.id) in data.checked,
+            )
+            for id_, n in sorted(deck.notes.items())
+        },
+    }
 
 
 def _deck(data: Data, deck: DeckData) -> dict[str, Any]:
@@ -147,7 +174,25 @@ def from_files(files: Files) -> Data:
                 _add_word(data, id_, name, w)
         elif folder == "decks":
             _add_deck(data, name, content)
+        elif folder == "sentences":
+            _add_sentence_deck(data, name, content)
     return data
+
+
+def _add_sentence_deck(data: Data, id_: str, content: dict[str, Any]) -> None:
+    names = ("kind", "name", "source_locale", "target_locale")
+    deck = data.sentence_decks[id_] = SentenceDeck(id_, *(content[n] for n in names))
+    for note_id, n in content["notes"].items():
+        fields = {k: n[k] for k in KINDS[deck.kind] if k in n}
+        audio = n.get("audio", "")
+        said = n.get("audio_for", spoken(deck.kind, fields)) if audio else ""
+        deck.notes[note_id] = SentenceNote(
+            note_id, n["guid"], fields, audio, said, n.get("audio_source", "")
+        )
+        if audio:
+            data.media[audio] = n.get("sha256", "")
+        if n.get("checked"):
+            data.checked.add(Check("card", note_id, deck=id_))
 
 
 def _add_word(data: Data, id_: str, locale: str, w: dict[str, Any]) -> None:
@@ -222,7 +267,7 @@ def render(content: dict[str, Any]) -> str:
 def write(data_dir: Path, files: Files) -> list[str]:
     """Write the files, remove old ones. Returns the paths that changed."""
     changed = []
-    for folder in ("words", "decks"):
+    for folder in FOLDERS:
         for old in (data_dir / folder).glob("*.json"):
             if f"{folder}/{old.name}" not in files:
                 old.unlink()
@@ -240,7 +285,7 @@ def read(data_dir: Path) -> Data:
     paths = [Path(CONCEPTS_FILE)]
     paths += [
         p.relative_to(data_dir)
-        for folder in ("words", "decks")
+        for folder in FOLDERS
         for p in sorted((data_dir / folder).glob("*.json"))
     ]
     return from_files(

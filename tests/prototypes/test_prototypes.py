@@ -60,7 +60,6 @@ def test_ids_stay_the_same_in_each_build(decks, tmp_path):
 
 def _word_deck(root: Path, sentences: str) -> dict:
     """The real note type with one own note."""
-    shutil.copytree(ROOT / "note_types", root / "note_types")
     shutil.copytree(ROOT / "en_advanced_words", root / "words")
     columns = "Word,Sentence 1,Sentence 2,Sentence 3,Sentence 4,Sentence 5"
     others = "IPA,Audio,Part of Speech,Definition,Usage,Say It"

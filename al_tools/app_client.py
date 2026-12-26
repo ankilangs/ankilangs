@@ -111,10 +111,14 @@ class Pulled:
 def _audio_files(files: data_files.Files) -> dict[str, str]:
     """Path below src/media/audio: SHA-256"""
     out = {}
-    for path, words in files.items():
-        if not path.startswith("words/"):
+    for path, content in files.items():
+        folder, _, name = path.removesuffix(".json").partition("/")
+        if folder == "words":
+            locale, words = name, content
+        elif folder == "sentences":
+            locale, words = content["target_locale"], content["notes"]
+        else:
             continue
-        locale = path.removeprefix("words/").removesuffix(".json")
         for word in words.values():
             if name := word.get("audio"):
                 if not re.fullmatch(r"[\w-][\w. -]*", name):
@@ -126,7 +130,8 @@ def _audio_files(files: data_files.Files) -> dict[str, str]:
 def _saved_files(data_dir: Path) -> data_files.Files:
     return {
         path.relative_to(data_dir).as_posix(): json.loads(path.read_text("utf-8"))
-        for path in data_dir.glob("words/*.json")
+        for folder in ("words", "sentences")
+        for path in data_dir.glob(f"{folder}/*.json")
     }
 
 
@@ -193,9 +198,11 @@ def make_audio(
         text = word["tts_text"] or word["text"]
         print(f"{number} of {len(needed)}: {word['text']} ({word['reason']})")
         upload = app.upload(speak(text, bool(word["tts_is_ssml"]), voice))
+        note = word.get("sentence_note")  # or a word
+        about = {"note": note} if note else {"word": word["word"]}
         op = {
-            "op": "set_audio",
-            "word": word["word"],
+            "op": "set_sentence_audio" if note else "set_audio",
+            **about,
             "upload": upload,
             "old": word["audio"],
             "source": SOURCE + voice,

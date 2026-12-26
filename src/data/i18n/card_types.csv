@@ -6,6 +6,10 @@ ar_xa,spelling,Spelling
 de_de,listening,Hörverständnis
 de_de,pronunciation,Aussprache
 de_de,reading,Leseverständnis
+de_de,sentence_gap,Was fehlt?
+de_de,sentence_meaning,Was bedeutet das?
+de_de,sentence_pronunciation,Sprich es aus
+de_de,sentence_word,Was fehlt?
 de_de,spelling,Rechtschreibung
 en_us,alphabet_letter,Read this letter
 en_us,alphabet_listening,Which letter do you hear?
@@ -18,14 +22,26 @@ en_us,ipa_symbol,Say this sound
 en_us,listening,Listening
 en_us,pronunciation,Pronunciation
 en_us,reading,Reading
+en_us,sentence_gap,What is missing?
+en_us,sentence_meaning,What does it mean?
+en_us,sentence_pronunciation,Say it
+en_us,sentence_word,What is missing?
 en_us,spelling,Spelling
 es_es,listening,Comprensión oral
 es_es,pronunciation,Pronunciación
 es_es,reading,Comprensión escrita
+es_es,sentence_gap,¿Qué falta?
+es_es,sentence_meaning,¿Qué significa?
+es_es,sentence_pronunciation,Dilo
+es_es,sentence_word,¿Qué falta?
 es_es,spelling,Ortografía
 fr_fr,listening,Compréhension orale
 fr_fr,pronunciation,Prononciation
 fr_fr,reading,Compréhension écrite
+fr_fr,sentence_gap,Que manque-t-il ?
+fr_fr,sentence_meaning,Que veut dire cette phrase ?
+fr_fr,sentence_pronunciation,Dis-le
+fr_fr,sentence_word,Que manque-t-il ?
 fr_fr,spelling,Orthographe
 hi_in,listening,Sunna
 hi_in,pronunciation,Ucharan

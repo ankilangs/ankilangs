@@ -94,12 +94,36 @@ class ConceptList:
     concepts: list[str] = field(default_factory=list)
 
 
+@dataclass
+class SentenceNote:
+    """One note of a sentence deck. What each field means: `al_tools.sentences`."""
+
+    id: str
+    guid: str
+    fields: dict[str, str] = field(default_factory=dict)  # only those with a text
+    audio: str = ""  # file name
+    audio_for: str = ""  # the text that the audio says
+    audio_source: str = ""
+
+
+@dataclass
+class SentenceDeck:
+    """A deck with its own sentences. It does not use the concepts and words."""
+
+    id: str
+    kind: str  # one of `sentences.KINDS`
+    name: str
+    source_locale: str
+    target_locale: str
+    notes: dict[str, SentenceNote] = field(default_factory=dict)
+
+
 @dataclass(frozen=True)
 class Check:
     """Somebody checked this, and it has not changed since."""
 
     aspect: str  # word, audio, ipa, card
-    concept: str = ""
+    concept: str = ""  # or the note of a sentence deck
     word: str = ""
     deck: str = ""
 
@@ -113,6 +137,7 @@ class Data:
     )  # concept, word: role
     lists: dict[str, ConceptList] = field(default_factory=dict)
     decks: dict[str, DeckData] = field(default_factory=dict)
+    sentence_decks: dict[str, SentenceDeck] = field(default_factory=dict)
     media: dict[str, str] = field(default_factory=dict)  # audio file: SHA-256
     checked: set[Check] = field(default_factory=set)
     _index: dict[tuple[str, str], list[tuple[str, Word]]] | None = field(

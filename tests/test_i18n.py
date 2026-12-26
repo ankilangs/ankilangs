@@ -94,6 +94,28 @@ def test_get_apkg_filename_minimal_pairs():
     assert filename == "Spanish.EN.to.ES.-.Minimal.Pairs.-.AnkiLangs.org.-.v1.0.0.apkg"
 
 
+@pytest.mark.parametrize(
+    "source, target, name, expected",
+    [
+        (
+            "en_us",
+            "es_es",
+            "Spanish (EN to ES) | Grammar in Sentences | AnkiLangs.org",
+            "Spanish.EN.to.ES.-.Grammar.In.Sentences.-.AnkiLangs.org.-.v1.0.0.apkg",
+        ),
+        (
+            "en_us",
+            "en_us",
+            "English | Words in Sätzen | AnkiLangs.org",
+            "English.-.Words.In.Satzen.-.AnkiLangs.org.-.v1.0.0.apkg",
+        ),
+    ],
+)
+def test_get_apkg_filename_sentences(source, target, name, expected):
+    args = (source, target, "sentences", "1.0.0", name)
+    assert i18n_module.get_apkg_filename(*args) == expected
+
+
 # --- reload_translations ---
 
 

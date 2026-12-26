@@ -1,8 +1,8 @@
 """Prototypes of new kinds of decks, to try them in Anki before anything is decided.
 
-`prototypes/` has a folder per deck (deck.yaml, notes.csv) and the note types. They are not in
-decks.yaml: they have no release, no website page, and are not in the review app. Their IDs are made
-from the names, so a real deck gets new ones.
+`prototypes/` has a folder per deck (deck.yaml, notes.csv). The note types are those of the decks made
+of sentences. Prototypes are not in decks.yaml: they have no release, no website page, and are not in the
+review app. Their IDs are made from the names, so a real deck gets new ones.
 
 Text between braces is what a card asks for: `Madrid {es} la capital.`
 """
@@ -18,10 +18,10 @@ import yaml
 
 from al_tools.csv_files import csv_rows
 from al_tools.crowdanki import CrowdAnkiNote, deck_json, load_note_model, write_deck
+from al_tools.sentences import ASKED, gap, show
 
 SOUND = re.compile(r"\[sound:(.+?)\]")
 MEDIA = re.compile(r'\[sound:(.+?)\]|<audio[^>]* src="(.+?)"')
-ASKED = re.compile(r"\{(.+?)\}")
 SENTENCES = [f"Sentence {n}" for n in range(1, 6)]
 
 
@@ -31,20 +31,6 @@ def names(root: Path) -> list[str]:
 
 def _uuid(*parts: str) -> str:
     return str(uuid.uuid5(uuid.NAMESPACE_URL, "/".join(("ankilangs", *parts))))
-
-
-def show(sentence: str) -> str:
-    return ASKED.sub(r"<b>\1</b>", sentence)
-
-
-def gap(sentence: str, first_letter: bool = False) -> str:
-    """With the first letter of each word, a synonym is not a possible answer."""
-
-    def hide(match: re.Match[str]) -> str:
-        words = [w if len(w) == 1 else f"{w[0]}…" for w in match[1].split()]
-        return f'<span class="gap">{" ".join(words) if first_letter else "…"}</span>'
-
-    return ASKED.sub(hide, sentence)
 
 
 def _fields(note_type: str, row: dict[str, str]) -> dict[str, str]:
@@ -71,10 +57,10 @@ def build_prototype(root: Path, name: str, source_dir: Path, output: Path) -> Pa
     kind, target_locale = config["note_type"], config["target_locale"]
     styles = (
         source_dir / "note_models/vocabulary/style.css",
-        root / "note_types/style.css",
+        source_dir / "note_models/sentences/style.css",
     )
     model = load_note_model(
-        root / "note_types" / kind,
+        source_dir / "note_models/sentences" / kind,
         _uuid(name, "model"),
         config["name"],
         config["labels"],

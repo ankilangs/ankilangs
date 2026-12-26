@@ -387,6 +387,9 @@ def _percentages(deck: Deck, data: Data) -> tuple[int, int]:
         return 100, alphabet_status(
             data_dir, deck.source_locale, deck.target_locale, folder
         )
+    if sentences := data.sentence_decks.get(deck.deck_id):
+        notes = sentences.notes.values()
+        return 100, 100 * sum(bool(n.audio) for n in notes) // (len(notes) or 1)
     if deck.deck_id not in data.decks:
         # The build stops if a sound or a minimal pair is not complete.
         return 100, 100
@@ -596,7 +599,7 @@ def run_release(
 
     # Perform the release
     try:
-        from_app = deck.deck_type in ("625", "phrases")
+        from_app = deck.deck_type in ("625", "phrases", "sentences")
         problems = ""
         if from_app:
             answer = _newest_data(deck_id)
@@ -677,6 +680,7 @@ def run_release(
             target_locale=deck.target_locale,
             deck_type=deck.deck_type,
             version=target_version,
+            name=deck.name,
         )
 
         print("Next steps:")
@@ -768,6 +772,7 @@ def finalize_release(registry: DeckRegistry, deck_id: str, apkg_path: Path):
         target_locale=deck.target_locale,
         deck_type=deck.deck_type,
         version=latest_version,
+        name=deck.name,
     )
     actual_name = apkg_path.name
 

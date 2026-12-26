@@ -13,7 +13,7 @@ from al_tools.crowdanki import (
     load_note_model,
     write_deck,
 )
-from al_tools import alphabet, ipa
+from al_tools import alphabet, ipa, sentences
 from al_tools.csv_files import csv_rows
 from al_tools.filenames import locale_folder
 from al_tools.i18n import get_card_type_name, get_language_name
@@ -170,6 +170,38 @@ def _minimal_pairs_notes(data_dir: Path, deck: Deck) -> list[CrowdAnkiNote]:
     ]
 
 
+def _sentences(data: Data, deck: Deck, source_dir: Path) -> Content:
+    content = data.sentence_decks[deck.deck_id]
+    folder = source_dir / "note_models/sentences"
+    style = (source_dir / "note_models/vocabulary/style.css", folder / "style.css")
+    model = load_note_model(
+        folder / content.kind,
+        deck.note_model_uuid,
+        deck.note_model_name,
+        sentences.labels(content),
+        css="".join(s.read_text(encoding="utf-8") for s in style),
+        rotate=source_dir / "note_models/rotate.js",
+    )
+    columns = [f["name"] for f in model["flds"]]
+    notes = []
+    for note in content.notes.values():
+        if error := " ".join(sentences.note_error(content.kind, note.fields)).strip():
+            raise ValueError(f"{deck.deck_id} {note.id}: {error}")
+        fields = sentences.anki_fields(content, note)
+        tags = [f"AnkiLangs::{t}" for t in note.fields.get("tags", "").split()]
+        notes.append(
+            CrowdAnkiNote(
+                guid=note.guid,
+                fields=[fields[c] for c in columns],
+                note_model_uuid=deck.note_model_uuid,
+                tags=_tags(deck, "") + tags,
+            )
+        )
+    audio = source_dir / "media/audio" / locale_folder(deck.target_locale)
+    media = {n.audio: audio / n.audio for n in content.notes.values() if n.audio}
+    return [model], notes, media | _ipa_font(source_dir)
+
+
 def build_decks(
     data_dir: Path = Path("src/data"),
     source_dir: Path = Path("src"),
@@ -197,6 +229,8 @@ def build_decks(
                 for locale in (deck.target_locale, deck.source_locale)
             )
             content = _alphabet(deck, data_dir, source_dir, words, meanings)
+        elif deck.deck_type == "sentences":
+            content = _sentences(data, deck, source_dir)
         else:
             content = _from_concepts(data, deck, source_dir)
         models, notes, media = content

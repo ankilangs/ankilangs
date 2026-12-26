@@ -631,6 +631,7 @@ class ContentGenerator:
             self.deck.target_locale,
             self.deck.deck_type,
             version_for_url,
+            self.deck.name,
         )
 
         # Build download URL

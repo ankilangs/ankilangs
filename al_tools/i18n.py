@@ -150,32 +150,36 @@ def get_card_type_name(locale: str, card_type: str) -> str:
     return _card_types[locale][card_type]
 
 
+def _without_accents(text: str) -> str:
+    decomposed = unicodedata.normalize("NFD", text)
+    return "".join(c for c in decomposed if not unicodedata.combining(c))
+
+
 def get_apkg_filename(
     source_locale: str,
     target_locale: str,
     deck_type: str,
     version: str,
+    name: str = "",
 ) -> str:
     """Generate the .apkg filename following the project convention.
 
     Args:
         source_locale: Source language locale (e.g., "en_us")
         target_locale: Target language locale (e.g., "es_es")
-        deck_type: Deck type ("625", "phrases", "ipa", "alphabet" or "minimal_pairs")
+        deck_type: Deck type ("625", "phrases", "ipa", "alphabet", "sentences" or "minimal_pairs")
         version: Version string (e.g., "0.2.0")
+        name: Name of the deck. Only for "sentences": there can be several for the same languages.
 
     Returns:
         Filename (e.g., "Spanish.EN.to.ES.-.625.Words.-.AnkiLangs.org.-.v0.2.0.apkg")
     """
     # Get target language name in source language
     # Without accents: file names of published releases never had them
-    decomposed = unicodedata.normalize(
-        "NFD", get_language_name(source_locale, target_locale)
-    )
-    target_lang_name = "".join(c for c in decomposed if not unicodedata.combining(c))
+    target_lang_name = _without_accents(get_language_name(source_locale, target_locale))
 
     # Get localized "to"
-    to_word = get_ui_string(source_locale, "to")
+    to_word = _without_accents(get_ui_string(source_locale, "to"))
 
     # Convert locales to uppercase for filename
     source_upper = source_locale.split("_")[0].upper()
@@ -195,9 +199,15 @@ def get_apkg_filename(
     elif deck_type in ("phrases", "ipa", "alphabet"):
         words = get_ui_string(source_locale, deck_type).split()
         type_suffix = ".".join(word[0].upper() + word[1:] for word in words)
+    elif deck_type == "sentences":
+        ascii_name = _without_accents(name.split(" | ")[1])
+        type_suffix = ".".join(w[0].upper() + w[1:] for w in ascii_name.split())
     else:
         type_suffix = deck_type
 
-    filename = f"{target_lang_name}.{source_upper}.{to_word}.{target_upper}.-.{type_suffix}.-.AnkiLangs.org.-.v{version}.apkg"
+    languages = f"{target_lang_name}.{source_upper}.{to_word}.{target_upper}"
+    if source_locale == target_locale:
+        languages = target_lang_name
+    filename = f"{languages}.-.{type_suffix}.-.AnkiLangs.org.-.v{version}.apkg"
 
     return filename
