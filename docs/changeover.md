@@ -5,7 +5,8 @@ change data only in the app. Do all steps on one day, and merge or close open pu
 
 1. [ ] The app runs and is tested on phones ([webapp-hosting.md](webapp-hosting.md)).
 2. [ ] Read [concept-model-differences.md](concept-model-differences.md): these cards change with the new rules. Decks get
-   the change with their next release.
+   the change with their next release. Its "Old notes" have a search for each note that learners can delete: copy them
+   into the release notes.
 3. [ ] Import all open Excel reviews (`al-tools import-review`), commit.
 4. [ ] Empty the database of the app (stop it, delete `ankilangs.sqlite*` in the volume) and import `main` again.
        **This deletes everything that people entered in the app before,** also accounts.
@@ -26,8 +27,9 @@ change data only in the app. Do all steps on one day, and merge or close open pu
 7. [ ] Documents: in `CONTRIBUTING.md`, replace the CSV, audio and Excel parts with a link to the app. In
        `development.md`, replace "Data Flow", "Working with the Data" and "Systematic Deck Review" with
        "[Data from the web app](development.md#data-from-the-web-app)". Do the same in `.claude/CLAUDE.md`.
-8. [ ] Set the repository variable `AL_APP_IS_SOURCE` to `true`. The workflow "Data From The Web App" now commits new data
-       each night. It needs the right to push to `main`.
+8. [ ] Set the repository variable `AL_APP_IS_SOURCE` to `true`. The workflow "Data From The Web App" now updates
+       one pull request with new data each night. Allow this in the settings of the repository: Actions, General, "Allow
+       GitHub Actions to create and approve pull requests". Merge the pull request when you want, at the latest before a release.
 9. [ ] First review with one real reviewer. Then invite the others.
 
 If something is wrong, go back: revert the commit and remove the variable. `import-csv` never changes the CSV files.

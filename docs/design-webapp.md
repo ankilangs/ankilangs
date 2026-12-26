@@ -18,7 +18,7 @@ from UH" means: take the code and adapt it.
         └───────────────┬─────────────────┘
                         │ GET /api/export (public data only)
         ┌───────────────▼─────────────────┐
-        │ GitHub job, daily or by hand    │  checks and commits, if something changed
+        │ GitHub job, daily or by hand    │  checks, updates one pull request
         └───────────────┬─────────────────┘
           src/data/*.json, src/media/
                         │ al-tools build (local)

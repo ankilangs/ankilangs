@@ -6,8 +6,11 @@ on:
     - cron: "17 3 * * *"
   workflow_dispatch:
 
+# `main` is protected, so the data goes to the branch `app-data` with one open pull request. A person merges it.
+# This needs "Allow GitHub Actions to create and approve pull requests" in the settings of the repository.
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency: pull-data
 
@@ -25,11 +28,20 @@ jobs:
       # A push with this token starts no other workflow, so the check is here.
       - name: Check that all decks can be built
         run: uv run al-tools build --output "$RUNNER_TEMP/build"
-      - name: Commit if something changed
+      # Always one commit on top of main: the data is a complete copy, so there are never conflicts.
+      - name: Update the pull request if something changed
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git add src/data src/media/audio
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore: get the newest data from the app"
-          git push
+          if ! git fetch --depth 1 origin app-data || ! git diff --quiet HEAD FETCH_HEAD; then
+            git push --force origin HEAD:app-data
+          fi
+          if [ "$(gh pr list --head app-data --base main --state open --json number --jq length)" = 0 ]; then
+            gh pr create --head app-data --base main --title "chore: get the newest data from the app" \
+              --body "Made by the workflow \"Data From The Web App\", which updates it each night. All decks can be built."
+          fi
