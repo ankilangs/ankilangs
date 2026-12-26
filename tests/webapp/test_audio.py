@@ -21,7 +21,8 @@ def test_recording_is_cut_and_has_the_normal_loudness(ana, recording, tmp_path):
     seconds, volume, out = _info(answer.content, tmp_path)
     assert 0.75 < seconds < 1.1  # it was 2.0
     assert -20 < volume < -17
-    assert "mp3, 24000 Hz, mono" in out
+    # Newer versions of ffmpeg say "mp3 (mp3float)".
+    assert re.search(r"Audio: mp3( \(\w+\))?, 24000 Hz, mono", out)
 
 
 def test_bad_recordings(ana, silence, recording):
