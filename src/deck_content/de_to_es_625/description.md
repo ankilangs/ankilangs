@@ -1,2 +1,2 @@
-Lerne die 625 wichtigsten spanischen Wörter wenn du bereits Deutsch sprichst.
+Lerne mehr als 800 wichtige spanische Wörter, auf Grundlage der bekannten Liste mit 625 Wörtern, wenn du bereits Deutsch sprichst.
 
