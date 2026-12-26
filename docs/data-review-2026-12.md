@@ -76,7 +76,7 @@ Also: IPA of 9 other words (missing article, wrong stress sign, wrong consonants
 ones with:
 
 ```bash
-for l in es_es it_it pt_pt nl_nl sv_se nb_no ru_ru ar_xa fa_ir hi_in mr_in ta_in kn_in sq_al; do uv run al-tools audio -l $l; done; just sqlite2csv
+for l in de_de fr_fr es_es it_it pt_pt nl_nl sv_se nb_no ru_ru ar_xa fa_ir hi_in mr_in ta_in kn_in sq_al; do uv run al-tools audio -l $l; done; just sqlite2csv
 ```
 
 ## To decide by a native speaker
@@ -112,8 +112,10 @@ for l in es_es it_it pt_pt nl_nl sv_se nb_no ru_ru ar_xa fa_ir hi_in mr_in ta_in
 
 ## Feminine forms in other languages (#58, #59)
 
-Spanish has both forms now, also for friend, neighbor, player, president, fan and adult. The other languages have only one form.
-Proposal, in the same style (`der Freund / die Freundin`). It is not done yet, because each changed word needs a new recording.
+Spanish has both forms now, also for friend, neighbor, player, president, fan and adult. German, French, Italian and Portuguese
+have them too, in the same style (`der Freund / die Freundin`): 73 words with the forms of this table. A person who speaks the language
+checks them in the finished deck before its release. Their old recordings are removed, because they say only one form. The other languages
+have only one form.
 
 | Word | German | French | Italian | Portuguese |
 |---|---|---|---|---|

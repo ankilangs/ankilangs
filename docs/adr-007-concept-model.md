@@ -1,7 +1,7 @@
 # ADR-007: Concepts, Words and Card Rules
 
 ## Status
-Decided (2026-12-25), not built. Extends the storage part of [ADR-003](adr-003-sentences.md).
+Built, in use from the [change day](changeover.md). Extends the storage part of [ADR-003](adr-003-sentences.md).
 
 ## Context
 

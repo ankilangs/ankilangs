@@ -1,7 +1,7 @@
 # ADR-008: Hosted Web App with SQLite as the Source
 
 ## Status
-Decided (2026-12-25), not built. When the app is in use, it replaces [ADR-001](adr-001-sqlite-cache.md) and the
+Built, not hosted yet. When the app is in use, it replaces [ADR-001](adr-001-sqlite-cache.md) and the
 CSV and Excel parts of [ADR-004](adr-004-replace-brainbrew.md). Until then, both are valid.
 
 Requirements: [requirements-webapp.md](requirements-webapp.md). Details: [design-webapp.md](design-webapp.md).

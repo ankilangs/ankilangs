@@ -28,6 +28,8 @@ ADR-007 says which concepts become one note, but not what happens with their oth
 - The picture comes from the first concept that has one, and notes of all concepts are together.
 - If a third note asks the same question, the hint has all explanations ("nature; religion").
 - The old hints of merged notes are dropped, because the second card is gone.
+- Learners keep the old second note. The [report](concept-model-differences.md) has an Anki search for each one, for the release
+  notes. It uses the text and "any hint", because Anki cannot search for GUIDs. Tested with the Anki library.
 
 *Cost to change:* small, only `al_tools/cards.py`.
 
@@ -63,7 +65,7 @@ each word.
 A reviewer may open it on the phone and later on the computer. A one-time link would fail there, and also if the person
 opens it first in the browser of the chat app. The token is after the `#`, so it is never in a log and chat previews
 do not even send it. Links from an e-mail work only once, for 2 hours. If a link gets into wrong hands: "Cancel access"
-and "Undo all changes".
+and "Undo all changes". **Confirmed by the maintainer**, with one more step before each release: read all changes.
 
 *Cost to change:* one line in `accounts.py`.
 
@@ -190,7 +192,10 @@ wrong, only a recording or another TTS text helps.
 
 Two sources of the same data in one folder would be confusing. The move is one step on the change day.
 
-### 34. The daily job commits data, not `build/`
+### 34. The daily job commits data, not `build/`, and only into a pull request
+
+`main` is protected, so the job cannot push to it. It keeps one pull request from the branch `app-data` up to date, always one
+commit on top of `main`. A person merges it when they want.
 
 `build/` of a deck changes only at its release. So the diff of the daily commit shows only what people changed. The job
 builds all decks in a temporary folder as a check.
@@ -199,6 +204,11 @@ builds all decks in a temporary folder as a check.
 
 All other pages refuse unknown host names. The container checks its own health at `127.0.0.1`, and the answer has only
 the version and the number of concepts.
+
+### 50. The app has its own versions
+
+A tag `app/v0.1.0` publishes the image `ghcr.io/ankilangs/ankilangs-app:0.1.0` and moves `latest`. The server uses `latest`, so a
+change on `main` reaches it only with a release. Changes on `main` publish the image `main`, for tests.
 
 ## Data
 
@@ -215,7 +225,7 @@ learn.
 
 **Effect on the next release:** the tag changes every note, so the update replaces all notes, and Anki removes tags that
 learners added themselves, also "marked" (tested with the Anki library). Learning progress stays. Any correction of a note
-already does this today, but only for that note. Mention it in the release notes.
+already does this today, but only for that note. **Confirmed by the maintainer:** it is the first line of the changelogs.
 
 ### 37. Corrected words lose their recording until a new one exists
 
@@ -268,9 +278,8 @@ disappear. The price: a prototype that becomes a real deck needs a place in the 
   also stops the nightly job until somebody fixes the row.
 - **An empty field `Symbol Audio`** for the sound alone. Fields cannot be added after the first release, and a good
   recording of single sounds would help later.
-- **Own font in the deck** (75 KB): without it, some devices put the tilde of /ɛ̃/ on the next letter. The other decks name a
-  font "Gentium" in their style, but do not contain it, so they have this problem. Open question for you: add the same font
-  there? It is only a change of the style, which Anki updates.
+- **Own font in the deck** (85 KB): without it, some devices put the tilde of /ɛ̃/ on the next letter. All other decks with IPA now
+  have the regular style of the same font (42 KB). Before, they named a font "Gentium", but did not contain it.
 - **Not in the review app**, like the minimal pairs. The recordings are, as part of the words.
 - **Order**: pairs that are easy to confuse come together, vowels first.
 
@@ -285,14 +294,14 @@ disappear. The price: a prototype that becomes a real deck needs a place in the 
 - **Dutch "geneesmiddel" became "het medicijn"**, as a native speaker wrote in #127. Its recording already existed.
 - **Hints for 19 English words with several everyday meanings** (letter, court, note, to play, …) in all decks from English. They
   only help with the Pronunciation card: without one, "the letter" could also be "la letra".
-- **Spanish feminine forms** in one text, as ADR-007 says. For the other languages there is only a list in
-  [data-review-2026-12.md](data-review-2026-12.md): it is about 75 new recordings, also in decks that are published.
+- **Spanish feminine forms** in one text, as ADR-007 says. German, French, Italian and Portuguese
+  have them too (73 words, [data-review-2026-12.md](data-review-2026-12.md)). A reviewer checks the finished deck before its release.
 
 ### 44. Screenshots are made by a command
 
 `uv run --group anki al-tools screenshots en_to_es_625` shows "the dog" on all cards. It uses the real templates, so the images can
 be made again after each change of the design. Only for the 14 published decks with 625 words. The IPA font of the images is the one from the IPA
-deck, because Anki on many computers has no Gentium.
+deck, as on the cards.
 
 ### 45. Hindi alphabet: words from the start, not the order of the alphabet
 

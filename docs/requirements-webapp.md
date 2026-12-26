@@ -1,6 +1,6 @@
 # Requirements: Web App for Review and Editing
 
-**Status:** Agreed (2026-12-25), not built.
+**Status:** Built, not hosted yet.
 Why: [ADR-007](adr-007-concept-model.md) (concepts), [ADR-008](adr-008-webapp.md) (app and storage).
 How: [design-webapp.md](design-webapp.md).
 
