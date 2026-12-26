@@ -265,7 +265,7 @@ They use the same rules for hints and merged notes as the 625 words.
 everyday objects. "and", "where" and "to have" are more useful than much of the original list. They are in the same list, not
 in a new deck, because a beginner needs them first. Names and IDs of the decks stay, the descriptions say "more than 800".
 
-48 proposed words were left out:
+46 proposed words were left out:
 
 - **In the list or in the basic phrases already**: hello, goodbye, please, thank you, excuse me, sorry, welcome, okay,
   inside, outside, station, home, another (→ other), false (→ wrong). "above" and "over" are one word, "every" and "each" too.
@@ -285,7 +285,8 @@ Arabic and Persian possessives, Russian "to be", Hindi "to have", Tamil and Kann
 
 `prototypes/` has small decks with new note types, see [its README](../prototypes/README.md). They are not in
 `decks.yaml`, so they cannot be released by accident, and the review app does not have to support shapes that may
-disappear. The price: a prototype that becomes a real deck needs a place in the data model first.
+disappear. The price: a prototype that becomes a real deck needs a place in the data model first. All seven are real decks now,
+see decision 52.
 
 ### 42. French IPA: a real deck, with 36 sounds
 
@@ -303,6 +304,25 @@ disappear. The price: a prototype that becomes a real deck needs a place in the 
 - **Order**: pairs that are easy to confuse come together, vowels first.
 
 **Before the release:** a native speaker should listen to the 108 examples. The descriptions are for American speakers.
+
+### 52. Decks made of sentences: one real deck per prototype
+
+The seven prototypes are now decks with the deck type `sentences`. Their notes were copied from `prototypes/` with new IDs. They have no
+audio, no native speaker has checked them, and they are not released.
+
+- **A note is a note, not a concept.** "Echar de menos" with three Spanish sentences has no translation in 18 languages, and a sentence
+  with a gap has a reason that is only right for one language. So these decks have their own tables and files
+  (`src/data/sentences/<deck>.json`), and do not change the table of concepts, lists or hints.
+- **Two kinds:** `word` (1 to 5 sentences) and `gap` (one sentence with a reason). They are the two note types of the prototypes.
+- **The two languages of a deck can be the same.**
+- **Review is per note**, not per word or audio: a person reads the cards and says "It is right". The confirmation is valid until a text
+  or the audio changes. A change of the tags does not count.
+- **Rights:** reviewers of one of the two languages edit texts and confirm. Reviewers of the target language also record. Only admins add
+  and delete notes.
+- **Comments on these notes are on the page of the deck** (filter "With comments"), not in the to-do lists of the table.
+- **Audio** says the word, or the full sentence of a gap. `al-tools audio` makes it like the other audio.
+
+*Cost to change:* fields and templates are final after the first release of each deck.
 
 ## GitHub issues
 

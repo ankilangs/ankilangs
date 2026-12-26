@@ -126,12 +126,14 @@ ankilangs/
 │   ├── data/                   # Copy of the data of the web app, and small CSV files
 │   │   ├── concepts.json            # Concepts and lists (from the app)
 │   │   ├── words/, decks/           # Words per language, hints and GUIDs per deck (from the app)
+│   │   ├── sentences/               # Decks made of sentences (from the app)
 │   │   ├── ipa/, alphabet/          # Edit here: decks for sounds and letters
 │   │   ├── minimal_pairs-*.csv      # Edit here
 │   │   └── i18n/                    # Edit here: names of languages and card types
 │   │
 │   ├── note_models/            # Anki note type definitions (YAML + HTML)
 │   │   ├── vocabulary/              # One set of templates for all 625-word decks
+│   │   ├── sentences/               # Words with sentences, and sentences with a gap
 │   │   └── minimal_pairs/
 │   │
 │   ├── headers/                # Deck descriptions and metadata
@@ -177,7 +179,7 @@ ankilangs/
 
 ### Key Directories Explained
 
-**`src/data/`** - `concepts.json`, `credits.json`, `words/` and `decks/` are a copy of the data of the web app. **Never edit them:** the next
+**`src/data/`** - `concepts.json`, `credits.json`, `words/`, `decks/` and `sentences/` are a copy of the data of the web app. **Never edit them:** the next
 `just pull` replaces them. Change the data in the app.
 
 **`src/data/ipa/`** - The IPA decks: one row per sound, with three example words (names of concepts of the 625 words). Not in the app: edit directly. `just build` adds GUIDs.
@@ -326,6 +328,11 @@ To make the screenshots of a deck for the website and AnkiWeb (needs Chromium or
 ```bash
 uv run --group anki al-tools screenshots en_to_es_625
 ```
+
+To create a deck made of sentences (words in context, or grammar with gaps): as an admin, send `create_sentence_deck` to the app
+(`AppClient.change`), then add the notes on the page of the deck, or with `create_sentence_note`. Then `just pull`, and add a deck with
+`deck_type: sentences`, the same ID, name and languages, and new IDs for Anki to `decks.yaml`. A new source language also needs the
+`sentence_…` card types in `src/data/i18n/`.
 
 To try a new *kind* of deck, use [prototypes/](../prototypes/README.md).
 

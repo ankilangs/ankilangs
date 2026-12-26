@@ -1,7 +1,7 @@
 # AnkiLangs Project Instructions
 
 ## Project Structure
-- `src/data/`: `concepts.json`, `words/`, `decks/`: copy of the data of the web app, never edit. `ipa/`, `alphabet/`, `i18n/`, `minimal_pairs-*.csv`: edit here
+- `src/data/`: `concepts.json`, `words/`, `decks/`, `sentences/`: copy of the data of the web app, never edit. `ipa/`, `alphabet/`, `i18n/`, `minimal_pairs-*.csv`: edit here
 - `webapp/`: Web app, the source of words, hints and audio
 - `src/note_models/`: Anki note types, one set of templates for all 625-word decks
 - `src/media/`: Audio files and images
@@ -23,7 +23,7 @@ Before committing language data changes, always:
 1. `uv run al-tools build --output /tmp/build` (builds all decks). `build/` changes only at a release.
 
 ## Language Data Management
-**CRITICAL**: Never edit `concepts.json`, `credits.json`, `words/` or `decks/` in `src/data/`. Change the data in the web app, by hand or
+**CRITICAL**: Never edit `concepts.json`, `credits.json`, `words/`, `decks/` or `sentences/` in `src/data/`. Change the data in the web app, by hand or
 through its API, then `just pull`. See `docs/development.md` ("Data from the Web App"). The app is not hosted yet: run it locally
 (`webapp/README.md`) and use `AL_APP_URL=http://localhost:8000`.
 

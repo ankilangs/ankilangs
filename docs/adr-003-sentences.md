@@ -2,7 +2,8 @@
 
 ## Status
 Draft. The tables are replaced by [ADR-007](adr-007-concept-model.md): a sentence is a concept with a "word" per
-language. The links from sentences to words and the selection strategy are still open for later.
+language. Decks made of sentences exist, without links to words
+([decision 52](webapp-decisions.md)). The links from sentences to words and the selection strategy are still open for later.
 
 ## Context
 

@@ -1,7 +1,9 @@
 # Prototypes of new decks
 
-Small decks to try new kinds of cards, before a kind is built for real. They are not published, not on the website and not
-in the review app. **No native speaker has checked them.**
+Small decks to try new kinds of cards, before a kind is built for real. **No native speaker has checked them.**
+
+**Each of them is a real deck now** ([decision 52](../docs/webapp-decisions.md)). Correct the texts there, in the web app. The
+files here are the old state and do not change the decks.
 
 ```bash
 just prototypes
@@ -42,21 +44,26 @@ Mostly from [Antimoon](https://www.antimoon.com/how/usingsm-makeitems.htm):
 ## Add or change cards
 
 Edit `notes.csv`. The text in braces is what the card is about: `Madrid {es} la capital de España.` The other columns are
-the fields of the note type in `note_types/`. `Sentence 2` to `Sentence 5` can be empty.
+the fields of the note type in `src/note_models/sentences/`. `Sentence 2` to `Sentence 5` can be empty.
 
 A new deck: copy a folder and change `deck.yaml`. It needs no Python code if it uses one of the two note types.
 
+| Prototype | Real deck |
+|---|---|
+| `en_advanced_words` | `en_to_en_advanced_words` |
+| `en_natural_english` | `en_to_en_natural_english` |
+| `es_in_es`, `de_in_de`, `fr_in_fr` | `es_to_es_sentences`, `de_to_de_sentences`, `fr_to_fr_sentences` |
+| `de_en_word_partners` | `de_to_en_word_partners` |
+| `es_grammar_gaps` | `en_to_es_grammar` |
+
 ## Questions for you
 
-1. Which kinds should become real decks?
-2. Are the first letters in the gap too much help?
-3. Should the word that a sentence card is about be marked? Antimoon does not mark it, so that you look at the whole sentence.
+1. Are the first letters in the gap too much help?
+2. Should the word that a sentence card is about be marked? Antimoon does not mark it, so that you look at the whole sentence.
 
-## Before one of them becomes a real deck
+## Before the first release of the real decks
 
 - Native speakers check it, and sentences get audio.
-- The review app and `src/data/` need the new shapes: a gap, a rule, several sentences per word
-  ([ADR-003](../docs/adr-003-sentences.md)). Now only the prototypes know them.
 - Fields and templates are final: they can never change after the first release.
 
 ## More ideas, not built

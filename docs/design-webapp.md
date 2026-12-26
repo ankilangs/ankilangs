@@ -53,6 +53,12 @@ deck_concept(deck_id, concept_id, excluded_reason TEXT, keep_separate BOOLEAN, n
 note(guid TEXT PRIMARY KEY, deck_id, concept_id, word_id)  -- word_id only for small notes
 hint(deck_id, concept_id, word_id, card TEXT, addition TEXT, replacement TEXT)
 
+-- Decks made of sentences, without concepts. In `checked`, `issue`: concept_id is the ID of the note.
+sentence_deck(id, kind, name, source_locale, target_locale)   -- kind: 'word' or 'gap'
+sentence_note(id TEXT PRIMARY KEY,                            -- "s0001", never used again
+              deck_id, guid, audio, audio_for, audio_source)
+sentence_field(note_id, name, value)                          -- names: al_tools/sentences.py
+
 checked(account_id, aspect TEXT, concept_id, word_id, deck_id, value TEXT, at TEXT)
 issue(id, account_id, kind TEXT, concept_id, word_id, deck_id, text TEXT, state TEXT)
 
@@ -117,6 +123,8 @@ GET    /api/export                 public: JSON, and names and hashes of the aud
 
 - **Ops:** create, update, delete for concept and word; `set_word`, `set_explanation`, `set_hint`, `set_notes`,
   `set_audio`, `confirm`, `split_concept`, `merge_concepts`, `exclude`, `open_issue`, `close_issue`.
+  For decks made of sentences: `create_sentence_deck`, `create_sentence_note`, `set_sentence_field`,
+  `set_sentence_audio`, `delete_sentence_note`.
 - **All ops or none.** The change `id` comes from the client, so sending it again after a bad connection is safe.
 - **Each op has the old value.** If it is not the current value, the server answers with a conflict and the
   current value.
@@ -151,6 +159,7 @@ GET    /api/export                 public: JSON, and names and hashes of the aud
 src/data/concepts.json            concepts, lists, explanations
 src/data/words/<locale>.json      words with IPA, audio, status
 src/data/decks/<deck>.json        GUIDs, hints, notes, exclusions
+src/data/sentences/<deck>.json    decks made of sentences: texts, GUIDs, status
 src/media/audio/<locale>/         MP3 files
 ```
 
