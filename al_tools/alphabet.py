@@ -17,14 +17,15 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from al_tools.crowdanki import CrowdAnkiNote, new_guid
-from al_tools.i18n import get_card_type_name, get_language_name
+from al_tools.i18n import get_card_type_name, get_language_name, get_ui_string
 from al_tools.import_csv import csv_rows
 from al_tools.ipa import Examples
 from al_tools.model import PRIORITIES
 from al_tools.registry import Deck
 
 FOLDER = "alphabet"
-TEMPLATES = ("Letter", "Reading", "Listening", "Writing")
+TEMPLATES = ("Letter", "Writing", "Shapes", "Reading", "Listening")
+MAX_SHAPES = 4
 CIRCLE = "\u25cc"  # shows where the letter is, for signs that cannot stand alone
 VIRAMA, NUKTA = "\u094d", "\u093c"
 NO_READING = {"hi_in": 2, "ar_xa": 3}  # the first letters are not enough for a word
@@ -145,28 +146,33 @@ def _joined(text: str, start: int, end: int) -> tuple[bool, bool]:
     return before, after
 
 
-def _shapes(text: str) -> list[str]:
-    """The Arabic letters of a word as they look in it: هُم is هـ and ـم."""
-    shapes = []
-    for match in re.finditer(f"([ء-ي]){MARK}*", text):
-        before, after = _joined(text, *match.span())
-        shapes.append(LINE * before + match[1] + LINE * after)
-    return shapes
+def shapes(letter: str) -> list[tuple[str, str]]:
+    """The other shapes of a letter in a word, with their place. Now only Arabic has some."""
+    if letter in JOINED_ON_BOTH_SIDES:
+        return [
+            (letter + LINE, "start"),
+            (LINE + letter + LINE, "middle"),
+            (LINE + letter, "end"),
+        ]
+    if letter == "لا" or letter in JOINED_TO_THE_LETTER_BEFORE:
+        return [(LINE + letter, "joined")]
+    return []
 
 
-def forms(letter: str) -> str:
-    """How an Arabic letter looks at the start, in the middle and at the end of a word."""
-    base = letter.strip(LINE)
-    if base == "لا":
-        return f"{base} {LINE}{base}"
-    if base in JOINED_ON_BOTH_SIDES:
-        return f"{base}{LINE} {LINE}{base}{LINE} {LINE}{base}"
-    return f"{base} {LINE}{base}" if base in JOINED_TO_THE_LETTER_BEFORE else ""
+def _shape_fields(letter: str, source_locale: str) -> list[str]:
+    """Up to four shapes with their places, if a card asks for them, and what to write."""
+    found = shapes(letter)
+    fields = []
+    for shape, place in found:
+        fields += [shape, get_ui_string(source_locale, f"shape_{place}")]
+    places = [get_ui_string(source_locale, "shape_alone"), *fields[1::2]]
+    fields += [""] * (2 * (MAX_SHAPES - len(found)))
+    # A single other shape has only a short line more: too easy for a card
+    ask = "1" if len(found) > 1 else ""
+    return [*fields, ask, " · ".join(places) if found else ""]
 
 
 def _has(text: str, letter: str) -> bool:
-    if LINE in letter:
-        return letter in _shapes(_split(text))
     if not re.search(MARK, letter):  # لَا has a mark between the two letters
         text = re.sub(MARK, "", _split(text))
     parts, wanted = letters(text), letters(letter)
@@ -200,12 +206,7 @@ def mark(text: str, letter: str) -> str:
     text = _split(text)
 
     def color(match: re.Match[str]) -> str:
-        if LINE in letter:
-            shape = _shapes(text)[len(_shapes(text[: match.start()]))]
-            found = shape == letter
-        else:
-            found = _has(match[0], letter)
-        if not found:
+        if not _has(match[0], letter):
             return match[0]
         # Some browsers do not join letters across a tag. The joiner keeps their shape.
         before, after = (j * JOINER for j in _joined(text, *match.span()))
@@ -361,7 +362,7 @@ def alphabet_notes(
         write = "" if row["romanization"] == "–" else row["romanization"]
         fields = [show(letter), letter_audio, row["romanization"], row["ipa"]]
         fields += [row["group"], row["sound"], row["tip"], row["hint"]]
-        fields += [forms(letter).replace(" ", " &nbsp; "), "", write]
+        fields += [*_shape_fields(letter, deck.source_locale), "", write]
 
         reading = ""
         if found and number >= NO_READING[locale]:

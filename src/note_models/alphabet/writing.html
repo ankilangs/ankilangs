@@ -2,6 +2,7 @@
 <div class="type">%LABEL%</div>
 <div class="value value--top">{{Romanization}} <span class="ipa">{{IPA}}</span></div>
 <div class="small">{{Group}}{{#Hint}}: {{Hint}}{{/Hint}}</div>
+{{#Write Shapes}}<div class="small">{{Write Shapes}}</div>{{/Write Shapes}}
 {{#Letter Audio}}<div class="value">{{Letter Audio}}</div>{{/Letter Audio}}
 {{/Write}}
 
@@ -14,7 +15,12 @@
 <hr>
 
 <div class="script letter">{{Letter}}</div>
-{{#Forms}}<div class="script forms">{{Forms}}</div>{{/Forms}}
+{{#Shape 1}}<div class="shapes">
+{{#Shape 1}}<div><div class="script">{{Shape 1}}</div>{{Place 1}}</div>{{/Shape 1}}
+{{#Shape 2}}<div><div class="script">{{Shape 2}}</div>{{Place 2}}</div>{{/Shape 2}}
+{{#Shape 3}}<div><div class="script">{{Shape 3}}</div>{{Place 3}}</div>{{/Shape 3}}
+{{#Shape 4}}<div><div class="script">{{Shape 4}}</div>{{Place 4}}</div>{{/Shape 4}}
+</div>{{/Shape 1}}
 {{#Letter Audio}}<div class="value">{{Letter Audio}}</div>{{/Letter Audio}}
 {{#Drawing}}<div>{{Drawing}}</div>{{/Drawing}}
 {{#Tip}}<div class="info">{{Tip}}</div>{{/Tip}}

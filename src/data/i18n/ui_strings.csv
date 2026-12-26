@@ -58,6 +58,11 @@ en_us,phrases,Basic Phrases
 en_us,release_date,Released
 en_us,screenshots,Screenshots
 en_us,see_x_and_y,See {} and {}.
+en_us,shape_alone,alone
+en_us,shape_end,at the end
+en_us,shape_joined,joined to the letter before
+en_us,shape_middle,in the middle
+en_us,shape_start,at the start
 en_us,source_language_decks_header,English Decks
 en_us,to,to
 en_us,unreleased_note,This deck is not yet released and is under development.

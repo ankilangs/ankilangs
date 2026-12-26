@@ -27,7 +27,7 @@ from al_tools.crowdanki import (
 )
 from al_tools import alphabet, ipa
 from al_tools.i18n import get_card_type_name, get_language_name
-from al_tools.model import PRIORITIES, Data
+from al_tools.model import PRIORITIES, RTL_LOCALES, Data
 from al_tools.phrases import ensure_guids, import_phrases, phrase_decks
 from al_tools.registry import Deck, DeckRegistry
 
@@ -175,7 +175,9 @@ def _alphabet(
         data_dir, deck, words, meanings, audio, _tags(deck, "")
     )
     font = alphabet.FONTS[deck.target_locale]
-    model["css"] = model["css"].replace("%SCRIPT_FONT%", font)
+    direction = "rtl" if deck.target_locale in RTL_LOCALES else "ltr"
+    css = model["css"].replace("%SCRIPT_FONT%", font)
+    model["css"] = css.replace("%DIRECTION%", direction)
     fonts = {f: folder / "fonts" / f for f in (font, "_al_alphabet_latin.woff2")}
     return [model], notes, {f: audio / f for f in files} | fonts
 

@@ -91,14 +91,27 @@ table.words .ipa {
   font-size: 250%;
 }
 
-.forms {
+.shapes {
+  display: flex;
+  justify-content: center;
+  gap: 1.5em;
+  direction: %DIRECTION%; /* in the order of reading */
   color: #555;
-  font-size: 200%;
+  font-size: 85%;
 }
 
-.night_mode .forms,
-.nightMode .forms {
+.shapes .script {
+  font-size: 230%;
+}
+
+.night_mode .shapes,
+.nightMode .shapes {
   color: #bbb;
+}
+
+/* Without JavaScript: always the first shape. */
+.changing > div + div {
+  display: none;
 }
 
 table.words .script {

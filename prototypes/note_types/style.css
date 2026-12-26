@@ -17,7 +17,7 @@
 }
 
 /* Without JavaScript: always the first sentence. */
-.sentences:not(.others) > div + div {
+.changing:not(.others) > div + div {
   display: none;
 }
 

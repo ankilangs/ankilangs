@@ -298,7 +298,7 @@ deck, because Anki on many computers has no Gentium.
 
 - **Order:** the traditional one (अ आ इ …, क ख ग …) begins with rare letters that sound similar. Here, the letters of frequent words come first.
   Each letter has a card with a word that contains only known letters. The build checks this.
-- **Four cards:** read a letter, read a word, which of two similar letters do you hear (22 letters), write the letter. Writing helps to
+- **Four cards:** read a letter, write it, read a word, which of two similar letters do you hear (22 letters). Writing helps to
   remember the shapes, but not everybody wants it. The description says how to suspend these cards.
 - **Vowel signs and vowel letters are separate notes** (ी, ई): they look different and are used in different places.
 - **Romanization** ("chhoṭā") in addition to IPA. It is made from the IPA, not from the letters, because the letters do not show where the
@@ -314,8 +314,10 @@ deck, because Anki on many computers has no Gentium.
 
 Same card types as Hindi (decision 45), with these additions:
 
-- **Shapes:** the answer shows the letter at the start, in the middle and at the end of a word. Only ـعـ and ـهـ have their own cards, because
-  they look very different. Four cards for each letter would be a lot of work for little: most shapes differ only in the tail.
+- **Shapes are asked in both directions.** "Which letter is this?" shows a shape from the start, middle or end of a word, mostly another
+  one from day to day, like the sentences in decision 48. "Write this letter" asks for all shapes together: they follow one pattern, and
+  writing them takes some seconds. The 22 letters and signs with one other shape or none have no card for reading shapes: ـد is د with a line.
+- **Writing comes second**, not last. Anki shows the cards of a letter on different days, so the last kind came only after some days.
 - **لا is a card of its own**, because its shape does not show the two letters.
 - **All words have vowel marks**, like in the 625 words. Real texts mostly leave them out. The description says so.
 - **Modern Standard Arabic.** The tips mention frequent differences, for example ج as "g" in Egypt.
@@ -340,3 +342,19 @@ JavaScript on the card chooses one by the date. Without JavaScript, the first on
 - **If you see a card twice on one day**, the sentence is the same.
 
 The prototype "First Sentences" is gone. The deck *Basic Phrases* is what learners need for that.
+
+### 49. Shapes of letters in other scripts
+
+The note type has room for four other shapes per letter, each with a name. `shapes()` in `al_tools/alphabet.py` knows them. What it means:
+
+| Script | Main shape | Other shapes |
+|---|---|---|
+| Arabic, Persian, Urdu | alone | start, middle, end (built for Arabic, others need their extra letters) |
+| Cyrillic | capital Б | lowercase б, handwriting (т looks like m) |
+| Greek | capital Σ | lowercase σ, ς at the end of a word |
+| Hebrew | כ | ך at the end of a word (5 letters), handwriting |
+| Devanagari (Hindi, Marathi) | स | half letter स् in joined letters. Not built: it is most of the letter without its line, and the joined letters have own cards |
+| Tamil, Kannada | the letter | none, but vowel signs change the letter: own notes, like in Hindi |
+| Japanese, Korean | the sign | none. Hiragana and katakana are two lists, Hangul needs cards for blocks |
+
+A vowel letter and its sign in Hindi (ई, ी) are not shapes of one letter, but two notes, because you use them in different places.

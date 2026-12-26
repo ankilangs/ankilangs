@@ -11,10 +11,10 @@ from al_tools import data_files
 from al_tools.alphabet import (
     alphabet_notes,
     ensure_guids,
-    forms,
     make_alphabet_audio,
     mark,
     romanize,
+    shapes,
     unknown_letters,
 )
 from al_tools.build import build_decks
@@ -220,26 +220,38 @@ def test_new_letter_gets_a_guid_that_stays(tmp_path, copy):
 # ---------------------------------------------------------------- Arabic
 
 
-def test_arabic_letter_shows_its_shapes(arabic):
+def test_arabic_letter_with_its_shapes(arabic):
     note = arabic["ب"]
-    assert note["Forms"].split(" &nbsp; ") == ["بـ", "ـبـ", "ـب"]
+    assert [note[f"Shape {n}"] for n in (1, 2, 3, 4)] == ["بـ", "ـبـ", "ـب", ""]
+    assert note["Place 2"] == "in the middle"
+    assert note["Ask Shapes"]
+    assert note["Write Shapes"] == "alone · at the start · in the middle · at the end"
     assert (note["Read"], note["Romanization 1"]) == ("بَاب", "bāb")
-    assert arabic["◌َ"]["Forms"] == ""
+
+
+def test_no_shape_card_for_a_letter_with_only_one_other_shape(arabic, notes):
+    assert arabic["د"]["Shape 1"] == "ـد" and not arabic["د"]["Ask Shapes"]
+    assert arabic["د"]["Write Shapes"] == "alone · joined to the letter before"
+    for note in (arabic["◌َ"], arabic["ء"], notes["क"]):
+        assert not note["Shape 1"] and not note["Write Shapes"]
 
 
 @pytest.mark.parametrize(
-    "letter, expected",
-    [("د", "د ـد"), ("ـعـ", "عـ ـعـ ـع"), ("لا", "لا ـلا"), ("ء", "")],
+    "letter, places",
+    [("ئ", "start middle end"), ("لا", "joined"), ("ة", "joined"), ("َ", ""), ("न", "")],
 )
-def test_shapes(letter, expected):
-    assert forms(letter) == expected
+def test_shapes(letter, places):
+    assert " ".join(place for _, place in shapes(letter)) == places
 
 
-def test_shape_with_an_own_card_is_not_known_before():
-    known, order = list("نعمَْ"), [*"نعمَْ", "ـعـ"]
-    assert unknown_letters("نَعَم", known, order) == ["ـعـ"]
-    assert unknown_letters("نَعَم", order, order) == []
-    assert unknown_letters("عَم", known, order) == []  # here it is at the start
+def test_writing_comes_directly_after_the_letter(arabic_deck):
+    """Anki shows the cards of a note on different days, in this order."""
+    model = arabic_deck["note_models"][0]
+    names = [t["name"] for t in model["tmpls"]]
+    assert names == ["Letter", "Writing", "Shapes", "Reading", "Listening"]
+    html = "".join(t["qfmt"] + t["afmt"] for t in model["tmpls"])
+    assert "%LABEL%" not in html and "%ROTATE%" not in html and "<script>" in html
+    assert "direction: rtl" in model["css"]
 
 
 def test_joined_lam_and_alef_are_found_in_spite_of_vowel_marks():
@@ -252,7 +264,7 @@ def test_marked_arabic_letters_keep_their_shape():
     assert mark("كِتَاب", "ت") == f"كِ{j}<b>{j}تَ{j}</b>{j}اب"
     assert mark("كِتَاب", "ب") == "كِتَا<b>ب</b>"
     assert mark("ثَلَاثَة", "ا") == f"ثَ{j}<b>{j}لَا</b>ثَة"  # one shape, one color
-    assert mark("نَعَم", "ـعـ") == f"نَ{j}<b>{j}عَ{j}</b>{j}م"
+    assert mark("نَعَم", "ع") == f"نَ{j}<b>{j}عَ{j}</b>{j}م"
 
 
 @pytest.mark.parametrize(

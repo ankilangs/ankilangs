@@ -79,13 +79,8 @@ def build_prototype(root: Path, name: str, source_dir: Path, output: Path) -> Pa
         config["name"],
         config["labels"],
         css="".join(s.read_text(encoding="utf-8") for s in styles),
+        rotate=source_dir / "note_models/rotate.js",
     )
-    script = root / "note_types" / kind / "rotate.js"
-    if script.is_file():
-        code = f"<script>\n{script.read_text(encoding='utf-8')}</script>"
-        for template in model["tmpls"]:
-            for side in ("qfmt", "afmt"):
-                template[side] = template[side].replace("%ROTATE%", code)
     columns = [f["name"] for f in model["flds"]]
     notes = []
     for row in csv_rows(root / name / "notes.csv"):
