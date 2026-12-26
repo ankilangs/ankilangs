@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any, Iterator
 
 from al_tools.cards import Note, Problem, deck_notes, find_problems
+from al_tools import sentences
 from al_tools.model import Data
 from webapp.server import db
 from webapp.server.audio import MediaStore
@@ -101,6 +102,10 @@ class Store:
                 about_word = sum(n for (_, w), n in open_.items() if w == word)
                 return about_word + open_.get((concept, ""), 0)
 
+            if deck_id in self.data.sentence_decks:
+                return sentences.find_problems(
+                    self.data, deck_id, lambda note: open_.get((note, ""), 0)
+                )
             return find_problems(self.data, deck_id, self.notes(deck_id), comments)
 
     def rows(self, sql: str, *args: Any) -> list[Row]:
@@ -251,9 +256,15 @@ class Store:
         patches, about = tx.patches, set()
         for patch in patches:
             for name, value in {**(patch["after"] or {}), **patch["key"]}.items():
-                if name in ("concept_id", "word_id", "deck_id") and value:
+                if name in ("concept_id", "word_id", "deck_id", "note_id") and value:
                     about.add(value)
-            if patch["table"] in ("concept", "word", "deck"):
+            if patch["table"] in (
+                "concept",
+                "word",
+                "deck",
+                "sentence_deck",
+                "sentence_note",
+            ):
                 about.add(patch["key"]["id"])
         number = tx.rows("SELECT coalesce(max(number), 0) + 1 AS n FROM change")
         self.conn.execute(

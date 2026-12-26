@@ -8,7 +8,7 @@ from typing import Any
 
 import yaml
 
-from al_tools import data_files
+from al_tools import data_files, sentences
 from al_tools.cards import (
     has_several_words,
     hint_problems,
@@ -24,6 +24,8 @@ from al_tools.model import (
     Check,
     Concept,
     Data,
+    SentenceDeck,
+    SentenceNote,
     Word,
 )
 from webapp.server.db import Row
@@ -44,8 +46,20 @@ def language(locale: str) -> Row:
 
 
 def _deck(data: Data, deck: Any) -> Row:
+    """`kind` is "concepts", or the kind of a deck made of sentences."""
+    if isinstance(deck, SentenceDeck):
+        return {
+            "id": deck.id,
+            "kind": deck.kind,
+            "list": "",
+            "list_name": deck.name,
+            "source": deck.source_locale,
+            "target": deck.target_locale,
+            "builds_on": "",
+        }
     return {
         "id": deck.id,
+        "kind": "concepts",
         "list": deck.list,
         "list_name": data.lists[deck.list].name,
         "source": deck.source_locale,
@@ -59,7 +73,10 @@ def overview(store: Store) -> Row:
     data = store.data
     return {
         "languages": [language(x) for x in data.locales],
-        "decks": [_deck(data, d) for d in data.decks.values()],
+        "decks": [
+            _deck(data, d)
+            for d in (*data.decks.values(), *data.sentence_decks.values())
+        ],
         "lists": [
             {"id": x.id, "name": x.name, "count": len(x.concepts)}
             for x in data.lists.values()
@@ -290,11 +307,14 @@ def todo(store: Store, locales: list[str]) -> Row:
         )
     }
     concepts_of = data.concepts_by_word()
+    sentence_notes = _sentence_notes(data)  # their page has its own list
 
     def add(name: str, concept: str, **more: str) -> None:
         out[name].append({"concept": concept, **more})
 
     for issue in issues(store):
+        if issue["concept_id"] in sentence_notes:
+            continue
         names = {"audio": "audio_marked"}
         names |= {"text": "text_marked", "unclear": "text_marked"}
         name = names.get(issue["kind"], "comments")
@@ -367,6 +387,80 @@ def note_model(source_dir: Path, store: Store, deck_id: str) -> Row:
         templates[card] = {"front": front.strip(), "back": back.strip()}
     return {
         "css": (folder / "style.css").read_text(),
+        "fields": [f["name"] for f in model["fields"]],
+        "templates": templates,
+    }
+
+
+def _sentence_notes(data: Data) -> dict[str, tuple[SentenceDeck, SentenceNote]]:
+    return {
+        n.id: (deck, n)
+        for deck in data.sentence_decks.values()
+        for n in deck.notes.values()
+    }
+
+
+def sentence_cards(store: Store, source_dir: Path, deck_id: str, account: Row) -> Row:
+    """All notes of a deck made of sentences, with the real templates.
+
+    Reviewers see only their own comments.
+    """
+    data = store.data
+    deck = data.sentence_decks[deck_id]
+    problems: dict[str, list[Row]] = defaultdict(list)
+    for p in store.problems(deck_id):
+        problems[p.concept].append({"level": p.level, "kind": p.kind, "text": p.text})
+    issues_of: dict[str, list[Row]] = defaultdict(list)
+    for issue in issues(store):
+        if account["role"] != "admin" and issue["account_id"] != account["id"]:
+            continue
+        issues_of[issue["concept_id"]].append(
+            {k: issue[k] for k in ("id", "kind", "text", "name", "at")}
+        )
+    model = _sentence_model(source_dir, deck)
+    notes = []
+    for note in deck.notes.values():
+        fields = sentences.anki_fields(deck, note)
+        notes.append(
+            {
+                "id": note.id,
+                "title": sentences.title(deck.kind, note.fields),
+                "values": note.fields,
+                "fields": [fields[name] for name in model["fields"]],
+                "sentences": len(sentences.sentences_of(note.fields)) or 1,
+                "cards": sentences.cards(deck.kind, note.fields),
+                "audio": note.audio,
+                "audio_old": sentences.audio_outdated(deck, note),
+                "content": sentences.content(note),
+                "checked": Check("card", note.id, deck=deck_id) in data.checked,
+                "problems": problems[note.id],
+                "issues": issues_of[note.id],
+            }
+        )
+    return {
+        "deck": _deck(data, deck),
+        "model": model,
+        "names": list(sentences.KINDS[deck.kind]),
+        "required": list(sentences.REQUIRED[deck.kind]),
+        "notes": notes,
+    }
+
+
+def _sentence_model(source_dir: Path, deck: SentenceDeck) -> Row:
+    root = source_dir / "note_models"
+    folder = root / "sentences" / deck.kind
+    model = yaml.safe_load((folder / "note_model.yaml").read_text())
+    labels = sentences.labels(deck)
+    templates = {}
+    for template in model["templates"]:
+        text = (folder / template["file"]).read_text()
+        # Scripts do not run in the preview. The page shows the sentences itself.
+        text = text.replace("%LABEL%", labels[template["name"]]).replace("%ROTATE%", "")
+        front, _, back = text.partition("\n--\n")
+        templates[template["name"]] = {"front": front.strip(), "back": back.strip()}
+    styles = (root / "vocabulary/style.css", root / "sentences/style.css")
+    return {
+        "css": "".join(s.read_text() for s in styles),
         "fields": [f["name"] for f in model["fields"]],
         "templates": templates,
     }
@@ -456,6 +550,19 @@ def deck_list(store: Store) -> list[Row]:
                 ),
             }
         )
+    for sentence_deck in store.data.sentence_decks.values():
+        found = store.problems(sentence_deck.id)
+        count = len(sentence_deck.notes)
+        out.append(
+            _deck(store.data, sentence_deck)
+            | {
+                "notes": count,
+                "checked": count - sum(p.kind == "not_checked" for p in found),
+                "serious": sum(p.level == "serious" for p in found),
+                "excluded": 0,
+                "comments": sum(p.kind == "open_comments" for p in found),
+            }
+        )
     return out
 
 
@@ -476,7 +583,14 @@ def issues(
             for r in rows
             if r["concept_id"] == concept or r["word_id"] in (words or [])
         ]
+    sentence_notes = _sentence_notes(data)
     for row in rows:
+        if about := sentence_notes.get(row["concept_id"]):
+            deck, note = about
+            row["deck_id"] = deck.id
+            row["locale"], row["word_text"] = deck.target_locale, ""
+            row["label"] = sentences.title(deck.kind, note.fields)
+            continue
         word = data.words.get(row["word_id"])
         label = data.concepts.get(row["concept_id"])
         row["locale"] = word.locale if word else ""
@@ -520,6 +634,8 @@ _SHOWN = {
     "concept_word": ("role",),
     "deck_concept": ("excluded_reason", "keep_separate", "notes"),
     "hint": ("addition", "replacement"),
+    "sentence_field": ("value",),
+    "sentence_note": ("audio",),
 }
 MAX_DETAILS = 60
 
@@ -527,6 +643,7 @@ MAX_DETAILS = 60
 def _details(data: Data, patches: list[Row]) -> list[Row]:
     """Old and new values that a person understands."""
     out: list[Row] = []
+    sentence_notes = _sentence_notes(data)
     for patch in patches:
         table_, key = patch["table"], patch["key"]
         before, after = patch["before"] or {}, patch["after"] or {}
@@ -544,6 +661,12 @@ def _details(data: Data, patches: list[Row]) -> list[Row]:
             row["word"] = word.text if word else ""
             row["locale"] = key.get("locale") or (word.locale if word else "")
             row["deck"], row["card"] = key.get("deck_id", ""), key.get("card", "")
+            if about := sentence_notes.get(key.get("note_id") or key.get("id", "")):
+                deck, note = about
+                row["label"] = sentences.title(deck.kind, note.fields)
+                row["deck"], row["locale"] = deck.id, deck.target_locale
+            if table_ == "sentence_field":
+                row["field"] = key["name"]
             out.append(row)
     return out
 
@@ -571,10 +694,16 @@ def credits(store: Store) -> dict[str, Any]:
         "JOIN change_about x ON x.change_id = c.id "
         "JOIN account a ON a.id = c.account_id "
         "WHERE a.credit_name <> '' AND c.undone_by = ''"
+        "UNION SELECT DISTINCT a.credit_name, c.concept_id FROM checked c "
+        "JOIN account a ON a.id = c.account_id WHERE a.credit_name <> '' "
+        "AND c.concept_id GLOB 's[0-9]*'"
     )
+    sentence_notes = _sentence_notes(data)
     for row in rows:
         if word := data.words.get(row["id"]):
             names[word.locale].add(row["name"])
+        elif about := sentence_notes.get(row["id"]):
+            names[about[0].target_locale].add(row["name"])
     return {k: sorted(v, key=str.lower) for k, v in sorted(names.items())}
 
 
@@ -582,9 +711,9 @@ def audio_needed(store: Store, locale: str) -> list[Row]:
     """For `al-tools audio`: words without audio, out of date, or marked as wrong."""
     data = store.data
     marked = {
-        r["word_id"]
+        r["word_id"] or r["concept_id"]
         for r in store.rows(
-            "SELECT word_id FROM issue WHERE kind = 'audio' AND state = 'open'"
+            "SELECT word_id, concept_id FROM issue WHERE kind = 'audio' AND state = 'open'"
         )
     }
     out = []
@@ -614,4 +743,23 @@ def audio_needed(store: Store, locale: str) -> list[Row]:
                     "reason": reason,
                 }
             )
+    for deck, note in _sentence_notes(data).values():
+        old = sentences.audio_outdated(deck, note)
+        reason = "" if note.audio else "missing"
+        reason = "out of date" if old else reason or "marked"
+        if deck.target_locale != locale or not (
+            old or not note.audio or note.id in marked
+        ):
+            continue
+        out.append(
+            {
+                "sentence_note": note.id,
+                "text": sentences.spoken(deck.kind, note.fields),
+                "tts_text": "",
+                "tts_is_ssml": False,
+                "audio": note.audio,
+                "audio_source": note.audio_source,
+                "reason": reason,
+            }
+        )
     return out

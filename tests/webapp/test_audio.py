@@ -57,9 +57,11 @@ def test_new_recording_gets_a_new_name(server, ana, recording):
 
 def test_list_for_the_audio_command(server, admin, ana):
     gato = server.word("es_es", "el gato")
-    assert admin.get("audio/needed/es_es") == []
+    # The sentence of another deck has no audio.
+    (sentence,) = admin.get("audio/needed/es_es")
+    assert (sentence["sentence_note"], sentence["reason"]) == ("s0001", "missing")
     ana.send({"op": "open_issue", "kind": "audio", "word": gato.id})
-    (needed,) = admin.get("audio/needed/es_es")
+    needed, _ = admin.get("audio/needed/es_es")
     assert (needed["text"], needed["reason"]) == ("el gato", "marked")
     ana.send({"op": "set_audio", "word": gato.id, "upload": "", "old": gato.audio})
     assert admin.get("audio/needed/es_es")[0]["reason"] == "missing"

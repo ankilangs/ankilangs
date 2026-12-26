@@ -93,6 +93,20 @@ OPS = {
         "source_locale": "de_de",
         "target_locale": "en_us",
     },
+    "create_sentence_deck": {
+        "id": "x",
+        "kind": "gap",
+        "name": "x",
+        "source_locale": "es_es",
+        "target_locale": "es_es",
+    },
+    "create_sentence_note": {
+        "deck": "es_gaps",
+        "fields": {"sentence": "Él {es} alto.", "translation": "x"},
+    },
+    "set_sentence_field": {"note": "s0001", "field": "rule", "value": "x", "old": ""},
+    "set_sentence_audio": {"note": "s0001", "upload": "", "old": ""},
+    "delete_sentence_note": {"note": "s0001"},
 }
 FOR_REVIEWERS = {
     "set_word",
@@ -104,6 +118,8 @@ FOR_REVIEWERS = {
     "confirm",
     "open_issue",
     "close_issue",
+    "set_sentence_field",
+    "set_sentence_audio",
 }
 
 

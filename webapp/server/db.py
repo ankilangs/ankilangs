@@ -16,17 +16,38 @@ from al_tools.model import (
     DeckConcept,
     DeckData,
     Hint,
+    SentenceDeck,
+    SentenceNote,
     Word,
 )
+from al_tools.sentences import content as sentence_content
 
-SCHEMA_VERSION = 2
+# Decks with their own sentences. An empty field is the same as no row.
+SENTENCE_TABLES = """
+CREATE TABLE sentence_deck(
+    id TEXT PRIMARY KEY, kind TEXT NOT NULL, name TEXT NOT NULL,
+    source_locale TEXT NOT NULL, target_locale TEXT NOT NULL);
+CREATE TABLE sentence_note(
+    id TEXT PRIMARY KEY, deck_id TEXT NOT NULL REFERENCES sentence_deck(id),
+    guid TEXT UNIQUE NOT NULL, audio TEXT NOT NULL DEFAULT '',
+    audio_for TEXT NOT NULL DEFAULT '', audio_source TEXT NOT NULL DEFAULT '');
+CREATE INDEX sentence_note_deck ON sentence_note(deck_id);
+CREATE TABLE sentence_field(
+    note_id TEXT NOT NULL REFERENCES sentence_note(id), name TEXT NOT NULL,
+    value TEXT NOT NULL, PRIMARY KEY(note_id, name));
+"""
+
+SCHEMA_VERSION = 3
 # From version n to n + 1. A new database gets the whole schema at once.
 MIGRATIONS = {
     1: "ALTER TABLE concept ADD COLUMN priority TEXT NOT NULL DEFAULT ''",
+    2: SENTENCE_TABLES,
 }
 
 # "" means "nothing" in all text columns, so that it can be in a primary key and in a comparison.
-SCHEMA = """
+SCHEMA = (
+    SENTENCE_TABLES
+    + """
 CREATE TABLE concept(
     id TEXT PRIMARY KEY, label TEXT UNIQUE NOT NULL,
     clarification TEXT NOT NULL DEFAULT '', picture TEXT NOT NULL DEFAULT '',
@@ -107,6 +128,7 @@ CREATE TABLE change_about(
 CREATE INDEX change_about_about ON change_about(about);
 CREATE TABLE media(name TEXT PRIMARY KEY, sha256 TEXT NOT NULL);
 """
+)
 
 KEYS = {
     "concept": ("id",),
@@ -119,6 +141,9 @@ KEYS = {
     "deck_concept": ("deck_id", "concept_id"),
     "note": ("guid",),
     "hint": ("deck_id", "concept_id", "word_id", "card"),
+    "sentence_deck": ("id",),
+    "sentence_note": ("id",),
+    "sentence_field": ("note_id", "name"),
     "checked": ("account_id", "aspect", "concept_id", "word_id", "deck_id"),
     "issue": ("id",),
 }
@@ -311,6 +336,15 @@ def load(conn: sqlite3.Connection) -> Data:
     for deck, concept, word_id, card, *texts in rows("SELECT * FROM hint"):
         if any(texts):
             data.decks[deck].hints[concept, word_id, card] = Hint(*texts)
+    for r in rows("SELECT * FROM sentence_deck ORDER BY id"):
+        data.sentence_decks[r["id"]] = SentenceDeck(*r)
+    sentence_notes = {}
+    for id_, deck, guid, *audio in rows("SELECT * FROM sentence_note ORDER BY id"):
+        note = sentence_notes[id_] = SentenceNote(id_, guid, {}, *audio)
+        data.sentence_decks[deck].notes[id_] = note
+    for id_, name, value in rows("SELECT * FROM sentence_field"):
+        if value:
+            sentence_notes[id_].fields[name] = value
     data.media = {name: hash_ for name, hash_ in rows("SELECT * FROM media")}
     data.freeze()
     return data
@@ -327,7 +361,10 @@ def load_checked(
     ):
         current = None
         word = data.words.get(word_id)
-        if aspect == "card" and deck in data.decks:
+        if aspect == "card" and deck in data.sentence_decks:
+            note = data.sentence_decks[deck].notes.get(concept)
+            current = sentence_content(note) if note else None
+        elif aspect == "card" and deck in data.decks:
             if deck not in contents:
                 contents[deck] = {n.key: n.content for n in notes_of(deck)}
             current = contents[deck].get((concept, word_id))
@@ -408,6 +445,23 @@ def save_new(conn: sqlite3.Connection, data: Data, at: str) -> None:
                 "hint",
                 [(d.id, *key, h.addition, h.replacement) for key, h in d.hints.items()],
             )
+        for s in data.sentence_decks.values():
+            insert(
+                "sentence_deck",
+                [(s.id, s.kind, s.name, s.source_locale, s.target_locale)],
+            )
+            notes = s.notes.values()
+            insert(
+                "sentence_note",
+                [
+                    (n.id, s.id, n.guid, n.audio, n.audio_for, n.audio_source)
+                    for n in notes
+                ],
+            )
+            insert(
+                "sentence_field",
+                [(n.id, name, v) for n in notes for name, v in n.fields.items()],
+            )
         insert("media", list(data.media.items()))
         if data.checked:
             _save_checked(conn, data, at)
@@ -427,11 +481,13 @@ def _save_checked(conn: sqlite3.Connection, data: Data, at: str) -> None:
     )
     contents = {
         deck: {n.key: n.content for n in deck_notes(data, deck)}
-        for deck in {c.deck for c in data.checked if c.deck}
+        for deck in {c.deck for c in data.checked if c.deck in data.decks}
     }
     for c in data.checked:
         word = data.words.get(c.word)
-        if c.aspect == "card":
+        if c.deck in data.sentence_decks:
+            value = sentence_content(data.sentence_decks[c.deck].notes[c.concept])
+        elif c.aspect == "card":
             value = contents[c.deck].get((c.concept, c.word), "")
         else:
             assert word is not None

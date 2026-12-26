@@ -13,8 +13,10 @@ from typing import Annotated, Any, ClassVar, Literal, Union
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
+from al_tools import sentences
 from al_tools.cards import Note
-from al_tools.model import EXTRA, MAIN, PRIORITIES, Data
+from al_tools.crowdanki import new_guid
+from al_tools.model import EXTRA, MAIN, PRIORITIES, Data, SentenceNote
 from webapp.server.db import (
     Row,
     Transaction,
@@ -83,6 +85,16 @@ class Context:
     def deck(self, id_: str) -> Row:
         return self.row("deck", "deck", id=id_)
 
+    def sentence_deck(self, id_: str) -> Row:
+        return self.row("sentence_deck", "deck", id=id_)
+
+    def sentence_note(self, id_: str) -> Row:
+        return self.row("sentence_note", "note", id=id_)
+
+    def sentence_fields(self, note: str) -> dict[str, str]:
+        rows = self.tx.rows("SELECT * FROM sentence_field WHERE note_id = ?", note)
+        return {r["name"]: r["value"] for r in rows if r["value"]}
+
     def words_of(self, concept: str, locale: str) -> list[Row]:
         return self.tx.rows(
             "SELECT w.*, cw.role FROM concept_word cw JOIN word w ON w.id = cw.word_id "
@@ -99,18 +111,22 @@ class Context:
         )
 
     def new_id(self, table: str) -> str:
-        prefix, width = {"concept": ("c", 4), "word": ("w", 5)}[table]
-        # `note` keeps the IDs of deleted concepts and words, so an ID is never used again.
-        used = [
-            r["n"]
-            for sql in (
-                f"SELECT max(CAST(substr(id, 2) AS INTEGER)) n FROM {table}",
-                f"SELECT max(CAST(substr({table}_id, 2) AS INTEGER)) n FROM note",
-                "SELECT max(CAST(substr(about, 2) AS INTEGER)) n FROM change_about "
-                f"WHERE about GLOB '{prefix}[0-9]*'",
-            )
-            for r in self.tx.rows(sql)
+        prefix, width = {
+            "concept": ("c", 4),
+            "word": ("w", 5),
+            "sentence_note": ("s", 4),
+        }[table]
+        # Also the IDs of what is deleted now, so an ID is never used again.
+        queries = [
+            f"SELECT max(CAST(substr(id, 2) AS INTEGER)) n FROM {table}",
+            "SELECT max(CAST(substr(about, 2) AS INTEGER)) n FROM change_about "
+            f"WHERE about GLOB '{prefix}[0-9]*'",
         ]
+        if table != "sentence_note":
+            queries.append(
+                f"SELECT max(CAST(substr({table}_id, 2) AS INTEGER)) n FROM note"
+            )
+        used = [r["n"] for sql in queries for r in self.tx.rows(sql)]
         return f"{prefix}{max(n or 0 for n in used) + 1:0{width}}"
 
 
@@ -138,7 +154,7 @@ def _word_locale(ctx: Context, word: str) -> set[str]:
 
 
 def _deck_locales(ctx: Context, deck: str) -> set[str]:
-    row = ctx.deck(deck)
+    row = ctx.tx.get("sentence_deck", id=deck) or ctx.deck(deck)
     return {row["source_locale"], row["target_locale"]}
 
 
@@ -328,6 +344,22 @@ class UpdateWord(Op):
         return {"ipa": ipa}
 
 
+def _keep_audio(ctx: Context, upload: str, locale: str, label: str) -> str:
+    """Gives the uploaded recording its name."""
+    if not ctx.media.has_upload(upload):
+        raise OpError("not_found", "the recording is gone, send it again", "upload")
+    name = ctx.media.new_name(ctx.tx.conn, locale, label)
+    if not ctx.dry_run:
+        ctx.media.keep(upload, name)
+    ctx.tx.conn.execute("INSERT INTO media VALUES (?, ?)", (name, upload))
+    return name
+
+
+def _audio_source(ctx: Context, given: str) -> str:
+    who = ctx.account["credit_name"] or ctx.account["name"]
+    return _clean(given) or f"Recording: {who} (CC BY-SA 4.0)"
+
+
 class SetAudio(Op):
     """Use an uploaded recording. An empty upload removes the audio."""
 
@@ -348,24 +380,15 @@ class SetAudio(Op):
             key = {"id": self.word}
             ctx.tx.set("word", key, audio="", audio_for="", audio_source="")
             return {"audio": ""}
-        if not ctx.media.has_upload(self.upload):
-            raise OpError("not_found", "the recording is gone, send it again", "upload")
         uses = ctx.concepts_of(self.word)
         label = ctx.concept(uses[0]["concept_id"])["label"] if uses else self.word
-        name = ctx.media.new_name(ctx.tx.conn, row["locale"], label)
-        if not ctx.dry_run:
-            ctx.media.keep(self.upload, name)
-        ctx.tx.conn.execute("INSERT INTO media VALUES (?, ?)", (name, self.upload))
-        source = _clean(self.source)
-        if not source:
-            who = ctx.account["credit_name"] or ctx.account["name"]
-            source = f"Recording: {who} (CC BY-SA 4.0)"
+        name = _keep_audio(ctx, self.upload, row["locale"], label)
         ctx.tx.set(
             "word",
             {"id": self.word},
             audio=name,
             audio_for=row["text"],
-            audio_source=source,
+            audio_source=_audio_source(ctx, self.source),
         )
         _resolve(ctx, self.word, "audio", "unclear")
         if ctx.knows(row["locale"]):
@@ -815,6 +838,11 @@ class SetInList(Op):
         return {}
 
 
+def _free_deck_id(ctx: Context, id_: str) -> None:
+    if ctx.tx.get("deck", id=id_) or ctx.tx.get("sentence_deck", id=id_):
+        raise OpError("exists", "there is a deck with this ID", "id")
+
+
 class CreateDeck(Op):
     """The ID is the one in decks.yaml, for example en_to_es_625."""
 
@@ -826,8 +854,7 @@ class CreateDeck(Op):
     builds_on: Id = ""
 
     def apply(self, ctx: Context) -> Row:
-        if ctx.tx.get("deck", id=self.id):
-            raise OpError("exists", "there is a deck with this ID", "id")
+        _free_deck_id(ctx, self.id)
         ctx.row("list", "list", id=self.list)
         if self.source_locale == self.target_locale:
             raise OpError("invalid", "the languages are the same", "target_locale")
@@ -844,6 +871,135 @@ class CreateDeck(Op):
             target_locale=self.target_locale,
             builds_on=self.builds_on,
         )
+        return {}
+
+
+# ---------------------------------------------------------------- Decks made of sentences
+
+
+class CreateSentenceDeck(Op):
+    """The ID is the one in decks.yaml. The two languages can be the same."""
+
+    op: Literal["create_sentence_deck"]
+    id: Annotated[str, StringConstraints(pattern=r"^[a-z0-9_]{1,60}$")]
+    kind: Literal["word", "gap"]
+    name: ShortText
+    source_locale: Locale
+    target_locale: Locale
+
+    def apply(self, ctx: Context) -> Row:
+        _free_deck_id(ctx, self.id)
+        ctx.tx.set(
+            "sentence_deck",
+            {"id": self.id},
+            kind=self.kind,
+            name=_clean_text(self.name, "name"),
+            source_locale=self.source_locale,
+            target_locale=self.target_locale,
+        )
+        return {}
+
+
+def _check_fields(kind: str, fields: dict[str, str]) -> None:
+    name, error = sentences.note_error(kind, fields)
+    if error:
+        raise OpError("invalid", error, name)
+
+
+class CreateSentenceNote(Op):
+    """`fields`: see `al_tools.sentences.KINDS`."""
+
+    op: Literal["create_sentence_note"]
+    deck: Id
+    fields: dict[Id, Text]
+
+    def apply(self, ctx: Context) -> Row:
+        kind = ctx.sentence_deck(self.deck)["kind"]
+        fields = {k: v for k, text in self.fields.items() if (v := _clean(text))}
+        if "ipa" in fields:
+            fields["ipa"] = clean_ipa(fields["ipa"])
+        _check_fields(kind, fields)
+        id_ = ctx.new_id("sentence_note")
+        ctx.tx.set("sentence_note", {"id": id_}, deck_id=self.deck, guid=new_guid())
+        for name, value in fields.items():
+            ctx.tx.set("sentence_field", {"note_id": id_, "name": name}, value=value)
+        return {"note": id_}
+
+
+class SetSentenceField(Op):
+    op: Literal["set_sentence_field"]
+    note: Id
+    field: Id
+    value: Text
+    old: str
+    reviewer = True
+
+    def locales(self, ctx: Context) -> set[str]:
+        return _deck_locales(ctx, ctx.sentence_note(self.note)["deck_id"])
+
+    def apply(self, ctx: Context) -> Row:
+        deck = ctx.sentence_deck(ctx.sentence_note(self.note)["deck_id"])
+        fields = ctx.sentence_fields(self.note)
+        value = clean_ipa(self.value) if self.field == "ipa" else _clean(self.value)
+        if error := sentences.field_error(deck["kind"], self.field, value):
+            raise OpError("invalid", error, self.field)
+        expect(self, self.field, fields.get(self.field, ""), self.old)
+        _check_fields(deck["kind"], {**fields, self.field: value})
+        key = {"note_id": self.note, "name": self.field}
+        ctx.tx.set("sentence_field", key, value=value)
+        return {"value": value}
+
+
+class SetSentenceAudio(Op):
+    """Use an uploaded recording. An empty upload removes the audio."""
+
+    op: Literal["set_sentence_audio"]
+    note: Id
+    upload: Annotated[str, StringConstraints(pattern=r"^([0-9a-f]{64})?$")]
+    old: str
+    source: ShortText = ""
+    reviewer = True
+
+    def locales(self, ctx: Context) -> set[str]:
+        deck = ctx.sentence_deck(ctx.sentence_note(self.note)["deck_id"])
+        return {deck["target_locale"]}
+
+    def apply(self, ctx: Context) -> Row:
+        row = ctx.sentence_note(self.note)
+        deck = ctx.sentence_deck(row["deck_id"])
+        expect(self, "audio", row["audio"], self.old)
+        key = {"id": self.note}
+        if not self.upload:
+            ctx.tx.set("sentence_note", key, audio="", audio_for="", audio_source="")
+            return {"audio": ""}
+        text = sentences.spoken(deck["kind"], ctx.sentence_fields(self.note))
+        name = _keep_audio(ctx, self.upload, deck["target_locale"], text)
+        ctx.tx.set(
+            "sentence_note",
+            key,
+            audio=name,
+            audio_for=text,
+            audio_source=_audio_source(ctx, self.source),
+        )
+        for issue in ctx.tx.rows(
+            "SELECT id FROM issue WHERE concept_id = ? AND kind = 'audio' "
+            "AND state = 'open'",
+            self.note,
+        ):
+            ctx.tx.set("issue", {"id": issue["id"]}, state="closed")
+        return {"audio": name}
+
+
+class DeleteSentenceNote(Op):
+    op: Literal["delete_sentence_note"]
+    note: Id
+
+    def apply(self, ctx: Context) -> Row:
+        ctx.sentence_note(self.note)
+        for table in ("checked", "issue"):
+            ctx.tx.delete(table, concept_id=self.note)
+        ctx.tx.delete("sentence_field", note_id=self.note)
+        ctx.tx.delete("sentence_note", id=self.note)
         return {}
 
 
@@ -909,6 +1065,9 @@ class Confirm(Op):
         return {}
 
     def _card(self, ctx: Context) -> None:
+        if ctx.tx.get("sentence_deck", id=self.deck):
+            self._sentence(ctx)
+            return
         ctx.deck(self.deck)
         ctx.concept(self.concept)
         notes = {n.key: n.content for n in ctx.notes_of(self.deck)}
@@ -921,9 +1080,23 @@ class Confirm(Op):
             deck_id=self.deck,
         )
 
+    def _sentence(self, ctx: Context) -> None:
+        """`concept` is the note."""
+        row = ctx.sentence_note(self.concept)
+        if row["deck_id"] != self.deck:
+            raise OpError("not_found", "the note is in another deck", "concept")
+        note = SentenceNote(
+            row["id"], row["guid"], ctx.sentence_fields(row["id"]), row["audio"]
+        )
+        expect(self, "card", sentences.content(note), self.value)
+        ctx.check("card", self.value, concept_id=self.concept, deck_id=self.deck)
+
 
 class OpenIssue(Op):
-    """A mark or a comment. Everybody can comment on everything they see."""
+    """A mark or a comment. Everybody can comment on everything they see.
+
+    `concept` can also be a note of a sentence deck.
+    """
 
     op: Literal["open_issue"]
     kind: Literal["text", "audio", "concept", "unclear", "comment"]
@@ -937,11 +1110,11 @@ class OpenIssue(Op):
         return set(ctx.account["locales"])
 
     def apply(self, ctx: Context) -> Row:
-        if self.concept:
+        if self.concept and not ctx.tx.get("sentence_note", id=self.concept):
             ctx.concept(self.concept)
         if self.word:
             ctx.word(self.word)
-        if self.deck:
+        if self.deck and not ctx.tx.get("sentence_deck", id=self.deck):
             ctx.deck(self.deck)
         if not (self.concept or self.word or self.deck):
             raise OpError("invalid", "say what the comment is about", "concept")
@@ -1009,6 +1182,11 @@ ALL_OPS: tuple[type[Op], ...] = (
     CreateList,
     SetInList,
     CreateDeck,
+    CreateSentenceDeck,
+    CreateSentenceNote,
+    SetSentenceField,
+    SetSentenceAudio,
+    DeleteSentenceNote,
     Confirm,
     OpenIssue,
     CloseIssue,

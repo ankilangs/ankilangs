@@ -68,8 +68,13 @@ def test_audio_for_all_words_that_need_it(recorded, admin, ana, recording):
     app = client(admin)
     count = make_audio(app, "es_es", ["A"], speak, delay=0)
 
-    assert count == 3
-    assert {t for t, _ in said} == {"el cielo", "el barco", "el gato"}
+    assert count == 4
+    assert {t for t, _ in said} == {
+        "el cielo",
+        "el barco",
+        "el gato",
+        "Madrid es la capital.",
+    }
     assert recorded.word("es_es", "el barco").audio_source.endswith("Voice: A")
     assert make_audio(app, "es_es", ["A"], speak, delay=0) == 0
 

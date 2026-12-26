@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
+from al_tools.model import SentenceDeck, SentenceNote
 from tests.cards.builder import Builder
 from webapp.server.app import create_app
 from webapp.server.config import Config
@@ -131,6 +132,43 @@ def small_data():
     b.concept("heaven", en_us="heaven", de_de="der Himmel", es_es="el cielo /ˈθjelo/")
     b.concept("the ship", en_us="the ship", de_de="das Schiff", es_es="el barco")
     b.concept("the cat", en_us="the cat", de_de="die Katze", es_es="el gato")
+    b.data.sentence_decks = {
+        "es_gaps": SentenceDeck(
+            "es_gaps",
+            "gap",
+            "Spanish (EN to ES) | Gaps | AnkiLangs.org",
+            "en_us",
+            "es_es",
+            {
+                "s0001": SentenceNote(
+                    "s0001",
+                    "guid-1",
+                    {
+                        "sentence": "Madrid {es} la capital.",
+                        "translation": "Madrid is the capital.",
+                    },
+                )
+            },
+        ),
+        "en_words": SentenceDeck(
+            "en_words",
+            "word",
+            "English | Words | AnkiLangs.org",
+            "en_us",
+            "en_us",
+            {
+                "s0002": SentenceNote(
+                    "s0002",
+                    "guid-2",
+                    {
+                        "word": "fox",
+                        "definition": "a wild animal",
+                        "sentence_1": "A {fox} ran away.",
+                    },
+                )
+            },
+        ),
+    }
     b.data.media = {w.audio: f"hash of {w.audio}" for w in b.data.words.values()}
     return b.data
 

@@ -399,7 +399,7 @@ def create_app(
         return [x for x in dict.fromkeys(value.split(",")) if x in known]
 
     def check_deck(deck_id: str) -> str:
-        if deck_id not in store.data.decks:
+        if deck_id not in store.data.decks | store.data.sentence_decks:
             raise HTTPException(404, error_body("not_found", "no such deck"))
         return deck_id
 
@@ -432,8 +432,13 @@ def create_app(
         return views.deck_list(store)
 
     @app.get("/api/decks/{deck_id}/cards")
-    def get_cards(deck_id: str, _: SignedIn) -> Row:
-        return views.deck_cards(store, config.source_dir, check_deck(deck_id))
+    def get_cards(deck_id: str, caller: SignedIn) -> Row:
+        """For a deck made of sentences, the answer has another shape (`kind`)."""
+        if check_deck(deck_id) in store.data.sentence_decks:
+            return views.sentence_cards(
+                store, config.source_dir, deck_id, caller.account
+            )
+        return views.deck_cards(store, config.source_dir, deck_id)
 
     @app.get("/api/decks/{deck_id}/problems")
     def get_problems(deck_id: str, _: MaybeCaller) -> list[Row]:
