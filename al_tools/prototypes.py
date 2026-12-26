@@ -22,7 +22,7 @@ from al_tools.import_csv import csv_rows
 SOUND = re.compile(r"\[sound:(.+?)\]")
 MEDIA = re.compile(r'\[sound:(.+?)\]|<audio[^>]* src="(.+?)"')
 ASKED = re.compile(r"\{(.+?)\}")
-Vocabulary = dict[str, dict[str, str]]  # text, ipa, audio by key
+SENTENCES = [f"Sentence {n}" for n in range(1, 6)]
 
 
 def names(root: Path) -> list[str]:
@@ -33,65 +33,33 @@ def _uuid(*parts: str) -> str:
     return str(uuid.uuid5(uuid.NAMESPACE_URL, "/".join(("ankilangs", *parts))))
 
 
-def read_vocabulary(data_dir: Path, locale: str) -> Vocabulary:
-    """The 625 words of one language."""
-    short = locale.split("_")[0]
-    return {
-        row["key"]: {
-            "text": row[f"text:{short}"],
-            "ipa": row[f"ipa:{short}"],
-            "audio": row[f"audio:{short}"],
-        }
-        for row in csv_rows(data_dir / f"625_words-base-{locale}.csv")
-    }
-
-
 def show(sentence: str) -> str:
     return ASKED.sub(r"<b>\1</b>", sentence)
 
 
 def gap(sentence: str, first_letter: bool = False) -> str:
-    """With the first letter, a synonym is not a possible answer."""
+    """With the first letter of each word, a synonym is not a possible answer."""
 
     def hide(match: re.Match[str]) -> str:
-        start = match[1][0] if first_letter else ""
-        return f'<span class="gap">{start}…</span>'
+        words = [w if len(w) == 1 else f"{w[0]}…" for w in match[1].split()]
+        return f'<span class="gap">{" ".join(words) if first_letter else "…"}</span>'
 
     return ASKED.sub(hide, sentence)
 
 
-def _look_up(words: Vocabulary, key: str) -> dict[str, str]:
-    if key not in words:
-        raise ValueError(f"{key!r} is not one of the 625 words")
-    return words[key]
-
-
-def _word_table(row: dict[str, str], source: Vocabulary, target: Vocabulary) -> str:
-    """Anki plays each [sound:] of a card one after the other. These players wait for a tap."""
-    cells = []
-    for key in row["Words"].split(";"):
-        word, meaning = _look_up(target, key), _look_up(source, key)["text"]
-        file = SOUND.search(word["audio"])
-        player = (
-            f'<audio controls preload="none" src="{file[1]}"></audio>' if file else ""
-        )
-        cells.append(
-            f"<tr><td>{word['text']}</td><td>{meaning}</td><td>{player}</td></tr>"
-        )
-    return f'<table class="words">{"".join(cells)}</table>'
-
-
-def _fields(
-    note_type: str, row: dict[str, str], source: Vocabulary, target: Vocabulary
-) -> dict[str, str]:
+def _fields(note_type: str, row: dict[str, str]) -> dict[str, str]:
     """The columns of the file, and what can be made from them."""
     fields = {k: show(v) for k, v in row.items()}
     if note_type == "word":
-        fields["Gap"] = gap(row["Sentence 2"], first_letter=True)
+        sentences = [row[s] for s in SENTENCES if row[s]]
+        if not sentences or not all(ASKED.search(s) for s in sentences):
+            raise ValueError(f"{row['Word']}: each sentence needs braces")
+        for number, column in enumerate(SENTENCES):  # no empty ones in between
+            has = number < len(sentences)
+            fields[column] = show(sentences[number]) if has else ""
+            fields[f"Gap {number + 1}"] = gap(sentences[number], True) if has else ""
     elif note_type == "gap":
         fields["Gap"] = gap(row["Sentence"])
-    elif note_type == "sentence" and row.get("Words"):
-        fields["Words"] = _word_table(row, source, target)
     return fields
 
 
@@ -112,15 +80,17 @@ def build_prototype(root: Path, name: str, source_dir: Path, output: Path) -> Pa
         config["labels"],
         css="".join(s.read_text(encoding="utf-8") for s in styles),
     )
-    source = target = {}
-    if kind == "sentence":
-        source = read_vocabulary(source_dir / "data", config["source_locale"])
-        target = read_vocabulary(source_dir / "data", target_locale)
+    script = root / "note_types" / kind / "rotate.js"
+    if script.is_file():
+        code = f"<script>\n{script.read_text(encoding='utf-8')}</script>"
+        for template in model["tmpls"]:
+            for side in ("qfmt", "afmt"):
+                template[side] = template[side].replace("%ROTATE%", code)
     columns = [f["name"] for f in model["flds"]]
     notes = []
     for row in csv_rows(root / name / "notes.csv"):
         tags = [f"AnkiLangs::{t}" for t in row.pop("tags", "").split()]
-        fields = _fields(kind, row, source, target)
+        fields = _fields(kind, row)
         if unknown := fields.keys() - set(columns):
             raise ValueError(f"{name}: no field for {', '.join(sorted(unknown))}")
         values = [fields.get(c, "") for c in columns]

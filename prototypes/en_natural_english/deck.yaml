@@ -1,8 +1,9 @@
 name: "English | Natural English in Sentences | Prototype"
-note_type: sentence
+note_type: word
 source_locale: en_us
 target_locale: en_us
-description: "Phrasal verbs, idioms and patterns, only to read and understand. Read the sentence and stop at everything that is not obvious. Say it aloud. You do not have to give a definition: the answer only helps you to check. Good: you understood it, with some thinking. Again: you did not, or you thought \"I knew it!\" only when you saw the answer."
+description: "Phrasal verbs, idioms and patterns. Read the sentence and stop at everything that is not obvious. You do not have to give a definition: the answer only helps you to check. Good: you understood it, with some thinking. Again: you did not, or you thought 'I knew it!' only when you saw the answer. The sentence changes from day to day. The second card asks for the word or expression in another sentence. If you only want to read, search for card:Word in the Anki browser and suspend these cards."
 labels:
-  Reading: "English | Understand"
-  Listening: "English | Listen and understand"
+  Meaning: "English | Understand"
+  Word: "English | What is missing?"
+  Pronunciation: "English | Say it"

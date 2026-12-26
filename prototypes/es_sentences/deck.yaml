@@ -1,8 +1,0 @@
-name: "Spanish (EN to ES) | First Sentences | Prototype"
-note_type: sentence
-source_locale: en_us
-target_locale: es_es
-description: "Read and understand. The sentences use the words of the 625-word deck, and at most one new thing each. Read the sentence and stop at everything that is not obvious. Say it aloud. You do not have to give a definition: the answer only helps you to check. Good: you understood it, with some thinking. Again: you did not, or you thought \"I knew it!\" only when you saw the answer."
-labels:
-  Reading: "Spanish | Understand"
-  Listening: "Spanish | Listen and understand"

@@ -2,6 +2,7 @@
 
 import json
 import re
+import shutil
 from pathlib import Path
 
 import pytest
@@ -44,13 +45,14 @@ def test_all_prototypes_build_with_their_media(decks):
 
 
 def test_every_gap_hides_the_answer(decks):
-    """A gap card has exactly one gap, and no brace is left over."""
+    """A gap card has a gap, and no brace is left over."""
     for _, deck in decks.values():
         for note in _notes(deck):
             assert not re.search(r"[{}]", "".join(note.values())), note
-            if "Gap" in note:
-                assert note["Gap"].count('class="gap"') == 1, note
-                assert "<b>" not in note["Gap"]
+            gaps = [v for k, v in note.items() if k.startswith("Gap") and v]
+            assert gaps
+            for text in gaps:
+                assert 'class="gap"' in text and "<b>" not in text, note
 
 
 def test_ids_stay_the_same_in_each_build(decks, tmp_path):
@@ -59,12 +61,43 @@ def test_ids_stay_the_same_in_each_build(decks, tmp_path):
     assert again == decks[name][1]
 
 
-def test_words_of_a_sentence_do_not_play_by_themselves(decks):
-    note = _notes(decks["es_sentences"][1])[0]
-    assert "<audio" in note["Words"] and "[sound:" not in note["Words"]
+def _word_deck(root: Path, sentences: str) -> dict:
+    """The real note type with one own note."""
+    shutil.copytree(ROOT / "note_types", root / "note_types")
+    shutil.copytree(ROOT / "en_advanced_words", root / "words")
+    columns = "Word,Sentence 1,Sentence 2,Sentence 3,Sentence 4,Sentence 5"
+    others = "IPA,Audio,Part of Speech,Definition,Usage,Say It"
+    text = f"{columns},{others}\nfox,{sentences},,,,,,\n"
+    (root / "words/notes.csv").write_text(text)
+    file = build_prototype(root, "words", REPO / "src", root / "out")
+    return json.loads(file.read_text())
+
+
+def test_one_to_five_sentences_without_holes(tmp_path):
+    (note,) = _notes(_word_deck(tmp_path, "A {fox}.,,The {fox} ran.,,"))
+    assert note["Sentence 2"] == "The <b>fox</b> ran."
+    assert ">f…<" in note["Gap 2"]
+    assert note["Sentence 3"] == note["Gap 3"] == ""
+
+
+@pytest.mark.parametrize("sentences", [",,,,", "A {fox}.,No braces.,,,"])
+def test_word_without_a_marked_sentence_stops_the_build(tmp_path, sentences):
+    with pytest.raises(ValueError, match="fox: each sentence needs braces"):
+        _word_deck(tmp_path, sentences)
+
+
+def test_cards_with_several_sentences_have_the_script(decks):
+    meaning, word, _ = decks["de_in_de"][1]["note_models"][0]["tmpls"]
+    for side in (meaning["qfmt"], meaning["afmt"], word["qfmt"], word["afmt"]):
+        assert "<script>" in side and "%ROTATE%" not in side
+    # The same sentence in question and answer, another one on the other card
+    assert re.findall(r'shift="(\d)"', meaning["qfmt"] + meaning["afmt"]) == ["0"] * 3
+    assert re.findall(r'shift="(\d)"', word["qfmt"] + word["afmt"]) == ["1"] * 3
 
 
 def test_gap_with_first_letter():
+    assert ">c… o…<" in gap("It was {called off}.", first_letter=True)
+    assert ">v… a<" in gap("{Vuelve a} casa.".lower(), first_letter=True)
     assert ">p…<" in gap("a {pecuniary} penalty", first_letter=True)
     assert "p…" not in gap("a {pecuniary} penalty")
 

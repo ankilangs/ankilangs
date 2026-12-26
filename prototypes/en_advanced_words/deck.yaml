@@ -2,7 +2,7 @@ name: "English | Advanced Words | Prototype"
 note_type: word
 source_locale: en_us
 target_locale: en_us
-description: "For people who read English well. First you meet the word in a sentence. The second card asks for it in another sentence. Words with a surprising pronunciation have a third card. With \"What does it mean?\", you do not have to give a definition: understand the sentence, then check."
+description: "For people who read English well. Read the sentence and stop at everything that is not obvious. You do not have to give a definition: the answer only helps you to check. Good: you understood it, with some thinking. Again: you did not, or you thought 'I knew it!' only when you saw the answer. The sentence changes from day to day. The second card asks for the word or expression in another sentence. If you only want to read, search for card:Word in the Anki browser and suspend these cards. Words with a surprising pronunciation have a third card."
 labels:
   Meaning: "English | What does it mean?"
   Word: "English | Which word?"

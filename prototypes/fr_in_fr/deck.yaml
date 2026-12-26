@@ -1,0 +1,9 @@
+name: "Français | Le français en phrases | Prototype"
+note_type: word
+source_locale: fr_fr
+target_locale: fr_fr
+description: "Expressions, structures et mots pour le niveau B1–B2, tout en français. Lis la phrase et arrête-toi à tout ce qui n'est pas évident. Tu n'as pas besoin de donner une définition : la réponse sert seulement à vérifier. La phrase change d'un jour à l'autre. La deuxième carte demande le mot ou l'expression dans une autre phrase. Si tu veux seulement lire, cherche card:Word dans l'explorateur d'Anki et suspends ces cartes."
+labels:
+  Meaning: "Français | Que veut dire cette phrase ?"
+  Word: "Français | Que manque-t-il ?"
+  Pronunciation: "Français | Dis-le"

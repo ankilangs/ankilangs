@@ -1,12 +1,20 @@
+# 1 to 5 sentences. The cards show one per day (rotate.js).
 fields:
 - {name: Word}
 - {name: IPA}
 - {name: Audio}
 - {name: Part of Speech}
 - {name: Definition}
-- {name: Sentence}
-- {name: Gap}
+- {name: Sentence 1}
 - {name: Sentence 2}
+- {name: Sentence 3}
+- {name: Sentence 4}
+- {name: Sentence 5}
+- {name: Gap 1}
+- {name: Gap 2}
+- {name: Gap 3}
+- {name: Gap 4}
+- {name: Gap 5}
 - {name: Usage}
 - {name: Say It}
 templates:
@@ -15,5 +23,5 @@ templates:
 - {name: Pronunciation, file: pronunciation.html}
 req:
 - [0, any, [5]]
-- [1, any, [6]]
-- [2, any, [9]]
+- [1, any, [10]]
+- [2, any, [16]]

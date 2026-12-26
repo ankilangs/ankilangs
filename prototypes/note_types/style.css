@@ -16,13 +16,17 @@
   line-height: 1.5;
 }
 
-table.words {
-  margin: 0.75em auto;
-  text-align: left;
+/* Without JavaScript: always the first sentence. */
+.sentences:not(.others) > div + div {
+  display: none;
 }
 
-table.words td {
-  padding: 0.15em 0.6em;
+.others b {
+  font-weight: normal;
+}
+
+.others > div {
+  margin: 0.4em 0;
 }
 
 .nightMode .gap,
@@ -32,10 +36,4 @@ table.words td {
 
 .nightMode .gap {
   border-color: #6fd0d8;
-}
-
-table.words audio {
-  height: 2em;
-  width: 8em;
-  vertical-align: middle;
 }

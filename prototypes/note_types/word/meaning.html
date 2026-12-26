@@ -1,18 +1,38 @@
-{{#Sentence}}
+{{#Sentence 1}}
 <div class="type">%LABEL%</div>
-<div class="value value--top">{{Sentence}}</div>
-{{/Sentence}}
+<div class="value value--top sentences" data-shift="0">
+{{#Sentence 1}}<div>{{Sentence 1}}</div>{{/Sentence 1}}
+{{#Sentence 2}}<div>{{Sentence 2}}</div>{{/Sentence 2}}
+{{#Sentence 3}}<div>{{Sentence 3}}</div>{{/Sentence 3}}
+{{#Sentence 4}}<div>{{Sentence 4}}</div>{{/Sentence 4}}
+{{#Sentence 5}}<div>{{Sentence 5}}</div>{{/Sentence 5}}
+</div>
+%ROTATE%
+{{/Sentence 1}}
 
 --
 
 <div class="type">%LABEL%</div>
-<div class="value value--top">{{Sentence}}</div>
+<div class="value value--top sentences" data-shift="0">
+{{#Sentence 1}}<div>{{Sentence 1}}</div>{{/Sentence 1}}
+{{#Sentence 2}}<div>{{Sentence 2}}</div>{{/Sentence 2}}
+{{#Sentence 3}}<div>{{Sentence 3}}</div>{{/Sentence 3}}
+{{#Sentence 4}}<div>{{Sentence 4}}</div>{{/Sentence 4}}
+{{#Sentence 5}}<div>{{Sentence 5}}</div>{{/Sentence 5}}
+</div>
 
 <hr>
 
 <div class="value"><b>{{Word}}</b></div>
-<pre class="value">{{IPA}}</pre>
+{{#IPA}}<pre class="value">{{IPA}}</pre>{{/IPA}}
 <div class="value">{{Audio}}</div>
 <div class="small"><i>{{Part of Speech}}</i> · {{Definition}}</div>
-<div class="info">{{Sentence 2}}</div>
 {{#Usage}}<div class="small">{{Usage}}</div>{{/Usage}}
+<div class="info others sentences" data-shift="0">
+{{#Sentence 1}}<div>{{Sentence 1}}</div>{{/Sentence 1}}
+{{#Sentence 2}}<div>{{Sentence 2}}</div>{{/Sentence 2}}
+{{#Sentence 3}}<div>{{Sentence 3}}</div>{{/Sentence 3}}
+{{#Sentence 4}}<div>{{Sentence 4}}</div>{{/Sentence 4}}
+{{#Sentence 5}}<div>{{Sentence 5}}</div>{{/Sentence 5}}
+</div>
+%ROTATE%
