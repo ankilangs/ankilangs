@@ -1,5 +1,5 @@
 baseURL = 'https://ankilangs.org/'
-languageCode = 'en-us'
+locale = 'en-us'
 title = 'AnkiLangs.org'
 
 enableGitInfo = true
