@@ -158,6 +158,13 @@ English hints in decks for speakers of another language. They are not used as an
 - der Fan ↔ the fan: [sound:al_en_us_the_fan_person.mp3] → [sound:al_en_us_the_fan_appliance.mp3]
 - du ↔ you: [sound:al_en_us_you_singular.mp3] → [sound:al_en_us_you_plural_y_all.mp3]
 
+**Old notes** (2)
+
+Learners keep them after the update. Search in the Anki browser:
+
+- `"Source Text:alt" "Target Text:old" "Pronunciation Hint:_*"`
+- `"Source Text:der Fuß" "Target Text:the foot" "Pronunciation Hint:_*"`
+
 ## de_to_es_625 (12)
 
 **Merged** (12)
@@ -174,6 +181,14 @@ English hints in decks for speakers of another language. They are not used as an
 - tragen ↔ llevar: etwas transportieren → (none) (Pronunciation)
 - tragen ↔ llevar: etwas transportieren → (none) (Listening)
 - tragen ↔ llevar: etwas transportieren → (none) (Reading)
+
+**Old notes** (3)
+
+Learners keep them after the update. Search in the Anki browser:
+
+- `"Source Text:der Himmel" "Target Text:el cielo" "Pronunciation Hint:_*"`
+- `"Source Text:der Fuß" "Target Text:el pie" "Pronunciation Hint:_*"`
+- `"Source Text:tragen" "Target Text:llevar" "Pronunciation Hint:_*"`
 
 ## de_to_fr_625 (32)
 
@@ -215,6 +230,17 @@ English hints in decks for speakers of another language. They are not used as an
 - warm ↔ chaud: [sound:al_fr_fr_warm.mp3] → [sound:al_fr_fr_hot.mp3]
 - die Hochzeit ↔ le mariage: [sound:al_fr_fr_wedding.mp3] → [sound:al_fr_fr_marriage.mp3]
 
+**Old notes** (6)
+
+Learners keep them after the update. Search in the Anki browser:
+
+- `"Source Text:groß" "Target Text:grand" "Pronunciation Hint:_*"`
+- `"Source Text:alt" "Target Text:vieux" "Pronunciation Hint:_*"`
+- `"Source Text:klein" "Target Text:petit" "Pronunciation Hint:_*"`
+- `"Source Text:die Karte" "Target Text:la carte" "Pronunciation Hint:_*"`
+- `"Source Text:der Fuß" "Target Text:le pied" "Pronunciation Hint:_*"`
+- `"Source Text:tragen" "Target Text:porter" "Pronunciation Hint:_*"`
+
 ## de_to_la_625 (28)
 
 **Merged** (8)
@@ -251,6 +277,13 @@ English hints in decks for speakers of another language. They are not used as an
 - warm ↔ calidus: moderately hot → mäßig warm (Listening)
 - warm ↔ calidus: moderately hot → mäßig warm (Reading)
 
+**Old notes** (2)
+
+Learners keep them after the update. Search in the Anki browser:
+
+- `"Source Text:der Himmel" "Target Text:caelum" "Pronunciation Hint:_*"`
+- `"Source Text:der Fuß" "Target Text:pēs" "Pronunciation Hint:_*"`
+
 ## en_to_de_625 (19)
 
 **Merged** (7)
@@ -281,6 +314,13 @@ English hints in decks for speakers of another language. They are not used as an
 - to walk ↔ gehen: [sound:al_de_de_to_walk.mp3] → [sound:al_de_de_to_go.mp3]
 - to wear ↔ tragen: [sound:al_de_de_to_wear.mp3] → [sound:al_de_de_to_carry.mp3]
 
+**Old notes** (2)
+
+Learners keep them after the update. Search in the Anki browser:
+
+- `"Source Text:old" "Target Text:alt" "Pronunciation Hint:_*"`
+- `"Source Text:the foot" "Target Text:der Fuß" "Pronunciation Hint:_*"`
+
 ## en_to_es_625 (6)
 
 **Merged** (3)
@@ -294,6 +334,12 @@ English hints in decks for speakers of another language. They are not used as an
 - Earth ↔ la Tierra: (none) → planet (Listening)
 - soil/earth ↔ la tierra: (none) → dirt (Listening)
 - the fan ↔ el aficionado / la aficionada: (none) → admirer (Pronunciation)
+
+**Old notes** (1)
+
+Learners keep them after the update. Search in the Anki browser:
+
+- `"Source Text:the foot" "Target Text:el pie" "Pronunciation Hint:_*"`
 
 ## en_to_fr_625 (27)
 
@@ -333,6 +379,14 @@ English hints in decks for speakers of another language. They are not used as an
 - warm ↔ chaud: [sound:al_fr_fr_warm.mp3] → [sound:al_fr_fr_hot.mp3]
 - wedding ↔ le mariage: [sound:al_fr_fr_wedding.mp3] → [sound:al_fr_fr_marriage.mp3]
 
+**Old notes** (3)
+
+Learners keep them after the update. Search in the Anki browser:
+
+- `"Source Text:old" "Target Text:vieux" "Pronunciation Hint:_*"`
+- `"Source Text:sex" "Target Text:le sexe" "Pronunciation Hint:_*"`
+- `"Source Text:the foot" "Target Text:le pied" "Pronunciation Hint:_*"`
+
 ## en_to_it_625 (21)
 
 **Merged** (7)
@@ -364,6 +418,13 @@ English hints in decks for speakers of another language. They are not used as an
 - warm ↔ caldo: [sound:al_it_it_warm.mp3] → [sound:al_it_it_hot.mp3]
 - wedding ↔ il matrimonio: [sound:al_it_it_wedding.mp3] → [sound:al_it_it_marriage.mp3]
 - wide ↔ largo: [sound:al_it_it_wide.mp3] → [sound:al_it_it_loose.mp3]
+
+**Old notes** (2)
+
+Learners keep them after the update. Search in the Anki browser:
+
+- `"Source Text:sex" "Target Text:il sesso" "Pronunciation Hint:_*"`
+- `"Source Text:the foot" "Target Text:il piede" "Pronunciation Hint:_*"`
 
 ## en_to_pt_625 (23)
 
@@ -399,6 +460,14 @@ English hints in decks for speakers of another language. They are not used as an
 - warm ↔ quente: [sound:al_pt_pt_warm.mp3] → [sound:al_pt_pt_hot.mp3]
 - wedding ↔ o casamento: [sound:al_pt_pt_wedding.mp3] → [sound:al_pt_pt_marriage.mp3]
 
+**Old notes** (3)
+
+Learners keep them after the update. Search in the Anki browser:
+
+- `"Source Text:old" "Target Text:velho" "Pronunciation Hint:_*"`
+- `"Source Text:sex" "Target Text:o sexo" "Pronunciation Hint:_*"`
+- `"Source Text:the foot" "Target Text:o pé" "Pronunciation Hint:_*"`
+
 ## en_to_sq_625 (23)
 
 **Merged** (2)
@@ -432,6 +501,12 @@ English hints in decks for speakers of another language. They are not used as an
 - to teach ↔ të mësosh: [sound:al_sq_al_to_teach.mp3] → [sound:al_sq_al_to_learn.mp3]
 - wine ↔ vera: [sound:al_sq_al_wine.mp3] → [sound:al_sq_al_the_summer.mp3]
 - young ↔ i ri: [sound:al_sq_al_young.mp3] → [sound:al_sq_al_new.mp3]
+
+**Old notes** (1)
+
+Learners keep them after the update. Search in the Anki browser:
+
+- `"Source Text:short" "Target Text:i shkurtër" "Pronunciation Hint:_*"`
 
 ## en_to_fa_625 (20)
 
@@ -494,6 +569,14 @@ English hints in decks for speakers of another language. They are not used as an
 - apretado ↔ eng: [sound:al_de_de_tight.mp3] → [sound:al_de_de_narrow.mp3]
 - caminar ↔ gehen: [sound:al_de_de_to_walk.mp3] → [sound:al_de_de_to_go.mp3]
 
+**Old notes** (3)
+
+Learners keep them after the update. Search in the Anki browser:
+
+- `"Source Text:el cielo" "Target Text:der Himmel" "Pronunciation Hint:_*"`
+- `"Source Text:el pie" "Target Text:der Fuß" "Pronunciation Hint:_*"`
+- `"Source Text:llevar" "Target Text:tragen" "Pronunciation Hint:_*"`
+
 ## es_to_en_625 (10)
 
 **Merged** (2)
@@ -511,6 +594,12 @@ English hints in decks for speakers of another language. They are not used as an
 - la parte trasera ↔ the back: [sound:al_en_us_the_back_location.mp3] → [sound:al_en_us_the_back_anatomy.mp3]
 - el aficionado / la aficionada ↔ the fan: [sound:al_en_us_the_fan_person.mp3] → [sound:al_en_us_the_fan_appliance.mp3]
 - tú ↔ you: [sound:al_en_us_you_singular.mp3] → [sound:al_en_us_you_plural_y_all.mp3]
+
+**Old notes** (1)
+
+Learners keep them after the update. Search in the Anki browser:
+
+- `"Source Text:el pie" "Target Text:the foot" "Pronunciation Hint:_*"`
 
 ## en_to_hi_625 (24)
 
@@ -607,6 +696,15 @@ English hints in decks for speakers of another language. They are not used as an
 - they ↔ zij: [sound:al_nl_nl_they.mp3] → [sound:al_nl_nl_she.mp3]
 - to wear ↔ dragen: [sound:al_nl_nl_to_wear.mp3] → [sound:al_nl_nl_to_carry.mp3]
 
+**Old notes** (4)
+
+Learners keep them after the update. Search in the Anki browser:
+
+- `"Source Text:light" "Target Text:licht" "Pronunciation Hint:_*"`
+- `"Source Text:old" "Target Text:oud" "Pronunciation Hint:_*"`
+- `"Source Text:short" "Target Text:kort" "Pronunciation Hint:_*"`
+- `"Source Text:the foot" "Target Text:de voet" "Pronunciation Hint:_*"`
+
 ## en_to_ta_625 (27)
 
 **New hint** (2)
@@ -678,6 +776,13 @@ English hints in decks for speakers of another language. They are not used as an
 - the yard ↔ gården: [sound:al_nb_no_the_yard.mp3] → [sound:al_nb_no_the_farm.mp3]
 - to walk ↔ gå: [sound:al_nb_no_to_walk.mp3] → [sound:al_nb_no_to_go.mp3]
 - wood ↔ tre: [sound:al_nb_no_wood.mp3] → [sound:al_nb_no_three_3.mp3]
+
+**Old notes** (2)
+
+Learners keep them after the update. Search in the Anki browser:
+
+- `"Source Text:old" "Target Text:gammel" "Pronunciation Hint:_*"`
+- `"Source Text:the foot" "Target Text:foten" "Pronunciation Hint:_*"`
 
 ## en_to_mr_625 (26)
 
@@ -752,6 +857,14 @@ English hints in decks for speakers of another language. They are not used as an
 - to walk ↔ gå: [sound:al_sv_se_to_walk.mp3] → [sound:al_sv_se_to_go.mp3]
 - to wear ↔ bära: [sound:al_sv_se_to_wear.mp3] → [sound:al_sv_se_to_carry.mp3]
 
+**Old notes** (3)
+
+Learners keep them after the update. Search in the Anki browser:
+
+- `"Source Text:old" "Target Text:gammal" "Pronunciation Hint:_*"`
+- `"Source Text:short" "Target Text:kort" "Pronunciation Hint:_*"`
+- `"Source Text:the foot" "Target Text:foten" "Pronunciation Hint:_*"`
+
 ## en_to_ru_625 (16)
 
 **New hint** (3)
@@ -810,3 +923,11 @@ English hints in decks for speakers of another language. They are not used as an
 - the voice ↔ الصَّوْت: [sound:al_ar_xa_the_voice.mp3] → [sound:al_ar_xa_the_sound.mp3]
 - tight ↔ ضَيِّق: [sound:al_ar_xa_tight.mp3] → [sound:al_ar_xa_narrow.mp3]
 - to push ↔ يَدْفَع: [sound:al_ar_xa_to_push.mp3] → [sound:al_ar_xa_to_pay.mp3]
+
+**Old notes** (3)
+
+Learners keep them after the update. Search in the Anki browser:
+
+- `"Source Text:sex" "Target Text:الْجِنْس" "Pronunciation Hint:_*"`
+- `"Source Text:short" "Target Text:قَصِير" "Pronunciation Hint:_*"`
+- `"Source Text:the foot" "Target Text:الْقَدَم" "Pronunciation Hint:_*"`

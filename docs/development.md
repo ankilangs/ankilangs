@@ -538,6 +538,16 @@ Releases are mostly automated using `al-tools release` commands.
 - Clean working directory (no uncommitted changes)
 - `gh` CLI tool installed and authenticated (for finalization)
 
+### Before a release
+
+- [ ] A person who speaks the language checked the finished deck, not only the new words.
+- [ ] You read all changes in this language since the last release (in the app: page "Changes"). A correction by a reviewer
+      counts as checked at once, so this is the second look.
+- [ ] All words have audio: `uv run al-tools audio -l <locale>` makes only what is missing.
+- [ ] The first line of the changelog says if the update replaces all notes. Learners then lose their own tags, also "marked".
+- [ ] If notes were merged: the searches for the old notes are in the release notes. They are under "Old notes" in
+      [concept-model-differences.md](concept-model-differences.md). Learners can delete these notes.
+
 ### Steps
 
 1. **Update changelog** with new version entry:
@@ -605,7 +615,7 @@ For significant structural changes, please [open an issue](https://github.com/an
 - [ADR-004: Replace BrainBrew](adr-004-replace-brainbrew.md) - Our own writer for the CrowdAnki format
 - [ADR-005: Testing Strategy](adr-005-testing-strategy.md) - Testing strategy
 - [ADR-006: I18n CSV](adr-006-i18n-csv.md) - CSV-based internationalization
-- [ADR-007: Concept Model](adr-007-concept-model.md) - Concepts, words and card rules (not built)
+- [ADR-007: Concept Model](adr-007-concept-model.md) - Concepts, words and card rules
 - [ADR-008: Web App](adr-008-webapp.md) - Hosted app with SQLite as the source
 - [Web App Requirements](requirements-webapp.md) and [Design](design-webapp.md) - What it does, and why
 - [Host the Web App](webapp-hosting.md) and [Change Day](changeover.md)

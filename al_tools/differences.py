@@ -1,5 +1,6 @@
 """Explains how the decks change with the concept model (`al-tools report-differences`)."""
 
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -56,6 +57,39 @@ def _new_note(note: Note) -> dict[str, str]:
 
 
 Row = tuple[str, str]  # rule, description
+
+
+def _old_note_search(old: dict[str, str], new: dict[str, str]) -> str:
+    """Finds the old second note of a merge in the Anki browser, but not the merged note.
+
+    Learners can have the text of an older release, so it asks for any hint, not for this one.
+    """
+    hint = next((c for c in CARDS if old[c] and not new[c]), None)
+    if hint is None:
+        return ""
+
+    def term(field: str, value: str) -> str:
+        return f'"{field}:{value}"'
+
+    def exact(field: str) -> str:
+        return term(field, re.sub(r'([\\"*_:])', r"\\\1", old[field]))
+
+    return " ".join(
+        [exact("Source Text"), exact("Target Text"), term(f"{hint} Hint", "_*")]
+    )
+
+
+def old_note_searches(data: Data, deck: Deck, data_dir: Path) -> list[str]:
+    """One line for each note that learners keep after a merge."""
+    old = _old_notes(data_dir, deck)
+    out = []
+    for note in deck_notes(data, deck.deck_id):
+        guids = {data.decks[deck.deck_id].guids[c, ""] for c in note.concepts}
+        for guid in sorted(guids - {note.guid}):
+            search = _old_note_search(old[guid], _new_note(note))
+            name = f"{note.source_text} ↔ {note.target_text}"
+            out.append(f"`{search}`" if search else f"{name}: no search possible")
+    return out
 
 
 def compare(data: Data, deck: Deck, data_dir: Path) -> list[Row]:
@@ -146,6 +180,13 @@ def report_differences(data_dir: Path, registry: DeckRegistry) -> str:
             if entries:
                 lines += [f"**{rule}** ({len(entries)})", ""]
                 lines += [f"- {e}" for e in entries] + [""]
+        if searches := old_note_searches(data, deck, data_dir):
+            lines += [f"**Old notes** ({len(searches)})", ""]
+            lines += [
+                "Learners keep them after the update. Search in the Anki browser:",
+                "",
+            ]
+            lines += [f"- {s}" for s in searches] + [""]
         if not rows[deck.deck_id]:
             lines += ["No differences.", ""]
     return "\n".join(lines).rstrip() + "\n"

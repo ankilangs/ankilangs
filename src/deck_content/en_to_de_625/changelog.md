@@ -1,7 +1,10 @@
 ## Unreleased
 
+- **Before you update:** this update replaces all notes once, because they get new tags. Anki then removes tags that you added yourself, also "marked". Your learning progress stays.
 - Tags for the importance of each word, e.g. `AnkiLangs::Priority::1_Essential`
 - Hints for more English words with several meanings, e.g. "the letter"
+- A font for IPA is part of the deck, so that all signs look right on each device
+- Feminine forms for more words, e.g. "die Freundin"
 
 ## 0.2.0 - 2025-01-22
 
