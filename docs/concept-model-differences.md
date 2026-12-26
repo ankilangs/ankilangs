@@ -29,12 +29,31 @@ Each is two or more words now. Most are only two spellings of the same sound. An
 - sq_al: ora
 - sq_al: mëngjesi
 
-### Texts with several words (17)
+### Texts with several words (70)
 
 Not split by the import. An admin splits them with the to-do list.
 
+- de_de: der Schauspieler / die Schauspielerin
+- de_de: der Erwachsene / die Erwachsene
+- de_de: der Künstler / die Künstlerin
+- de_de: der Autor / die Autorin
+- de_de: der Arzt / die Ärztin
+- de_de: der Freund / die Freundin
+- de_de: der Anwalt / die Anwältin
+- de_de: der Manager / die Managerin
+- de_de: der Nachbar / die Nachbarin
+- de_de: der Patient / die Patientin
+- de_de: der Spieler / die Spielerin
 - de_de: die Tasche; die Hosentasche
+- de_de: der Präsident / die Präsidentin
+- de_de: der Priester / die Priesterin
+- de_de: der Reporter / die Reporterin
+- de_de: der Sekretär / die Sekretärin
+- de_de: der Soldat / die Soldatin
+- de_de: der Student / die Studentin
+- de_de: der Lehrer / die Lehrerin
 - de_de: die Fahrkarte / die Eintrittskarte
+- de_de: der Kellner / die Kellnerin
 - en_us: big / large
 - en_us: small / little
 - en_us: to mix / to stir
@@ -48,8 +67,42 @@ Not split by the import. An admin splits them with the to-do list.
 - es_es: el pueblo; la ciudad pequeña
 - es_es: tercero / tercera
 - es_es: hablar / decir
+- fr_fr: l'acteur / l'actrice
+- fr_fr: l'auteur / l'autrice
+- fr_fr: le médecin / la médecin
+- fr_fr: le fan / la fan
+- fr_fr: l'ami / l'amie
+- fr_fr: l'avocat / l'avocate
+- fr_fr: le directeur / la directrice
+- fr_fr: le voisin / la voisine
+- fr_fr: le patient / la patiente
+- fr_fr: le joueur / la joueuse
+- fr_fr: le président / la présidente
+- fr_fr: le journaliste / la journaliste
+- fr_fr: le secrétaire / la secrétaire
+- fr_fr: le soldat / la soldate
+- fr_fr: l'étudiant / l'étudiante
+- fr_fr: le professeur / la professeure
+- fr_fr: le serveur / la serveuse
+- it_it: l'attore / l'attrice
+- it_it: l'autore / l'autrice
+- it_it: il bambino / la bambina
 - it_it: il paese; la nazione
+- it_it: il dottore / la dottoressa
+- it_it: il tifoso / la tifosa
+- it_it: l'amico / l'amica
+- it_it: il direttore / la direttrice
+- it_it: il vicino / la vicina
+- it_it: il paziente / la paziente
+- it_it: il giocatore / la giocatrice
+- it_it: il presidente / la presidente
+- it_it: il giornalista / la giornalista
+- it_it: il segretario / la segretaria
+- it_it: il soldato / la soldata
+- it_it: lo studente / la studentessa
 - it_it: la cittadina; il paese
+- it_it: il cameriere / la cameriera
+- pt_pt: o ator / a atriz
 
 ### Hints in another language (28)
 
@@ -262,7 +315,7 @@ English hints in decks for speakers of another language. They are not used as an
 
 - Earth ↔ la Terre: (none) → planet (Listening)
 - soil/earth ↔ la terre: (none) → dirt (Listening)
-- the fan ↔ le fan: (none) → admirer (Pronunciation)
+- the fan ↔ le fan / la fan: (none) → admirer (Pronunciation)
 - the sea ↔ la mer: (none) → smaller, near coast (Listening)
 - they ↔ ils: (none) → plural (Listening)
 
@@ -296,7 +349,7 @@ English hints in decks for speakers of another language. They are not used as an
 
 - Earth ↔ la Terra: (none) → planet (Listening)
 - soil/earth ↔ la terra: (none) → dirt (Listening)
-- the fan ↔ il tifoso: (none) → admirer (Pronunciation)
+- the fan ↔ il tifoso / la tifosa: (none) → admirer (Pronunciation)
 
 **Audio** (11)
 
@@ -330,7 +383,7 @@ English hints in decks for speakers of another language. They are not used as an
 
 **New hint** (1)
 
-- the fan ↔ o fã: (none) → admirer (Pronunciation)
+- the fan ↔ o fã / a fã: (none) → admirer (Pronunciation)
 
 **Audio** (11)
 

@@ -5569,7 +5569,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Schauspieler",
+                "der Schauspieler / die Schauspielerin",
                 "el actor / la actriz",
                 "/el akˈtoɾ/ /la akˈtɾiθ/",
                 "[sound:al_es_es_the_actor.mp3]",
@@ -5617,7 +5617,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Erwachsene",
+                "der Erwachsene / die Erwachsene",
                 "el adulto / la adulta",
                 "/el aˈðulto/ /la aˈðulta/",
                 "",
@@ -5833,7 +5833,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Künstler",
+                "der Künstler / die Künstlerin",
                 "el artista / la artista",
                 "/el aɾˈtis.ta/ /la aɾˈtis.ta/",
                 "[sound:al_es_es_the_artist.mp3]",
@@ -5881,7 +5881,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Autor",
+                "der Autor / die Autorin",
                 "el autor / la autora",
                 "/el auˈtoɾ/ /la auˈto.ɾa/",
                 "[sound:al_es_es_the_author.mp3]",
@@ -7537,7 +7537,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Arzt",
+                "der Arzt / die Ärztin",
                 "el médico / la médica",
                 "/el ˈme.ði.ko/ /la ˈme.ði.ka/",
                 "[sound:al_es_es_the_doctor.mp3]",
@@ -8305,7 +8305,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Freund",
+                "der Freund / die Freundin",
                 "el amigo / la amiga",
                 "/el aˈmiɣo/ /la aˈmiɣa/",
                 "",
@@ -9385,7 +9385,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Anwalt",
+                "der Anwalt / die Anwältin",
                 "el abogado / la abogada",
                 "/el a.βoˈɣaðo/ /la a.βoˈɣaða/",
                 "[sound:al_es_es_the_lawyer.mp3]",
@@ -9673,7 +9673,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Manager",
+                "der Manager / die Managerin",
                 "el gerente / la gerente",
                 "/el xeˈɾen.te/ /la xeˈɾen.te/",
                 "[sound:al_es_es_the_manager.mp3]",
@@ -10033,7 +10033,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Nachbar",
+                "der Nachbar / die Nachbarin",
                 "el vecino / la vecina",
                 "/el βeˈθino/ /la βeˈθina/",
                 "",
@@ -10489,7 +10489,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Patient",
+                "der Patient / die Patientin",
                 "el paciente / la paciente",
                 "/el paˈθjen.te/ /la paˈθjen.te/",
                 "[sound:al_es_es_the_patient.mp3]",
@@ -10753,7 +10753,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Spieler",
+                "der Spieler / die Spielerin",
                 "el jugador / la jugadora",
                 "/el xuɡaˈðoɾ/ /la xuɡaˈðoɾa/",
                 "",
@@ -10897,7 +10897,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Präsident",
+                "der Präsident / die Präsidentin",
                 "el presidente / la presidenta",
                 "/el pɾesiˈðente/ /la pɾesiˈðenta/",
                 "",
@@ -10945,7 +10945,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Priester",
+                "der Priester / die Priesterin",
                 "el sacerdote / la sacerdotisa",
                 "/el sa.θeɾˈðo.te/ /la sa.θeɾ.doˈti.sa/",
                 "[sound:al_es_es_the_priest.mp3]",
@@ -11065,7 +11065,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Reporter",
+                "der Reporter / die Reporterin",
                 "el reportero / la reportera",
                 "/el re.poɾˈte.ɾo/ /la re.poɾˈte.ɾa/",
                 "[sound:al_es_es_the_reporter.mp3]",
@@ -11377,7 +11377,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Sekretär",
+                "der Sekretär / die Sekretärin",
                 "el secretario / la secretaria",
                 "/el se.kɾeˈta.ɾjo/ /la se.kɾeˈta.ɾja/",
                 "[sound:al_es_es_the_secretary.mp3]",
@@ -11713,7 +11713,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Soldat",
+                "der Soldat / die Soldatin",
                 "el soldado / la soldado",
                 "/el solˈða.ðo/ /la solˈða.ðo/",
                 "[sound:al_es_es_the_soldier.mp3]",
@@ -12025,7 +12025,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Student",
+                "der Student / die Studentin",
                 "el estudiante / la estudiante",
                 "/el es.tuˈðjan.te/ /la es.tuˈðjan.te/",
                 "[sound:al_es_es_the_student.mp3]",
@@ -12169,7 +12169,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Lehrer",
+                "der Lehrer / die Lehrerin",
                 "el profesor / la profesora",
                 "/el pɾo.feˈsoɾ/ /la pɾo.feˈsoɾa/",
                 "[sound:al_es_es_the_teacher.mp3]",
@@ -12769,7 +12769,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Kellner",
+                "der Kellner / die Kellnerin",
                 "el camarero / la camarera",
                 "/el ka.maˈɾe.ɾo/ /la ka.maˈɾe.ɾa/",
                 "[sound:al_es_es_the_waiter.mp3]",

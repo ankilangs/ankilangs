@@ -4955,7 +4955,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Schauspieler",
+                "der Schauspieler / die Schauspielerin",
                 "āctor",
                 "/ˈaːktor/",
                 "",
@@ -5003,7 +5003,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Erwachsene",
+                "der Erwachsene / die Erwachsene",
                 "adultus",
                 "/aˈdultus/",
                 "",
@@ -5219,7 +5219,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Künstler",
+                "der Künstler / die Künstlerin",
                 "artifex",
                 "/ˈartifeks/",
                 "",
@@ -5267,7 +5267,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Autor",
+                "der Autor / die Autorin",
                 "auctor",
                 "/ˈau̯ktor/",
                 "",
@@ -6923,7 +6923,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Arzt",
+                "der Arzt / die Ärztin",
                 "medicus",
                 "/ˈmedikus/",
                 "",
@@ -7691,7 +7691,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Freund",
+                "der Freund / die Freundin",
                 "amīcus",
                 "/aˈmiːkus/",
                 "",
@@ -8771,7 +8771,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Anwalt",
+                "der Anwalt / die Anwältin",
                 "causidicus",
                 "/kau̯ˈsidikus/",
                 "",
@@ -9059,7 +9059,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Manager",
+                "der Manager / die Managerin",
                 "procūrātor",
                 "/prokuːˈraːtor/",
                 "",
@@ -9419,7 +9419,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Nachbar",
+                "der Nachbar / die Nachbarin",
                 "vīcīnus",
                 "/wiːˈkiːnus/",
                 "",
@@ -9875,7 +9875,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Patient",
+                "der Patient / die Patientin",
                 "aegrōtus",
                 "/ae̯ˈɡroːtus/",
                 "",
@@ -10139,7 +10139,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Spieler",
+                "der Spieler / die Spielerin",
                 "lūsor",
                 "/ˈluːsor/",
                 "",
@@ -10283,7 +10283,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Präsident",
+                "der Präsident / die Präsidentin",
                 "praesidēns",
                 "/ˈprae̯sideːns/",
                 "",
@@ -10331,7 +10331,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Priester",
+                "der Priester / die Priesterin",
                 "sacerdōs",
                 "/sakerˈdoːs/",
                 "",
@@ -10451,7 +10451,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Reporter",
+                "der Reporter / die Reporterin",
                 "nūntiātor",
                 "/nuːntiˈaːtor/",
                 "",
@@ -10763,7 +10763,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Sekretär",
+                "der Sekretär / die Sekretärin",
                 "scrība",
                 "/ˈskriːba/",
                 "",
@@ -11099,7 +11099,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Soldat",
+                "der Soldat / die Soldatin",
                 "mīles",
                 "/ˈmiːleːs/",
                 "",
@@ -11411,7 +11411,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Student",
+                "der Student / die Studentin",
                 "discipulus",
                 "/disˈkipulus/",
                 "",
@@ -11555,7 +11555,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Lehrer",
+                "der Lehrer / die Lehrerin",
                 "magister",
                 "/maˈɡister/",
                 "",
@@ -12155,7 +12155,7 @@
             "__type__": "Note",
             "data": "",
             "fields": [
-                "der Kellner",
+                "der Kellner / die Kellnerin",
                 "minister",
                 "/miˈnister/",
                 "",
