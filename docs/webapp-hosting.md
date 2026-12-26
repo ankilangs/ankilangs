@@ -4,7 +4,7 @@ For the person who runs https://app.ankilangs.org. You need a server with Docker
 
 ## Start
 
-1. **Image:** the workflow "Web App Image" publishes `ghcr.io/ankilangs/ankilangs-app` when the app changes on `main`.
+1. **Image:** the workflow "Web App Image" publishes `ghcr.io/ankilangs/ankilangs-app` for each [release](#release).
    After the first run, make the package public in GitHub, or log in with `docker login ghcr.io` on the server.
 2. **GitHub login:** make an [OAuth app](https://github.com/settings/developers) with the callback URL
    `https://app.ankilangs.org/auth/callback`.
@@ -32,7 +32,20 @@ Then sign in with GitHub and make accounts for the reviewers on the page "Accoun
 docker compose pull && docker compose up -d
 ```
 
-To go back, set `AL_IMAGE=ghcr.io/ankilangs/ankilangs-app:<commit>` in `.env`.
+`latest` is the newest release. To use another version, set `AL_IMAGE=ghcr.io/ankilangs/ankilangs-app:0.1.0` in `.env`.
+A new version can change the database, and an old version refuses to open it: to go back, also restore a backup.
+
+## Release
+
+The app has its own versions, with tags like `app/v0.1.0`. This makes the tag, and the workflow then publishes the images
+`0.1.0` and `latest`:
+
+```bash
+gh release create app/v0.1.0 --target main --latest=false --title "Web app 0.1.0" --generate-notes
+```
+
+`--latest=false`: the decks are the main releases of this repository. Changes on `main` without a release are in the image
+`main`, for tests.
 
 ## Backup and restore
 

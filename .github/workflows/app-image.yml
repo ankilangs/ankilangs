@@ -1,7 +1,9 @@
 name: Web App Image
 
+# A tag like app/v0.1.0 publishes the image 0.1.0 and `latest`. A change on main publishes `main`.
 on:
   push:
+    tags: ["app/v*"]
     branches: [main]
     paths:
       - .github/workflows/app-image.yml
@@ -28,9 +30,13 @@ jobs:
           IMAGE: ghcr.io/${{ github.repository_owner }}/ankilangs-app
           TOKEN: ${{ github.token }}
         run: |
-          docker build -f webapp/Dockerfile --build-arg "VERSION=${GITHUB_SHA::12}" \
-            -t "$IMAGE:latest" -t "$IMAGE:${GITHUB_SHA::12}" .
-          docker run --detach --name app --read-only --tmpfs /tmp --cap-drop ALL "$IMAGE:latest"
+          case "$GITHUB_REF" in
+            refs/tags/app/v*) version="${GITHUB_REF#refs/tags/app/v}"; moving=latest ;;
+            *) version="${GITHUB_SHA::12}"; moving=main ;;
+          esac
+          docker build -f webapp/Dockerfile --build-arg "VERSION=$version" \
+            -t "$IMAGE:$moving" -t "$IMAGE:$version" .
+          docker run --detach --name app --read-only --tmpfs /tmp --cap-drop ALL "$IMAGE:$version"
           for _ in $(seq 30); do
             docker exec app python -c "import urllib.request as r; print(r.urlopen('http://127.0.0.1:8000/api/health').read())" && ok=1 && break
             sleep 1
