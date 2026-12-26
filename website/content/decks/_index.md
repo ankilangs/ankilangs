@@ -20,6 +20,8 @@ Learn other languages if you speak English.
 - [Arabic (EN to AR) | 625 Words](en-to-ar-625) (unreleased)
 - [Arabic (EN to AR) | Alphabet](en-to-ar-alphabet) (unreleased)
 - [Dutch (EN to NL) | 625 Words](en-to-nl-625) (unreleased)
+- [English | Advanced Words](en-to-en-advanced-words) (unreleased)
+- [English | Natural English in Sentences](en-to-en-natural-english) (unreleased)
 - [Farsi (EN to FA) | 625 Words](en-to-fa-625) (unreleased)
 - [French (EN to FR) | 625 Words](en-to-fr-625) (0.2.0 - 2025-01-22)
 - [French (EN to FR) | Basic Phrases](en-to-fr-phrases) (unreleased)
@@ -38,14 +40,23 @@ Learn other languages if you speak English.
 - [Russian (EN to RU) | 625 Words](en-to-ru-625) (1.0.0 - 2026-02-11)
 - [Spanish (EN to ES) | 625 Words](en-to-es-625) (1.0.0 - 2026-01-21)
 - [Spanish (EN to ES) | Basic Phrases](en-to-es-phrases) (unreleased)
+- [Spanish (EN to ES) | Grammar in Sentences](en-to-es-grammar) (unreleased)
 - [Swedish (EN to SV) | 625 Words](en-to-sv-625) (unreleased)
 - [Tamil (EN to TA) | 625 Words](en-to-ta-625) (1.0.0 - 2026-02-12)
+
+## Paquets français
+
+Apprenez d'autres langues si vous parlez français.
+
+- [Français | Le français en phrases](fr-to-fr-sentences) (unreleased)
 
 ## Deutsche Stapel
 
 Lerne andere Sprachen, wenn du Deutsch sprichst.
 
+- [Deutsch | Deutsch in Sätzen](de-to-de-sentences) (unreleased)
 - [Englisch (DE zu EN) | 625 Wörter](de-to-en-625) (0.2.0 - 2025-01-22)
+- [Englisch (DE zu EN) | Feste Wortverbindungen](de-to-en-word-partners) (unreleased)
 - [Französisch (DE zu FR) | 625 Wörter](de-to-fr-625) (0.2.0 - 2025-01-22)
 - [Französisch (DE zu FR) | Erste Sätze](de-to-fr-phrases) (unreleased)
 - [Latein (DE zu LA) | 625 Wörter](de-to-la-625) (unreleased)
@@ -57,4 +68,5 @@ Lerne andere Sprachen, wenn du Deutsch sprichst.
 Aprende otros idiomas si hablas español.
 
 - [Alemán (ES a DE) | 625 palabras](es-to-de-625) (0.2.0 - 2025-01-22)
+- [Español | Español en frases](es-to-es-sentences) (unreleased)
 - [Inglés (ES a EN) | 625 palabras](es-to-en-625) (0.2.0 - 2025-01-22)
