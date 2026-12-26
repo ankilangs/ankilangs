@@ -259,6 +259,26 @@ They use the same rules for hints and merged notes as the 625 words.
 
 "English → Spanish · Basic phrases". Two decks had the same name otherwise.
 
+### 51. The list has 847 words, the decks keep the name "625 Words"
+
+218 basic words were added: verbs, question words, possessives, prepositions, conjunctions, time words, food, family and
+everyday objects. "and", "where" and "to have" are more useful than much of the original list. They are in the same list, not
+in a new deck, because a beginner needs them first. Names and IDs of the decks stay, the descriptions say "more than 800".
+
+48 proposed words were left out:
+
+- **In the list or in the basic phrases already**: hello, goodbye, please, thank you, excuse me, sorry, welcome, okay,
+  inside, outside, station, home, another (→ other), false (→ wrong). "above" and "over" are one word, "every" and "each" too.
+- **No clear translation without a sentence**: of, at, to, as, any, ever, just, its, such.
+- **Forms of other words**: me, him, us, them, mine, these, those. "her" is in the list as the possessive.
+- **Of little use for a beginner**: pause, memory, patience, truth, brush, wrist, ankle, cheek, chin, lightning, thunder,
+  shadow, fog, on and off (state), several.
+
+Some languages have no such word. Then the word is the nearest one, or the ending, and a note on the card shows it in a sentence:
+Arabic and Persian possessives, Russian "to be", Hindi "to have", Tamil and Kannada endings instead of prepositions.
+
+*Cost to change:* small, an admin takes a concept out of the list in the app.
+
 ## New kinds of decks
 
 ### 41. Prototypes live in their own folder
@@ -270,8 +290,8 @@ disappear. The price: a prototype that becomes a real deck needs a place in the 
 ### 42. French IPA: a real deck, with 36 sounds
 
 - **All sounds** of the French words, not only the difficult ones: a gap would hurt when you use a dictionary. 14 easy sounds
-  (`3_Later`) have no listening card, because to hear an English "m" is no exercise. /ŋ/ is missing: no word with a
-  recording has it.
+  (`3_Later`) have no listening card, because to hear an English "m" is no exercise. /ŋ/ is missing: only a
+  loan word ("le parking") has it.
 - **Example words are references** to the 625 words. If a word gets a better recording, this deck gets it too. If a word
   changes and no longer has the sound, the build stops and says which row needs another word. That
   also stops the nightly job until somebody fixes the row.

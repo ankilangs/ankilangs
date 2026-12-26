@@ -116,7 +116,9 @@ def test_all_letters_of_the_625_words_are_in_the_deck(locale):
     order = [r["letter"] for r in rows]
     assert len(set(order)) == len(order)
     for word in _examples(locale).values():
-        assert unknown_letters(word.text.replace("-", ""), order, order) == []
+        # Signs between two forms, and the line of an Arabic ending
+        letters = re.sub(r"[-/ـ]", "", word.text)
+        assert unknown_letters(letters, order, order) == []
 
 
 @pytest.mark.parametrize("fixture", ["deck", "arabic_deck"])

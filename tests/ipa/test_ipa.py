@@ -76,7 +76,8 @@ def test_every_sound_of_the_words_is_in_the_deck(notes):
     )
     for symbol in sorted(notes, key=len, reverse=True):  # nasal vowels first
         text = text.replace(symbol, "")
-    assert set(text) <= set("/ .ˈ‿")
+    # ŋ is only in loan words ("le parking")
+    assert set(text) <= set("/ .ˈ‿ŋ")
 
 
 def test_labels_and_media(deck):
