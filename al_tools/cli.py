@@ -28,6 +28,7 @@ from al_tools.build import build_decks
 from al_tools.differences import report_differences
 from al_tools.phrases import import_all, make_phrase_audio, phrase_status
 from al_tools.prototypes import build_prototypes
+from al_tools.screenshots import make_screenshots
 from al_tools.i18n import get_apkg_filename, get_language_name
 
 
@@ -117,6 +118,17 @@ def cli():
         action="store_true",
         help="Also make .apkg files and a preview page (needs: uv run --group anki)",
     )
+
+    screenshots_parser = subparsers.add_parser(
+        "screenshots",
+        help="Make the screenshots of a deck for the website and AnkiWeb",
+        description="Make the screenshots of a deck from build/ (needs: uv run --group anki, and Chromium or Chrome).",
+    )
+    screenshots_parser.add_argument("deck_ids", nargs="+")
+    screenshots_parser.add_argument(
+        "--search", default="the_dog.mp3", help="Anki search for the note to show"
+    )
+    screenshots_parser.add_argument("--browser", default="chromium")
 
     build_parser = subparsers.add_parser(
         "build",
@@ -444,6 +456,18 @@ def cli():
             delay=args.delay,
             seed=seed,
         )
+    elif args.command == "screenshots":
+        registry = DeckRegistry()
+        for deck_id in args.deck_ids:
+            deck = registry.get(deck_id)
+            file = Path("build") / deck.tag_name / "deck.json"
+            out = Path(deck.content_dir) / "screenshots"
+            try:
+                count = make_screenshots(file, args.search, out, args.browser)
+            except ValueError as e:
+                raise SystemExit(f"❌ {e}") from e
+            print(f"{out}: {count} images")
+
     elif args.command == "prototype":
         try:
             made = build_prototypes(

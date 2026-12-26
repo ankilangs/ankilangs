@@ -1,5 +1,6 @@
 ---
 title: "Spanisch (DE zu ES) | 625 Wörter"
+description: "Lerne die 625 wichtigsten spanischen Wörter wenn du bereits Deutsch sprichst."
 aliases:
   - /docs/decks/de-to-es-625/
 deck_id: de_to_es_625
@@ -20,6 +21,17 @@ Lerne die 625 wichtigsten spanischen Wörter wenn du bereits Deutsch sprichst.
 Auch auf [AnkiWeb]({{< param ankiweb_url >}}) verfügbar. Wenn dir dieser Stapel gefällt, bewerte ihn dort, um anderen Lernenden zu helfen, ihn zu finden!
 
 Siehe [Installationsanleitung]({{< ref "/installation" >}}) und [Lerntipps]({{< ref "/learning-tips" >}}).
+
+## Screenshots
+
+![Pronunciation - Question](screenshots/pronunciation_q.png)
+![Pronunciation - Answer](screenshots/pronunciation_a.png)
+![Listening - Question](screenshots/listening_q.png)
+![Listening - Answer](screenshots/listening_a.png)
+![Reading - Question](screenshots/reading_q.png)
+![Reading - Answer](screenshots/reading_a.png)
+![Spelling - Question](screenshots/spelling_q.png)
+![Spelling - Answer](screenshots/spelling_a.png)
 
 ## Änderungsprotokoll
 

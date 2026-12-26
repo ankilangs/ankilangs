@@ -437,6 +437,12 @@ To create an IPA deck for another language: add `src/data/ipa/<source>-to-<targe
 `deck_type: ipa` and new IDs to `decks.yaml`. For a new source language, also translate `ipa`, `usual_spellings` and the
 `ipa_…` card types in `src/data/i18n/` (through `data.db`).
 
+To make the screenshots of a deck for the website and AnkiWeb (needs Chromium or Chrome, and fonts for the language):
+
+```bash
+uv run --group anki al-tools screenshots en_to_es_625
+```
+
 To try a new *kind* of deck, use [prototypes/](../prototypes/README.md).
 
 A new language for the phrases: add its text and IPA to `src/data/phrases/words.csv`, and a deck with `deck_type: phrases`

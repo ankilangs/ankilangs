@@ -82,3 +82,19 @@ def test_github_release_notes_missing_version_raises(testdata_dir):
 
     with pytest.raises(ValueError, match="No changelog entry"):
         gen.generate_github_release_notes("9.9.9")
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("Learn *French* with [us](https://x.org).\n\nMore.", "Learn French with us."),
+        ('Say `a`: "b". ' + "Long " * 40 + "end.", 'Say a: \\"b\\".'),
+    ],
+)
+def test_website_page_has_a_short_description(tmp_path, text, expected):
+    (tmp_path / "description.md").write_text(text)
+    (tmp_path / "changelog.md").write_text("## 0.3.0 - 2026-01-01\n\n- First\n")
+    deck = _make_deck(_PROJECT_ROOT)
+    gen = ContentGenerator(deck)
+    gen.content_dir = tmp_path
+    assert f'description: "{expected}"\n' in gen.generate_website_page()

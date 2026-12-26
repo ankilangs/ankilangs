@@ -1,5 +1,6 @@
 ---
 title: "Swedish (EN to SV) | 625 Words"
+description: "Learn the 625 most important Swedish words if you already speak English."
 aliases:
   - /docs/decks/en-to-sv-625/
 deck_id: en_to_sv_625
@@ -19,3 +20,9 @@ Note that this deck is not finished!
 
 **This deck is not yet released and is under development.**
 
+
+## Changelog
+
+### 0.1.0-dev
+
+- Initial development version

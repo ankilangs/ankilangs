@@ -1,5 +1,6 @@
 ---
 title: "Farsi (EN to FA) | 625 Words"
+description: "Learn the 625 most important Farsi (Persian) words if you already speak English."
 aliases:
   - /docs/decks/en-to-fa-625/
 deck_id: en_to_fa_625

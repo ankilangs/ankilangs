@@ -1,5 +1,6 @@
 ---
 title: "Dutch (EN to NL) | 625 Words"
+description: "Learn the 625 most important Dutch words if you already speak English."
 aliases:
   - /docs/decks/en-to-nl-625/
 deck_id: en_to_nl_625
@@ -19,3 +20,9 @@ Note that this deck is not finished!
 
 **This deck is not yet released and is under development.**
 
+
+## Changelog
+
+### 0.1.0-dev
+
+- Initial development version

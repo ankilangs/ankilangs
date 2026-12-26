@@ -1,5 +1,6 @@
 ---
 title: "French (EN to FR) | Sounds and IPA"
+description: "The 36 sounds of French and how dictionaries write them (IPA), if you already speak English."
 aliases:
   - /docs/decks/en-to-fr-ipa/
 deck_id: en_to_fr_ipa

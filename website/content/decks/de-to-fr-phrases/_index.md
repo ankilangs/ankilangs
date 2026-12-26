@@ -1,5 +1,6 @@
 ---
 title: "Französisch (DE zu FR) | Erste Sätze"
+description: "84 Sätze für die ersten Tage mit Französisch, wenn du schon Deutsch sprichst: grüßen, um Hilfe bitten, den Weg finden, bestellen und bezahlen."
 aliases:
   - /docs/decks/de-to-fr-phrases/
 deck_id: de_to_fr_phrases

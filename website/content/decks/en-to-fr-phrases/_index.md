@@ -1,5 +1,6 @@
 ---
 title: "French (EN to FR) | Basic Phrases"
+description: "84 sentences for your first days with French, if you already speak English: greet people, ask for help, find the way, order and pay."
 aliases:
   - /docs/decks/en-to-fr-phrases/
 deck_id: en_to_fr_phrases

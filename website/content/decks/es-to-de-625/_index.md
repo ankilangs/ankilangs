@@ -1,5 +1,6 @@
 ---
 title: "Alemán (ES a DE) | 625 palabras"
+description: "Aprende las 625 palabras alemanas más importantes si ya hablas español."
 aliases:
   - /docs/decks/es-to-de-625/
 deck_id: es_to_de_625
@@ -20,6 +21,17 @@ Aprende las 625 palabras alemanas más importantes si ya hablas español.
 [Descargar mazo]({{< param download_url >}})
 
 Ver [Instrucciones de instalación]({{< ref "/installation" >}}) y [Consejos de aprendizaje]({{< ref "/learning-tips" >}}).
+
+## Capturas de pantalla
+
+![Pronunciation - Question](screenshots/pronunciation_q.png)
+![Pronunciation - Answer](screenshots/pronunciation_a.png)
+![Listening - Question](screenshots/listening_q.png)
+![Listening - Answer](screenshots/listening_a.png)
+![Reading - Question](screenshots/reading_q.png)
+![Reading - Answer](screenshots/reading_a.png)
+![Spelling - Question](screenshots/spelling_q.png)
+![Spelling - Answer](screenshots/spelling_a.png)
 
 ## Registro de cambios
 

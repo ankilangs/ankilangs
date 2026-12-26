@@ -1,5 +1,6 @@
 ---
 title: "Latein (DE zu LA) | 625 Wörter"
+description: "Lerne die 625 wichtigsten lateinischen Wörter wenn du bereits Deutsch sprichst."
 aliases:
   - /docs/decks/de-to-la-625/
 deck_id: de_to_la_625

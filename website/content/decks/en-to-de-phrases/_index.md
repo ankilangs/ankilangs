@@ -1,5 +1,6 @@
 ---
 title: "German (EN to DE) | Basic Phrases"
+description: "84 sentences for your first days with German, if you already speak English: greet people, ask for help, find the way, order and pay."
 aliases:
   - /docs/decks/en-to-de-phrases/
 deck_id: en_to_de_phrases

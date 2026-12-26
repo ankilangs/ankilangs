@@ -1,5 +1,6 @@
 ---
 title: "Kannada (EN to KN) | 625 Words"
+description: "Learn the 625 most important Kannada words if you already speak English."
 aliases:
   - /docs/decks/en-to-kn-625/
 deck_id: en_to_kn_625
@@ -19,3 +20,9 @@ Note that this deck is not finished!
 
 **This deck is not yet released and is under development.**
 
+
+## Changelog
+
+### 0.1.0-dev
+
+- Initial development version

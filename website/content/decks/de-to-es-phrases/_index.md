@@ -1,5 +1,6 @@
 ---
 title: "Spanisch (DE zu ES) | Erste Sätze"
+description: "84 Sätze für die ersten Tage mit Spanisch, wenn du schon Deutsch sprichst: grüßen, um Hilfe bitten, den Weg finden, bestellen und bezahlen."
 aliases:
   - /docs/decks/de-to-es-phrases/
 deck_id: de_to_es_phrases

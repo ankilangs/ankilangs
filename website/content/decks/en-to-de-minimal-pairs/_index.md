@@ -1,5 +1,6 @@
 ---
 title: "German | Minimal Pairs"
+description: "Learn to distinguish German phonemes as an English speaker."
 aliases:
   - /docs/decks/en-to-de-minimal-pairs/
 deck_id: en_to_de_minimal_pairs

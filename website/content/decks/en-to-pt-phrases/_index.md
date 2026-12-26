@@ -1,5 +1,6 @@
 ---
 title: "Portuguese (EN to PT) | Basic Phrases"
+description: "84 sentences for your first days with Portuguese, if you already speak English: greet people, ask for help, find the way, order and pay."
 aliases:
   - /docs/decks/en-to-pt-phrases/
 deck_id: en_to_pt_phrases

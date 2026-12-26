@@ -1,5 +1,6 @@
 ---
 title: "Italian (EN to IT) | 625 Words"
+description: "Learn the 625 most important Italian words if you already speak English."
 aliases:
   - /docs/decks/en-to-it-625/
 deck_id: en_to_it_625
@@ -22,6 +23,17 @@ Note that this deck is not finished!
 Also available on [AnkiWeb]({{< param ankiweb_url >}}). If you enjoy this deck, please rate it there to help other learners find it!
 
 See [Installation Instructions]({{< ref "/installation" >}}) and [Learning Tips]({{< ref "/learning-tips" >}}).
+
+## Screenshots
+
+![Pronunciation - Question](screenshots/pronunciation_q.png)
+![Pronunciation - Answer](screenshots/pronunciation_a.png)
+![Listening - Question](screenshots/listening_q.png)
+![Listening - Answer](screenshots/listening_a.png)
+![Reading - Question](screenshots/reading_q.png)
+![Reading - Answer](screenshots/reading_a.png)
+![Spelling - Question](screenshots/spelling_q.png)
+![Spelling - Answer](screenshots/spelling_a.png)
 
 ## Changelog
 

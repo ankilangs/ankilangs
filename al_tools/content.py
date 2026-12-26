@@ -3,6 +3,7 @@
 Handles parsing of changelog files and generation of website pages and AnkiWeb descriptions.
 """
 
+import json
 import re
 from collections import defaultdict
 from dataclasses import dataclass
@@ -513,6 +514,18 @@ class ContentGenerator:
         with open(desc_path, "r") as f:
             return f.read().strip()
 
+    def _short_description(self) -> str:
+        """The first sentences without markdown, for previews in chats and social media."""
+        text = self._read_description().strip().split("\n\n")[0]
+        text = re.sub(r"\[(.+?)\]\(.+?\)", r"\1", text)
+        text = " ".join(re.sub(r"[*`#]", "", text).split())
+        short = ""
+        for sentence in re.split(r"(?<=[.!?]) ", text):
+            if short and len(short) + len(sentence) > 160:
+                break
+            short = f"{short} {sentence}".strip()
+        return short
+
     def _read_changelog_markdown(self) -> str:
         """Read and return formatted changelog markdown."""
         changelog_path = self.content_dir / "changelog.md"
@@ -643,6 +656,7 @@ class ContentGenerator:
         frontmatter_lines = [
             "---",
             f'title: "{title}"',
+            f"description: {json.dumps(self._short_description(), ensure_ascii=False)}",
             "aliases:",
             f"  - /docs/decks/{self.deck.website_slug}/",
             f"deck_id: {self.deck.deck_id}",
