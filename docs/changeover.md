@@ -19,7 +19,7 @@ change data only in the app. Do all steps on one day, and merge or close open pu
    ```bash
    uv run al-tools build --output /tmp/build
    ```
-   Keep `src/data/i18n/`, `src/data/ipa/` and `src/data/minimal_pairs-*.csv`: they are not in the app.
+   Keep `src/data/i18n/`, `src/data/ipa/`, `src/data/alphabet/` and `src/data/minimal_pairs-*.csv`: they are not in the app.
 6. [ ] Remove what nobody needs any more: `csv2sqlite`, `sqlite2csv`, `check`, `export-review`, `import-review`,
        `import-csv`, `report-differences`, `phrases.py` and the CSV part of `audio`, `build` and `create-deck` in `al_tools/`, with their
        tests, the recipes in the `Justfile`, and the job `check-data` in CI.

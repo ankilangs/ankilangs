@@ -292,3 +292,23 @@ disappear. The price: a prototype that becomes a real deck needs a place in the 
 `uv run --group anki al-tools screenshots en_to_es_625` shows "the dog" on all cards. It uses the real templates, so the images can
 be made again after each change of the design. Only for the 14 published decks with 625 words. The IPA font of the images is the one from the IPA
 deck, because Anki on many computers has no Gentium.
+
+### 45. Hindi alphabet: words from the start, not the order of the alphabet
+
+- **Order:** the traditional one (अ आ इ …, क ख ग …) begins with rare letters that sound similar. Here, the letters of frequent words come first.
+  Each letter has a card with a word that contains only known letters. The build checks this.
+- **Four cards:** read a letter, read a word, which of two similar letters do you hear (22 letters), write the letter. Writing helps to
+  remember the shapes, but not everybody wants it. The description says how to suspend these cards.
+- **Vowel signs and vowel letters are separate notes** (ी, ई): they look different and are used in different places.
+- **Romanization** ("chhoṭā") in addition to IPA. It is made from the IPA, not from the letters, because the letters do not show where the
+  short "a" is silent.
+- **The whole syllable is marked**, because a part of a syllable cannot have its own color on all devices.
+- **Own fonts** (90 KB): joined letters look different in each font.
+- **Empty field `Drawing`** for pictures of the strokes. Fields cannot be added later.
+- **Missing:** the digits ० to ९ (Hindi mostly uses 0 to 9), rare joined letters, recordings of the single letters.
+
+**Before the release:** a native speaker should check the sounds, the tips and the 12 words that are not among the 625.
+
+### 46. `al-tools check --auto-fix` keeps the recordings of phrases and letters
+
+It deletes audio files that are not in `data.db`. The phrases and letters are never there, so it would have deleted them.

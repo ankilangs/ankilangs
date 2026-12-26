@@ -1,0 +1,115 @@
+@font-face {
+  font-family: "AL Latin";
+  src: url("_al_alphabet_latin.woff2");
+}
+
+@font-face {
+  font-family: "AL Devanagari";
+  src: url("_al_devanagari_regular.woff2");
+}
+
+.card {
+  padding: 1em 0;
+  background-color: white;
+  color: black;
+  font-family: "AL Latin", "AL Devanagari", "Noto Serif", serif;
+  font-size: 16px;
+  text-align: center;
+}
+
+.type {
+  margin-bottom: 0.25em;
+  color: #333;
+  font-size: 70%;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.info {
+  max-width: 30em;
+  margin: 0.75em auto;
+  color: #333;
+  font-size: 90%;
+  font-style: italic;
+}
+
+.value {
+  margin-top: 0.25em;
+  font-size: 150%;
+}
+
+.value--top {
+  margin-top: 1em;
+}
+
+.night_mode .info,
+.night_mode .type,
+.nightMode .info,
+.nightMode .type {
+  color: #ccc;
+}
+
+hr {
+  margin: 1.5em 0;
+}
+
+pre {
+  text-align: center;
+  font-family: inherit;
+}
+
+.small {
+  max-width: 30em;
+  margin: 0.75em auto;
+  line-height: 1.5;
+}
+
+table.words {
+  margin: 0.75em auto;
+  text-align: left;
+}
+
+table.words td {
+  padding: 0.15em 0.6em;
+}
+
+table.words .ipa {
+  font-size: 120%;
+}
+
+.script {
+  font-family: "AL Devanagari", "Noto Sans Devanagari", sans-serif;
+  line-height: 1.6;
+}
+
+.letter {
+  font-size: 400%;
+}
+
+.word {
+  font-size: 250%;
+}
+
+table.words .script {
+  font-size: 150%;
+}
+
+.meaning {
+  color: #555;
+}
+
+.night_mode .meaning,
+.nightMode .meaning {
+  color: #bbb;
+}
+
+/* The syllable with the letter of the card. */
+.script b {
+  color: #0a6b74;
+  font-weight: normal;
+}
+
+.night_mode .script b,
+.nightMode .script b {
+  color: #6fd0d8;
+}

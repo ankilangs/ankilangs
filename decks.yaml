@@ -432,3 +432,16 @@ decks:
     crowdanki_uuid: 02eccf57-92e7-40c6-99cc-010a234d3614
     note_model_uuid: b38cd414-46e1-4a11-97af-ecd88648e0a3
     note_model_name: EN to FR | Sounds and IPA | AnkiLangs.org
+  en_to_hi_alphabet:
+    name: Hindi (EN to HI) | Alphabet | AnkiLangs.org
+    tag_name: EN_to_HI_Alphabet
+    description_file: src/headers/description_en_to_hi_alphabet.html
+    content_dir: src/deck_content/en_to_hi_alphabet
+    version: 0.1.0-dev
+    ankiweb_id: null
+    deck_type: alphabet
+    source_locale: en_us
+    target_locale: hi_in
+    crowdanki_uuid: 57291f55-4fdf-47e6-8d1d-ebe71c73adb6
+    note_model_uuid: c26e8e5b-37f5-496f-bd62-a8e42ff836b5
+    note_model_name: EN to HI | Alphabet | AnkiLangs.org

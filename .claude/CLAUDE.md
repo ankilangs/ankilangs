@@ -23,7 +23,7 @@ Before committing language data changes, always:
 1. `just build` (exports to CSV and builds all decks)
 
 ## Language Data Management
-**CRITICAL**: Never edit CSV files in `src/data/` directly (exception: `src/data/phrases/` and `src/data/ipa/`, which are not in `data.db`). Always use this workflow:
+**CRITICAL**: Never edit CSV files in `src/data/` directly (exception: `src/data/phrases/`, `src/data/ipa/` and `src/data/alphabet/`, which are not in `data.db`). Always use this workflow:
 
 1. Import CSV to SQLite: `just csv2sqlite` (or `uv run al-tools csv2sqlite -i src/data`)
 2. Edit data using SQLite (via sqlite3, DB Browser, DBeaver, etc.) on `data.db`

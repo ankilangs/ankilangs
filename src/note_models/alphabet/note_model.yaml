@@ -1,0 +1,45 @@
+# Never change the fields or the card templates: Anki then ignores updates (ADR-007).
+# Drawing is for a picture of the strokes. No deck has it yet, but a field cannot be added later.
+fields:
+- {name: Letter}
+- {name: Letter Audio}
+- {name: Romanization}
+- {name: IPA}
+- {name: Group}
+- {name: Sound}
+- {name: Tip}
+- {name: Hint}
+- {name: Drawing}
+- {name: Write}
+- {name: Read}
+- {name: Word 1}
+- {name: Romanization 1}
+- {name: IPA 1}
+- {name: Audio 1}
+- {name: Meaning 1}
+- {name: Word 2}
+- {name: Romanization 2}
+- {name: IPA 2}
+- {name: Audio 2}
+- {name: Meaning 2}
+- {name: Word 3}
+- {name: Romanization 3}
+- {name: IPA 3}
+- {name: Audio 3}
+- {name: Meaning 3}
+- {name: Listening Audio}
+- {name: Listening Options}
+- {name: Listening Answer}
+- {name: Listening Word}
+- {name: Listening Meaning}
+- {name: Source & License}
+templates:
+- {name: Letter, file: letter.html}
+- {name: Reading, file: reading.html}
+- {name: Listening, file: listening.html}
+- {name: Writing, file: writing.html}
+req:
+- [0, any, [0]]
+- [1, any, [10]]
+- [2, any, [26]]
+- [3, any, [9]]

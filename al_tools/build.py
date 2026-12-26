@@ -25,7 +25,7 @@ from al_tools.crowdanki import (
     new_guid,
     write_deck,
 )
-from al_tools import ipa
+from al_tools import alphabet, ipa
 from al_tools.i18n import get_card_type_name, get_language_name
 from al_tools.model import PRIORITIES, Data
 from al_tools.phrases import ensure_guids, import_phrases, phrase_decks
@@ -154,6 +154,30 @@ def _ipa(
     return [model], notes, media
 
 
+def _alphabet(
+    deck: Deck,
+    data_dir: Path,
+    source_dir: Path,
+    words: ipa.Examples,
+    meanings: ipa.Examples,
+) -> Content:
+    if created := alphabet.ensure_guids(data_dir, deck):
+        print(f"Created {created} GUIDs for {deck.deck_id}")
+    folder = source_dir / "note_models/alphabet"
+    model = load_note_model(
+        folder,
+        deck.note_model_uuid,
+        deck.note_model_name,
+        alphabet.labels(deck.source_locale, deck.target_locale),
+    )
+    audio = source_dir / "media/audio" / _locale_to_directory(deck.target_locale)
+    notes, files = alphabet.alphabet_notes(
+        data_dir, deck, words, meanings, audio, _tags(deck, "")
+    )
+    fonts = (folder / "fonts").glob("_*.woff2")
+    return [model], notes, {f: audio / f for f in files} | {f.name: f for f in fonts}
+
+
 def _ensure_guids(conn: sqlite3.Connection) -> int:
     missing = conn.execute(
         "SELECT rowid FROM translation_pair WHERE guid IS NULL OR guid = ''"
@@ -243,12 +267,17 @@ def build_decks(
         for deck in decks:
             if deck.deck_type == "minimal_pairs":
                 content = _minimal_pairs(deck, data_dir, source_dir)
-            elif deck.deck_type == "ipa":
-                if data is not None:
-                    examples = ipa.examples_from_data(data, deck.target_locale)
+            elif deck.deck_type in ("ipa", "alphabet"):
+                target, source = (
+                    ipa.examples_from_data(data, locale)
+                    if data is not None
+                    else ipa.examples_from_csv(data_dir, locale)
+                    for locale in (deck.target_locale, deck.source_locale)
+                )
+                if deck.deck_type == "ipa":
+                    content = _ipa(deck, data_dir, source_dir, target)
                 else:
-                    examples = ipa.examples_from_csv(data_dir, deck.target_locale)
-                content = _ipa(deck, data_dir, source_dir, examples)
+                    content = _alphabet(deck, data_dir, source_dir, target, source)
             elif data is not None:
                 content = _from_concepts(data, deck, source_dir)
             elif deck.deck_type == "phrases":

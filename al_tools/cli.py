@@ -24,6 +24,7 @@ from al_tools.app_client import (
     make_audio,
     pull,
 )
+from al_tools.alphabet import alphabet_status, make_alphabet_audio
 from al_tools.build import build_decks
 from al_tools.differences import report_differences
 from al_tools.phrases import import_all, make_phrase_audio, phrase_status
@@ -423,7 +424,8 @@ def cli():
         # Normalize locale to lowercase
         locale = args.locale.lower()
         if args.app or data_files.exists(Path(args.data_dir)):
-            make_audio_for_app(locale, args.limit, args.delay, args.seed)
+            made = make_audio_for_app(locale, args.limit, args.delay, args.seed)
+            _alphabet_audio(args, locale, made)
             return
 
         # Deduce output directory if not provided
@@ -446,7 +448,7 @@ def cli():
         )
         from google.cloud import texttospeech
 
-        make_phrase_audio(
+        count += make_phrase_audio(
             Path(args.data_dir),
             locale,
             output,
@@ -456,6 +458,7 @@ def cli():
             delay=args.delay,
             seed=seed,
         )
+        _alphabet_audio(args, locale, count)
     elif args.command == "screenshots":
         registry = DeckRegistry()
         for deck_id in args.deck_ids:
@@ -612,7 +615,23 @@ def cli():
         parser.print_help()
 
 
-def make_audio_for_app(locale: str, limit: int | None, delay: float, seed: str) -> None:
+def _alphabet_audio(args: argparse.Namespace, locale: str, already_made: int) -> None:
+    """The letters are not in the app, so this is the same before and after the change day."""
+    from google.cloud import texttospeech
+
+    make_alphabet_audio(
+        Path(args.data_dir),
+        locale,
+        Path(args.output or f"src/media/audio/{_locale_to_directory(locale)}"),
+        voices_of(locale),
+        partial(synthesize, texttospeech.TextToSpeechClient(), locale),
+        limit=None if args.limit is None else max(0, args.limit - already_made),
+        delay=args.delay,
+        seed=args.seed if args.seed == "random" else int(args.seed),
+    )
+
+
+def make_audio_for_app(locale: str, limit: int | None, delay: float, seed: str) -> int:
     from google.cloud import texttospeech
 
     client = texttospeech.TextToSpeechClient()
@@ -629,6 +648,7 @@ def make_audio_for_app(locale: str, limit: int | None, delay: float, seed: str) 
     except (AppError, ValueError) as e:
         raise SystemExit(f"❌ {e}") from e
     print(f"Made {count} audio files. A reviewer can check them in the app now.")
+    return count
 
 
 def _newest_data(deck_id: str) -> str | None:
@@ -765,6 +785,13 @@ def print_deck_list(registry: DeckRegistry, db_path: Path = Path("data.db")):
         elif deck.deck_type == "ipa":
             # The build stops if a sound has no word with audio.
             translation_pct = audio_pct = 100
+
+        elif deck.deck_type == "alphabet":
+            translation_pct = 100
+            folder = Path("src/media/audio") / _locale_to_directory(deck.target_locale)
+            audio_pct = alphabet_status(
+                data_dir, deck.source_locale, deck.target_locale, folder
+            )
 
         elif deck.deck_type == "phrases":
             translation_pct, audio_pct = phrase_status(data_dir, deck.target_locale)

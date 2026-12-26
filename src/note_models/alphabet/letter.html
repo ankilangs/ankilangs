@@ -1,0 +1,22 @@
+{{#Letter}}
+<div class="type">%LABEL%</div>
+<div class="script letter">{{Letter}}</div>
+{{/Letter}}
+
+--
+
+<div class="type">%LABEL%</div>
+<div class="script letter">{{Letter}}</div>
+
+<hr>
+
+<div class="value">{{Romanization}} <span class="ipa">{{IPA}}</span></div>
+{{#Letter Audio}}<div class="value">{{Letter Audio}}</div>{{/Letter Audio}}
+<div class="small">{{Sound}}</div>
+<table class="words">
+{{#Word 1}}<tr><td class="script">{{Word 1}}</td><td>{{Romanization 1}}</td><td class="meaning">{{Meaning 1}}</td><td>{{Audio 1}}</td></tr>{{/Word 1}}
+{{#Word 2}}<tr><td class="script">{{Word 2}}</td><td>{{Romanization 2}}</td><td class="meaning">{{Meaning 2}}</td><td>{{Audio 2}}</td></tr>{{/Word 2}}
+{{#Word 3}}<tr><td class="script">{{Word 3}}</td><td>{{Romanization 3}}</td><td class="meaning">{{Meaning 3}}</td><td>{{Audio 3}}</td></tr>{{/Word 3}}
+</table>
+{{#Tip}}<div class="info">{{Tip}}</div>{{/Tip}}
+{{#Drawing}}<div>{{Drawing}}</div>{{/Drawing}}

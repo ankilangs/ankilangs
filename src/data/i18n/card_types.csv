@@ -7,6 +7,10 @@ de_de,listening,Hörverständnis
 de_de,pronunciation,Aussprache
 de_de,reading,Leseverständnis
 de_de,spelling,Rechtschreibung
+en_us,alphabet_letter,Read this letter
+en_us,alphabet_listening,Which letter do you hear?
+en_us,alphabet_reading,Read this word
+en_us,alphabet_writing,Write this letter
 en_us,ipa_listening,Which sound is missing?
 en_us,ipa_reading,Say this word
 en_us,ipa_symbol,Say this sound

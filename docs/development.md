@@ -184,6 +184,9 @@ ankilangs/
 
 **`src/data/ipa/`** - The IPA decks: one row per sound, with three example words (keys of the 625 words). Not in `data.db`: edit directly. `just build` adds GUIDs.
 
+**`src/data/alphabet/`** - The alphabet decks: one row per letter, in the order of learning. The examples are keys of the 625 words, or
+`word|/IPA/|meaning`. Word 1 must have only letters that came before. Not in `data.db`: edit directly. `just build` adds GUIDs.
+
 **`src/note_models/`** - Defines how Anki cards look and behave. All 625-word decks share one set of HTML templates and one CSS file. `%LABEL%` is replaced by the language and the card type ("Spanish | Reading"), from `src/data/i18n/`. The names and IDs of the published note types are in `decks.yaml`. Never change them, or the fields and card templates: Anki would then ignore updates.
 
 **`src/media/`** - All audio files and images. Audio files are named systematically (e.g., `al_es_es_the_house.mp3` for Spanish "la casa").
@@ -436,6 +439,10 @@ After creating, add vocabulary data to the new CSV file.
 To create an IPA deck for another language: add `src/data/ipa/<source>-to-<target>.csv` (without GUIDs) and a deck with
 `deck_type: ipa` and new IDs to `decks.yaml`. For a new source language, also translate `ipa`, `usual_spellings` and the
 `ipa_…` card types in `src/data/i18n/` (through `data.db`).
+
+To create an alphabet deck for another language: add `src/data/alphabet/<source>-to-<target>.csv` (without GUIDs) and a deck with
+`deck_type: alphabet` and new IDs to `decks.yaml`. In `al_tools/alphabet.py`, add the language to `ROMANIZATION`, and for scripts other
+than Devanagari a rule for `SYLLABLE`. Add the font of the script to `src/note_models/alphabet/`.
 
 To make the screenshots of a deck for the website and AnkiWeb (needs Chromium or Chrome, and fonts for the language):
 
