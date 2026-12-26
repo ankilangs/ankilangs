@@ -2,6 +2,7 @@
 
 - Tags für die Wichtigkeit jedes Wortes, z. B. `AnkiLangs::Priority::1_Essential`
 - 1 falsches Wort korrigiert
+- Weibliche Formen für mehr Wörter, z. B. "la amiga"
 
 ## 1.0.0 - 2026-01-21
 

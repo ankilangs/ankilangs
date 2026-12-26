@@ -2,6 +2,8 @@
 
 - Tags for the importance of each word, e.g. `AnkiLangs::Priority::1_Essential`
 - 1 wrong word corrected
+- Hints for more English words with several meanings, e.g. "the letter"
+- Feminine forms for more words, e.g. "la amiga"
 
 ## 1.0.0 - 2026-01-21
 

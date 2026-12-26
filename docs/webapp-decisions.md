@@ -274,3 +274,21 @@ disappear. The price: a prototype that becomes a real deck needs a place in the 
 - **Order**: pairs that are easy to confuse come together, vowels first.
 
 **Before the release:** a native speaker should listen to the 108 examples. The descriptions are for American speakers.
+
+## GitHub issues
+
+### 43. What was done for #127, #56, #57 and #58
+
+- **`the drug` is the narcotic now** in all languages. That part needs no split, so it does not wait for the change day.
+  `medicine` gets "drug" as an extra word, and `to call` is split, after the change day: the CSV files cannot do it.
+- **Dutch "geneesmiddel" became "het medicijn"**, as a native speaker wrote in #127. Its recording already existed.
+- **Hints for 19 English words with several everyday meanings** (letter, court, note, to play, …) in all decks from English. They
+  only help with the Pronunciation card: without one, "the letter" could also be "la letra".
+- **Spanish feminine forms** in one text, as ADR-007 says. For the other languages there is only a list in
+  [data-review-2026-12.md](data-review-2026-12.md): it is about 75 new recordings, also in decks that are published.
+
+### 44. Screenshots are made by a command
+
+`uv run --group anki al-tools screenshots en_to_es_625` shows "the dog" on all cards. It uses the real templates, so the images can
+be made again after each change of the design. Only for the 14 published decks with 625 words. The IPA font of the images is the one from the IPA
+deck, because Anki on many computers has no Gentium.

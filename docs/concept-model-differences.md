@@ -9,7 +9,7 @@ GUIDs stay. A difference that no rule explains is an error.
 | Merged | 153 | Two concepts with the same words in both languages are one note, without a hint (rule 2). Learners keep the old second note, it only gets no updates. |
 | New hint | 43 | The card had no hint, but another card has the same question (rule 5). The text is the explanation of the concept. |
 | Hint in another language | 20 | The hint was in English in a deck for speakers of another language. Now it is the explanation in their language. |
-| Audio | 260 | The same word had two recordings, the first one stays. |
+| Audio | 255 | The same word had two recordings, the first one stays. |
 
 ## Import
 
@@ -240,7 +240,7 @@ English hints in decks for speakers of another language. They are not used as an
 
 - Earth ↔ la Tierra: (none) → planet (Listening)
 - soil/earth ↔ la tierra: (none) → dirt (Listening)
-- the fan ↔ el aficionado: (none) → admirer (Pronunciation)
+- the fan ↔ el aficionado / la aficionada: (none) → admirer (Pronunciation)
 
 ## en_to_fr_625 (27)
 
@@ -380,14 +380,14 @@ English hints in decks for speakers of another language. They are not used as an
 - wine ↔ vera: [sound:al_sq_al_wine.mp3] → [sound:al_sq_al_the_summer.mp3]
 - young ↔ i ri: [sound:al_sq_al_young.mp3] → [sound:al_sq_al_new.mp3]
 
-## en_to_fa_625 (21)
+## en_to_fa_625 (20)
 
 **New hint** (2)
 
 - the fan ↔ طرفدار: (none) → admirer (Pronunciation)
 - the foot ↔ پا: (none) → body part (Pronunciation)
 
-**Audio** (19)
+**Audio** (18)
 
 - long ↔ بلند: [sound:al_fa_ir_long.mp3] → [sound:al_fa_ir_high.mp3]
 - loud ↔ بلند: [sound:al_fa_ir_loud.mp3] → [sound:al_fa_ir_high.mp3]
@@ -395,7 +395,6 @@ English hints in decks for speakers of another language. They are not used as an
 - she ↔ او: [sound:al_fa_ir_she.mp3] → [sound:al_fa_ir_he.mp3]
 - sport ↔ ورزش: [sound:al_fa_ir_sport.mp3] → [sound:al_fa_ir_exercise.mp3]
 - the bottom ↔ پایین: [sound:al_fa_ir_the_bottom.mp3] → [sound:al_fa_ir_down.mp3]
-- the drug ↔ دارو: [sound:al_fa_ir_the_drug.mp3] → [sound:al_fa_ir_medicine.mp3]
 - the girl ↔ دختر: [sound:al_fa_ir_the_girl.mp3] → [sound:al_fa_ir_the_daughter.mp3]
 - the ground ↔ زمین: [sound:al_fa_ir_the_ground.mp3] → [sound:al_fa_ir_earth.mp3]
 - the hour ↔ ساعت: [sound:al_fa_ir_the_hour.mp3] → [sound:al_fa_ir_the_clock.mp3]
@@ -457,17 +456,17 @@ English hints in decks for speakers of another language. They are not used as an
 - el sexo ↔ sex: [sound:al_en_us_sex_the_act.mp3] → [sound:al_en_us_sex_gender.mp3]
 - bajo ↔ short: [sound:al_en_us_short_opposite_of_tall.mp3] → [sound:al_en_us_short_opposite_of_long.mp3]
 - la parte trasera ↔ the back: [sound:al_en_us_the_back_location.mp3] → [sound:al_en_us_the_back_anatomy.mp3]
-- el aficionado ↔ the fan: [sound:al_en_us_the_fan_person.mp3] → [sound:al_en_us_the_fan_appliance.mp3]
+- el aficionado / la aficionada ↔ the fan: [sound:al_en_us_the_fan_person.mp3] → [sound:al_en_us_the_fan_appliance.mp3]
 - tú ↔ you: [sound:al_en_us_you_singular.mp3] → [sound:al_en_us_you_plural_y_all.mp3]
 
-## en_to_hi_625 (25)
+## en_to_hi_625 (24)
 
 **New hint** (2)
 
 - you ↔ आप लोग: (none) → multiple people (Pronunciation)
 - you ↔ आप: (none) → one person (Pronunciation)
 
-**Audio** (23)
+**Audio** (22)
 
 - cool ↔ ठंडा: [sound:al_hi_in_cool.mp3] → [sound:al_hi_in_cold.mp3]
 - loud ↔ तेज़: [sound:al_hi_in_loud.mp3] → [sound:al_hi_in_fast.mp3]
@@ -476,7 +475,6 @@ English hints in decks for speakers of another language. They are not used as an
 - small / little ↔ छोटा: [sound:al_hi_in_small_little.mp3] → [sound:al_hi_in_short_opposite_of_long.mp3]
 - soil/earth ↔ मिट्टी: [sound:al_hi_in_soil_earth_ground.mp3] → [sound:al_hi_in_clay.mp3]
 - tall ↔ लंबा: [sound:al_hi_in_tall.mp3] → [sound:al_hi_in_long.mp3]
-- the drug ↔ दवा: [sound:al_hi_in_the_drug.mp3] → [sound:al_hi_in_medicine.mp3]
 - the game ↔ खेल: [sound:al_hi_in_the_game.mp3] → [sound:al_hi_in_sport.mp3]
 - the note ↔ नोट: [sound:al_hi_in_the_note.mp3] → [sound:al_hi_in_the_bill_bank_note.mp3]
 - the paint ↔ रंग: [sound:al_hi_in_the_paint.mp3] → [sound:al_hi_in_the_color.mp3]
@@ -493,20 +491,19 @@ English hints in decks for speakers of another language. They are not used as an
 - to watch ↔ देखना: [sound:al_hi_in_to_watch.mp3] → [sound:al_hi_in_to_see.mp3]
 - up ↔ ऊपर: [sound:al_hi_in_up.mp3] → [sound:al_hi_in_the_top.mp3]
 
-## en_to_kn_625 (18)
+## en_to_kn_625 (17)
 
 **New hint** (2)
 
 - you ↔ ನೀವು: (none) → multiple people (Pronunciation)
 - you ↔ ನೀನು: (none) → one person (Pronunciation)
 
-**Audio** (16)
+**Audio** (15)
 
 - cool ↔ ತಂಪಾದ: [sound:al_kn_in_cool.mp3] → [sound:al_kn_in_cold.mp3]
 - nice ↔ ಒಳ್ಳೆಯ: [sound:al_kn_in_nice.mp3] → [sound:al_kn_in_good.mp3]
 - small / little ↔ ಚಿಕ್ಕ: [sound:al_kn_in_small_little.mp3] → [sound:al_kn_in_short_opposite_of_long.mp3]
 - the child ↔ ಮಗು: [sound:al_kn_in_the_child.mp3] → [sound:al_kn_in_the_baby.mp3]
-- the drug ↔ ಔಷಧ: [sound:al_kn_in_the_drug.mp3] → [sound:al_kn_in_medicine.mp3]
 - the ground ↔ ನೆಲ: [sound:al_kn_in_the_ground.mp3] → [sound:al_kn_in_the_floor.mp3]
 - the light ↔ ಬೆಳಕು: [sound:al_kn_in_the_light.mp3] → [sound:al_kn_in_light_opposite_of_dark.mp3]
 - the man ↔ ಪುರುಷ: [sound:al_kn_in_the_man.mp3] → [sound:al_kn_in_male.mp3]
@@ -557,14 +554,14 @@ English hints in decks for speakers of another language. They are not used as an
 - they ↔ zij: [sound:al_nl_nl_they.mp3] → [sound:al_nl_nl_she.mp3]
 - to wear ↔ dragen: [sound:al_nl_nl_to_wear.mp3] → [sound:al_nl_nl_to_carry.mp3]
 
-## en_to_ta_625 (28)
+## en_to_ta_625 (27)
 
 **New hint** (2)
 
 - the human ↔ மனிதன்: (none) → species (Listening)
 - the human ↔ மனிதன்: (none) → species (Reading)
 
-**Audio** (26)
+**Audio** (25)
 
 - nice ↔ நல்ல: [sound:al_ta_in_nice.mp3] → [sound:al_ta_in_good.mp3]
 - short ↔ குறுகிய: [sound:al_ta_in_short_opposite_of_long.mp3] → [sound:al_ta_in_narrow.mp3]
@@ -572,7 +569,6 @@ English hints in decks for speakers of another language. They are not used as an
 - tall ↔ உயரமான: [sound:al_ta_in_tall.mp3] → [sound:al_ta_in_high.mp3]
 - the child ↔ குழந்தை: [sound:al_ta_in_the_child.mp3] → [sound:al_ta_in_the_baby.mp3]
 - the dress ↔ ஆடை: [sound:al_ta_in_the_dress.mp3] → [sound:al_ta_in_the_clothing.mp3]
-- the drug ↔ மருந்து: [sound:al_ta_in_the_drug.mp3] → [sound:al_ta_in_medicine.mp3]
 - the game ↔ விளையாட்டு: [sound:al_ta_in_the_game.mp3] → [sound:al_ta_in_sport.mp3]
 - the girl ↔ பெண்: [sound:al_ta_in_the_girl.mp3] → [sound:al_ta_in_female.mp3]
 - the hand ↔ கை: [sound:al_ta_in_the_hand.mp3] → [sound:al_ta_in_the_arm.mp3]
@@ -630,20 +626,19 @@ English hints in decks for speakers of another language. They are not used as an
 - to walk ↔ gå: [sound:al_nb_no_to_walk.mp3] → [sound:al_nb_no_to_go.mp3]
 - wood ↔ tre: [sound:al_nb_no_wood.mp3] → [sound:al_nb_no_three_3.mp3]
 
-## en_to_mr_625 (27)
+## en_to_mr_625 (26)
 
 **New hint** (2)
 
 - you ↔ तुम्ही: (none) → multiple people (Pronunciation)
 - you ↔ तू: (none) → one person (Pronunciation)
 
-**Audio** (25)
+**Audio** (24)
 
 - loud ↔ मोठा: [sound:al_mr_in_loud.mp3] → [sound:al_mr_in_big_large.mp3]
 - small / little ↔ लहान: [sound:al_mr_in_small_little.mp3] → [sound:al_mr_in_short_opposite_of_long.mp3]
 - soil/earth ↔ माती: [sound:al_mr_in_soil_earth_ground.mp3] → [sound:al_mr_in_clay.mp3]
 - tall ↔ उंच: [sound:al_mr_in_tall.mp3] → [sound:al_mr_in_high.mp3]
-- the drug ↔ औषध: [sound:al_mr_in_the_drug.mp3] → [sound:al_mr_in_medicine.mp3]
 - the finger ↔ बोट: [sound:al_mr_in_the_finger.mp3] → [sound:al_mr_in_the_boat.mp3]
 - the girl ↔ मुलगी: [sound:al_mr_in_the_girl.mp3] → [sound:al_mr_in_the_daughter.mp3]
 - the hand ↔ हात: [sound:al_mr_in_the_hand.mp3] → [sound:al_mr_in_the_arm.mp3]

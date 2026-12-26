@@ -83,7 +83,10 @@ for l in es_es it_it pt_pt nl_nl sv_se nb_no ru_ru ar_xa fa_ir hi_in mr_in ta_in
 
 | Language | Word | Now | Question |
 |---|---|---|---|
-| All | the drug | medicine or illegal drug | The languages do not agree. The description says "medicine", most languages have "die Droge". Split, or decide for one? |
+| fa, hi, kn, mr, ta, la | the drug | ماده مخدر, नशीला पदार्थ, ಮಾದಕ ದ್ರವ್ಯ, अंमली पदार्थ, போதைப்பொருள், medicāmentum stupefactīvum | New words for the narcotic (#127). Correct and usual? |
+| Dutch | the drug | de drug | A native speaker says that the plural "drugs" is more common. Change? |
+| Marathi | the floor | फरशी | Was मजला, which is a storey. Correct and usual? |
+| All | nice | friendly (a person) or pleasant (a thing) | #57. "Pleasant" or "good": fa, hi, kn, la, mr, nb, sv, ta. The others: friendly. Decide for "friendly"? |
 | All | to call | to summon or to phone | German, Swedish, Norwegian, Russian, Arabic and Albanian have "to phone", the others "to summon". Split? |
 | All | light, dark | noun or adjective | Hindi, Marathi, Kannada and Tamil have a noun (उजाला, ಬೆಳಕು, ஒளி) |
 | German | the bottom | der Boden | Better "die Unterseite"? "Der Boden" is also "the ground" |
@@ -106,3 +109,34 @@ for l in es_es it_it pt_pt nl_nl sv_se nb_no ru_ru ar_xa fa_ir hi_in mr_in ta_in
 | Albanian | rain, salt, sweat, wood | shiu, kripë, djersë, dru | Definite and indefinite forms are mixed |
 | Albanian | the months | Prill, … | Lower case is usual |
 | Albanian | the foot (measurement) | tridhjetë centimetra | "Thirty centimeters" is no translation |
+
+## Feminine forms in other languages (#58, #59)
+
+Spanish has both forms now, also for friend, neighbor, player, president, fan and adult. The other languages have only one form.
+Proposal, in the same style (`der Freund / die Freundin`). It is not done yet, because each changed word needs a new recording.
+
+| Word | German | French | Italian | Portuguese |
+|---|---|---|---|---|
+| actor | die Schauspielerin | l'actrice | l'attrice | a atriz |
+| adult | die Erwachsene | – | l'adulta | a adulta |
+| artist | die Künstlerin | – | – | a artista |
+| author | die Autorin | l'autrice | l'autrice | a autora |
+| child | – | – | la bambina | – |
+| doctor | die Ärztin | la médecin (or la docteure) | la dottoressa | a médica |
+| fan | – | la fan | la tifosa | a fã |
+| friend | die Freundin | l'amie | l'amica | a amiga |
+| lawyer | die Anwältin | l'avocate | l'avvocata | a advogada |
+| manager | die Managerin | la directrice | la direttrice | a gerente |
+| neighbor | die Nachbarin | la voisine | la vicina | a vizinha |
+| patient | die Patientin | la patiente | la paziente | a paciente |
+| player | die Spielerin | la joueuse | la giocatrice | a jogadora |
+| president | die Präsidentin | la présidente | la presidente | a presidente |
+| priest | die Priesterin | – | – | – |
+| reporter | die Reporterin | la journaliste | la giornalista | a repórter |
+| secretary | die Sekretärin | le secrétaire | la segretaria | o secretário |
+| soldier | die Soldatin | la soldate | la soldata | a soldado |
+| student | die Studentin | l'étudiante | la studentessa | a estudante |
+| teacher | die Lehrerin | la professeure | – | a professora |
+| waiter | die Kellnerin | la serveuse | la cameriera | a empregada de mesa |
+
+"–" means that the form is the same, or that it does not exist or is not usual.
