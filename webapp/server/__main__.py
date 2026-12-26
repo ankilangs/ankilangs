@@ -6,8 +6,6 @@ import sys
 from pathlib import Path
 
 from al_tools import data_files
-from al_tools.phrases import import_all
-from al_tools.registry import DeckRegistry
 from webapp.server.accounts import Accounts
 from webapp.server.app import create_app
 from webapp.server.audio import MediaStore
@@ -21,14 +19,10 @@ def _store(config: Config) -> Store:
     )
 
 
-def _import(config: Config, source: Path, decks: Path) -> None:
-    """Fill an empty database from the CSV files, or from the copy in Git (restore)."""
+def _import(config: Config, source: Path) -> None:
+    """Fill an empty database from the copy in Git."""
     store = _store(config)
-    data_dir = source / "data"
-    if data_files.exists(data_dir):
-        data = data_files.read(data_dir)
-    else:
-        data, _ = import_all(data_dir, DeckRegistry(decks), source / "media/audio")
+    data = data_files.read(source / "data")
     store.fill(data)
     for folder, target in (("audio", store.media.audio), ("imgs", store.media.images)):
         for file in sorted((source / "media" / folder).rglob("*")):
@@ -48,7 +42,6 @@ def main() -> int:
     )
     load = commands.add_parser("import", help=_import.__doc__)
     load.add_argument("--source", type=Path, default=Path("src"))
-    load.add_argument("--decks", type=Path, default=Path("decks.yaml"))
     commands.add_parser("local-admin", help="Login link for an admin on this computer")
     backup = commands.add_parser("backup", help="Copy the database, one file per day")
     backup.add_argument("--keep", type=int, default=14)
@@ -67,7 +60,7 @@ def main() -> int:
             server_header=False,
         )
     elif args.command == "import":
-        _import(config, args.source, args.decks)
+        _import(config, args.source)
     elif args.command == "local-admin":
         if config.https:
             sys.exit("Admins of a public server sign in with GitHub (AL_ADMINS)")

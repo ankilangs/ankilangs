@@ -2,10 +2,11 @@
 .DS_STORE
 .idea/
 /.coverage
-/data.db
-/data.db-journal
 __pycache__
 build/ankiweb_*
+# Old files that can still be on a computer
+/data.db
+/data.db-journal
 build/review/
 build/prototypes/
 /webapp-data/

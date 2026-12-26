@@ -1,4 +1,4 @@
-"""Tests for `al-tools build`: from CSV files to the CrowdAnki format."""
+"""Tests for `al-tools build`: from the data to the CrowdAnki format."""
 
 import json
 import re
@@ -8,18 +8,34 @@ from pathlib import Path
 import pytest
 import yaml
 
+from al_tools import data_files
 from al_tools.build import build_decks
-from al_tools.core import csv2sqlite
 from al_tools.registry import DeckRegistry
+from tests.cards.builder import Builder
 
 REPO = Path(__file__).parents[2]
-DATA = Path(__file__).parent / "testdata" / "test_build"
+DECK = "en_to_es_625"
 
 
 @pytest.fixture
 def project(tmp_path):
     """A small project: two words, the real templates, one deck."""
-    shutil.copytree(DATA, tmp_path / "src/data")
+    b = Builder("en_us", "es_es")
+    b.data.decks = {}
+    deck_data = b.deck(DECK, "en_us", "es_es")
+    cat = b.concept("the cat", en_us="the cat", es_es="el gato")
+    dog = b.concept("the dog", en_us="the dog", es_es="el perro")
+    deck_data.guids = {(cat, ""): "a1", (dog, ""): "a2"}
+    b.data.concepts[cat].picture = "al_cat.jpg"
+    b.data.concepts[cat].picture_source = "Unsplash"
+    for word in b.data.words.values():
+        word.audio = word.audio_for = ""
+    gato = b.word("es_es", "el gato")
+    gato.audio, gato.audio_for = "al_es_es_el_gato.mp3", "el gato"
+    gato.audio_source = "Google Cloud TTS\nVoice: es-ES-Studio-C"
+    data_files.write(tmp_path / "src/data", data_files.to_files(b.data))
+    (tmp_path / "src/media/imgs").mkdir(parents=True)
+    (tmp_path / "src/media/imgs/al_cat.jpg").write_bytes(b"a cat")
     shutil.copytree(REPO / "src/note_models", tmp_path / "src/note_models")
     (tmp_path / "src/headers").mkdir()
     shutil.copy(REPO / "src/headers/default.yaml", tmp_path / "src/headers")
@@ -40,14 +56,12 @@ def project(tmp_path):
         "note_model_uuid": "model-uuid",
         "note_model_name": "EN to ES",
     }
-    (tmp_path / "decks.yaml").write_text(yaml.dump({"decks": {"en_to_es_625": deck}}))
-    csv2sqlite(tmp_path / "src/data", tmp_path / "test.db", force=True)
+    (tmp_path / "decks.yaml").write_text(yaml.dump({"decks": {DECK: deck}}))
     return tmp_path
 
 
 def _build(project: Path) -> dict:
     build_decks(
-        project / "test.db",
         project / "src/data",
         project / "src",
         project / "build",
@@ -95,21 +109,22 @@ def test_media_folder_has_only_current_files(project):
     (media / "al_es_es_el_gato.mp3").write_bytes(b"other recording")
     deck = _build(project)
     # The style of the cards needs the font for IPA.
-    assert deck["media_files"] == ["_al_ipa_regular.woff2", "al_es_es_el_gato.mp3"]
+    assert deck["media_files"] == [
+        "_al_ipa_regular.woff2",
+        "al_cat.jpg",
+        "al_es_es_el_gato.mp3",
+    ]
     assert sorted(f.name for f in media.iterdir()) == deck["media_files"]
     assert 'url("_al_ipa_regular.woff2")' in deck["note_models"][0]["css"]
     assert (media / "al_es_es_el_gato.mp3").read_bytes() == b"meow"
 
 
-def test_new_entry_gets_a_guid_that_stays(project):
-    pairs = project / "src/data/625_words-from-en_us-to-es_es.csv"
-    pairs.write_text(pairs.read_text().replace("the dog,a2", "the dog,"))
-    csv2sqlite(project / "src/data", project / "test.db", force=True)
-    first = _build(project)["notes"][1]["guid"]
-    assert first
-    assert first in pairs.read_text()
-    csv2sqlite(project / "src/data", project / "test.db", force=True)
-    assert _build(project)["notes"][1]["guid"] == first
+def test_note_without_guid_stops_the_build(project):
+    """A new GUID at each build would give learners the note twice."""
+    file = project / "src/data/decks" / f"{DECK}.json"
+    file.write_text(file.read_text().replace('"guid": "a2"', '"guid": ""'))
+    with pytest.raises(ValueError, match="no GUID for el perro"):
+        _build(project)
 
 
 def test_every_published_deck_has_its_own_ids():

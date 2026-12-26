@@ -1,6 +1,6 @@
 name: Data From The Web App
 
-# Off until the change day (docs/changeover.md): set the repository variable AL_APP_IS_SOURCE to "true".
+# Off until the app is hosted (docs/changeover.md): set the repository variable AL_APP_IS_SOURCE to "true".
 on:
   schedule:
     - cron: "17 3 * * *"

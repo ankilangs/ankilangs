@@ -8,28 +8,21 @@ import pytest
 
 from al_tools import data_files
 from al_tools.build import build_decks
-from al_tools.core import csv2sqlite
-from al_tools.import_csv import csv_rows
-from al_tools.ipa import ensure_guids, examples_from_csv, ipa_notes, mark
-from al_tools.phrases import import_all
+from al_tools.csv_files import csv_rows
+from al_tools.ipa import ensure_guids, examples_from_data, ipa_notes, mark
 from al_tools.registry import DeckRegistry
 
 REPO = Path(__file__).parents[2]
 REGISTRY = DeckRegistry(REPO / "decks.yaml")
 DECK = REGISTRY.get("en_to_fr_ipa")
 SOUNDS = REPO / "src/data/ipa/en_us-to-fr_fr.csv"
-from_csv = pytest.mark.skipif(
-    data_files.exists(REPO / "src/data"), reason="the CSV files are gone"
-)
 
 
 @pytest.fixture(scope="module")
 def deck(tmp_path_factory):
     """The real deck, built like a release."""
     tmp = tmp_path_factory.mktemp("ipa")
-    csv2sqlite(REPO / "src/data", tmp / "test.db", force=True)
     build_decks(
-        tmp / "test.db",
         REPO / "src/data",
         REPO / "src",
         tmp / "build",
@@ -76,7 +69,10 @@ def test_the_gap_does_not_show_the_symbol(notes):
 
 def test_every_sound_of_the_words_is_in_the_deck(notes):
     text = "".join(
-        e.ipa for e in examples_from_csv(REPO / "src/data", "fr_fr").values()
+        e.ipa
+        for e in examples_from_data(
+            data_files.read(REPO / "src/data"), "fr_fr"
+        ).values()
     )
     for symbol in sorted(notes, key=len, reverse=True):  # nasal vowels first
         text = text.replace(symbol, "")
@@ -91,24 +87,6 @@ def test_labels_and_media(deck):
     assert len(fonts) == 2 and set(fonts) <= set(deck["media_files"])
 
 
-@from_csv
-def test_same_deck_from_the_data_of_the_app(tmp_path, notes):
-    data, _ = import_all(REPO / "src/data", REGISTRY)
-    build_decks(
-        tmp_path / "unused.db",
-        REPO / "src/data",
-        REPO / "src",
-        tmp_path,
-        REPO / "decks.yaml",
-        deck_ids=[DECK.deck_id],
-        data=data,
-    )
-    again = json.loads((tmp_path / DECK.tag_name / "deck.json").read_text())
-    assert [n["fields"] for n in again["notes"]] == [
-        [v for k, v in n.items() if k != "tags"] for n in notes.values()
-    ]
-
-
 def test_mark_tells_nasal_vowels_apart():
     assert mark("/lə pɔ̃/", "ɔ̃", "?") == "/lə p?/"
     assert mark("/lə ʒənu/", "ə", "?") == "/lə ʒ?nu/"
@@ -120,7 +98,7 @@ def test_word_without_the_sound_stops_the_build(tmp_path):
     (tmp_path / "ipa").mkdir()
     text = SOUNDS.read_text().replace(",wine,", ",the cat,", 1)
     (tmp_path / "ipa" / SOUNDS.name).write_text(text)
-    examples = examples_from_csv(REPO / "src/data", "fr_fr")
+    examples = examples_from_data(data_files.read(REPO / "src/data"), "fr_fr")
     with pytest.raises(ValueError, match="must be once in /lə ʃa/"):
         ipa_notes(tmp_path, DECK, examples, [])
 

@@ -6,6 +6,7 @@ from al_tools import data_files
 from al_tools.app_client import (
     AppClient,
     AppError,
+    create_deck,
     format_problems,
     make_audio,
     pull,
@@ -55,13 +56,6 @@ def test_pull_gets_data_and_audio_and_removes_old_files(recorded, ana, tmp_path)
     assert [f.name for f in other.parent.iterdir()] == [other.name]
 
 
-def test_pull_does_not_mix_with_the_csv_files(recorded, tmp_path):
-    (tmp_path / "data").mkdir()
-    (tmp_path / "data/625_words-base-es_es.csv").write_text("key\n")
-    with pytest.raises(AppError, match="changeover"):
-        pull(client(recorded.visitor()), tmp_path)
-
-
 def test_audio_for_all_words_that_need_it(recorded, admin, ana, recording):
     cat = recorded.word("es_es", "el gato")
     ana.send({"op": "open_issue", "kind": "audio", "word": cat.id})
@@ -106,3 +100,12 @@ def test_problems_before_a_release(recorded):
     # "der Himmel" is "the sky" and "heaven", without any hint.
     assert text.startswith("Serious problems: 4\n")
     assert "not checked: 3" in text
+
+
+def test_new_deck_gets_its_notes(server, admin):
+    create_deck(client(admin), "es_to_de_625", "es_es", "de_de", "words")
+    deck = server.data.decks["es_to_de_625"]
+    assert (deck.source_locale, deck.target_locale) == ("es_es", "de_de")
+    assert len(set(deck.guids.values())) == len(deck.guids) >= 3
+    with pytest.raises(AppError, match="there is a deck"):
+        create_deck(client(admin), "es_to_de_625", "es_es", "de_de", "words")

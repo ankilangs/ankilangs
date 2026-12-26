@@ -39,7 +39,6 @@ class DeckCreator:
         self.source_code = source_locale.split("_")[0]
         self.target_code = target_locale.split("_")[0]
         self.deck_id = f"{self.source_code}_to_{self.target_code}"
-        self.csv_deck_id = f"{source_locale}-to-{target_locale}"
 
         # Get language names
         self.source_lang_name = get_language_name(source_locale, source_locale)
@@ -140,14 +139,6 @@ class DeckCreator:
 
         print(f"✓ Created description file: {description_path}")
 
-    def create_csv_file(self):
-        """Create empty CSV file with proper headers."""
-        csv_path = Path("src/data") / f"625_words-from-{self.csv_deck_id}.csv"
-        headers = "key,guid,pronunciation hint,spelling hint,reading hint,listening hint,notes\n"
-        csv_path.write_text(headers)
-
-        print(f"✓ Created CSV file: {csv_path}")
-
     def create_deck_content(self):
         """Create deck content directory with description and changelog."""
         self.deck_content_dir.mkdir(parents=True, exist_ok=True)
@@ -221,18 +212,15 @@ class DeckCreator:
         print(f"Deck ID: {self.deck_id}")
         print()
 
-        self.create_csv_file()
         self.create_deck_content()
         self.create_description_file()
         self.update_decks_registry()
 
         print("\n✓ Deck creation complete!")
         print("\nNext steps:")
-        print(
-            f"1. Add vocabulary data to: src/data/625_words-from-{self.csv_deck_id}.csv"
-        )
-        print("2. Import CSV to SQLite: just csv2sqlite")
-        print("3. Build the decks: just build")
+        print("1. Add missing words and hints in the web app")
+        print("2. Get the data: just pull")
+        print(f"3. Build the deck: just build {self.deck_id}_625")
 
 
 def create_625_deck(source_locale: str, target_locale: str, version: str = "0.1.0-dev"):

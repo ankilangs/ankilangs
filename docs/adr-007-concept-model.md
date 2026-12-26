@@ -1,7 +1,7 @@
 # ADR-007: Concepts, Words and Card Rules
 
 ## Status
-Built, in use from the [change day](changeover.md). Extends the storage part of [ADR-003](adr-003-sentences.md).
+In use (2026-12-26). Extends the storage part of [ADR-003](adr-003-sentences.md).
 
 ## Context
 

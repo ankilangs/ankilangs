@@ -17,9 +17,6 @@ from al_tools.prototypes import (
 
 REPO = Path(__file__).parents[2]
 ROOT = REPO / "prototypes"
-WORDS = REPO / "src/data/625_words-base-es_es.csv"
-
-pytestmark = pytest.mark.skipif(not WORDS.is_file(), reason="the CSV files are gone")
 
 
 @pytest.fixture(scope="module")

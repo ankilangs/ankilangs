@@ -2,41 +2,26 @@ import argparse
 from functools import partial
 from pathlib import Path
 
-from al_tools.core import (
-    synthesize,
-    voices_of,
-    generate_audio,
-    AudioExistsAction,
-    ambiguity_detection,
-    csv2sqlite,
-    sqlite2csv,
-    export_review,
-    import_review,
-)
-from al_tools.registry import DeckRegistry
+from al_tools.registry import Deck, DeckRegistry
 from al_tools.content import ContentGenerator, generate_deck_overview_page
 from al_tools.deck_creator import create_625_deck
 from al_tools import data_files
 from al_tools.app_client import (
     AppClient,
     AppError,
+    create_deck,
     format_problems,
     make_audio,
     pull,
 )
 from al_tools.alphabet import alphabet_status, make_alphabet_audio
 from al_tools.build import build_decks
-from al_tools.differences import report_differences
-from al_tools.phrases import import_all, make_phrase_audio, phrase_status
+from al_tools.filenames import locale_folder
+from al_tools.model import Data
 from al_tools.prototypes import build_prototypes
 from al_tools.screenshots import make_screenshots
 from al_tools.i18n import get_apkg_filename, get_language_name
-
-
-def _locale_to_directory(locale: str) -> str:
-    """Convert database locale (e.g., 'en_us') to directory format (e.g., 'en_US')."""
-    lang, country = locale.split("_")
-    return f"{lang}_{country.upper()}"
+from al_tools.tts import synthesize, voices_of
 
 
 def cli():
@@ -48,7 +33,7 @@ def cli():
 
     audio_parser = subparsers.add_parser(
         "audio",
-        description="Generate audio files via Google Cloud Text-to-Speech API. Reads vocabulary from the SQLite database and creates MP3 audio files for the specified locale. Updates the database with audio file references and source information.",
+        description="Make the audio that the web app needs (missing, out of date, or marked by a reviewer) with Google Cloud Text-to-Speech, and send it to the app. Needs AL_API_KEY. Also makes missing audio of the alphabet decks in src/media/audio.",
         help="Generate audio files via Google Cloud TTS API",
     )
     audio_parser.add_argument(
@@ -59,24 +44,7 @@ def cli():
         help="Locale (e.g., en_us, ES_ES - case insensitive)",
     )
     audio_parser.add_argument(
-        "-o",
-        "--output",
-        type=str,
-        default=None,
-        help="Output audio folder (default: src/media/audio/{LOCALE})",
-    )
-    audio_parser.add_argument(
-        "-d", "--database", type=str, default="data.db", help="Database file path"
-    )
-    audio_parser.add_argument(
-        "--data-dir", type=str, default="src/data", help="Data folder with CSV files"
-    )
-    audio_parser.add_argument(
-        "-a",
-        "--action",
-        type=str,
-        default="skip",
-        choices=["skip", "overwrite", "raise"],
+        "--data-dir", type=str, default="src/data", help="Data folder"
     )
     audio_parser.add_argument(
         "--seed",
@@ -95,13 +63,6 @@ def cli():
         type=float,
         default=1.0,
         help="Delay in seconds between TTS requests to avoid rate limiting (default: 1.0, accepts decimals like 0.5 or 1.5)",
-    )
-
-    audio_parser.add_argument(
-        "--app",
-        action="store_true",
-        help="Make the audio that the web app needs, and send it there (needs AL_API_KEY). "
-        "Always so if the app is the source of the data",
     )
 
     prototype_parser = subparsers.add_parser(
@@ -134,7 +95,7 @@ def cli():
     build_parser = subparsers.add_parser(
         "build",
         help="Build the decks",
-        description="Build the decks in the CrowdAnki format from the data and the shared templates. Adds missing entries and GUIDs to the data.",
+        description="Build the decks in the CrowdAnki format from the data and the shared templates.",
     )
     build_parser.add_argument(
         "deck_ids", nargs="*", help="Decks to build, e.g. en_to_es_625 (default: all)"
@@ -143,141 +104,7 @@ def cli():
         "-o", "--output", type=str, default="build", help="Output folder"
     )
     build_parser.add_argument(
-        "-d", "--database", type=str, default="data.db", help="Database file path"
-    )
-    build_parser.add_argument(
-        "--concepts",
-        type=str,
-        help="Folder with JSON files of `import-csv`: build with the card rules",
-    )
-    build_parser.add_argument(
-        "--data-dir", type=str, default="src/data", help="Data folder with CSV files"
-    )
-
-    check_parser = subparsers.add_parser(
-        "check",
-        help="Check for data quality issues in SQLite",
-        description="Detect ambiguous words missing hints, duplicate keys in CSV files, and audio file mismatches between the database and disk. Ambiguous words are those that appear multiple times with different meanings but lack disambiguation hints (pronunciation, reading, listening, or spelling hints).",
-    )
-    check_parser.add_argument(
-        "-d", "--database", type=str, default="data.db", help="Database file path"
-    )
-    check_parser.add_argument(
-        "--data-dir", type=str, default="src/data", help="Data folder with CSV files"
-    )
-    check_parser.add_argument(
-        "--auto-fix",
-        action="store_true",
-        help="Automatically fix audio issues: remove DB references for missing files and delete unreferenced files from disk",
-    )
-
-    csv2sqlite_parser = subparsers.add_parser(
-        "csv2sqlite",
-        help="Import CSV files to SQLite",
-        description="Import all CSV files from the data directory into a SQLite database. This creates a normalized schema with vocabulary, base_language, translation_pair, pictures, minimal_pairs, and tts_overrides tables. The database serves as a working cache for easier querying and editing. Warns before overwriting existing databases.",
-    )
-    csv2sqlite_parser.add_argument(
-        "-i", "--input", type=str, required=True, help="Data folder"
-    )
-    csv2sqlite_parser.add_argument(
-        "-d", "--database", type=str, default="data.db", help="Database file path"
-    )
-    csv2sqlite_parser.add_argument(
-        "--force",
-        action="store_true",
-        help="Overwrite existing database without confirmation",
-    )
-    csv2sqlite_parser.add_argument(
-        "--fail-if-conflict",
-        action="store_true",
-        help="Exit with error if database has unsaved edits (for scripts/CI)",
-    )
-
-    sqlite2csv_parser = subparsers.add_parser(
-        "sqlite2csv",
-        help="Export SQLite to CSV files",
-        description="Export the SQLite database back to CSV files with deterministic formatting. All rows are sorted case-insensitively by key, using consistent formatting (Unix line endings, minimal quoting). This ensures clean Git diffs and makes the CSV files ready to commit.",
-    )
-    sqlite2csv_parser.add_argument(
-        "-d", "--database", type=str, required=True, help="Database file path"
-    )
-    sqlite2csv_parser.add_argument(
-        "-o", "--output", type=str, required=True, help="Output data folder"
-    )
-    sqlite2csv_parser.add_argument(
-        "--force",
-        action="store_true",
-        help="Overwrite CSV files even if they are newer than the database",
-    )
-    sqlite2csv_parser.add_argument(
-        "--fail-if-conflict",
-        action="store_true",
-        help="Exit with error if CSV files have changed (for scripts/CI)",
-    )
-
-    export_review_parser = subparsers.add_parser(
-        "export-review",
-        help="Export review data for native speakers",
-        description="Export translation pairs, hints, and audio for native speaker review. Creates a CSV file, an Excel file with formatting and column protection, and a concatenated MP3 audio file with all target language pronunciations. The Excel file has frozen headers, auto-filters, and protects key columns from editing.",
-    )
-    export_review_parser.add_argument(
-        "-s", "--source", type=str, required=True, help="Source locale (e.g., en_us)"
-    )
-    export_review_parser.add_argument(
-        "-t", "--target", type=str, required=True, help="Target locale (e.g., es_es)"
-    )
-    export_review_parser.add_argument(
-        "-o",
-        "--output",
-        type=str,
-        default="build/review",
-        help="Output directory for review files (default: build/review)",
-    )
-    export_review_parser.add_argument(
-        "-d", "--database", type=str, default="data.db", help="Database file path"
-    )
-    export_review_parser.add_argument(
-        "--media-dir",
-        type=str,
-        default="src/media/audio",
-        help="Audio media directory (default: src/media/audio)",
-    )
-    export_review_parser.add_argument(
-        "--data-dir", type=str, default="src/data", help="Data folder with CSV files"
-    )
-    export_review_parser.add_argument(
-        "-k",
-        "--keys-file",
-        type=str,
-        default=None,
-        help="Text file with one key per line to export only a subset",
-    )
-
-    import_review_parser = subparsers.add_parser(
-        "import-review",
-        help="Import reviewed corrections from native speakers",
-        description="Import corrections from a reviewed Excel or CSV file back into the database. Updates target_text, target_ipa, and hints. When target_text changes, deletes the corresponding audio file and clears the audio reference.",
-    )
-    import_review_parser.add_argument(
-        "file", type=str, help="Path to reviewed file (.xlsx or .csv)"
-    )
-    import_review_parser.add_argument(
-        "-s", "--source", type=str, required=True, help="Source locale (e.g., en_us)"
-    )
-    import_review_parser.add_argument(
-        "-t", "--target", type=str, required=True, help="Target locale (e.g., es_es)"
-    )
-    import_review_parser.add_argument(
-        "-d", "--database", type=str, default="data.db", help="Database file path"
-    )
-    import_review_parser.add_argument(
-        "--media-dir",
-        type=str,
-        default="src/media/audio",
-        help="Audio media directory (default: src/media/audio)",
-    )
-    import_review_parser.add_argument(
-        "--data-dir", type=str, default="src/data", help="Data folder with CSV files"
+        "--data-dir", type=str, default="src/data", help="Data folder"
     )
 
     release_parser = subparsers.add_parser(
@@ -306,9 +133,6 @@ def cli():
         type=str,
         default="decks.yaml",
         help="Path to deck registry file",
-    )
-    release_parser.add_argument(
-        "-d", "--database", type=str, default="data.db", help="Database file path"
     )
 
     generate_website_parser = subparsers.add_parser(
@@ -364,7 +188,7 @@ def cli():
     create_deck_parser = subparsers.add_parser(
         "create-deck",
         help="Create a new 625 word deck from templates",
-        description="Bootstrap a new 625-word language pair deck from templates. Creates the necessary directory structure, description files and deck registry entry. Sets up all the scaffolding needed to start developing a new language pair.",
+        description="Bootstrap a new 625-word language pair deck from templates. Creates the deck in the web app (needs AL_API_KEY), the description files and the entry in decks.yaml.",
     )
     create_deck_parser.add_argument(
         "source_locale", type=str, help="Source locale (e.g., en_us, de_de, es_es)"
@@ -378,26 +202,6 @@ def cli():
         default="0.1.0-dev",
         help="Initial version (default: 0.1.0-dev)",
     )
-
-    import_csv_parser = subparsers.add_parser(
-        "import-csv",
-        help="Make the concept model from the CSV files",
-        description="Convert the CSV files to concepts and words and write them as JSON files. The web app can start with these files. Never changes the CSV files.",
-    )
-    import_csv_parser.add_argument(
-        "-o", "--output", type=str, required=True, help="Folder for the JSON files"
-    )
-    import_csv_parser.add_argument("--data-dir", type=str, default="src/data")
-    import_csv_parser.add_argument("--audio-dir", type=str, default="src/media/audio")
-
-    differences_parser = subparsers.add_parser(
-        "report-differences",
-        help="Explain how the decks change with the concept model",
-    )
-    differences_parser.add_argument(
-        "-o", "--output", type=str, default="docs/concept-model-differences.md"
-    )
-    differences_parser.add_argument("--data-dir", type=str, default="src/data")
 
     apkg_parser = subparsers.add_parser(
         "check-apkg",
@@ -421,44 +225,9 @@ def cli():
     args = parser.parse_args()
 
     if args.command == "audio":
-        # Normalize locale to lowercase
         locale = args.locale.lower()
-        if args.app or data_files.exists(Path(args.data_dir)):
-            made = make_audio_for_app(locale, args.limit, args.delay, args.seed)
-            _alphabet_audio(args, locale, made)
-            return
-
-        # Deduce output directory if not provided
-        if args.output is None:
-            locale_dir = _locale_to_directory(locale)
-            output = Path("src/media/audio") / locale_dir
-        else:
-            output = Path(args.output)
-
-        seed = args.seed if args.seed == "random" else int(args.seed)
-        count = generate_audio(
-            Path(args.database),
-            locale,
-            output,
-            AudioExistsAction(args.action),
-            Path(args.data_dir),
-            seed=seed,
-            limit=args.limit,
-            delay=args.delay,
-        )
-        from google.cloud import texttospeech
-
-        count += make_phrase_audio(
-            Path(args.data_dir),
-            locale,
-            output,
-            voices_of(locale),
-            partial(synthesize, texttospeech.TextToSpeechClient(), locale),
-            limit=None if args.limit is None else max(0, args.limit - count),
-            delay=args.delay,
-            seed=seed,
-        )
-        _alphabet_audio(args, locale, count)
+        made = make_audio_for_app(locale, args.limit, args.delay, args.seed)
+        _alphabet_audio(args, locale, made)
     elif args.command == "screenshots":
         registry = DeckRegistry()
         for deck_id in args.deck_ids:
@@ -486,11 +255,9 @@ def cli():
             print(path)
     elif args.command == "build":
         build_decks(
-            Path(args.database),
             Path(args.data_dir),
             output_dir=Path(args.output),
             deck_ids=args.deck_ids or None,
-            data=data_files.read(Path(args.concepts)) if args.concepts else None,
         )
     elif args.command == "pull":
         try:
@@ -503,19 +270,6 @@ def cli():
             print(f"Removed: {path}")
         if not pulled.anything:
             print("Nothing new")
-    elif args.command == "import-csv":
-        data, report = import_all(
-            Path(args.data_dir), DeckRegistry(), Path(args.audio_dir)
-        )
-        data_files.write(Path(args.output), data_files.to_files(data))
-        print(f"{len(data.concepts)} concepts, {len(data.words)} words")
-        print(f"{len(report.several_words)} texts hold several words")
-        print(f"{len(report.different_ipa)} texts have different IPAs")
-        print(f"Written to {args.output}")
-    elif args.command == "report-differences":
-        report_text = report_differences(Path(args.data_dir), DeckRegistry())
-        Path(args.output).write_text(report_text, encoding="utf-8")
-        print(f"Written to {args.output}")
     elif args.command == "check-apkg":
         from al_tools.check_apkg import check_apkg
 
@@ -525,56 +279,10 @@ def cli():
             [Path(f) for f in args.old],
         )
         raise SystemExit(not ok)
-    elif args.command == "check":
-        output = ambiguity_detection(
-            Path(args.database), Path(args.data_dir), auto_fix=args.auto_fix
-        )
-        print(output)
-    elif args.command == "csv2sqlite":
-        csv2sqlite(
-            Path(args.input),
-            Path(args.database),
-            force=args.force,
-            fail_if_conflict=args.fail_if_conflict,
-        )
-    elif args.command == "sqlite2csv":
-        sqlite2csv(
-            Path(args.database),
-            Path(args.output),
-            force=args.force,
-            fail_if_conflict=args.fail_if_conflict,
-        )
-    elif args.command == "export-review":
-        keys = None
-        if args.keys_file:
-            keys_path = Path(args.keys_file)
-            keys = [
-                line.strip()
-                for line in keys_path.read_text().splitlines()
-                if line.strip()
-            ]
-        export_review(
-            Path(args.database),
-            args.source,
-            args.target,
-            Path(args.output),
-            Path(args.media_dir),
-            Path(args.data_dir),
-            keys=keys,
-        )
-    elif args.command == "import-review":
-        import_review(
-            Path(args.file),
-            Path(args.database),
-            args.source,
-            args.target,
-            Path(args.media_dir),
-            Path(args.data_dir),
-        )
     elif args.command == "release":
         if args.list:
             registry = DeckRegistry(Path(args.registry))
-            print_deck_list(registry, Path(args.database))
+            print_deck_list(registry)
         elif args.deck_id and args.finalize:
             registry = DeckRegistry(Path(args.registry))
             finalize_release(registry, args.deck_id, Path(args.finalize))
@@ -610,19 +318,25 @@ def cli():
             registry, args.deck_id, output_dir, clipboard=args.clipboard
         )
     elif args.command == "create-deck":
-        create_625_deck(args.source_locale, args.target_locale, args.version)
+        source, target = args.source_locale, args.target_locale
+        deck_id = f"{source.split('_')[0]}_to_{target.split('_')[0]}_625"
+        try:
+            create_deck(AppClient.from_env(), deck_id, source, target, "625_words")
+        except AppError as e:
+            raise SystemExit(f"❌ {e}") from e
+        create_625_deck(source, target, args.version)
     else:
         parser.print_help()
 
 
 def _alphabet_audio(args: argparse.Namespace, locale: str, already_made: int) -> None:
-    """The letters are not in the app, so this is the same before and after the change day."""
+    """The letters are not in the app."""
     from google.cloud import texttospeech
 
     make_alphabet_audio(
         Path(args.data_dir),
         locale,
-        Path(args.output or f"src/media/audio/{_locale_to_directory(locale)}"),
+        Path("src/media/audio") / locale_folder(locale),
         voices_of(locale),
         partial(synthesize, texttospeech.TextToSpeechClient(), locale),
         limit=None if args.limit is None else max(0, args.limit - already_made),
@@ -665,155 +379,47 @@ def _newest_data(deck_id: str) -> str | None:
     return problems if answer in ("y", "yes") else None
 
 
-def print_deck_list(registry: DeckRegistry, db_path: Path = Path("data.db")):
-    """Print a formatted list of all decks and their status."""
-    import sqlite3
-    from al_tools.core import _ensure_db_exists, _check_db_freshness
+def _percentages(deck: Deck, data: Data) -> tuple[int, int]:
+    """How many entries of the deck have a text, and how many have audio."""
+    if deck.deck_type == "alphabet":
+        folder = Path("src/media/audio") / locale_folder(deck.target_locale)
+        data_dir = Path("src/data")
+        return 100, alphabet_status(
+            data_dir, deck.source_locale, deck.target_locale, folder
+        )
+    if deck.deck_id not in data.decks:
+        # The build stops if a sound or a minimal pair is not complete.
+        return 100, 100
+    concepts = data.lists[data.decks[deck.deck_id].list].concepts
+    words = [data.main_word(c, deck.target_locale) for c in concepts]
+    total = len(words) or 1
+    return (
+        100 * sum(w is not None for w in words) // total,
+        100 * sum(bool(w and w.audio) for w in words) // total,
+    )
 
+
+def print_deck_list(registry: DeckRegistry):
+    """Print a table of all decks and their status."""
     decks = sorted(registry.all(), key=lambda d: d.deck_id)
-
     if not decks:
         print("No decks found in registry.")
         return
-
-    # Ensure database exists and is fresh
-    data_dir = Path("src/data")
-    _ensure_db_exists(db_path, data_dir)
-    _check_db_freshness(db_path, data_dir, force=True)
-
-    # Connect to database
-    conn = sqlite3.connect(db_path)
-    cursor = conn.cursor()
-
-    # Get total vocabulary count for percentage calculations
-    cursor.execute("SELECT COUNT(*) FROM vocabulary")
-    total_vocab = cursor.fetchone()[0]
-
-    # Calculate column widths
-    max_id_len = max(len(d.deck_id) for d in decks)
-    max_version_len = max(len(d.version) for d in decks)
-
-    # Print header
+    data = data_files.read(Path("src/data"))
+    id_width = max(len(d.deck_id) for d in decks)
+    version_width = max(len(d.version) for d in decks)
     print()
     print(
-        f"{'DECK':<{max_id_len}}  {'VERSION':<{max_version_len}}  {'TRANSL':<7}  {'AUDIO':<6}  {'LAST RELEASE':<13}  ANKIWEB"
+        f"{'DECK':<{id_width}}  {'VERSION':<{version_width}}  {'TRANSL':<7}  {'AUDIO':<6}  {'LAST RELEASE':<13}  ANKIWEB"
     )
-    print("-" * (max_id_len + max_version_len + 7 + 6 + 13 + 30))
-
-    # Print each deck
+    print("-" * (id_width + version_width + 7 + 6 + 13 + 30))
     for deck in decks:
-        last_release = registry.get_latest_release_version(deck.deck_id)
-        last_release_str = last_release if last_release else "-"
-
-        ankiweb_str = f"✓ {deck.ankiweb_id}" if deck.ankiweb_id else "✗ (not uploaded)"
-
-        # Calculate completion percentages based on deck type
-        if deck.deck_type == "625":
-            # For 625 decks, check if target locale has actual text
-            cursor.execute(
-                """
-                SELECT COUNT(*) FROM base_language
-                WHERE locale = ? AND text IS NOT NULL AND text <> ''
-                """,
-                (deck.target_locale,),
-            )
-            translation_count = cursor.fetchone()[0]
-            translation_pct_raw = (
-                int((translation_count / total_vocab) * 100) if total_vocab > 0 else 0
-            )
-
-            # Show "<1%" for partial progress, avoid showing "0%" when there's some progress
-            if translation_count > 0 and translation_pct_raw == 0:
-                translation_pct = "<1"
-            else:
-                translation_pct = translation_pct_raw
-
-            # Check target locale audio completion
-            cursor.execute(
-                """
-                SELECT COUNT(*) FROM base_language
-                WHERE locale = ? AND audio IS NOT NULL AND audio <> ''
-                """,
-                (deck.target_locale,),
-            )
-            audio_count = cursor.fetchone()[0]
-            audio_pct_raw = (
-                int((audio_count / total_vocab) * 100) if total_vocab > 0 else 0
-            )
-
-            # Show "<1%" for partial progress
-            if audio_count > 0 and audio_pct_raw == 0:
-                audio_pct = "<1"
-            else:
-                audio_pct = audio_pct_raw
-
-        elif deck.deck_type == "minimal_pairs":
-            # For minimal_pairs decks, use minimal_pairs table
-            cursor.execute(
-                """
-                SELECT COUNT(*) FROM minimal_pairs
-                WHERE source_locale = ? AND target_locale = ?
-                """,
-                (deck.source_locale, deck.target_locale),
-            )
-            total_pairs = cursor.fetchone()[0]
-
-            # Translation percentage: just show how many pairs exist (denominator is itself)
-            translation_pct = 100 if total_pairs > 0 else 0
-
-            # Audio percentage: check how many have both audio1 and audio2
-            cursor.execute(
-                """
-                SELECT COUNT(*) FROM minimal_pairs
-                WHERE source_locale = ? AND target_locale = ?
-                AND audio1 IS NOT NULL AND audio1 <> ''
-                AND audio2 IS NOT NULL AND audio2 <> ''
-                """,
-                (deck.source_locale, deck.target_locale),
-            )
-            audio_complete = cursor.fetchone()[0]
-            audio_pct_raw = (
-                int((audio_complete / total_pairs) * 100) if total_pairs > 0 else 0
-            )
-
-            # Show "<1%" for partial progress
-            if audio_complete > 0 and audio_pct_raw == 0:
-                audio_pct = "<1"
-            else:
-                audio_pct = audio_pct_raw
-
-        elif deck.deck_type == "ipa":
-            # The build stops if a sound has no word with audio.
-            translation_pct = audio_pct = 100
-
-        elif deck.deck_type == "alphabet":
-            translation_pct = 100
-            folder = Path("src/media/audio") / _locale_to_directory(deck.target_locale)
-            audio_pct = alphabet_status(
-                data_dir, deck.source_locale, deck.target_locale, folder
-            )
-
-        elif deck.deck_type == "phrases":
-            translation_pct, audio_pct = phrase_status(data_dir, deck.target_locale)
-
-        else:
-            # Unknown deck type
-            translation_pct = 0
-            audio_pct = 0
-
-        # Format the percentage strings
-        transl_str = (
-            f"{translation_pct}%"
-            if isinstance(translation_pct, int)
-            else f"{translation_pct}%"
-        )
-        audio_str = f"{audio_pct}%" if isinstance(audio_pct, int) else f"{audio_pct}%"
-
+        last_release = registry.get_latest_release_version(deck.deck_id) or "-"
+        ankiweb = f"✓ {deck.ankiweb_id}" if deck.ankiweb_id else "✗ (not uploaded)"
+        text, audio = (f"{p}%" for p in _percentages(deck, data))
         print(
-            f"{deck.deck_id:<{max_id_len}}  {deck.version:<{max_version_len}}  {transl_str:<7}  {audio_str:<6}  {last_release_str:<13}  {ankiweb_str}"
+            f"{deck.deck_id:<{id_width}}  {deck.version:<{version_width}}  {text:<7}  {audio:<6}  {last_release:<13}  {ankiweb}"
         )
-
-    conn.close()
     print()
 
 
@@ -978,7 +584,7 @@ def run_release(
         print(f"  2. Update versions to {target_version}")
         print(f"     • {deck.description_file} (full regeneration)")
         print("     • decks.yaml")
-        print("  3. Run build (just build)")
+        print(f"  3. Run build (just build {deck_id})")
         print("  4. Generate website page")
         print(
             f"  5. Create release commit: 'release: {deck.tag_name} {target_version}'"
@@ -990,9 +596,7 @@ def run_release(
 
     # Perform the release
     try:
-        from_app = deck.deck_type in ("625", "phrases") and data_files.exists(
-            Path("src/data")
-        )
+        from_app = deck.deck_type in ("625", "phrases")
         problems = ""
         if from_app:
             answer = _newest_data(deck_id)
@@ -1032,8 +636,8 @@ def run_release(
 
         # Step 4: Build
         print("[4/7] Running build...\n")
-        # With data from the app, `build/` of a deck changes only when it is released.
-        command = ["just", "build", *([deck_id] if from_app else [])]
+        # `build/` of a deck changes only when it is released.
+        command = ["just", "build", deck_id]
         print(f"  • Running {' '.join(command)}...")
         result = subprocess.run(
             command,

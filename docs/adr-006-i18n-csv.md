@@ -1,7 +1,7 @@
 # ADR-006: CSV-Based Internationalization
 
 ## Status
-Decided (2026-02-15). The CSV files stay with the web app ([ADR-008](adr-008-webapp.md)), but the code will read them
+Decided (2026-02-15). The CSV files stay with the web app ([ADR-008](adr-008-webapp.md)), and the code reads them
 directly, without SQLite.
 
 ## Context

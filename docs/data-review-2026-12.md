@@ -73,10 +73,10 @@ Also: IPA of 9 other words (missing article, wrong stress sign, wrong consonants
 `g` in 61 words. Reading and listening hints that existed only because of a wrong word were removed.
 
 **Recordings:** the words marked with 🔊 have no audio now, because the old recording says the wrong word. Make the new
-ones with:
+ones with the app ([development.md](development.md#data-from-the-web-app)). It must run, and `AL_APP_URL` and `AL_API_KEY` must be set:
 
 ```bash
-for l in de_de fr_fr es_es it_it pt_pt nl_nl sv_se nb_no ru_ru ar_xa fa_ir hi_in mr_in ta_in kn_in sq_al; do uv run al-tools audio -l $l; done; just sqlite2csv
+for l in de_de fr_fr es_es it_it pt_pt nl_nl sv_se nb_no ru_ru ar_xa fa_ir hi_in mr_in ta_in kn_in sq_al; do uv run al-tools audio -l $l; done; just pull
 ```
 
 ## To decide by a native speaker

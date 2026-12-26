@@ -13,7 +13,7 @@ FROM astral/uv:python3.13-bookworm-slim AS python
 WORKDIR /app
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
 COPY pyproject.toml uv.lock README.md ./
-# Without pandas and Google Cloud: only al-tools on the computer of the maintainer needs them.
+# Without Google Cloud: only al-tools on the computer of the maintainer needs them.
 RUN uv sync --locked --only-group server
 
 FROM python:3.13-slim-bookworm

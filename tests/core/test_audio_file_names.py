@@ -18,7 +18,7 @@ def test_file_name(word, filename):
 
     Ensure that generated MP3 files have very tame non-whitespace ASCII file names.
     """
-    from al_tools.core import create_mp3_filename
+    from al_tools.filenames import create_mp3_filename
 
     output = create_mp3_filename(word, "al_es_es_")
     assert output == filename

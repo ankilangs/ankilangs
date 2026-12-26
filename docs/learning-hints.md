@@ -191,46 +191,18 @@ These words have clear, single meanings in both languages.
 
 ## Editing Hints
 
-### For Non-Technical Contributors
+Hints are edited in the web app: in the deck review, open a card and write the hint. You can choose:
 
-If you're reviewing a deck using the Excel spreadsheet (from the [systematic deck review](../CONTRIBUTING.md#systematic-deck-review)), you'll find hint columns:
-- Column F: `pronunciation_hint`
-- Column G: `spelling_hint`
-- Column H: `reading_hint`
-- Column I: `listening_hint`
+- **For all decks from this language** (usual): this text is the explanation of the concept. The app shows it only on cards that need it,
+  because another card asks the same question.
+- **Only for this card**: a special hint for one card of one deck.
 
-Simply type your hint in the appropriate column. Keep them short but clear.
-
-### For Technical Contributors
-
-Hints are stored in the database in the `translation_pair` table with the same column names as above. You can:
-
-1. Import CSV to SQLite: `just csv2sqlite`
-2. Edit via SQL:
-   ```sql
-   UPDATE translation_pair
-   SET pronunciation_hint = 'financial institution'
-   WHERE key = 'the bank'
-     AND source_locale = 'en_us'
-     AND target_locale = 'es_es';
-   ```
-3. Export back to CSV: `just sqlite2csv`
-
-Alternatively, edit the CSV files in `src/data/` directly (though the SQLite workflow is recommended for complex edits).
+Keep hints short but clear. To write reviews, see [CONTRIBUTING.md](../CONTRIBUTING.md#corrections-and-reviews).
 
 ## Finding Words That Need Hints
 
-The `just check-data` command detects potentially ambiguous words missing hints. For example:
-
-```
-Checking for ambiguous translations...
-Checking en_us → de_de...
-  ⚠️  2 ambiguous words found missing hints
-    - "light": 2 entries, no pronunciation hints
-    - "race": 2 entries, no pronunciation hints
-```
-
-This helps identify words where hints should be added.
+The app finds two cards with the same question and no hint, or the same hint. They are in the to-do lists of the table, and
+`al-tools release` shows them as serious problems.
 
 ## Summary
 

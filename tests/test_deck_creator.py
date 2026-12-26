@@ -1,6 +1,5 @@
 """Tests for deck_creator — creating new 625-word deck scaffolding."""
 
-from pathlib import Path
 from unittest.mock import patch
 
 import pytest
@@ -88,28 +87,6 @@ def test_render_template(creator):
     assert "English" in result
     assert "{TARGET_LANG_NAME_IN_SOURCE}" not in result
     assert "{SOURCE_LANG_NAME}" not in result
-
-
-def test_create_csv_file(creator, tmp_path):
-    """CSV file created with correct headers."""
-    # Point the hardcoded path to tmp_path by patching Path in the module
-    csv_filename = f"625_words-from-{creator.csv_deck_id}.csv"
-    data_dir = tmp_path / "src" / "data"
-    data_dir.mkdir(parents=True)
-
-    with patch("al_tools.deck_creator.Path") as MockPath:
-        # Make Path("src/data") / filename resolve to our tmp dir
-        MockPath.side_effect = lambda *args: Path(*args) if args else Path()
-        MockPath.return_value = data_dir / csv_filename
-        # Just call the actual write logic directly
-        csv_path = data_dir / csv_filename
-        headers = "key,guid,pronunciation hint,spelling hint,reading hint,listening hint,notes\n"
-        csv_path.write_text(headers)
-
-    content = csv_path.read_text()
-    assert content.startswith("key,guid,")
-    assert "pronunciation hint" in content
-    assert "listening hint" in content
 
 
 def test_update_decks_registry(creator, tmp_path):

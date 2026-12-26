@@ -9,9 +9,9 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from al_tools.csv_files import csv_rows
 from al_tools.crowdanki import CrowdAnkiNote, new_guid
 from al_tools.i18n import get_card_type_name, get_language_name, get_ui_string
-from al_tools.import_csv import csv_rows
 from al_tools.model import PRIORITIES, Data
 from al_tools.registry import Deck
 
@@ -35,19 +35,6 @@ def labels(source_locale: str, target_locale: str) -> dict[str, str]:
     return {
         t: f"{language} | {get_card_type_name(source_locale, f'ipa_{t.lower()}')}"
         for t in TEMPLATES
-    }
-
-
-def examples_from_csv(data_dir: Path, locale: str) -> Examples:
-    short = locale.split("_")[0]
-    return {
-        row["key"]: Example(
-            row[f"text:{short}"],
-            row[f"ipa:{short}"],
-            row[f"audio:{short}"].removeprefix("[sound:").removesuffix("]"),
-            row[f"audio source:{short}"],
-        )
-        for row in csv_rows(data_dir / f"625_words-base-{locale}.csv")
     }
 
 

@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from al_tools import data_files
+from al_tools.filenames import locale_folder
 
 DEFAULT_URL = "https://app.ankilangs.org"
 TIMEOUT_S = 60
@@ -107,11 +108,6 @@ class Pulled:
         return bool(self.data or self.audio or self.removed)
 
 
-def _folder(locale: str) -> str:
-    language, _, region = locale.partition("_")
-    return f"{language}_{region.upper()}"
-
-
 def _audio_files(files: data_files.Files) -> dict[str, str]:
     """Path below src/media/audio: SHA-256"""
     out = {}
@@ -123,7 +119,7 @@ def _audio_files(files: data_files.Files) -> dict[str, str]:
             if name := word.get("audio"):
                 if not re.fullmatch(r"[\w-][\w. -]*", name):
                     raise AppError(f"This is not a file name: {name!r}")
-                out[f"{_folder(locale)}/{name}"] = word.get("sha256", "")
+                out[f"{locale_folder(locale)}/{name}"] = word.get("sha256", "")
     return out
 
 
@@ -144,10 +140,6 @@ def pull(app: AppClient, source_dir: Path) -> Pulled:
     Audio comes first and the data last: after an error in the middle, the old data still fits.
     """
     data_dir, audio_dir = source_dir / "data", source_dir / "media/audio"
-    if not data_files.exists(data_dir) and list(data_dir.glob("625_words-*.csv")):
-        raise AppError(
-            "The CSV files are still the source of the data. See docs/changeover.md."
-        )
     texts = app.get("/api/export")["files"]
     if bad := [p for p in texts if not re.fullmatch(r"(\w+/)?\w+\.json", p)]:
         raise AppError(f"This is not a data file: {bad[0]!r}")
@@ -212,6 +204,23 @@ def make_audio(
         if number < len(needed):
             time.sleep(delay)
     return len(needed)
+
+
+# ---------------------------------------------------------------- New deck
+
+
+def create_deck(
+    app: AppClient, deck_id: str, source_locale: str, target_locale: str, list_id: str
+) -> None:
+    """The app then gives each note a GUID, and shows what is missing."""
+    op = {
+        "op": "create_deck",
+        "id": deck_id,
+        "list": list_id,
+        "source_locale": source_locale,
+        "target_locale": target_locale,
+    }
+    app.change(f"New deck: {deck_id}", op)
 
 
 # ---------------------------------------------------------------- Release

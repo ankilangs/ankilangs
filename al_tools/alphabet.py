@@ -16,9 +16,9 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
+from al_tools.csv_files import csv_rows
 from al_tools.crowdanki import CrowdAnkiNote, new_guid
 from al_tools.i18n import get_card_type_name, get_language_name, get_ui_string
-from al_tools.import_csv import csv_rows
 from al_tools.ipa import Examples
 from al_tools.model import PRIORITIES
 from al_tools.registry import Deck

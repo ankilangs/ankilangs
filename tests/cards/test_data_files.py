@@ -5,11 +5,7 @@ from pathlib import Path
 import pytest
 
 from al_tools import data_files
-from al_tools.cards import make_notes
-from al_tools.differences import report_differences
-from al_tools.import_csv import import_csv
 from al_tools.model import READING, Check, DeckConcept, Hint
-from al_tools.registry import DeckRegistry
 from tests.cards.builder import Builder
 
 REPO = Path(__file__).parents[2]
@@ -65,41 +61,10 @@ def test_a_change_of_one_word_changes_one_line(full, tmp_path):
     assert len([1 for a, b in zip(before, after, strict=True) if a != b]) == 1
 
 
-@pytest.mark.skipif(
-    data_files.exists(REPO / "src/data"), reason="the CSV files are gone"
-)
-def test_real_data_every_difference_has_a_rule():
-    """The report raises an error for a difference that no rule explains."""
-    registry = DeckRegistry(REPO / "decks.yaml")
-    text = report_differences(REPO / "src/data", registry)
-    assert text == (REPO / "docs/concept-model-differences.md").read_text(), (
-        "Run: uv run al-tools report-differences"
-    )
-
-
-@pytest.mark.skipif(
-    data_files.exists(REPO / "src/data"), reason="the CSV files are gone"
-)
-def test_real_data_gives_the_same_decks_after_export_and_import():
-    decks = {
-        d.deck_id: (d.source_locale, d.target_locale)
-        for d in DeckRegistry(REPO / "decks.yaml").by_type("625")
-    }
-    data, _ = import_csv(REPO / "src/data", decks)
-    again = data_files.from_files(data_files.to_files(data))
-    for deck in decks:
-        old, new = make_notes(data, deck), make_notes(again, deck)
-        assert [n.content for n in old] == [n.content for n in new]
-        assert all(n.guid for n in new)
-
-
-def test_priority_survives_and_the_highest_wins():
-    b = Builder()
-    sky = b.concept("sky", en="sky", es="el cielo")
-    heaven = b.concept("heaven", en="sky", es="el cielo")
-    b.data.concepts[sky].priority = "3"
-    b.data.concepts[heaven].priority = "2"
-    data = data_files.from_files(data_files.to_files(b.data))
-    assert data.concepts[sky].priority == "3"
-    (note,) = make_notes(data, "deck")  # one note for both
-    assert note.priority == "2"
+def test_real_data_stays_the_same_after_reading_and_writing(tmp_path):
+    source = REPO / "src/data"
+    data_files.write(tmp_path, data_files.to_files(data_files.read(source)))
+    files = sorted(tmp_path.rglob("*.json"))
+    assert len(files) > 40
+    for file in files:
+        assert file.read_text() == (source / file.relative_to(tmp_path)).read_text()

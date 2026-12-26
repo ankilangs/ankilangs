@@ -158,15 +158,14 @@ src/media/audio/<locale>/         MP3 files
 - The GitHub job runs `al-tools pull`, then the data checks, then commits. A push with the token of the job
   starts no other workflow, so the checks must run in the job.
 - The CI job that compares `build/` with the source must go: `build/` changes only at a release.
-- `minimal_pairs-*.csv` and `i18n/*.csv` stay as files and are edited in Git. Without `data.db`, the code reads
+- `minimal_pairs-*.csv` and `i18n/*.csv` stay as files and are edited in Git. The code reads
   them directly ([ADR-006](adr-006-i18n-csv.md)).
 
 ## 8. Move the data
 
-`al-tools import-csv` makes a new database from the CSV files. It can run many times. Until the change day, the
-CSV files are the source.
+Done on 2026-12-26. The import made the new data from the CSV files:
 
-| Today | New |
+| CSV files | New |
 |---|---|
 | 629 keys | 629 concepts in the list "625 words", key = label |
 | 11,322 texts | About 11,000 words: same language, text and IPA → one word, first audio file stays |

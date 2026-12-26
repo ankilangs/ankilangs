@@ -1,4 +1,4 @@
-"""Names of the audio files (ADR-002)."""
+"""Names of the audio files and their folders (ADR-002)."""
 
 import re
 import unicodedata
@@ -12,6 +12,12 @@ def _remove_diacritics(s: str) -> str:
     # Keep only the base characters, except if the combining ones are their own
     # letters (Mc) (which do not occur in European languages).
     return "".join(x for x in decomposed if unicodedata.category(x) not in ["Mn", "Me"])
+
+
+def locale_folder(locale: str) -> str:
+    """The folder in src/media/audio: es_es → es_ES"""
+    language, _, region = locale.partition("_")
+    return f"{language}_{region.upper()}"
 
 
 def create_mp3_filename(text: str, prefix: str = "") -> str:

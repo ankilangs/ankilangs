@@ -20,7 +20,7 @@ def main() -> None:
     port = int(os.environ.get("E2E_PORT", "8123"))
     with tempfile.TemporaryDirectory() as folder:
         config = Config(Path(folder), f"http://localhost:{port}")
-        _import(config, Path("src"), Path("decks.yaml"))
+        _import(config, Path("src"))
         app = create_app(config)
         accounts = app.state.accounts
 

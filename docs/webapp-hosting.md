@@ -18,7 +18,7 @@ For the person who runs https://app.ankilangs.org. You need a server with Docker
    ```
 6. Fill the empty database from a copy of the repository on the server:
    ```bash
-   docker compose run --rm -v /path/to/ankilangs:/repo:ro app python -m webapp.server import --source /repo/src --decks /repo/decks.yaml
+   docker compose run --rm -v /path/to/ankilangs:/repo:ro app python -m webapp.server import --source /repo/src
    ```
    ```bash
    docker compose restart app

@@ -1,7 +1,7 @@
 # ADR-001: SQLite Cache for CSV Data Operations
 
 ## Status
-Decided (2026-01-17). Valid until the web app is in use, then replaced by [ADR-008](adr-008-webapp.md).
+Replaced by [ADR-008](adr-008-webapp.md) (2026-12-26). The CSV files and `data.db` do not exist any more.
 
 ## Context
 

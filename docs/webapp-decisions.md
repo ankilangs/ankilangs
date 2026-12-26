@@ -13,13 +13,13 @@ labels and the file names of releases do not change.
 
 *Cost to change:* small.
 
-### 2. `just build` still uses the CSV files
+### 2. The CSV files are gone before the app is hosted
 
-The new card rules are ready (`al-tools build --concepts <folder>`), but they are not used for the normal build until
-you accept [the report of differences](concept-model-differences.md) and change over. After that, `src/data/concepts.json`
-exists and `al-tools build` uses the JSON files by itself.
+Decided by the maintainer (2026-12-26). `just build` uses the JSON files and the new card rules. The
+[report of differences](concept-model-differences.md) shows what changed. Until the app is hosted, data is changed with the app on
+a computer.
 
-*Cost to change:* none.
+*Cost to change:* revert one commit.
 
 ### 3. Notes of a merged group
 
@@ -188,9 +188,9 @@ To remove a word from a concept, use the panel of the concept. An empty cell is 
 A reviewer did not like the first voice, so `al-tools audio` chooses one of the others for this word. If all voices are
 wrong, only a recording or another TTS text helps.
 
-### 33. `al-tools pull` refuses to run while there are CSV files
+### 33. New decks are made in the app and in `decks.yaml`
 
-Two sources of the same data in one folder would be confusing. The move is one step on the change day.
+`al-tools create-deck` does both. The app gives the notes their GUIDs, and `decks.yaml` has the names and IDs for Anki.
 
 ### 34. The daily job commits data, not `build/`, and only into a pull request
 
@@ -251,10 +251,9 @@ development.
   suspend a type.
 - **File names of recordings come from the text**, not from the position: a new phrase in the middle must not change them.
 
-### 39. The phrases are three CSV files, not in `data.db`
+### 39. The phrases are a second list in the app
 
-They already use the rules of the new model (hints, merged notes) and are imported into the app as a second list. To put
-them into the old tables would have been work for only the time until the change day.
+They use the same rules for hints and merged notes as the 625 words.
 
 ### 40. Deck names in the app include the list
 
@@ -274,7 +273,7 @@ disappear. The price: a prototype that becomes a real deck needs a place in the 
   (`3_Later`) have no listening card, because to hear an English "m" is no exercise. /ŋ/ is missing: no word with a
   recording has it.
 - **Example words are references** to the 625 words. If a word gets a better recording, this deck gets it too. If a word
-  changes and no longer has the sound, the build stops and says which row needs another word. After the change day, that
+  changes and no longer has the sound, the build stops and says which row needs another word. That
   also stops the nightly job until somebody fixes the row.
 - **An empty field `Symbol Audio`** for the sound alone. Fields cannot be added after the first release, and a good
   recording of single sounds would help later.
@@ -289,8 +288,8 @@ disappear. The price: a prototype that becomes a real deck needs a place in the 
 
 ### 43. What was done for #127, #56, #57 and #58
 
-- **`the drug` is the narcotic now** in all languages. That part needs no split, so it does not wait for the change day.
-  `medicine` gets "drug" as an extra word, and `to call` is split, after the change day: the CSV files cannot do it.
+- **`the drug` is the narcotic now** in all languages. That part needs no split.
+  `medicine` gets "drug" as an extra word, and `to call` is split. Not done yet: this is work in the app.
 - **Dutch "geneesmiddel" became "het medicijn"**, as a native speaker wrote in #127. Its recording already existed.
 - **Hints for 19 English words with several everyday meanings** (letter, court, note, to play, …) in all decks from English. They
   only help with the Pronunciation card: without one, "the letter" could also be "la letra".
@@ -336,9 +335,9 @@ Same card types as Hindi (decision 45), with these additions:
 
 **Before the release:** a native speaker should check the sounds, the tips and the 9 words that are not among the 625.
 
-### 47. `al-tools check --auto-fix` keeps the recordings of phrases and letters
+### 47. `al-tools pull` keeps the recordings of letters
 
-It deletes audio files that are not in `data.db`. The phrases and letters are never there, so it would have deleted them.
+It deletes only audio files that the data had before. The letters are not in the app.
 
 ### 48. Prototypes: one note type for words and sentences, with changing sentences
 

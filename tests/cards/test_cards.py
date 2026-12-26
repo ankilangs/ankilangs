@@ -2,7 +2,12 @@
 
 import pytest
 
-from al_tools.cards import find_problems, make_notes, note_fields
+from al_tools.cards import (
+    find_problems,
+    is_gender_pair,
+    make_notes,
+    note_fields,
+)
 from al_tools.model import (
     LISTENING,
     PRONUNCIATION,
@@ -257,3 +262,18 @@ def test_language_without_audio_is_one_problem():
         b.word("es", text).audio = ""
     problems = find_problems(b.data, "deck")
     assert [p.kind for p in problems if "audio" in p.kind] == ["language_without_audio"]
+
+
+@pytest.mark.parametrize(
+    ("text", "pair"),
+    [
+        ("Obrigado. / Obrigada.", True),
+        ("Enchanté. / Enchantée.", True),
+        ("Soy alérgico a eso. / Soy alérgica a eso.", True),
+        ("Voy a casa. / Voy a comer.", False),
+        ("Hola. / Hola.", False),
+        ("Hola. / Buenas.", False),
+    ],
+)
+def test_gender_forms_of_a_phrase_are_one_word(text, pair):
+    assert is_gender_pair(text) is pair

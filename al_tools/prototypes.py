@@ -16,8 +16,8 @@ from typing import Any
 
 import yaml
 
+from al_tools.csv_files import csv_rows
 from al_tools.crowdanki import CrowdAnkiNote, deck_json, load_note_model, write_deck
-from al_tools.import_csv import csv_rows
 
 SOUND = re.compile(r"\[sound:(.+?)\]")
 MEDIA = re.compile(r'\[sound:(.+?)\]|<audio[^>]* src="(.+?)"')

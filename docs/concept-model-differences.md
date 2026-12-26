@@ -1,8 +1,7 @@
 # Differences of the Decks with the Concept Model
 
-Written by `al-tools report-differences`. It compares each note that is built from the CSV
-files today with the note from the card rules ([ADR-007](adr-007-concept-model.md)). All
-GUIDs stay. A difference that no rule explains is an error.
+How the change from CSV files to concepts (2026-12-26) changed the notes, by the card rules of
+[ADR-007](adr-007-concept-model.md). All GUIDs stay. The next release of each deck brings these changes to the learners.
 
 | Rule | Cards | Why |
 |---|---|---|

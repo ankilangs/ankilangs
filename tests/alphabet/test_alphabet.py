@@ -18,10 +18,8 @@ from al_tools.alphabet import (
     unknown_letters,
 )
 from al_tools.build import build_decks
-from al_tools.core import csv2sqlite
-from al_tools.import_csv import csv_rows
-from al_tools.ipa import examples_from_csv
-from al_tools.phrases import import_all
+from al_tools.csv_files import csv_rows
+from al_tools.ipa import examples_from_data
 from al_tools.registry import DeckRegistry
 
 REPO = Path(__file__).parents[2]
@@ -29,39 +27,31 @@ REGISTRY = DeckRegistry(REPO / "decks.yaml")
 DECK = REGISTRY.get("en_to_hi_alphabet")
 ARABIC = REGISTRY.get("en_to_ar_alphabet")
 LETTERS = REPO / "src/data/alphabet/en_us-to-hi_in.csv"
-pytestmark = pytest.mark.skipif(
-    data_files.exists(REPO / "src/data"), reason="the CSV files are gone"
-)
 
 
-def _build(tmp: Path, data=None, deck=DECK) -> dict:
+def _examples(locale: str):
+    return examples_from_data(data_files.read(REPO / "src/data"), locale)
+
+
+def _build(tmp: Path, deck=DECK) -> dict:
     build_decks(
-        tmp / "test.db",
         REPO / "src/data",
         REPO / "src",
         tmp / "build",
         REPO / "decks.yaml",
         deck_ids=[deck.deck_id],
-        data=data,
     )
     return json.loads((tmp / "build" / deck.tag_name / "deck.json").read_text())
 
 
 @pytest.fixture(scope="module")
-def database(tmp_path_factory):
-    tmp = tmp_path_factory.mktemp("alphabet")
-    csv2sqlite(REPO / "src/data", tmp / "test.db", force=True)
-    return tmp
+def deck(tmp_path_factory):
+    return _build(tmp_path_factory.mktemp("hindi"))
 
 
 @pytest.fixture(scope="module")
-def deck(database):
-    return _build(database)
-
-
-@pytest.fixture(scope="module")
-def arabic_deck(database):
-    return _build(database, deck=ARABIC)
+def arabic_deck(tmp_path_factory):
+    return _build(tmp_path_factory.mktemp("arabic"), ARABIC)
 
 
 @pytest.fixture(scope="module")
@@ -90,9 +80,7 @@ def copy(tmp_path):
 
 
 def _notes(data_dir: Path):
-    words, meanings = (
-        examples_from_csv(REPO / "src/data", locale) for locale in ("hi_in", "en_us")
-    )
+    words, meanings = (_examples(locale) for locale in ("hi_in", "en_us"))
     audio = REPO / "src/media/audio/hi_IN"
     return alphabet_notes(data_dir, DECK, words, meanings, audio, [])
 
@@ -127,7 +115,7 @@ def test_all_letters_of_the_625_words_are_in_the_deck(locale):
     rows = csv_rows(LETTERS.with_name(f"en_us-to-{locale}.csv"))
     order = [r["letter"] for r in rows]
     assert len(set(order)) == len(order)
-    for word in examples_from_csv(REPO / "src/data", locale).values():
+    for word in _examples(locale).values():
         assert unknown_letters(word.text.replace("-", ""), order, order) == []
 
 
@@ -136,21 +124,6 @@ def test_fonts_are_in_the_deck(fixture, request):
     deck = request.getfixturevalue(fixture)
     fonts = re.findall(r'url\("(.+?)"\)', deck["note_models"][0]["css"])
     assert len(fonts) == 2 and set(fonts) <= set(deck["media_files"])
-
-
-def test_same_deck_from_the_data_of_the_app(tmp_path, deck):
-    """Only the recording can differ: there, a word with two meanings has one recording."""
-
-    def without_recordings(notes: list[dict]) -> list:
-        return [
-            (n["guid"], n["tags"], [re.sub(r"\[sound:.+?\]", "♪", f) for f in fields])
-            for n in notes
-            for fields in [n["fields"][:-1]]  # the last one is the source of the audio
-        ]
-
-    data, _ = import_all(REPO / "src/data", REGISTRY)
-    again = _build(tmp_path, data)["notes"]
-    assert without_recordings(again) == without_recordings(deck["notes"])
 
 
 def test_word_with_a_later_letter_stops_the_build(tmp_path, copy):

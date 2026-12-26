@@ -3,12 +3,8 @@
 default:
     @just --list
 
-# Ensure data.db exists (created from CSV if missing, preserves existing)
-ensure-db:
-    @[ -f data.db ] || just csv2sqlite
-
 # Run all tests
-test: ensure-db
+test:
     uv run pytest -n auto
 
 # Update golden test files
@@ -20,24 +16,8 @@ check-code:
     uv run ruff format .
     uv run ruff check .
 
-# Check data for ambiguous words missing hints
-check-data:
-    uv run al-tools check
-
-# Run all checks (code + data)
-check: check-code check-data
-
-# Import CSV files to SQLite database
-csv2sqlite input="src/data" db="data.db":
-    uv run al-tools csv2sqlite -i {{input}} -d {{db}}
-
-# Export SQLite database to CSV files
-sqlite2csv db="data.db" output="src/data":
-    uv run al-tools sqlite2csv -d {{db}} -o {{output}}
-
 # Build all decks, or only some: just build en_to_es_625
 build *decks:
-    @[ -f src/data/concepts.json ] || just sqlite2csv
     find src/media -name '.DS_Store' -delete
     uv run al-tools build {{decks}}
 
@@ -74,7 +54,5 @@ webapp-e2e *args: webapp-build
     cd webapp/ui && npm run e2e -- {{args}}
 
 alias b := build
-alias c := check
-alias c2q := csv2sqlite
-alias q2c := sqlite2csv
+alias c := check-code
 alias t := test

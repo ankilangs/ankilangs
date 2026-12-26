@@ -24,11 +24,6 @@ CONCEPTS_FILE = "concepts.json"
 CONTAINERS = ("concepts", "lists", "notes")
 
 
-def exists(data_dir: Path) -> bool:
-    """True if the web app is the source of the data, not the CSV files."""
-    return (data_dir / CONCEPTS_FILE).is_file()
-
-
 def _filled(**values: Any) -> dict[str, Any]:
     return {k: v for k, v in values.items() if v}
 
