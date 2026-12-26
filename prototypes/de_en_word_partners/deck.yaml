@@ -1,0 +1,7 @@
+name: "Englisch (DE zu EN) | Feste Wortverbindungen | Prototyp"
+note_type: gap
+source_locale: de_de
+target_locale: en_us
+description: "Wörter, die im Englischen zusammengehören und auf Deutsch anders heißen."
+labels:
+  Gap: "Englisch | Was fehlt?"

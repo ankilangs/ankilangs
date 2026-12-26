@@ -248,3 +248,11 @@ them into the old tables would have been work for only the time until the change
 ### 40. Deck names in the app include the list
 
 "English → Spanish · Basic phrases". Two decks had the same name otherwise.
+
+## New kinds of decks
+
+### 41. Prototypes live in their own folder
+
+`prototypes/` has six small decks with four new note types, see [its README](../prototypes/README.md). They are not in
+`decks.yaml`, so they cannot be released by accident, and the review app does not have to support shapes that may
+disappear. The price: a prototype that becomes a real deck needs a place in the data model first.

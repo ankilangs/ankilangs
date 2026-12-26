@@ -1,0 +1,8 @@
+name: "English | Natural English in Sentences | Prototype"
+note_type: sentence
+source_locale: en_us
+target_locale: en_us
+description: "Phrasal verbs, idioms and patterns, only to read and understand. Read the sentence and stop at everything that is not obvious. Say it aloud. You do not have to give a definition: the answer only helps you to check. Good: you understood it, with some thinking. Again: you did not, or you thought \"I knew it!\" only when you saw the answer."
+labels:
+  Reading: "English | Understand"
+  Listening: "English | Listen and understand"

@@ -1,0 +1,7 @@
+name: "Spanish (EN to ES) | Grammar in Sentences | Prototype"
+note_type: gap
+source_locale: en_us
+target_locale: es_es
+description: "Grammar without tables: each sentence has one gap and one reason. A2 to B2."
+labels:
+  Gap: "Spanish | What is missing?"

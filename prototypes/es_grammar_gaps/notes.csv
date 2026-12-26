@@ -1,0 +1,37 @@
+Sentence,Cue,Translation,Rule,Also Correct,tags
+Madrid {es} la capital de España.,ser / estar,Madrid is the capital of Spain.,"What something is, its identity: ser.",,A2 ser-estar
+La sopa {está} fría.,ser / estar,The soup is cold.,A state that can change: estar.,,A2 ser-estar
+La fiesta {es} en mi casa.,ser / estar,The party is at my house.,Where an event takes place: ser. Where a thing or a person is: estar.,,B1 ser-estar
+Mis llaves {están} en la mesa.,ser / estar,My keys are on the table.,Where a thing is: estar.,,A2 ser-estar
+¿Por qué {estás} tan callado hoy?,ser / estar,Why are you so quiet today?,"Only today, not his character: estar. ""Es callado"" means that he is a quiet person.",,B1 ser-estar
+{Hay} dos bancos en esta calle.,hay / están,There are two banks in this street.,"Something exists, not yet known: hay, also in the plural.",,A2 hay
+Este regalo es {para} mi madre.,por / para,This present is for my mother.,Who gets it: para.,,A2 por-para
+Gracias {por} tu ayuda.,por / para,Thank you for your help.,The reason for thanks: por.,,A2 por-para
+Necesito el informe {para} el lunes.,por / para,I need the report by Monday.,A deadline: para.,,B1 por-para
+Pagué veinte euros {por} el libro.,por / para,I paid twenty euros for the book.,An exchange: por.,,B1 por-para
+Estudio español {para} trabajar en Chile.,por / para,I am learning Spanish in order to work in Chile.,"A goal, ""in order to"": para + infinitive.",,A2 por-para
+Paseamos {por} el parque.,por / para,We walked through the park.,Movement through or around a place: por.,,B1 por-para
+Ayer {comí} paella.,"comer, yo",Yesterday I ate paella.,One finished action: indefinido (preterite).,,A2 past
+"De niño, {comía} paella todos los domingos.","comer, yo","As a child, I used to eat paella every Sunday.",A habit in the past: imperfecto.,,B1 past
+{Llovía} cuando salí de casa.,llover,It was raining when I left the house.,The background of another action: imperfecto.,Estaba lloviendo,B1 past
+"Cuando {tenía} diez años, vivía en Lima.","tener, yo","When I was ten years old, I lived in Lima.",Age in the past: imperfecto.,,B1 past
+De repente {sonó} el teléfono.,sonar,Suddenly the phone rang.,A sudden event: indefinido.,,B1 past
+{Conocí} a Ana en 2015.,"conocer, yo",I met Ana in 2015.,"""Conocer"" in the indefinido means ""to meet for the first time"".",,B1 past
+Quiero que {vengas} a la fiesta.,"venir, tú",I want you to come to the party.,Wish + que + another person: subjunctive.,,B1 subjunctive
+Espero que {tengas} suerte.,"tener, tú",I hope you are lucky.,Hope + que: subjunctive.,,B1 subjunctive
+No creo que {sea} verdad.,ser,I don't think it is true.,"Doubt, ""no creo que"": subjunctive.",,B1 subjunctive
+Creo que {es} verdad.,ser,I think it is true.,"""Creo que"" states an opinion as a fact: indicative.",,B1 subjunctive
+"Cuando {llegues}, llámame.","llegar, tú","When you arrive, call me.","""Cuando"" + future: subjunctive.",,B1 subjunctive
+"Cuando {llego} a casa, siempre ceno.","llegar, yo","When I get home, I always have dinner.","""Cuando"" + habit: indicative.",,B1 subjunctive
+Busco un piso que {tenga} balcón.,tener,I am looking for an apartment that has a balcony.,You do not know if it exists: subjunctive.,,B2 subjunctive
+"Si {tuviera} dinero, viajaría más.","tener, yo","If I had money, I would travel more.","Unreal condition: si + imperfect subjunctive, then conditional.",tuviese,B2 subjunctive
+Me {gustan} los gatos.,gustar,I like cats.,"The cats are the subject, so the verb is plural.",,A2 gustar
+A Pedro no {le} gusta el café.,pronoun,Pedro does not like coffee.,"""A Pedro"" needs the pronoun ""le"" as well.",,A2 gustar
+Veo {a} mi hermano los sábados.,preposition,I see my brother on Saturdays.,"A person as direct object needs ""a"".",,A2 prepositions
+¿El libro? {Se lo} di a Marta.,two pronouns,The book? I gave it to Marta.,"""Le lo"" does not exist: le becomes se.",,B1 pronouns
+Pienso {en} ti todos los días.,preposition,I think about you every day.,pensar en = to think about.,,B1 prepositions
+Tengo {que} trabajar mañana.,tener …,I have to work tomorrow.,tener que + infinitive = to have to.,,A2 verbs
+Acabo {de} comer.,acabar …,I have just eaten.,acabar de + infinitive = to have just done something.,,B1 verbs
+Llevo dos años {aprendiendo} español.,aprender,I have been learning Spanish for two years.,llevar + time + gerund: it started in the past and still continues.,,B1 verbs
+Este coche es más caro {que} el otro.,que / de,This car is more expensive than the other one.,Comparison: más … que.,,A2 comparison
+Tiene más {de} cien libros.,que / de,She has more than a hundred books.,Before a number: más de.,,B1 comparison

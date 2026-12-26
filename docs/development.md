@@ -431,6 +431,8 @@ This automatically:
 
 After creating, add vocabulary data to the new CSV file.
 
+To try a new *kind* of deck, use [prototypes/](../prototypes/README.md).
+
 A new language for the phrases: add its text and IPA to `src/data/phrases/words.csv`, and a deck with `deck_type: phrases`
 and new IDs to `decks.yaml`.
 

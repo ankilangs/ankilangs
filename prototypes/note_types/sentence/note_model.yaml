@@ -1,0 +1,13 @@
+fields:
+- {name: Sentence}
+- {name: Translation}
+- {name: New}
+- {name: Words}
+- {name: Notes}
+- {name: Audio}
+templates:
+- {name: Reading, file: reading.html}
+- {name: Listening, file: listening.html}
+req:
+- [0, any, [0]]
+- [1, any, [5]]

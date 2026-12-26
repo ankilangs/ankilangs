@@ -1,0 +1,41 @@
+
+/* Added to the style of the 625 words */
+.gap {
+  padding: 0 0.3em;
+  border-bottom: 2px solid #0a6b74;
+  color: #0a6b74;
+}
+
+.value b {
+  color: #0a6b74;
+}
+
+.small {
+  max-width: 30em;
+  margin: 0.75em auto;
+  line-height: 1.5;
+}
+
+table.words {
+  margin: 0.75em auto;
+  text-align: left;
+}
+
+table.words td {
+  padding: 0.15em 0.6em;
+}
+
+.nightMode .gap,
+.nightMode .value b {
+  color: #6fd0d8;
+}
+
+.nightMode .gap {
+  border-color: #6fd0d8;
+}
+
+table.words audio {
+  height: 2em;
+  width: 8em;
+  vertical-align: middle;
+}

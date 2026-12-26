@@ -1,0 +1,25 @@
+fields:
+- {name: Symbol}
+- {name: Sound}
+- {name: Spellings}
+- {name: Tip}
+- {name: Word 1}
+- {name: IPA 1}
+- {name: Audio 1}
+- {name: Gap 1}
+- {name: Word 2}
+- {name: IPA 2}
+- {name: Audio 2}
+- {name: Gap 2}
+- {name: Word 3}
+- {name: IPA 3}
+- {name: Audio 3}
+- {name: Gap 3}
+templates:
+- {name: Symbol, file: symbol.html}
+- {name: Listening, file: listening.html}
+- {name: Reading, file: reading.html}
+req:
+- [0, any, [0]]
+- [1, any, [6]]
+- [2, any, [9]]

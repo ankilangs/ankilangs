@@ -41,6 +41,10 @@ build *decks:
     find src/media -name '.DS_Store' -delete
     uv run al-tools build {{decks}}
 
+# Build the prototypes of new kinds of decks, as .apkg and preview.html in build/prototypes
+prototypes *names:
+    uv run --group anki al-tools prototype --apkg {{names}}
+
 # Get the newest data and audio from the web app
 pull:
     uv run al-tools pull

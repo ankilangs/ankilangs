@@ -1,0 +1,19 @@
+fields:
+- {name: Word}
+- {name: IPA}
+- {name: Audio}
+- {name: Part of Speech}
+- {name: Definition}
+- {name: Sentence}
+- {name: Gap}
+- {name: Sentence 2}
+- {name: Usage}
+- {name: Say It}
+templates:
+- {name: Meaning, file: meaning.html}
+- {name: Word, file: word.html}
+- {name: Pronunciation, file: pronunciation.html}
+req:
+- [0, any, [5]]
+- [1, any, [6]]
+- [2, any, [9]]

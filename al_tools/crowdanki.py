@@ -46,12 +46,14 @@ def load_note_model(
     name: str,
     labels: dict[str, str] | None = None,
     only: Iterable[str] | None = None,
+    css: str | None = None,
 ) -> dict[str, Any]:
     """Make a note type from the shared templates.
 
     Args:
         labels: text for the placeholder, per card template ("Reading": "Spanish | Reading")
         only: names of the card templates to use. All by default.
+        css: style, if the folder has no style.css
     """
     config = yaml.safe_load((folder / "note_model.yaml").read_text(encoding="utf-8"))
     names = [t["name"] for t in config["templates"]]
@@ -81,7 +83,7 @@ def load_note_model(
     return {
         "__type__": "NoteModel",
         "crowdanki_uuid": uuid,
-        "css": (folder / "style.css").read_text(encoding="utf-8"),
+        "css": css or (folder / "style.css").read_text(encoding="utf-8"),
         "flds": [
             {
                 "font": f.get("font", "Liberation Sans"),

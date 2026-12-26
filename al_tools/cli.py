@@ -27,6 +27,7 @@ from al_tools.app_client import (
 from al_tools.build import build_decks
 from al_tools.differences import report_differences
 from al_tools.phrases import import_all, make_phrase_audio, phrase_status
+from al_tools.prototypes import build_prototypes
 from al_tools.i18n import get_apkg_filename, get_language_name
 
 
@@ -99,6 +100,22 @@ def cli():
         action="store_true",
         help="Make the audio that the web app needs, and send it there (needs AL_API_KEY). "
         "Always so if the app is the source of the data",
+    )
+
+    prototype_parser = subparsers.add_parser(
+        "prototype",
+        help="Build the prototypes of new kinds of decks",
+        description="Build the decks in prototypes/, to try new kinds of cards. They are never published.",
+    )
+    prototype_parser.add_argument("names", nargs="*", help="Default: all")
+    prototype_parser.add_argument("--source-dir", type=str, default="src")
+    prototype_parser.add_argument(
+        "--output", type=str, default="build/prototypes", help="Output folder"
+    )
+    prototype_parser.add_argument(
+        "--apkg",
+        action="store_true",
+        help="Also make .apkg files and a preview page (needs: uv run --group anki)",
     )
 
     build_parser = subparsers.add_parser(
@@ -427,6 +444,19 @@ def cli():
             delay=args.delay,
             seed=seed,
         )
+    elif args.command == "prototype":
+        try:
+            made = build_prototypes(
+                Path("prototypes"),
+                Path(args.source_dir),
+                Path(args.output),
+                args.names,
+                args.apkg,
+            )
+        except ValueError as e:
+            raise SystemExit(f"❌ {e}") from e
+        for path in made:
+            print(path)
     elif args.command == "build":
         build_decks(
             Path(args.database),

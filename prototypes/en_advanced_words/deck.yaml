@@ -1,0 +1,9 @@
+name: "English | Advanced Words | Prototype"
+note_type: word
+source_locale: en_us
+target_locale: en_us
+description: "For people who read English well. First you meet the word in a sentence. The second card asks for it in another sentence. Words with a surprising pronunciation have a third card. With \"What does it mean?\", you do not have to give a definition: understand the sentence, then check."
+labels:
+  Meaning: "English | What does it mean?"
+  Word: "English | Which word?"
+  Pronunciation: "English | Say it"

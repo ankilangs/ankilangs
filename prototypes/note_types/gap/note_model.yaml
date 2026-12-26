@@ -1,0 +1,12 @@
+fields:
+- {name: Sentence}
+- {name: Gap}
+- {name: Cue}
+- {name: Translation}
+- {name: Rule}
+- {name: Also Correct}
+- {name: Audio}
+templates:
+- {name: Gap, file: gap.html}
+req:
+- [0, any, [1]]

@@ -113,12 +113,13 @@ def _export(col: Collection, out: Path) -> None:
     )
 
 
-def make_apkg(deck_json: Path, published: Path, out: Path) -> None:
+def make_apkg(deck_json: Path, published: Path | None, out: Path) -> None:
     """Make the .apkg like the maintainer: CrowdAnki import into a profile that has the
     published note types, then an export."""
     deck = json.loads(deck_json.read_text(encoding="utf-8"))
     with collection(published) as col:
-        deck_id = next(d for d in col.decks.all_names_and_ids() if d.id != 1).id
+        known_decks = [d.id for d in col.decks.all_names_and_ids() if d.id != 1]
+        deck_id = known_decks[0] if known_decks else col.decks.id(deck["name"])
         types = {}
         for source in deck["note_models"]:
             kind = col.models.by_name(source["name"])
@@ -133,7 +134,10 @@ def make_apkg(deck_json: Path, published: Path, out: Path) -> None:
             kind["css"] = source["css"]
             for old, new in zip(kind["tmpls"], source["tmpls"], strict=True):
                 old.update(name=new["name"], qfmt=new["qfmt"], afmt=new["afmt"])
-            col.models.save(kind)
+            if kind["id"]:
+                col.models.save(kind)
+            else:
+                col.models.add(kind)
             types[source["crowdanki_uuid"]] = col.models.by_name(source["name"])
         for file in (deck_json.parent / "media").iterdir():
             Path(col.media.dir(), file.name).write_bytes(file.read_bytes())
