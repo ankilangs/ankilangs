@@ -54,7 +54,7 @@
             "timer": 0
         }
     ],
-    "desc": "84 Sätze für die ersten Tage mit Französisch, wenn du schon Deutsch sprichst: grüßen, um Hilfe bitten, den Weg finden, bestellen und bezahlen. Beginne mit den Karten, die den Tag `AnkiLangs::Priority::1_Essential` haben.\n\nDieser Stapel ist noch nicht fertig! Er hat noch keine Audiodateien, und noch kein Muttersprachler hat ihn geprüft.  \nSiehe <a href=\"https://ankilangs.org/decks/de-to-fr-phrases/\">die Seite dieses Stapels</a> für Updates, Dokumentation und um Probleme zu melden.  \nMehr Stapel auf <a href=\"https://ankilangs.org\">AnkiLangs.org</a>.  \n<b>Version: </b>0.1.0-dev\n",
+    "desc": "100 Sätze für die ersten Tage mit Französisch, wenn du schon Deutsch sprichst: grüßen, um Hilfe bitten, den Weg finden, bestellen und bezahlen. Beginne mit den Karten, die den Tag `AnkiLangs::Priority::1_Essential` haben.\n\nJeder Satz hat vier Karten: lesen, beim Hören verstehen, sagen und schreiben. Wenn du eine Art nicht brauchst, suche in der Kartenverwaltung von Anki nach `card:Spelling` (oder `card:Reading`, `card:Listening`, `card:Pronunciation`) und schließe diese Karten aus.\n\nDieser Stapel ist noch nicht fertig! Er hat noch keine Audiodateien, und noch kein Muttersprachler hat ihn geprüft.  \nSiehe <a href=\"https://ankilangs.org/decks/de-to-fr-phrases/\">die Seite dieses Stapels</a> für Updates, Dokumentation und um Probleme zu melden.  \nMehr Stapel auf <a href=\"https://ankilangs.org\">AnkiLangs.org</a>.  \n<b>Version: </b>0.1.0-dev\n",
     "dyn": 0,
     "extendNew": 0,
     "extendRev": 0,
@@ -536,6 +536,54 @@
             "__type__": "Note",
             "data": "",
             "fields": [
+                "Ja.",
+                "Oui.",
+                "/wi/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "cOqlg!]oKs",
+            "note_model_uuid": "a327d6fd-08a4-4881-8fae-85a09bad901d",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Nein.",
+                "Non.",
+                "/nɔ̃/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "H-Dpe_r`F7",
+            "note_model_uuid": "a327d6fd-08a4-4881-8fae-85a09bad901d",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
                 "Bitte.",
                 "S'il vous plaît.",
                 "/sil vu plɛ/",
@@ -602,6 +650,30 @@
             "tags": [
                 "AnkiLangs::FR",
                 "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Nein, danke.",
+                "Non, merci.",
+                "/nɔ̃ mɛʁsi/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "A;)M3(+[t#",
+            "note_model_uuid": "a327d6fd-08a4-4881-8fae-85a09bad901d",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -944,6 +1016,30 @@
             "__type__": "Note",
             "data": "",
             "fields": [
+                "Ich bin im Urlaub hier.",
+                "Je suis ici en vacances.",
+                "/ʒə sɥi isi ɑ̃ vakɑ̃s/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "f%*9~.zVtO",
+            "note_model_uuid": "a327d6fd-08a4-4881-8fae-85a09bad901d",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
                 "Wie alt bist du?",
                 "Tu as quel âge ?",
                 "/ty a kɛl ɑʒ/",
@@ -1102,6 +1198,30 @@
             ],
             "flags": 0,
             "guid": "jQuG.dpE1`",
+            "note_model_uuid": "a327d6fd-08a4-4881-8fae-85a09bad901d",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Können Sie das bitte aufschreiben?",
+                "Pouvez-vous l'écrire, s'il vous plaît ?",
+                "/puve vu lekʁiʁ sil vu plɛ/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "DLe}:=ON<t",
             "note_model_uuid": "a327d6fd-08a4-4881-8fae-85a09bad901d",
             "tags": [
                 "AnkiLangs::FR",
@@ -1376,6 +1496,30 @@
             "__type__": "Note",
             "data": "",
             "fields": [
+                "Wo ist die Bushaltestelle?",
+                "Où est l'arrêt de bus ?",
+                "/u ɛ laʁɛ də bys/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "h!y+_$AsR<",
+            "note_model_uuid": "a327d6fd-08a4-4881-8fae-85a09bad901d",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
                 "Wie komme ich dorthin?",
                 "Comment est-ce que j'y vais ?",
                 "/kɔmɑ̃ ɛs kə ʒi vɛ/",
@@ -1414,6 +1558,30 @@
             ],
             "flags": 0,
             "guid": "Az:H~Pluog",
+            "note_model_uuid": "a327d6fd-08a4-4881-8fae-85a09bad901d",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Können Sie mir das auf der Karte zeigen?",
+                "Pouvez-vous me montrer sur la carte ?",
+                "/puve vu mə mɔ̃tʁe syʁ la kaʁt/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "Fqso4~.Rx~",
             "note_model_uuid": "a327d6fd-08a4-4881-8fae-85a09bad901d",
             "tags": [
                 "AnkiLangs::FR",
@@ -1520,6 +1688,30 @@
             "__type__": "Note",
             "data": "",
             "fields": [
+                "Wann öffnen Sie?",
+                "Vous ouvrez à quelle heure ?",
+                "/vu z‿uvʁe a kɛl œʁ/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "vcp3<foHa,",
+            "note_model_uuid": "a327d6fd-08a4-4881-8fae-85a09bad901d",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
                 "Wann fährt der Zug ab?",
                 "Quand part le train ?",
                 "/kɑ̃ paʁ lə tʁɛ̃/",
@@ -1558,6 +1750,54 @@
             ],
             "flags": 0,
             "guid": "D]NtA`ng2S",
+            "note_model_uuid": "a327d6fd-08a4-4881-8fae-85a09bad901d",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Fährt dieser Bus zum Flughafen?",
+                "Ce bus va à l'aéroport ?",
+                "/sə bys va a laeʁɔpɔʁ/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "jHlWh#4h>c",
+            "note_model_uuid": "a327d6fd-08a4-4881-8fae-85a09bad901d",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Halten Sie bitte hier.",
+                "Arrêtez-vous ici, s'il vous plaît.",
+                "/aʁɛte vu isi sil vu plɛ/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "I2+tIM0@:n",
             "note_model_uuid": "a327d6fd-08a4-4881-8fae-85a09bad901d",
             "tags": [
                 "AnkiLangs::FR",
@@ -1736,6 +1976,30 @@
             "__type__": "Note",
             "data": "",
             "fields": [
+                "Was empfehlen Sie?",
+                "Qu'est-ce que vous me conseillez ?",
+                "/kɛs kə vu mə kɔ̃seje/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "znpdrr8:{Z",
+            "note_model_uuid": "a327d6fd-08a4-4881-8fae-85a09bad901d",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
                 "Einen Kaffee, bitte.",
                 "Un café, s'il vous plaît.",
                 "/œ̃ kafe sil vu plɛ/",
@@ -1750,6 +2014,30 @@
             ],
             "flags": 0,
             "guid": "F@i_|Femc*",
+            "note_model_uuid": "a327d6fd-08a4-4881-8fae-85a09bad901d",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Ein Glas Wasser, bitte.",
+                "Un verre d'eau, s'il vous plaît.",
+                "/œ̃ vɛʁ do sil vu plɛ/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "rT<FJ;,F/{",
             "note_model_uuid": "a327d6fd-08a4-4881-8fae-85a09bad901d",
             "tags": [
                 "AnkiLangs::FR",
@@ -1798,6 +2086,30 @@
             ],
             "flags": 0,
             "guid": "tKC?SW;#A;",
+            "note_model_uuid": "a327d6fd-08a4-4881-8fae-85a09bad901d",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Ich bin allergisch gegen Nüsse.",
+                "Je suis allergique aux fruits à coque.",
+                "/ʒə sɥi z‿alɛʁʒik o fʁɥi a kɔk/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "C|$CFIO?o`",
             "note_model_uuid": "a327d6fd-08a4-4881-8fae-85a09bad901d",
             "tags": [
                 "AnkiLangs::FR",
@@ -2024,6 +2336,30 @@
             "__type__": "Note",
             "data": "",
             "fields": [
+                "Gibt es hier in der Nähe eine Apotheke?",
+                "Il y a une pharmacie près d'ici ?",
+                "/il j‿a yn faʁmasi pʁɛ disi/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "O4y#3s_Yb",
+            "note_model_uuid": "a327d6fd-08a4-4881-8fae-85a09bad901d",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
                 "Hilfe!",
                 "Au secours !",
                 "/o səkuʁ/",
@@ -2062,6 +2398,30 @@
             ],
             "flags": 0,
             "guid": "t*VK]Af#s-",
+            "note_model_uuid": "a327d6fd-08a4-4881-8fae-85a09bad901d",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Ich habe meinen Reisepass verloren.",
+                "J'ai perdu mon passeport.",
+                "/ʒe pɛʁdy mɔ̃ paspɔʁ/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "I9};#ynA-L",
             "note_model_uuid": "a327d6fd-08a4-4881-8fae-85a09bad901d",
             "tags": [
                 "AnkiLangs::FR",
@@ -2254,6 +2614,30 @@
             ],
             "flags": 0,
             "guid": "HvKCE0jB7|",
+            "note_model_uuid": "a327d6fd-08a4-4881-8fae-85a09bad901d",
+            "tags": [
+                "AnkiLangs::FR",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Ich möchte ein Zimmer für zwei Nächte.",
+                "Je voudrais une chambre pour deux nuits.",
+                "/ʒə vudʁɛ yn ʃɑ̃bʁ puʁ dø nɥi/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "L&cA]keFfQ",
             "note_model_uuid": "a327d6fd-08a4-4881-8fae-85a09bad901d",
             "tags": [
                 "AnkiLangs::FR",

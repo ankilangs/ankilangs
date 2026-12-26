@@ -1,6 +1,6 @@
 ---
 title: "Spanisch (DE zu ES) | Erste Sätze"
-description: "84 Sätze für die ersten Tage mit Spanisch, wenn du schon Deutsch sprichst: grüßen, um Hilfe bitten, den Weg finden, bestellen und bezahlen."
+description: "100 Sätze für die ersten Tage mit Spanisch, wenn du schon Deutsch sprichst: grüßen, um Hilfe bitten, den Weg finden, bestellen und bezahlen."
 aliases:
   - /docs/decks/de-to-es-phrases/
 deck_id: de_to_es_phrases
@@ -14,7 +14,9 @@ weight: 20
 
 **Status:** Unreleased
 
-84 Sätze für die ersten Tage mit Spanisch, wenn du schon Deutsch sprichst: grüßen, um Hilfe bitten, den Weg finden, bestellen und bezahlen. Beginne mit den Karten, die den Tag `AnkiLangs::Priority::1_Essential` haben.
+100 Sätze für die ersten Tage mit Spanisch, wenn du schon Deutsch sprichst: grüßen, um Hilfe bitten, den Weg finden, bestellen und bezahlen. Beginne mit den Karten, die den Tag `AnkiLangs::Priority::1_Essential` haben.
+
+Jeder Satz hat vier Karten: lesen, beim Hören verstehen, sagen und schreiben. Wenn du eine Art nicht brauchst, suche in der Kartenverwaltung von Anki nach `card:Spelling` (oder `card:Reading`, `card:Listening`, `card:Pronunciation`) und schließe diese Karten aus.
 
 Dieser Stapel ist noch nicht fertig! Er hat noch keine Audiodateien, und noch kein Muttersprachler hat ihn geprüft.
 

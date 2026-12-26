@@ -112,9 +112,10 @@ def test_new_phrase_gets_a_guid_that_stays(project):
 def test_same_text_shares_one_recording(project):
     assert _make_audio(project) == 2
     _, evening, night = _build(project)
-    assert evening["Target Audio"] == "[sound:al_es_es_phrase_002.mp3]"
+    name = "al_es_es_phrase_fe6aa755.mp3"  # from the text: new phrases change nothing
+    assert evening["Target Audio"] == f"[sound:{name}]"
     assert night["Target Audio"] == evening["Target Audio"]
-    media = project / "build/Phrases/media/al_es_es_phrase_002.mp3"
+    media = project / "build/Phrases/media" / name
     assert media.read_bytes() == b"A False Buenas noches."
     assert _make_audio(project) == 0  # nothing is made twice
 
@@ -141,6 +142,9 @@ def test_words_and_phrases_are_two_lists_in_the_app(project):
     [
         ("Obrigado. / Obrigada.", True),
         ("Enchanté. / Enchantée.", True),
+        ("Soy alérgico a eso. / Soy alérgica a eso.", True),
+        ("Voy a casa. / Voy a comer.", False),
+        ("Hola. / Hola.", False),
         ("Hola. / Buenas.", False),
     ],
 )

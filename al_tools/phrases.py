@@ -8,6 +8,7 @@ hints and merged notes are the same as in the web app.
 import csv
 import random
 import time
+import zlib
 from pathlib import Path
 
 from al_tools.app_client import SOURCE, Speak
@@ -136,9 +137,6 @@ def make_phrase_audio(
         return 0
     rng = random.Random(None if seed == "random" else seed)
     rows = csv_rows(path)
-    numbers = {
-        r["key"]: n for n, r in enumerate(csv_rows(data_dir / FOLDER / CONCEPTS), 1)
-    }
     groups: dict[str, list[dict[str, str]]] = {}
     for row in rows:
         if row["locale"] == locale:
@@ -153,7 +151,8 @@ def make_phrase_audio(
             text = done["tts text"] or done["text"]
             print(f"{count} of {len(needed)}: {done['text']}")
             content = speak(text, text.startswith("<speak>"), voice)
-            name = f"al_{locale}_phrase_{numbers[done['key']]:03}.mp3"
+            code = zlib.crc32(done["text"].encode())  # stays when phrases move
+            name = f"al_{locale}_phrase_{code:08x}.mp3"
             (audio_folder / name).write_bytes(content)
             done["audio"], done["audio source"] = name, SOURCE + voice
         for row in group:

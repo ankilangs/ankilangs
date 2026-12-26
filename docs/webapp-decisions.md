@@ -225,7 +225,7 @@ wrong word. Silence is better than a wrong sound. Generate the audio before the 
 Wrong words are replaced, not added as a second word, and the GUID stays: learners keep their progress on the card and see
 the correct word.
 
-### 38. Basic phrases: 84 sentences, seven decks
+### 38. Basic phrases: 100 sentences, seven decks
 
 English → Spanish, French, German, Italian, Portuguese, and German → Spanish, French. Only languages where the text could
 be checked well: the IPA was compared with eSpeak. No native speaker has read them, so the decks say this and stay in
@@ -237,8 +237,9 @@ development.
   "Where are you from?" and "How old are you?" are informal.
 - **Two forms for men and women stay on one card**, with a note who says what ("Obrigado. / Obrigada.").
 - **Own note types**, not those of the 625 words: a published note type must never change because of another deck.
-- **Same four card types** as for words. If "Spelling" is too much for sentences, learners can suspend these cards. Open
-  question for you: should phrases have fewer card types?
+- **Same four card types** as for words: read, listen, say, write. Confirmed by the maintainer. The description says how to
+  suspend a type.
+- **File names of recordings come from the text**, not from the position: a new phrase in the middle must not change them.
 
 ### 39. The phrases are three CSV files, not in `data.db`
 
@@ -327,3 +328,14 @@ Same card types as Hindi (decision 45), with these additions:
 ### 47. `al-tools check --auto-fix` keeps the recordings of phrases and letters
 
 It deletes audio files that are not in `data.db`. The phrases and letters are never there, so it would have deleted them.
+
+### 48. Prototypes: one note type for words and sentences, with changing sentences
+
+"Natural English" had its own note type, only for reading. It is now the same as for "Advanced Words". A note has 1 to 5 sentences, and
+JavaScript on the card chooses one by the date. Without JavaScript, the first one is shown. Reasons: [prototypes](../prototypes/README.md).
+
+- **The date and not chance**, because question and answer must show the same sentence, and not all Anki apps can remember something
+  between the two sides.
+- **If you see a card twice on one day**, the sentence is the same.
+
+The prototype "First Sentences" is gone. The deck *Basic Phrases* is what learners need for that.

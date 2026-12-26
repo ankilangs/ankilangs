@@ -54,7 +54,7 @@
             "timer": 0
         }
     ],
-    "desc": "84 sentences for your first days with Italian, if you already speak English: greet people, ask for help, find the way, order and pay. Start with the cards that have the tag `AnkiLangs::Priority::1_Essential`.\n\nNote that this deck is not finished! It has no audio yet, and no native speaker has checked it.  \nCheck <a href=\"https://ankilangs.org/decks/en-to-it-phrases/\">this deck's page</a> for updates, documentation, and to report issues.  \nCheck <a href=\"https://ankilangs.org\">AnkiLangs.org</a> for more decks.  \n<b>Version: </b>0.1.0-dev\n",
+    "desc": "100 sentences for your first days with Italian, if you already speak English: greet people, ask for help, find the way, order and pay. Start with the cards that have the tag `AnkiLangs::Priority::1_Essential`.\n\nEach sentence has four cards: read it, understand it by ear, say it, and write it. If you do not need one of them, search for `card:Spelling` (or `card:Reading`, `card:Listening`, `card:Pronunciation`) in the Anki browser and suspend these cards.\n\nNote that this deck is not finished! It has no audio yet, and no native speaker has checked it.  \nCheck <a href=\"https://ankilangs.org/decks/en-to-it-phrases/\">this deck's page</a> for updates, documentation, and to report issues.  \nCheck <a href=\"https://ankilangs.org\">AnkiLangs.org</a> for more decks.  \n<b>Version: </b>0.1.0-dev\n",
     "dyn": 0,
     "extendNew": 0,
     "extendRev": 0,
@@ -536,6 +536,54 @@
             "__type__": "Note",
             "data": "",
             "fields": [
+                "Yes.",
+                "Sì.",
+                "/si/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "PfAMZgfn~b",
+            "note_model_uuid": "1f1dd8b2-639d-4071-9c5a-c604c62c2451",
+            "tags": [
+                "AnkiLangs::IT",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "No.",
+                "No.",
+                "/nɔ/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "L%-k[VKoTE",
+            "note_model_uuid": "1f1dd8b2-639d-4071-9c5a-c604c62c2451",
+            "tags": [
+                "AnkiLangs::IT",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
                 "Please.",
                 "Per favore.",
                 "/per faˈvoːre/",
@@ -602,6 +650,30 @@
             "tags": [
                 "AnkiLangs::IT",
                 "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "No, thank you.",
+                "No, grazie.",
+                "/nɔ ˈɡrattsje/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "nm?9.url0/",
+            "note_model_uuid": "1f1dd8b2-639d-4071-9c5a-c604c62c2451",
+            "tags": [
+                "AnkiLangs::IT",
+                "AnkiLangs::Priority::1_Essential"
             ]
         },
         {
@@ -944,6 +1016,30 @@
             "__type__": "Note",
             "data": "",
             "fields": [
+                "I'm here on vacation.",
+                "Sono qui in vacanza.",
+                "/ˈsoːno kwi in vaˈkantsa/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "vwcwl882u9",
+            "note_model_uuid": "1f1dd8b2-639d-4071-9c5a-c604c62c2451",
+            "tags": [
+                "AnkiLangs::IT",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
                 "How old are you?",
                 "Quanti anni hai?",
                 "/ˈkwanti ˈanni ai/",
@@ -1102,6 +1198,30 @@
             ],
             "flags": 0,
             "guid": "IRG(0]L.2u",
+            "note_model_uuid": "1f1dd8b2-639d-4071-9c5a-c604c62c2451",
+            "tags": [
+                "AnkiLangs::IT",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Can you write that down, please?",
+                "Può scriverlo, per favore?",
+                "/pwɔ sˈskriːverlo per faˈvoːre/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "e(VEd;@,[}",
             "note_model_uuid": "1f1dd8b2-639d-4071-9c5a-c604c62c2451",
             "tags": [
                 "AnkiLangs::IT",
@@ -1376,6 +1496,30 @@
             "__type__": "Note",
             "data": "",
             "fields": [
+                "Where is the bus stop?",
+                "Dov'è la fermata dell'autobus?",
+                "/doˈvɛ lla ferˈmaːta delˈlautobus/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "BKl~T]~Q,0",
+            "note_model_uuid": "1f1dd8b2-639d-4071-9c5a-c604c62c2451",
+            "tags": [
+                "AnkiLangs::IT",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
                 "How do I get there?",
                 "Come ci arrivo?",
                 "/ˈkoːme tʃi arˈriːvo/",
@@ -1414,6 +1558,30 @@
             ],
             "flags": 0,
             "guid": "DbPnKzPWrJ",
+            "note_model_uuid": "1f1dd8b2-639d-4071-9c5a-c604c62c2451",
+            "tags": [
+                "AnkiLangs::IT",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Can you show me on the map?",
+                "Può mostrarmelo sulla mappa?",
+                "/pwɔ mmosˈtrarmelo ˈsulla ˈmappa/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "ix9rOYDMIt",
             "note_model_uuid": "1f1dd8b2-639d-4071-9c5a-c604c62c2451",
             "tags": [
                 "AnkiLangs::IT",
@@ -1520,6 +1688,30 @@
             "__type__": "Note",
             "data": "",
             "fields": [
+                "What time do you open?",
+                "A che ora aprite?",
+                "/a kke ˈoːra aˈpriːte/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "k,s}|>BRo|",
+            "note_model_uuid": "1f1dd8b2-639d-4071-9c5a-c604c62c2451",
+            "tags": [
+                "AnkiLangs::IT",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
                 "When does the train leave?",
                 "Quando parte il treno?",
                 "/ˈkwando ˈparte il ˈtrɛːno/",
@@ -1558,6 +1750,54 @@
             ],
             "flags": 0,
             "guid": "QYJ4}g4T|=",
+            "note_model_uuid": "1f1dd8b2-639d-4071-9c5a-c604c62c2451",
+            "tags": [
+                "AnkiLangs::IT",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Does this bus go to the airport?",
+                "Questo autobus va all'aeroporto?",
+                "/ˈkwesto ˈautobus va allaeroˈpɔrto/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "OZ%BAgESJb",
+            "note_model_uuid": "1f1dd8b2-639d-4071-9c5a-c604c62c2451",
+            "tags": [
+                "AnkiLangs::IT",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "Stop here, please.",
+                "Si fermi qui, per favore.",
+                "/si ˈfermi kwi per faˈvoːre/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "w&]$}{ipM}",
             "note_model_uuid": "1f1dd8b2-639d-4071-9c5a-c604c62c2451",
             "tags": [
                 "AnkiLangs::IT",
@@ -1736,6 +1976,30 @@
             "__type__": "Note",
             "data": "",
             "fields": [
+                "What do you recommend?",
+                "Cosa mi consiglia?",
+                "/ˈkɔːza mi konˈsiʎʎa/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "O8{~i)j(!x",
+            "note_model_uuid": "1f1dd8b2-639d-4071-9c5a-c604c62c2451",
+            "tags": [
+                "AnkiLangs::IT",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
                 "A coffee, please.",
                 "Un caffè, per favore.",
                 "/uŋ kafˈfɛ per faˈvoːre/",
@@ -1750,6 +2014,30 @@
             ],
             "flags": 0,
             "guid": "D}TqE7t3`r",
+            "note_model_uuid": "1f1dd8b2-639d-4071-9c5a-c604c62c2451",
+            "tags": [
+                "AnkiLangs::IT",
+                "AnkiLangs::Priority::1_Essential"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "A glass of water, please.",
+                "Un bicchiere d'acqua, per favore.",
+                "/um bikˈkjɛːre ˈdakkwa per faˈvoːre/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "vq!*%|nEC7",
             "note_model_uuid": "1f1dd8b2-639d-4071-9c5a-c604c62c2451",
             "tags": [
                 "AnkiLangs::IT",
@@ -1798,6 +2086,30 @@
             ],
             "flags": 0,
             "guid": "e&Ql3#>JiE",
+            "note_model_uuid": "1f1dd8b2-639d-4071-9c5a-c604c62c2451",
+            "tags": [
+                "AnkiLangs::IT",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "I'm allergic to nuts.",
+                "Sono allergico alla frutta a guscio. / Sono allergica alla frutta a guscio.",
+                "/ˈsoːno alˈlɛrdʒiko ˈalla ˈfrutta a ɡˈɡuʃʃo/ /ˈsoːno alˈlɛrdʒika ˈalla ˈfrutta a ɡˈɡuʃʃo/",
+                "",
+                "",
+                "The first form is said by a man, the second by a woman.",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "zy@_SK/rJ!",
             "note_model_uuid": "1f1dd8b2-639d-4071-9c5a-c604c62c2451",
             "tags": [
                 "AnkiLangs::IT",
@@ -2024,6 +2336,30 @@
             "__type__": "Note",
             "data": "",
             "fields": [
+                "Is there a pharmacy nearby?",
+                "C'è una farmacia qui vicino?",
+                "/tʃɛ ˈuːna farmaˈtʃiːa kwi vviˈtʃiːno/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "H]l<dWp2hD",
+            "note_model_uuid": "1f1dd8b2-639d-4071-9c5a-c604c62c2451",
+            "tags": [
+                "AnkiLangs::IT",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
                 "Help!",
                 "Aiuto!",
                 "/aˈjuːto/",
@@ -2062,6 +2398,30 @@
             ],
             "flags": 0,
             "guid": "Ku~dF,~{Q7",
+            "note_model_uuid": "1f1dd8b2-639d-4071-9c5a-c604c62c2451",
+            "tags": [
+                "AnkiLangs::IT",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "I've lost my passport.",
+                "Ho perso il passaporto.",
+                "/ɔ pˈpɛrso il passaˈpɔrto/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "xR6/)X{4;w",
             "note_model_uuid": "1f1dd8b2-639d-4071-9c5a-c604c62c2451",
             "tags": [
                 "AnkiLangs::IT",
@@ -2254,6 +2614,30 @@
             ],
             "flags": 0,
             "guid": "Okt<6G.W_*",
+            "note_model_uuid": "1f1dd8b2-639d-4071-9c5a-c604c62c2451",
+            "tags": [
+                "AnkiLangs::IT",
+                "AnkiLangs::Priority::2_Useful"
+            ]
+        },
+        {
+            "__type__": "Note",
+            "data": "",
+            "fields": [
+                "I'd like a room for two nights.",
+                "Vorrei una camera per due notti.",
+                "/vorˈrɛi ˈuːna ˈkaːmera per ˈduːe ˈnɔtti/",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "flags": 0,
+            "guid": "L&xTIG9a<f",
             "note_model_uuid": "1f1dd8b2-639d-4071-9c5a-c604c62c2451",
             "tags": [
                 "AnkiLangs::IT",

@@ -317,8 +317,14 @@ def is_gender_pair(text: str) -> bool:
         return False
     first, second = parts
     if text[-1] in ".!?":  # a phrase: `Obrigado. / Obrigada.`, `Enchanté. / Enchantée.`
-        first, second = first.rstrip(".!?"), second.rstrip(".!?")
-        return second == first + "e" or (first[-1], second) == ("o", first[:-1] + "a")
+        words = first.rstrip(".!?").split(), second.rstrip(".!?").split()
+        if len(words[0]) != len(words[1]):
+            return False
+        # Also in the middle: `Soy alérgico a… / Soy alérgica a…`
+        different = [(m, f) for m, f in zip(*words, strict=True) if m != f]
+        return bool(different) and all(
+            f == m + "e" or (m[-1], f) == ("o", m[:-1] + "a") for m, f in different
+        )
     if first.split()[0] in ("el", "o") and second.split()[0] in ("la", "a"):
         same_start = first.split()[-1][:3] == second.split()[-1][:3]
         return same_start
