@@ -49,9 +49,8 @@ A new deck: copy a folder and change `deck.yaml`. It needs no Python code if it 
 ## Questions for you
 
 1. Which kinds should become real decks?
-2. Is another sentence *each day* right, or should each sentence be its own card? See above for the reasons.
-3. Are the first letters in the gap too much help?
-4. Should the word that a sentence card is about be marked? Antimoon does not mark it, so that you look at the whole sentence.
+2. Are the first letters in the gap too much help?
+3. Should the word that a sentence card is about be marked? Antimoon does not mark it, so that you look at the whole sentence.
 
 ## Before one of them becomes a real deck
 

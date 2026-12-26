@@ -334,6 +334,7 @@ It deletes audio files that are not in `data.db`. The phrases and letters are ne
 "Natural English" had its own note type, only for reading. It is now the same as for "Advanced Words". A note has 1 to 5 sentences, and
 JavaScript on the card chooses one by the date. Without JavaScript, the first one is shown. Reasons: [prototypes](../prototypes/README.md).
 
+- **One card per word, not one per sentence.** Confirmed by the maintainer: five cards would be five times the reviews.
 - **The date and not chance**, because question and answer must show the same sentence, and not all Anki apps can remember something
   between the two sides.
 - **If you see a card twice on one day**, the sentence is the same.
