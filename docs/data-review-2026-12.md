@@ -140,3 +140,11 @@ Proposal, in the same style (`der Freund / die Freundin`). It is not done yet, b
 | waiter | die Kellnerin | la serveuse | la cameriera | a empregada de mesa |
 
 "–" means that the form is the same, or that it does not exist or is not usual.
+
+## Arabic: IPA
+
+A small program compared the IPA with the spelling, which has all vowel marks. It found 15 mistakes, which are corrected (for example
+يَرْسُم had /jarsim/). Not changed, a question for a native speaker:
+
+- "to catch" is يَمْسِك. Is يُمْسِك the usual word?
+- 11 to 19 have IPA with and without the last vowel (ʕaʃara, ʕaʃar), and the recording may say something else.
