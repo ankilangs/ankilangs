@@ -150,6 +150,7 @@ class Accounts:
             conn.execute("DELETE FROM credential WHERE account_id = ?", (id_,))
             conn.execute(
                 "UPDATE account SET email = NULL, password_hash = NULL, github = NULL, "
+                "github_id = NULL, "
                 "settings = '{}', last_visit = NULL, deleted_at = ?, "
                 "name = coalesce(nullif(credit_name, ''), 'Deleted account') "
                 "WHERE id = ?",
@@ -405,15 +406,22 @@ class Accounts:
             )
         return self.new_session(account["id"])
 
-    def by_github(self, login: str, admins: frozenset[str]) -> str:
-        """Session for an admin. The list of admins is in the settings of the server."""
+    def by_github(self, login: str, github_id: int, admins: frozenset[str]) -> str:
+        """Session for an admin. The list of admins is in the settings of the server.
+
+        It has names, and GitHub gives an old name to anybody. So the first login saves the number.
+        """
         login = login.lower()
         if login not in admins:
             raise AccountError("not_admin", f"{login} is not an admin here.", 403)
-        found = self.store.row(
-            "SELECT id FROM account WHERE github = ? AND deleted_at IS NULL", login
-        )
+        sql = "SELECT id, github_id FROM account WHERE deleted_at IS NULL AND "
+        found = self.store.row(f"{sql} github = ?", login)
+        if found and found["github_id"] not in (None, github_id):
+            raise AccountError("not_admin", f"{login} is another person now.", 403)
+        # The same person with a new name keeps the account.
+        found = found or self.store.row(f"{sql} github_id = ?", github_id)
         id_ = found["id"] if found else self.create(login, [], "admin", login)["id"]
+        self.update(id_, github=login, github_id=github_id)
         return self.new_session(id_)
 
 

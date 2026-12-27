@@ -23,8 +23,8 @@ class Mailer(Protocol):
 class GithubLogin(Protocol):
     def url(self, state: str) -> str: ...
 
-    def user(self, code: str) -> str:
-        """The GitHub login name. Raises `LoginError`."""
+    def user(self, code: str) -> tuple[str, int]:
+        """The GitHub login name, and the number that never changes. Raises `LoginError`."""
         ...
 
 
@@ -77,7 +77,7 @@ class Github:
         }
         return f"https://github.com/login/oauth/authorize?{urlencode(query)}"
 
-    def user(self, code: str) -> str:
+    def user(self, code: str) -> tuple[str, int]:
         secret = {"client_id": self.client_id, "client_secret": self.client_secret}
         token = self._call(
             "https://github.com/login/oauth/access_token", {**secret, "code": code}
@@ -85,9 +85,9 @@ class Github:
         if not token:
             raise LoginError("GitHub refused the login. Try again.")
         user = self._call("https://api.github.com/user", token=str(token))
-        if not user.get("login"):
+        if not user.get("login") or not user.get("id"):
             raise LoginError("GitHub sent no user.")
-        return str(user["login"])
+        return str(user["login"]), int(user["id"])
 
     @staticmethod
     def _call(

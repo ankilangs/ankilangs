@@ -366,7 +366,7 @@ def create_app(
             return RedirectResponse("/login?error=browser", 303)
         accounts.limits.use(f"github from {_address(request)}", 30, 15)
         try:
-            token = accounts.by_github(github.user(code), config.admins)
+            token = accounts.by_github(*github.user(code), config.admins)
         except LoginError:
             return RedirectResponse("/login?error=github", 303)
         except AccountError:

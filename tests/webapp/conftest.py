@@ -42,10 +42,12 @@ class FakeGithub:
     def url(self, state: str) -> str:
         return f"https://github.example/?state={state}"
 
-    def user(self, code: str) -> str:
+    def user(self, code: str) -> tuple[str, int]:
+        """The code is the name, and the number if it is not 1: `omar.2`"""
         if code == "bad":
             raise LoginError("no")
-        return code
+        name, _, number = code.partition(".")
+        return name, int(number or 1)
 
 
 class Person:

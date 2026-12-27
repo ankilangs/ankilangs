@@ -79,6 +79,9 @@ the app does not show these fields, and reviewers use login links only.
 `AL_ADMINS` has GitHub names. An admin who is removed there loses access at once. Admins cannot make other admins in the
 app, and an API key can neither manage accounts nor make keys.
 
+GitHub gives the old name of a person to anybody. So the first login saves the number of the GitHub account, and the same name
+with another number is refused. An admin with a new name keeps the account: change the name in `AL_ADMINS`.
+
 ### 12. The work of a reviewer in their language counts as checked
 
 If Ana (Spanish) corrects a word, the new text is checked. A new recording by her is checked too. Work of agents, and of

@@ -16,6 +16,7 @@ def test_database_of_version_1_gets_the_column(tmp_path):
     old.executescript(
         "DROP TABLE sentence_field; DROP TABLE sentence_note; DROP TABLE sentence_deck;"
         "DROP TABLE state; DROP TABLE sentence_audio; DROP TABLE feedback;"
+        "ALTER TABLE account DROP COLUMN github_id;"
         "ALTER TABLE concept DROP COLUMN priority; PRAGMA user_version = 1;"
     )
     old.execute("INSERT INTO concept(id, label) VALUES ('c1', 'sky')")

@@ -159,6 +159,19 @@ def test_admins_sign_in_with_github(with_github):
     assert other.get("session")["account"] is None
 
 
+def test_somebody_else_with_the_name_of_an_admin_is_refused(tmp_path):
+    """GitHub gives the old name of a person to anybody."""
+    server = Server(tmp_path, admins=frozenset({"omar", "omar-new"}))
+    server.accounts.create("Omar", [], "admin", "omar")  # before numbers were saved
+    admin, thief = server.visitor(), server.visitor()
+    assert _github(admin, "omar.7") == "/"
+    assert _github(thief, "omar.8") == "/login?error=not_admin"
+    assert thief.get("session")["account"] is None
+    before = admin.get("session")["account"]["id"]
+    assert _github(admin, "omar-new.7") == "/"
+    assert admin.get("session")["account"]["id"] == before
+
+
 def test_github_login_from_another_browser_is_refused(with_github):
     url = "/auth/callback?code=omar&state=x"
     person = with_github.visitor()
