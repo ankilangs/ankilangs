@@ -11,7 +11,7 @@ from typing import Annotated, Any, Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.middleware.gzip import GZipMiddleware
 
@@ -25,6 +25,7 @@ from webapp.server.middleware import SecurityMiddleware, error_body
 from webapp.server.notify import Notifier
 from webapp.server.ops import AnyOp, Locale
 from webapp.server.outside import Github, GithubLogin, LoginError, Mailer
+from webapp.server.preview import with_preview
 from webapp.server.store import ChangeError, Store, utc_now
 
 MAX_JSON_BYTES = 2_000_000
@@ -642,6 +643,7 @@ def create_app(
         index = config.ui_dir / "index.html"
         if not index.is_file():
             raise HTTPException(404, error_body("no_ui", "run: make webapp-build"))
-        return FileResponse(index)
+        html = index.read_text(encoding="utf-8")
+        return HTMLResponse(with_preview(html, path, config.public_url, store))
 
     return app
