@@ -8,6 +8,7 @@ fields:
 - {name: Audio2}
 - {name: IPA2}
 - {name: Meaning2}
+- {name: ID}  # for the link to the app, always the last one
 templates:
 - {name: Test1, file: Test1.html}
 - {name: Test2, file: Test2.html}

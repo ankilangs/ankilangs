@@ -50,6 +50,7 @@ def load_note_model(
     only: Iterable[str] | None = None,
     css: str | None = None,
     rotate: Path | None = None,
+    link: str = "",
 ) -> dict[str, Any]:
     """Make a note type from the shared templates.
 
@@ -58,6 +59,7 @@ def load_note_model(
         only: names of the card templates to use. All by default.
         css: style, if the folder has no style.css
         rotate: the script for %ROTATE%, if it is not next to the folder
+        link: HTML at the end of each answer
     """
     script = folder.parent / ROTATE_FILE if rotate is None else rotate
     config = yaml.safe_load((folder / "note_model.yaml").read_text(encoding="utf-8"))
@@ -77,7 +79,7 @@ def load_note_model(
         question, answer = html.split("\n\n--\n\n")
         templates.append(
             {
-                "afmt": answer,
+                "afmt": answer.rstrip("\n") + link,
                 "bafmt": "",
                 "bfont": "",
                 "bqfmt": "",

@@ -102,6 +102,23 @@ def test_label_is_in_the_source_language(project):
         assert "%LABEL%" not in template["qfmt"] + template["afmt"]
 
 
+def test_each_answer_links_to_its_note_in_the_app(project):
+    deck = _build(project)
+    assert [n["fields"][-1] for n in deck["notes"]] == ["c0001", "c0002"]
+    for template in deck["note_models"][0]["tmpls"]:
+        url = f"https://app.ankilangs.org/n/{DECK}/{{{{ID}}}}"
+        assert f'href="{url}"' in template["afmt"] and url not in template["qfmt"]
+
+
+def test_the_id_is_the_last_field_of_all_note_types():
+    """A field at another place would break the update of published decks again."""
+    files = list((REPO / "src/note_models").rglob("note_model.yaml"))
+    assert len(files) == 6
+    for file in files:
+        fields = [f["name"] for f in yaml.safe_load(file.read_text())["fields"]]
+        assert fields.index("ID") == len(fields) - 1, file
+
+
 def test_media_folder_has_only_current_files(project):
     media = project / "build/EN_to_ES_625_Words/media"
     media.mkdir(parents=True)

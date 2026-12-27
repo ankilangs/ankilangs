@@ -14,11 +14,17 @@ from al_tools.crowdanki import (
     write_deck,
 )
 from al_tools.filenames import locale_folder
-from al_tools.i18n import get_card_type_name, get_language_name
+from al_tools.i18n import (
+    get_card_type_name,
+    get_language_name,
+    get_ui_string_or_english,
+)
 from al_tools.model import PRIORITIES, Data
 from al_tools.registry import Deck, DeckRegistry
 
 CARD_TYPES = ("Pronunciation", "Spelling", "Listening", "Reading")
+# Cards of learners keep this address forever: it must always work.
+NOTE_URL = "https://app.ankilangs.org/n"
 
 
 def card_labels(source_locale: str, target_locale: str) -> dict[str, str]:
@@ -27,6 +33,14 @@ def card_labels(source_locale: str, target_locale: str) -> dict[str, str]:
         card: f"{language} | {get_card_type_name(source_locale, card.lower())}"
         for card in CARD_TYPES
     }
+
+
+def app_link(deck: Deck) -> str:
+    """The end of each answer: here a learner can report a mistake."""
+    text = get_ui_string_or_english(deck.source_locale, "view_in_app")
+    url = f"{NOTE_URL}/{deck.deck_id}/{{{{ID}}}}"
+    style = "font-size: 75%"
+    return f'\n\n<div class="info" style="{style}"><a href="{url}">{text}</a></div>'
 
 
 def _ipa_font(source_dir: Path) -> dict[str, Path]:
@@ -51,14 +65,22 @@ def _from_concepts(data: Data, deck: Deck, source_dir: Path) -> Content:
         raise ValueError(f"{deck.deck_id}: no GUID for {', '.join(missing)}")
     labels = card_labels(deck.source_locale, deck.target_locale)
     templates = source_dir / "note_models/vocabulary"
+    link = app_link(deck)
     models = [
-        load_note_model(templates, deck.note_model_uuid, deck.note_model_name, labels)
+        load_note_model(
+            templates, deck.note_model_uuid, deck.note_model_name, labels, link=link
+        )
     ]
     # Learners without extra words do not need to see a second note type.
     if any(n.small for n in notes):
         name = deck.small_note_model_name
         small = load_note_model(
-            templates, deck.small_note_model_uuid, name, labels, SMALL_NOTE_CARDS
+            templates,
+            deck.small_note_model_uuid,
+            name,
+            labels,
+            SMALL_NOTE_CARDS,
+            link=link,
         )
         models.append(small)
     audio = source_dir / "media/audio" / locale_folder(deck.target_locale)
@@ -87,7 +109,11 @@ def _from_concepts(data: Data, deck: Deck, source_dir: Path) -> Content:
 def _own_notes(data: Data, deck: Deck, source_dir: Path) -> Content:
     content = data.sentence_decks[deck.deck_id]
     model = note_decks.note_model(
-        source_dir, content, deck.note_model_uuid, deck.note_model_name
+        source_dir,
+        content,
+        deck.note_model_uuid,
+        deck.note_model_name,
+        app_link(deck),
     )
     notes, files = [], set()
     for id_, done in note_decks.render(data, content, model).items():

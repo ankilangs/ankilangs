@@ -80,10 +80,13 @@ def collection(file: Path | None, *, schedule: bool = False) -> Iterator[Collect
 
 
 def import_file(
-    col: Collection, file: Path, *, always: bool = False, schedule: bool = False
+    col: Collection, file: Path, *, upgrade_steps: bool = False, schedule: bool = False
 ) -> None:
-    options = ImportAnkiPackageOptions(merge_notetypes=always, with_scheduling=schedule)
-    if always:
+    """`upgrade_steps`: what website/content/one-time-update.md says."""
+    options = ImportAnkiPackageOptions(
+        merge_notetypes=upgrade_steps, with_scheduling=schedule
+    )
+    if upgrade_steps:
         options.update_notes = pb.IMPORT_ANKI_PACKAGE_UPDATE_CONDITION_ALWAYS
     path = str(file.resolve())
     col.import_anki_package(
@@ -131,6 +134,10 @@ def make_apkg(deck_json: Path, published: Path | None, out: Path) -> None:
                     col.models.add_template(
                         kind, col.models.new_template(template["name"])
                     )
+            have = {f["name"] for f in kind["flds"]}
+            for field in source["flds"]:
+                if field["name"] not in have:
+                    col.models.add_field(kind, col.models.new_field(field["name"]))
             kind["css"] = source["css"]
             for old, new in zip(kind["tmpls"], source["tmpls"], strict=True):
                 old.update(name=new["name"], qfmt=new["qfmt"], afmt=new["afmt"])
@@ -236,8 +243,22 @@ def check_update(
         before, known = schedule_of(col), notes_of(col)
         print(f"User of {old.name} ({len(known)} notes, {len(before)} cards)")
         import_file(col, new)
+        stale = differences(col, want)
+        print(f"  Normal import: {'does not update all' if stale else 'updates all'}")
+        for text in stale:
+            print(f"    {text}")
+        # Not a failure: these people can still do the upgrade steps, see below.
+        if progress := lost(before, schedule_of(col)):
+            report.result("Normal import", progress)
+        import_file(col, new, upgrade_steps=True)
         problems = differences(col, want) + lost(before, schedule_of(col))
-        report.result("Normal import", problems)
+        report.result("After that, the upgrade steps", problems)
+
+    with collection(old) as col:
+        learn_all(col)
+        import_file(col, new, upgrade_steps=True)
+        problems = differences(col, want) + lost(before, schedule_of(col))
+        report.result("Upgrade steps", problems)
         file, changed = following
         import_file(col, file)
         problems = differences(col, changed) + lost(before, schedule_of(col))

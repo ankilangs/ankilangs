@@ -37,6 +37,7 @@ de_de,source_language_decks_header,Deutsche Stapel
 de_de,to,zu
 de_de,unreleased_note,Dieses Deck ist noch nicht veröffentlicht und befindet sich in der Entwicklung.
 de_de,version,Version
+de_de,view_in_app,Diese Karte auf app.ankilangs.org ansehen oder einen Fehler melden
 de_de,whats_new_in,Was ist neu in {}
 de_de,words,Worter
 en_us,alphabet,Alphabet
@@ -68,6 +69,7 @@ en_us,to,to
 en_us,unreleased_note,This deck is not yet released and is under development.
 en_us,usual_spellings,Usual spellings: {}
 en_us,version,Version
+en_us,view_in_app,See this card on app.ankilangs.org or report a mistake
 en_us,whats_new_in,What's New in {}
 en_us,words,Words
 es_es,also_correct,También es correcto: {}
@@ -90,6 +92,7 @@ es_es,source_language_decks_header,Mazos españoles
 es_es,to,a
 es_es,unreleased_note,Este mazo aún no está publicado y está en desarrollo.
 es_es,version,Versión
+es_es,view_in_app,Ver esta tarjeta en app.ankilangs.org o avisar de un error
 es_es,whats_new_in,Novedades en {}
 es_es,words,palabras
 fr_fr,also_correct,Aussi correct : {}
@@ -112,6 +115,7 @@ fr_fr,source_language_decks_header,Paquets français
 fr_fr,to,à
 fr_fr,unreleased_note,Ce paquet n'est pas encore publié et est en cours de développement.
 fr_fr,version,Version
+fr_fr,view_in_app,Voir cette carte sur app.ankilangs.org ou signaler une erreur
 fr_fr,whats_new_in,Nouveautés de {}
 fr_fr,words,mots
 hi_in,changelog,Parivartan log

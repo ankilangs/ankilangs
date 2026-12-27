@@ -1,6 +1,7 @@
 ## Unreleased
 
-- **Before you update:** this update replaces all notes once, because they get new tags. Anki then removes tags that you added yourself, also "marked". Your learning progress stays.
+- **Before you update, one time only:** a normal import does not update your old notes, because the notes get a new field. Follow the [steps for this update](https://ankilangs.org/one-time-update/). Your learning progress stays, but Anki removes tags that you added yourself, also "marked".
+- A link on each answer to the card on app.ankilangs.org, where you can report a mistake
 - 218 new basic words, e.g. "and", "where", "to have" and "the potato". They have no audio yet and no speaker of the language has checked them
 - Tags for the importance of each word, e.g. `AnkiLangs::Priority::1_Essential`
 - 4 wrong words corrected

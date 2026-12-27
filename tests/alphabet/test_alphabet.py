@@ -188,7 +188,7 @@ def test_writing_comes_directly_after_the_letter(arabic_deck):
     shape_cards = ["Shape 1", "Shape 2", "Shape 3", "Shape 4"]
     assert names == ["Letter", "Writing", "Reading", *shape_cards, "Listening"]
     html = "".join(t["qfmt"] + t["afmt"] for t in model["tmpls"])
-    assert "%" not in html and "<script>" not in html
+    assert not re.search("%[A-Z]+%", html) and "<script>" not in html
     assert "direction: rtl" in model["css"]
 
 

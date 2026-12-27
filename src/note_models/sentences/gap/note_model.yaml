@@ -6,6 +6,7 @@ fields:
 - {name: Rule}
 - {name: Also Correct}
 - {name: Audio}
+- {name: ID}  # for the link to the app, always the last one
 templates:
 - {name: Gap, file: gap.html}
 req:

@@ -480,3 +480,17 @@ late. A sentence can change, because the word to learn is the same. A shape is w
 - **Any number of shapes per letter, up to four.** A new script needs only its rule in `shapes()` and the names of the places in
   `ui_strings.csv`. After the first release of a deck, the number of card templates is fixed (ADR-007).
 - **Reading a word comes before the shapes.** Anki shows one new card of a letter per day, and words should not wait for three shapes.
+
+### 60. A field `ID` and a link on each answer
+
+Like in Ultimate History 0.5.0. Each answer ends with a link to `https://app.ankilangs.org/n/<deck>/<ID>`.
+
+- **All note types get the field `ID`, as the last one.** A template can read the fields, but not the GUID. The ID is the one of the concept
+  (`c0702`), with the word for an extra word (`c0702-w00123`), or the one of the note in decks with their own notes (`s0300`).
+- **The address must work forever**, because old cards keep it. The page says so if a note is gone.
+- **Learners of published decks follow [special steps](../website/content/one-time-update.md) one time**, because Anki ignores the update
+  otherwise. The changelogs say this. `check-apkg` tests both: the steps, and the steps after a normal import. Tested with the published
+  files of EN → ES (0.2.0, 1.0.0), DE → ES (1.0.0) and the minimal pairs (0.2.1): all notes are updated and no progress is lost.
+- **Rejected:** the link in an old field like "Source & License". A normal import would then be enough, but the minimal pairs have no such field.
+- **The preview in the app does not show the link**, because it leads to the same page.
+- **Host the app before the first release with these links.**

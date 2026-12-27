@@ -23,7 +23,8 @@ FOLDERS = {
     "sound": "ipa",
     "pair": "minimal_pairs",
 }
-SOURCE_FIELD = "Source & License"  # a new recording gets a new name, that is enough
+# Not in the hash of what a learner sees. A new recording gets a new name, that is enough.
+NOT_CONTENT = ("Source & License", "ID")
 IPA_FONT = "note_models/ipa/fonts/_al_ipa_regular.woff2"
 
 
@@ -41,7 +42,11 @@ class Rendered:
 
 
 def note_model(
-    source_dir: Path, deck: SentenceDeck, uuid: str = "", name: str = ""
+    source_dir: Path,
+    deck: SentenceDeck,
+    uuid: str = "",
+    name: str = "",
+    link: str = "",
 ) -> Model:
     root = source_dir / "note_models"
     locales = (deck.source_locale, deck.target_locale)
@@ -57,7 +62,7 @@ def note_model(
         labels = ipa.labels(*locales)
     folder = root / FOLDERS[deck.kind]
     model = load_note_model(
-        folder, uuid, name, labels, css=css, rotate=root / "rotate.js"
+        folder, uuid, name, labels, css=css, rotate=root / "rotate.js", link=link
     )
     if deck.kind == "letter":
         direction = "rtl" if deck.target_locale in RTL_LOCALES else "ltr"
@@ -99,13 +104,13 @@ def _hash(value: Any) -> str:
 def render(data: Data, deck: SentenceDeck, model: Model) -> dict[str, Rendered]:
     """All notes, in their order. The letters depend on the letters before."""
     names = [f["name"] for f in model["flds"]]
-    make = _maker(data, deck, names)
+    make = _maker(data, deck, names[:-1])  # without the ID
     out = {}
     for id_, note in deck.notes.items():
         try:
             if error := " ".join(sentences.note_error(deck.kind, note.fields)).strip():
                 raise ValueError(error)
-            fields = make(id_)
+            fields = [*make(id_), id_]
         except ValueError as e:
             out[id_] = Rendered(error=str(e))
             continue
@@ -118,7 +123,7 @@ def render(data: Data, deck: SentenceDeck, model: Model) -> dict[str, Rendered]:
         values = dict(zip(names, fields, strict=True))
         done.cards = _cards(model, fields)
         done.content = _hash(
-            {k: v for k, v in values.items() if v and k != SOURCE_FIELD}
+            {k: v for k, v in values.items() if v and k not in NOT_CONTENT}
         )
     return out
 

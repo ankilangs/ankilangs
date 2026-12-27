@@ -17,6 +17,7 @@ fields:
 - {name: IPA 3}
 - {name: Audio 3}
 - {name: Source & License}
+- {name: ID}  # for the link to the app, always the last one
 templates:
 - {name: Symbol, file: symbol.html}
 - {name: Listening, file: listening.html}

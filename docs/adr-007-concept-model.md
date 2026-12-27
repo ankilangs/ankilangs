@@ -64,8 +64,10 @@ chair, but in German a "Sessel" and not a "Stuhl". A beginner needs only chair â
 
 ### Limits from Anki
 
-- **Never change a GUID, and never change the fields or card templates of a published note type.** Otherwise
-  updates create duplicates or are ignored (tested in Ultimate History, `docs/deck-updates.md`).
+- **Never change a GUID, and do not add, remove, rename or move fields or card templates of a published note type.** Otherwise
+  updates create duplicates or are ignored (tested in Ultimate History, `docs/deck-updates.md`). New HTML or CSS is no problem.
+- **One exception, with the next release of each deck:** the new field `ID`, for the link to the app. Learners follow
+  [special steps](../website/content/one-time-update.md) one time (decision 60 in [webapp-decisions.md](webapp-decisions.md)).
 - So small notes get a **second note type** per deck, with the same fields and only two cards.
 - An update cannot delete notes. Learners keep the merged notes (22 in the 12 published 625-word decks). The
   release notes list them.

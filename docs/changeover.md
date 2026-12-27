@@ -10,7 +10,9 @@ The CSV files, `data.db` and the Excel reviews are gone (2026-12-26). `src/data`
    and approve pull requests". Merge the pull request when you want, at the latest before a release.
 4. [ ] First review with one real reviewer. Then invite the others.
 5. [ ] In the app: `medicine` gets "drug" as an extra word, and `to call` is split (#127).
-6. [ ] With the next release of each deck: copy its "Old notes" from [concept-model-differences.md](concept-model-differences.md)
+6. [ ] Host the app before the next release of any deck: the cards have links to it. For the published decks, learners need
+   the [one-time steps](../website/content/one-time-update.md). Copy them into the text on AnkiWeb.
+7. [ ] With the next release of each deck: copy its "Old notes" from [concept-model-differences.md](concept-model-differences.md)
    into the release notes.
 
 The last version with CSV files is the tag `app/v0.1.0`.

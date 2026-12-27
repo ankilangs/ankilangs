@@ -48,6 +48,7 @@ fields:
 - {name: Listening Word}
 - {name: Listening Meaning}
 - {name: Source & License}
+- {name: ID}  # for the link to the app, always the last one
 templates:
 - {name: Letter, file: letter.html}
 - {name: Writing, file: writing.html}

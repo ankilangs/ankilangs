@@ -31,3 +31,5 @@ When a new version is released:
 3. Anki will update your deck while preserving your learning progress
 
 Your review history and card scheduling will be maintained during updates.
+
+If the changelog of the deck asks for it, follow the [special steps](../one-time-update) one time.

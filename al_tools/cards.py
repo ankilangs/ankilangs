@@ -66,6 +66,11 @@ class Note:
         return self.concept, self.word if self.small else ""
 
     @property
+    def link_id(self) -> str:
+        """For the address of the note in the app. It must never change, like the GUID."""
+        return "-".join(k for k in self.key if k)
+
+    @property
     def cards(self) -> tuple[str, ...]:
         return SMALL_NOTE_CARDS if self.small else CARDS
 
@@ -302,6 +307,7 @@ def note_fields(note: Note) -> list[str]:
         line(note.hints.get(READING, "")),
         line(note.hints.get(LISTENING, "")),
         link(note.source),
+        note.link_id,
     ]
 
 
