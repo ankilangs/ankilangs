@@ -37,15 +37,21 @@ A new version can change the database, and an old version refuses to open it: to
 
 ## Release
 
-The app has its own versions, with tags like `app/v0.1.0`. This makes the tag, and the workflow then publishes the images
-`0.1.0` and `latest`:
+The app has its own versions, with tags like `app/v0.1.0`.
 
-```bash
-gh release create app/v0.1.0 --target main --latest=false --title "Web app 0.1.0" --generate-notes
-```
+1. In [webapp/CHANGELOG.md](../webapp/CHANGELOG.md), read "Unreleased" and compare it with the commits. Add a section
+   "Update from ..." if the person who hosts the app must do something.
+2. Rename "Unreleased" to `0.1.0 - 2026-01-31` (version and date), and add a new empty "Unreleased" above it. Commit and
+   push to `main`.
+3. Push the tag:
+   ```bash
+   git tag app/v0.1.0 main && git push origin app/v0.1.0
+   ```
 
-`--latest=false`: the decks are the main releases of this repository. Changes on `main` without a release are in the image
-`main`, for tests.
+The workflow "Web App Image" then publishes the images `0.1.0` and `latest`, and makes the GitHub release with the text of
+the changelog. If the changelog has no text for this version, it publishes nothing.
+
+Changes on `main` without a release are in the image `main`, for tests.
 
 ## Backup and restore
 

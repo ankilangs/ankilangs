@@ -1,0 +1,52 @@
+# Changelog of the web app
+
+For users and for the person who hosts the app. Each change that they can notice adds a line to "Unreleased".
+A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use full URLs, because relative links do not work there.
+
+## Unreleased
+
+### New
+
+- Reviewers can suggest and correct words in the table. Visitors can report a mistake there.
+- Visitors can read the table and use shortcuts. The page "About" explains the app.
+- Reviewers can dismiss words that they heard, and choose what they hear. The IPA is visible until a person switches it off.
+- The list of changes shows what a person checked: the words, their audio and the comments.
+- The help shows concepts as pictures, and the app explains the languages of a reviewer.
+- Links to the app have a preview in chats and social networks.
+
+### Fixed
+
+- A deck shows all its cards at first, and opens at the first card that is not checked.
+- A new reviewer sees the start page before words play.
+- A second tap on (?) closes the help text.
+- Long names of decks fit on a phone, and a button next to a field stays on one line.
+
+## 0.2.0 - 2026-12-27
+
+### New
+
+- Everybody can read the decks and send feedback without an account. Admins read and delete the messages on a page.
+- Review and edit decks of sentences, letters, sounds and minimal pairs. A letter has a card for each of its shapes.
+- The app is in English, German, Spanish and French.
+- Reviewers can add words in a deck.
+- Optional e-mails tell the admins about the work of reviewers and about feedback.
+- Help pages, a search for decks, and better pages on a computer.
+- Keyboard shortcuts are off until a person or an admin switches them on.
+
+### Security and privacy
+
+- A new password signs out all other devices.
+- Another person who takes the old GitHub name of an admin gets no access.
+- Deleting an account does not change the credits and history of others.
+- The log has no IP addresses, and other users of the server cannot read the database.
+
+### Update from 0.1.0
+
+- **Make a backup first.** The database changes from version 2 to 7, and 0.1.0 cannot open it after that.
+- **New names of settings:** `AL_SMTP_HOST`, `AL_SMTP_SECURITY`, `AL_SMTP_PORT`, `AL_SMTP_USER` and `AL_SMTP_PASSWORD` replace `AL_SMTP_URL`. The new `AL_MAIL_TO` switches on the e-mails to the admins. See `app.env.example`.
+- **New decks:** `python -m webapp.server add-decks --source /repo/src` adds the decks of sentences, letters, sounds and pairs. Then restart the app.
+- **The 218 new basic words are not added to an old database.** If yours has no work to keep, start with an empty database and import the data again. Do not use `make pull` with an old database: it would remove these words from Git.
+
+## 0.1.0 - 2026-12-26
+
+- First version.

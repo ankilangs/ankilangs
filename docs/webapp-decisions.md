@@ -213,6 +213,9 @@ the version and the number of concepts.
 A tag `app/v0.1.0` publishes the image `ghcr.io/ankilangs/ankilangs-app:0.1.0` and moves `latest`. The server uses `latest`, so a
 change on `main` reaches it only with a release. Changes on `main` publish the image `main`, for tests.
 
+People write `webapp/CHANGELOG.md` together with each change, and the tag copies its section to the GitHub release. A list of
+commits is not enough: it does not say what to do for an update.
+
 ## Data
 
 ### 36. Three priorities per concept, the same in all languages

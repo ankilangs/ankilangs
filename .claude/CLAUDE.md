@@ -19,6 +19,9 @@
 Before committing code, always:
 1. `make check-code && make test`
 
+With each change of the web app that users or the person who hosts it can notice, in the same commit:
+1. Add a line to "Unreleased" in `webapp/CHANGELOG.md`: what is different for them, not how. Include necessary steps for an update (settings, database).
+
 Before committing language data changes, always:
 1. `uv run al-tools build --output /tmp/build` (builds all decks). `build/` changes only at a release.
 
