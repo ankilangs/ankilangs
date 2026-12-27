@@ -2,23 +2,18 @@
 
 import json
 import re
-import shutil
 from pathlib import Path
 
 import pytest
 
-from al_tools import data_files
+from al_tools import data_files, note_decks
 from al_tools.alphabet import (
-    alphabet_notes,
-    ensure_guids,
-    make_alphabet_audio,
     mark,
     romanize,
     shapes,
     unknown_letters,
 )
 from al_tools.build import build_decks
-from al_tools.csv_files import csv_rows
 from al_tools.ipa import examples_from_data
 from al_tools.registry import DeckRegistry
 
@@ -26,7 +21,6 @@ REPO = Path(__file__).parents[2]
 REGISTRY = DeckRegistry(REPO / "decks.yaml")
 DECK = REGISTRY.get("en_to_hi_alphabet")
 ARABIC = REGISTRY.get("en_to_ar_alphabet")
-LETTERS = REPO / "src/data/alphabet/en_us-to-hi_in.csv"
 
 
 def _examples(locale: str):
@@ -72,20 +66,6 @@ def _by_letter(deck: dict) -> dict:
     }
 
 
-@pytest.fixture
-def copy(tmp_path):
-    """The file of the letters, to change it."""
-    (tmp_path / "alphabet").mkdir()
-    return Path(shutil.copy(LETTERS, tmp_path / "alphabet"))
-
-
-def _notes(data_dir: Path):
-    words, meanings = (_examples(locale) for locale in ("hi_in", "en_us"))
-    audio = REPO / "src/media/audio/hi_IN"
-    has_audio = lambda name: (audio / name).is_file()  # noqa: E731
-    return alphabet_notes(data_dir, DECK, words, meanings, has_audio, [])
-
-
 def test_a_letter_with_its_words(notes):
     note = notes["क"]
     assert (note["Romanization"], note["IPA"]) == ("ka", "/k/")
@@ -113,8 +93,9 @@ def test_the_answer_of_listening_cards_is_not_always_the_new_letter(fixture, req
 
 @pytest.mark.parametrize("locale", ["hi_in", "ar_xa"])
 def test_all_letters_of_the_625_words_are_in_the_deck(locale):
-    rows = csv_rows(LETTERS.with_name(f"en_us-to-{locale}.csv"))
-    order = [r["letter"] for r in rows]
+    decks = data_files.read(REPO / "src/data").sentence_decks.values()
+    (deck,) = [d for d in decks if (d.kind, d.target_locale) == ("letter", locale)]
+    order = [n.fields["letter"] for n in deck.notes.values()]
     assert len(set(order)) == len(order)
     for word in _examples(locale).values():
         # Signs between two forms, and the line of an Arabic ending
@@ -129,10 +110,15 @@ def test_fonts_are_in_the_deck(fixture, request):
     assert len(fonts) == 2 and set(fonts) <= set(deck["media_files"])
 
 
-def test_word_with_a_later_letter_stops_the_build(tmp_path, copy):
-    copy.write_text(copy.read_text().replace(",salt,", ",happy,", 1))
-    with pytest.raises(ValueError, match="क: खुश has ख ु श, too early"):
-        _notes(tmp_path)
+def test_a_word_with_a_later_letter_is_an_error_only_of_this_letter():
+    data = data_files.read(REPO / "src/data")
+    deck = data.sentence_decks[DECK.deck_id]
+    note = next(n for n in deck.notes.values() if n.fields["letter"] == "क")
+    note.fields["word_1"] = "happy"
+    done = note_decks.render(data, deck, note_decks.note_model(REPO / "src", deck))
+    assert {i: n.error for i, n in done.items() if n.error} == {
+        note.id: "खुश has ख ु श, too early"
+    }
 
 
 def test_joined_letters_are_letters_too():
@@ -166,31 +152,6 @@ def test_marks_the_whole_syllable():
 )
 def test_romanization_of_hindi(ipa, expected):
     assert romanize(ipa, "hi_in") == expected
-
-
-def test_audio_is_made_once_and_only_for_letters_and_own_words(tmp_path, copy):
-    spoken = []
-
-    def speak(text: str, ssml: bool, voice: str) -> bytes:
-        spoken.append(text)
-        return b"mp3"
-
-    audio = tmp_path / "audio"
-    args = (tmp_path, "hi_in", audio, ["A"], speak)
-    assert make_alphabet_audio(*args, limit=2, delay=0) == 2
-    rest = make_alphabet_audio(*args, delay=0)
-    assert rest > 50 and make_alphabet_audio(*args, delay=0) == 0
-    assert len(set(spoken)) == len(spoken) == rest + 2
-    assert "क" in spoken and "नाम" in spoken and "नमक" not in spoken
-    assert all(f.name.isascii() for f in audio.iterdir())
-
-
-def test_new_letter_gets_a_guid_that_stays(tmp_path, copy):
-    rows = csv_rows(copy)
-    copy.write_text(copy.read_text().replace(rows[0]["guid"], "", 1))
-    assert ensure_guids(tmp_path, DECK) == 1
-    assert csv_rows(copy)[1:] == rows[1:]
-    assert ensure_guids(tmp_path, DECK) == 0
 
 
 # ---------------------------------------------------------------- Arabic

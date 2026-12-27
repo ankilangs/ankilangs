@@ -1,7 +1,9 @@
 """The database of the web app: schema, loading, and writes that can be undone."""
 
 import json
+import re
 import sqlite3
+from functools import partial
 from pathlib import Path
 from typing import Any, Callable, Iterable
 
@@ -16,11 +18,11 @@ from al_tools.model import (
     DeckConcept,
     DeckData,
     Hint,
+    Recording,
     SentenceDeck,
     SentenceNote,
     Word,
 )
-from al_tools.sentences import content as sentence_content
 
 # Decks with their own sentences. An empty field is the same as no row.
 SENTENCE_TABLES = """
@@ -39,18 +41,33 @@ CREATE TABLE sentence_field(
 
 STATE_TABLE = "CREATE TABLE state(name TEXT PRIMARY KEY, value TEXT NOT NULL);"
 
-SCHEMA_VERSION = 4
+# More recordings per note, and the order of learning. `sentence_…` are all decks with own notes.
+AUDIO_TABLE = """
+CREATE TABLE sentence_audio(
+    note_id TEXT NOT NULL REFERENCES sentence_note(id), slot TEXT NOT NULL,
+    audio TEXT NOT NULL DEFAULT '', audio_for TEXT NOT NULL DEFAULT '',
+    audio_source TEXT NOT NULL DEFAULT '', PRIMARY KEY(note_id, slot));
+"""
+POSITION_COLUMN = """
+ALTER TABLE sentence_note ADD COLUMN position REAL NOT NULL DEFAULT 0;
+UPDATE sentence_note SET position = CAST(substr(id, 2) AS INTEGER);
+"""
+
+SCHEMA_VERSION = 5
 # From version n to n + 1. A new database gets the whole schema at once.
 MIGRATIONS = {
     1: "ALTER TABLE concept ADD COLUMN priority TEXT NOT NULL DEFAULT ''",
     2: SENTENCE_TABLES,
     3: STATE_TABLE,
+    4: AUDIO_TABLE + POSITION_COLUMN,
 }
 
 # "" means "nothing" in all text columns, so that it can be in a primary key and in a comparison.
 SCHEMA = (
     SENTENCE_TABLES
     + STATE_TABLE
+    + AUDIO_TABLE
+    + POSITION_COLUMN
     + """
 CREATE TABLE concept(
     id TEXT PRIMARY KEY, label TEXT UNIQUE NOT NULL,
@@ -148,6 +165,7 @@ KEYS = {
     "sentence_deck": ("id",),
     "sentence_note": ("id",),
     "sentence_field": ("note_id", "name"),
+    "sentence_audio": ("note_id", "slot"),
     "checked": ("account_id", "aspect", "concept_id", "word_id", "deck_id"),
     "issue": ("id",),
 }
@@ -155,6 +173,7 @@ KEYS = {
 STATUS_TABLES = {"checked", "issue"}
 
 Row = dict[str, Any]
+Insert = Callable[[str, list[tuple[Any, ...]]], None]
 
 
 def connect(path: Path) -> sqlite3.Connection:
@@ -343,12 +362,18 @@ def load(conn: sqlite3.Connection) -> Data:
     for r in rows("SELECT * FROM sentence_deck ORDER BY id"):
         data.sentence_decks[r["id"]] = SentenceDeck(*r)
     sentence_notes = {}
-    for id_, deck, guid, *audio in rows("SELECT * FROM sentence_note ORDER BY id"):
+    for id_, deck, guid, *audio in rows(
+        "SELECT id, deck_id, guid, audio, audio_for, audio_source FROM sentence_note "
+        "ORDER BY position, id"
+    ):
         note = sentence_notes[id_] = SentenceNote(id_, guid, {}, *audio)
         data.sentence_decks[deck].notes[id_] = note
     for id_, name, value in rows("SELECT * FROM sentence_field"):
         if value:
             sentence_notes[id_].fields[name] = value
+    for id_, slot, *audio in rows("SELECT * FROM sentence_audio"):
+        if audio[0]:
+            sentence_notes[id_].more_audio[slot] = Recording(*audio)
     data.media = {name: hash_ for name, hash_ in rows("SELECT * FROM media")}
     data.freeze()
     return data
@@ -358,7 +383,7 @@ def load_checked(
     conn: sqlite3.Connection,
     data: Data,
     notes_of: Callable[[str], list[Note]],
-    file_contents: Callable[[str], dict[str, str]],
+    own_contents: Callable[[str], dict[str, str]],
 ) -> set[Check]:
     """Only what is still valid: the checked value is equal to the current one."""
     out: set[Check] = set()
@@ -369,11 +394,8 @@ def load_checked(
         current = None
         word = data.words.get(word_id)
         if aspect == "card" and deck in data.sentence_decks:
-            note = data.sentence_decks[deck].notes.get(concept)
-            current = sentence_content(note) if note else None
-        elif aspect == "card" and deck not in data.decks:
-            current = file_contents(deck).get(concept)
-        elif aspect == "card":
+            current = own_contents(deck).get(concept)
+        elif aspect == "card" and deck in data.decks:
             if deck not in contents:
                 contents[deck] = {n.key: n.content for n in notes_of(deck)}
             current = contents[deck].get((concept, word_id))
@@ -388,16 +410,77 @@ def load_checked(
     return out
 
 
-def save_new(conn: sqlite3.Connection, data: Data, at: str) -> None:
+def _insert(conn: sqlite3.Connection, table: str, rows: list[tuple[Any, ...]]) -> None:
+    if rows:
+        marks = ", ".join("?" * len(rows[0]))
+        conn.executemany(f'INSERT INTO "{table}" VALUES ({marks})', rows)
+
+
+def _insert_own_notes(insert: Insert, s: SentenceDeck) -> None:
+    insert("sentence_deck", [(s.id, s.kind, s.name, s.source_locale, s.target_locale)])
+    notes = s.notes.values()
+    insert(
+        "sentence_note",
+        [
+            (n.id, s.id, n.guid, n.audio, n.audio_for, n.audio_source, position)
+            for position, n in enumerate(notes, 1)
+        ],
+    )
+    insert(
+        "sentence_field",
+        [(n.id, name, v) for n in notes for name, v in n.fields.items()],
+    )
+    insert(
+        "sentence_audio",
+        [
+            (n.id, slot, *vars(r).values())
+            for n in notes
+            for slot, r in n.more_audio.items()
+        ],
+    )
+
+
+def add_missing_decks(conn: sqlite3.Connection, data: Data) -> dict[str, str]:
+    """Decks with own notes that the database does not have. Returns their audio files."""
+    known = {r[0] for r in conn.execute("SELECT id FROM sentence_deck")}
+    used = {r[0] for r in conn.execute("SELECT id FROM sentence_note")}
+    used |= {r[0] for r in conn.execute("SELECT about FROM change_about")}
+    files = {r[0] for r in conn.execute("SELECT name FROM media")}
+    number = max([int(i[1:]) for i in used if re.fullmatch(r"s\d+", i)], default=0)
+    media: dict[str, str] = {}
+    for id_, deck in data.sentence_decks.items():
+        if id_ in known:
+            continue
+        for note in deck.notes.values():
+            if note.id in used:  # by another note of the app
+                number += 1
+                while f"s{number:04}" in _ids_of(data):
+                    number += 1
+                note.id = f"s{number:04}"
+            for r in (note.recording(), *note.more_audio.values()):
+                if r.audio:
+                    media[r.audio] = data.media[r.audio]
+        deck.notes = {n.id: n for n in deck.notes.values()}
+        _insert_own_notes(partial(_insert, conn), deck)
+    _insert(conn, "media", [m for m in media.items() if m[0] not in files])
+    return media
+
+
+def _ids_of(data: Data) -> set[str]:
+    return {id_ for deck in data.sentence_decks.values() for id_ in deck.notes}
+
+
+def save_new(
+    conn: sqlite3.Connection,
+    data: Data,
+    at: str,
+    own_contents: Callable[[str], dict[str, str]],
+) -> None:
     """Fill an empty database, from the CSV files or from the copy in Git."""
     if conn.execute("SELECT count(*) FROM concept").fetchone()[0]:
         raise ValueError("The database is not empty")
 
-    def insert(table: str, rows: list[tuple[Any, ...]]) -> None:
-        if rows:
-            marks = ", ".join("?" * len(rows[0]))
-            conn.executemany(f'INSERT INTO "{table}" VALUES ({marks})', rows)
-
+    insert = partial(_insert, conn)
     conn.execute("BEGIN")
     try:
         c = data.concepts.values()
@@ -455,25 +538,10 @@ def save_new(conn: sqlite3.Connection, data: Data, at: str) -> None:
                 [(d.id, *key, h.addition, h.replacement) for key, h in d.hints.items()],
             )
         for s in data.sentence_decks.values():
-            insert(
-                "sentence_deck",
-                [(s.id, s.kind, s.name, s.source_locale, s.target_locale)],
-            )
-            notes = s.notes.values()
-            insert(
-                "sentence_note",
-                [
-                    (n.id, s.id, n.guid, n.audio, n.audio_for, n.audio_source)
-                    for n in notes
-                ],
-            )
-            insert(
-                "sentence_field",
-                [(n.id, name, v) for n in notes for name, v in n.fields.items()],
-            )
+            _insert_own_notes(insert, s)
         insert("media", list(data.media.items()))
         if data.checked:
-            _save_checked(conn, data, at)
+            _save_checked(conn, data, at, own_contents)
         ensure_guids(conn)
         conn.execute("COMMIT")
     except BaseException:
@@ -481,7 +549,12 @@ def save_new(conn: sqlite3.Connection, data: Data, at: str) -> None:
         raise
 
 
-def _save_checked(conn: sqlite3.Connection, data: Data, at: str) -> None:
+def _save_checked(
+    conn: sqlite3.Connection,
+    data: Data,
+    at: str,
+    own_contents: Callable[[str], dict[str, str]],
+) -> None:
     """The copy in Git does not say who checked something."""
     conn.execute(
         "INSERT INTO account(id, name, role, created_at, deleted_at) "
@@ -495,7 +568,7 @@ def _save_checked(conn: sqlite3.Connection, data: Data, at: str) -> None:
     for c in data.checked:
         word = data.words.get(c.word)
         if c.deck in data.sentence_decks:
-            value = sentence_content(data.sentence_decks[c.deck].notes[c.concept])
+            value = own_contents(c.deck).get(c.concept, "")
         elif c.aspect == "card":
             value = contents[c.deck].get((c.concept, c.word), "")
         else:

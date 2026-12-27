@@ -1,12 +1,16 @@
-"""Decks made of sentences: words, expressions and grammar in context.
+"""Decks with their own notes. Most are made of sentences: words and grammar in context.
 
-Pure functions, used by the web app and by `al-tools build`. There are two kinds of notes, each with
-its own note type in `src/note_models/sentences/`:
+Pure functions, used by the web app and by `al-tools build`. The kinds of notes:
 
 - `word`: a word or an expression with 1 to 5 sentences. The cards show another one from day to day.
 - `gap`: one sentence with a gap, and the reason for the answer.
+- `letter`: a letter of another script, see `al_tools.alphabet`.
+- `sound`: a sound and its IPA symbol, see `al_tools.ipa`.
+- `pair`: two words that differ in one sound.
 
-Text between braces is what a card asks for: `Madrid {es} la capital.`
+In a sentence, text between braces is what a card asks for: `Madrid {es} la capital.`
+The examples of letters and sounds are names of concepts. A letter can also have a word of its own:
+`word|/IPA/|meaning`.
 """
 
 import hashlib
@@ -18,7 +22,8 @@ from collections.abc import Callable, Mapping
 
 from al_tools.cards import INFO, SERIOUS, Problem
 from al_tools.i18n import get_card_type_name, get_language_name
-from al_tools.model import Check, Data, SentenceDeck, SentenceNote
+from al_tools.alphabet import own_word, show as show_letter
+from al_tools.model import PRIORITIES, Check, Data, SentenceDeck, SentenceNote
 
 ASKED = re.compile(r"\{(.+?)\}")
 SENTENCES = tuple(f"sentence_{n}" for n in range(1, 6))
@@ -43,8 +48,41 @@ KINDS: dict[str, dict[str, str]] = {
         "also_correct": "Also Correct",
         "tags": "",
     },
+    # These have their own functions for the fields of Anki.
+    "letter": dict.fromkeys(
+        (
+            *("letter", "romanization", "ipa", "group", "sound", "tip", "hint", "say"),
+            *("word_1", "word_2", "word_3", "listen_for", "listen_to", "priority"),
+        ),
+        "",
+    ),
+    "sound": dict.fromkeys(
+        (
+            *("symbol", "sound", "spellings", "tip"),
+            *("word_1", "word_2", "word_3", "priority"),
+        ),
+        "",
+    ),
+    "pair": dict.fromkeys(
+        (
+            *("text_1", "ipa_1", "meaning_1", "text_2", "ipa_2", "meaning_2"),
+            "tags",
+        ),
+        "",
+    ),
 }
-REQUIRED = {"word": ("word", "definition"), "gap": ("sentence", "translation")}
+# These fields have the name of a concept.
+EXAMPLES = {
+    "letter": ("word_1", "word_2", "word_3", "listen_to"),
+    "sound": ("word_1", "word_2", "word_3"),
+}
+REQUIRED = {
+    "word": ("word", "definition"),
+    "gap": ("sentence", "translation"),
+    "letter": ("letter", "romanization", "ipa", "group", "sound", "priority"),
+    "sound": ("symbol", "sound", "spellings", *EXAMPLES["sound"], "priority"),
+    "pair": ("text_1", "ipa_1", "meaning_1", "text_2", "ipa_2", "meaning_2"),
+}
 CARD_TYPES = {
     "word": {
         "Meaning": "sentence_meaning",
@@ -83,15 +121,35 @@ def sentences_of(fields: Mapping[str, str]) -> list[str]:
     return [text for name in SENTENCES if (text := fields.get(name, ""))]
 
 
-def spoken(kind: str, fields: Mapping[str, str]) -> str:
-    """What the audio of the note says."""
+def recordings(kind: str, fields: Mapping[str, str]) -> dict[str, str]:
+    """What the recordings of the note say. "" is the main one."""
     if kind == "word":
-        return fields.get("word", "")
-    return ASKED.sub(r"\1", fields.get("sentence", ""))
+        return {"": fields.get("word", "")}
+    if kind == "gap":
+        return {"": ASKED.sub(r"\1", fields.get("sentence", ""))}
+    if kind == "sound":
+        return {"": fields.get("symbol", "")}
+    if kind == "pair":
+        return {"": fields.get("text_1", ""), "text_2": fields.get("text_2", "")}
+    out = {"": fields["say"]} if fields.get("say") else {}
+    for name in EXAMPLES["letter"]:
+        if own := own_word(fields.get(name, "")):
+            out[name] = own[0]
+    return out
+
+
+def spoken(kind: str, fields: Mapping[str, str], slot: str = "") -> str:
+    return recordings(kind, fields).get(slot, "")
 
 
 def title(kind: str, fields: Mapping[str, str]) -> str:
     """A short name of the note for lists."""
+    if kind == "letter":
+        return show_letter(fields.get("letter", ""))
+    if kind == "sound":
+        return f"/{fields.get('symbol', '')}/"
+    if kind == "pair":
+        return f"{fields.get('text_1', '')} / {fields.get('text_2', '')}"
     return spoken(kind, fields)
 
 
@@ -104,6 +162,11 @@ def field_error(kind: str, name: str, value: str) -> str:
         return f"there is no field {name!r}"
     if name in REQUIRED[kind] and not value:
         return "the text is empty"
+    if name == "priority" and value not in PRIORITIES:
+        return "the priority is 1, 2 or 3"
+    if name in EXAMPLES.get(kind, ()) and "|" in value:
+        if kind != "letter" or own_word(value) is None:
+            return "write the name of a concept, or for a letter: word|/IPA/|meaning"
     if name != "sentence" and name not in SENTENCES:
         return ""
     if value and not ASKED.search(value):
@@ -153,6 +216,19 @@ def anki_fields(deck: SentenceDeck, note: SentenceNote) -> dict[str, str]:
     return out
 
 
+def pair_fields(note: SentenceNote) -> list[str]:
+    raw, out = note.fields, []
+    for number, slot in ((1, ""), (2, "text_2")):
+        audio = note.recording(slot).audio
+        out += [
+            _html(raw[f"text_{number}"]),
+            f"[sound:{audio}]" if audio else "",
+            _html(raw[f"ipa_{number}"]),
+            _html(raw[f"meaning_{number}"]),
+        ]
+    return out
+
+
 def labels(deck: SentenceDeck) -> dict[str, str]:
     """The line above each card: "Spanish | What is missing?" """
     language = get_language_name(deck.source_locale, deck.target_locale)
@@ -170,18 +246,44 @@ def content(note: SentenceNote) -> str:
     return hashlib.sha256(text.encode()).hexdigest()[:16]
 
 
-def audio_outdated(deck: SentenceDeck, note: SentenceNote) -> bool:
-    return bool(note.audio) and note.audio_for != spoken(deck.kind, note.fields)
+def outdated_audio(deck: SentenceDeck, note: SentenceNote) -> list[str]:
+    """The recordings that say something else than the text now."""
+    wanted = recordings(deck.kind, note.fields)
+    return [
+        slot
+        for slot, text in wanted.items()
+        if (now := note.recording(slot)).audio and now.audio_for != text
+    ]
+
+
+def missing_audio(deck: SentenceDeck, note: SentenceNote) -> list[str]:
+    """No voice says a single sound well. So these recordings are optional."""
+    if deck.kind == "sound":
+        return []
+    wanted = recordings(deck.kind, note.fields)
+    return [slot for slot in wanted if not note.recording(slot).audio]
 
 
 def find_problems(
-    data: Data, deck_id: str, open_comments: Callable[[str], int] = lambda note: 0
+    data: Data,
+    deck_id: str,
+    open_comments: Callable[[str], int] = lambda note: 0,
+    errors: Mapping[str, str] | None = None,
 ) -> list[Problem]:
-    """What the maintainer should know before a release. Serious problems first."""
+    """What the maintainer should know before a release. Serious problems first.
+
+    `errors`: why Anki cannot show a note, see `al_tools.note_decks.render`. It also knows if the words
+    of a letter fit.
+    """
     deck = data.sentence_decks[deck_id]
+    if errors is None:
+        found = {n.id: note_error(deck.kind, n.fields) for n in deck.notes.values()}
+        errors = {id_: ": ".join(e) for id_, e in found.items() if e[1]}
     out: list[Problem] = []
     by_title: dict[str, list[str]] = defaultdict(list)
-    has_audio = any(n.audio for n in deck.notes.values())
+    has_audio = deck.kind == "sound" or any(
+        n.audio or n.more_audio for n in deck.notes.values()
+    )
     for note in deck.notes.values():
         name = title(deck.kind, note.fields)
         by_title[name.casefold()].append(note.id)
@@ -189,14 +291,14 @@ def find_problems(
         def add(level: str, kind: str, text: str, note: str = note.id) -> None:
             out.append(Problem(level, kind, f"{name}: {text}", note))
 
-        where, error = note_error(deck.kind, note.fields)
-        if error:
-            add(SERIOUS, "note_wrong", f"{where}: {error}")
+        if error := errors.get(note.id):
+            add(SERIOUS, "note_wrong", error)
         if len(by_title[name.casefold()]) > 1:
             add(SERIOUS, "note_twice", "is in the deck twice")
-        if audio_outdated(deck, note):
-            add(SERIOUS, "audio_outdated", f"the audio says {note.audio_for!r}")
-        elif has_audio and not note.audio:
+        for slot in outdated_audio(deck, note):
+            said = note.recording(slot).audio_for
+            add(SERIOUS, "audio_outdated", f"the audio says {said!r}")
+        if has_audio and missing_audio(deck, note):
             add(INFO, "audio_missing", "no audio")
         if Check("card", note.id, deck=deck_id) not in data.checked:
             add(INFO, "not_checked", "not checked")

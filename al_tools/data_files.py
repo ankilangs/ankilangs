@@ -16,11 +16,12 @@ from al_tools.model import (
     DeckConcept,
     DeckData,
     Hint,
+    Recording,
     SentenceDeck,
     SentenceNote,
     Word,
 )
-from al_tools.sentences import KINDS, audio_outdated, spoken
+from al_tools.sentences import KINDS, outdated_audio, spoken
 
 Files = dict[str, Any]  # path below src/data: content
 CONCEPTS_FILE = "concepts.json"
@@ -89,6 +90,15 @@ def to_files(data: Data) -> Files:
     return files
 
 
+def _recording(data: Data, r: Recording, outdated: bool) -> dict[str, Any]:
+    return _filled(
+        audio=r.audio,
+        audio_for=r.audio_for if outdated else "",
+        audio_source=r.audio_source,
+        sha256=data.media.get(r.audio, ""),
+    )
+
+
 def _sentence_deck(data: Data, deck: SentenceDeck) -> dict[str, Any]:
     return {
         "kind": deck.kind,
@@ -99,13 +109,15 @@ def _sentence_deck(data: Data, deck: SentenceDeck) -> dict[str, Any]:
             id_: _filled(
                 guid=n.guid,
                 **{k: n.fields.get(k, "") for k in KINDS[deck.kind]},
-                audio=n.audio,
-                audio_for=n.audio_for if audio_outdated(deck, n) else "",
-                audio_source=n.audio_source,
-                sha256=data.media.get(n.audio, ""),
+                **_recording(data, n.recording(), "" in outdated_audio(deck, n)),
+                more_audio={
+                    slot: _recording(data, r, slot in outdated_audio(deck, n))
+                    for slot, r in sorted(n.more_audio.items())
+                    if r.audio
+                },
                 checked=Check("card", id_, deck=deck.id) in data.checked,
             )
-            for id_, n in sorted(deck.notes.items())
+            for id_, n in deck.notes.items()  # the order of learning
         },
     }
 
@@ -184,13 +196,16 @@ def _add_sentence_deck(data: Data, id_: str, content: dict[str, Any]) -> None:
     deck = data.sentence_decks[id_] = SentenceDeck(id_, *(content[n] for n in names))
     for note_id, n in content["notes"].items():
         fields = {k: n[k] for k in KINDS[deck.kind] if k in n}
-        audio = n.get("audio", "")
-        said = n.get("audio_for", spoken(deck.kind, fields)) if audio else ""
+        found = {}
+        for slot, r in {"": n, **n.get("more_audio", {})}.items():
+            if audio := r.get("audio", ""):
+                said = r.get("audio_for", spoken(deck.kind, fields, slot))
+                found[slot] = Recording(audio, said, r.get("audio_source", ""))
+                data.media[audio] = r.get("sha256", "")
+        main = found.pop("", Recording())
         deck.notes[note_id] = SentenceNote(
-            note_id, n["guid"], fields, audio, said, n.get("audio_source", "")
+            note_id, n["guid"], fields, *vars(main).values(), more_audio=found
         )
-        if audio:
-            data.media[audio] = n.get("sha256", "")
         if n.get("checked"):
             data.checked.add(Check("card", note_id, deck=id_))
 

@@ -2,6 +2,10 @@ import type { Deck, Op, SentenceNote } from "../lib/types";
 
 export interface FieldInfo {
   label: string;
+  /** The form offers the words of concepts */
+  example?: boolean;
+  /** Not a text of one of the two languages: IPA, tags, priority */
+  plain?: boolean;
   help?: string;
   /** Which language of the deck */
   side: "source" | "target";
@@ -14,10 +18,17 @@ const sentence = (n: number): FieldInfo => ({
   long: true,
 });
 
+const example = (n: number, help?: string): FieldInfo => ({
+  label: `Example word ${n}`,
+  help,
+  side: "source",
+  example: true,
+});
+
 /** The labels of the form. The fields are in `al_tools/sentences.py`. */
-export const FIELDS: Record<string, FieldInfo> = {
+const FIELDS: Record<string, FieldInfo> = {
   word: { label: "Word or expression", side: "target" },
-  ipa: { label: "IPA", side: "target" },
+  ipa: { label: "IPA", side: "target", plain: true },
   part_of_speech: { label: "Part of speech", side: "source" },
   definition: { label: "Explanation", side: "source", long: true },
   sentence_1: sentence(1),
@@ -40,8 +51,65 @@ export const FIELDS: Record<string, FieldInfo> = {
   translation: { label: "Translation", side: "source", long: true },
   rule: { label: "Why it is right", side: "source", long: true },
   also_correct: { label: "Also correct", side: "target" },
-  tags: { label: "Tags in Anki", help: "Separated by spaces", side: "source" },
+  tags: {
+    label: "Tags in Anki",
+    help: "Separated by spaces",
+    side: "source",
+    plain: true,
+  },
+  priority: {
+    label: "Priority",
+    help: "1 essential, 2 useful, 3 later",
+    side: "source",
+    plain: true,
+  },
+  letter: { label: "Letter", side: "target" },
+  romanization: { label: "In Latin letters", side: "source", plain: true },
+  group: { label: "Group", help: "For example: consonant", side: "source" },
+  sound: { label: "How it sounds", side: "source" },
+  tip: { label: "Tip", side: "source", long: true },
+  hint: {
+    label: "Hint on the question",
+    help: "Only if two letters have the same sound.",
+    side: "source",
+  },
+  say: {
+    label: "What the recording says",
+    help: "The letter alone, or its name.",
+    side: "target",
+  },
+  listen_for: {
+    label: "Which letter do you hear? The two letters",
+    help: "Optional: one more card. With a space between them.",
+    side: "target",
+  },
+  listen_to: { ...example(4), label: "The word with one of these two letters" },
+  symbol: { label: "IPA symbol", side: "target", plain: true },
+  spellings: { label: "Usual spellings", side: "target" },
+  word_1: example(1, "The listening card uses this one."),
+  word_2: example(2),
+  word_3: example(3),
+  text_1: { label: "First word", side: "target" },
+  ipa_1: { label: "IPA of the first word", side: "target", plain: true },
+  meaning_1: { label: "Meaning of the first word", side: "source" },
+  text_2: { label: "Second word", side: "target" },
+  ipa_2: { label: "IPA of the second word", side: "target", plain: true },
+  meaning_2: { label: "Meaning of the second word", side: "source" },
 };
+
+/** Fields that mean something else in this kind of deck */
+const OF_KIND: Partial<Record<Deck["kind"], Record<string, FieldInfo>>> = {
+  letter: {
+    ipa: { label: "IPA", side: "target", plain: true, help: "– for no sound" },
+    word_1: example(
+      1,
+      "A card asks the learner to read it. So it has only letters that came before.",
+    ),
+  },
+};
+
+export const fieldInfo = (kind: Deck["kind"], name: string): FieldInfo =>
+  OF_KIND[kind]?.[name] ?? FIELDS[name] ?? { label: name, side: "source" };
 
 export const isSentence = (name: string): boolean =>
   /^sentence(_\d)?$/.test(name);
@@ -51,15 +119,22 @@ export function whyWrong(
   kind: Deck["kind"],
   required: string[],
   values: Record<string, string>,
+  examples: string[] = [],
 ): string {
   for (const name of required)
     if (!values[name]?.trim())
-      return `${FIELDS[name]?.label ?? name}: the text is empty.`;
+      return `${fieldInfo(kind, name).label}: the text is empty.`;
+  for (const [name, value] of Object.entries(values)) {
+    const text = value.trim();
+    const { label, example } = fieldInfo(kind, name);
+    if (example && text && !text.includes("|") && !examples.includes(text))
+      return `${label}: there is no concept “${text}”.`;
+  }
   let count = 0;
   for (const [name, value] of Object.entries(values)) {
     if (!isSentence(name) || !value.trim()) continue;
     count += 1;
-    const label = FIELDS[name]?.label ?? name;
+    const label = fieldInfo(kind, name).label;
     if (!/\{.+?\}/.test(value))
       return `${label}: put the words that the card asks for in braces, {like this}.`;
     if (/[{}]/.test(value.replace(/\{[^{}]+\}/g, "")))

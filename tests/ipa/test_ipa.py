@@ -8,14 +8,12 @@ import pytest
 
 from al_tools import data_files
 from al_tools.build import build_decks
-from al_tools.csv_files import csv_rows
-from al_tools.ipa import ensure_guids, examples_from_data, ipa_notes, mark
+from al_tools.ipa import examples_from_data, mark
 from al_tools.registry import DeckRegistry
 
 REPO = Path(__file__).parents[2]
 REGISTRY = DeckRegistry(REPO / "decks.yaml")
 DECK = REGISTRY.get("en_to_fr_ipa")
-SOUNDS = REPO / "src/data/ipa/en_us-to-fr_fr.csv"
 
 
 @pytest.fixture(scope="module")
@@ -96,20 +94,15 @@ def test_mark_tells_nasal_vowels_apart():
 
 
 def test_word_without_the_sound_stops_the_build(tmp_path):
-    (tmp_path / "ipa").mkdir()
-    text = SOUNDS.read_text().replace(",wine,", ",the cat,", 1)
-    (tmp_path / "ipa" / SOUNDS.name).write_text(text)
-    examples = examples_from_data(data_files.read(REPO / "src/data"), "fr_fr")
+    data = data_files.read(REPO / "src/data")
+    note = next(iter(data.sentence_decks[DECK.deck_id].notes.values()))
+    note.fields["word_1"] = "the cat"
+    data_files.write(tmp_path, data_files.to_files(data))
     with pytest.raises(ValueError, match="must be once in /lə ʃa/"):
-        ipa_notes(tmp_path, DECK, examples, [])
-
-
-def test_new_sound_gets_a_guid_that_stays(tmp_path):
-    (tmp_path / "ipa").mkdir()
-    file = tmp_path / "ipa" / SOUNDS.name
-    rows = csv_rows(SOUNDS)
-    file.write_text(SOUNDS.read_text().replace(rows[0]["guid"], "", 1))
-    assert ensure_guids(tmp_path, DECK) == 1
-    now = csv_rows(file)
-    assert now[0]["guid"] and now[1:] == rows[1:]
-    assert ensure_guids(tmp_path, DECK) == 0
+        build_decks(
+            tmp_path,
+            REPO / "src",
+            tmp_path / "out",
+            REPO / "decks.yaml",
+            [DECK.deck_id],
+        )

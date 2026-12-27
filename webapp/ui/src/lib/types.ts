@@ -10,10 +10,9 @@ export interface Language {
 export interface Deck {
   id: string;
   /**
-   * "word" and "gap": a deck made of sentences, without concepts.
-   * "file": letters, sounds or minimal pairs. The app cannot edit them.
+   * Not "concepts": a deck with its own notes, see `al_tools/sentences.py`.
    */
-  kind: "concepts" | SentenceKind | "file";
+  kind: "concepts" | NoteKind;
   list: string;
   list_name: string;
   source: string;
@@ -220,7 +219,15 @@ export interface NoteModel {
   templates: Record<string, { front: string; back: string }>;
 }
 
-export type SentenceKind = "word" | "gap";
+export type NoteKind = "word" | "gap" | "letter" | "sound" | "pair";
+
+export interface NoteRecording {
+  /** Empty for the main one, or the name of a field */
+  slot: string;
+  text: string;
+  audio: string;
+  old: boolean;
+}
 
 export interface SentenceNote {
   id: string;
@@ -229,12 +236,11 @@ export interface SentenceNote {
   subtitle?: string;
   /** What a person edits. Empty ones are left out. */
   values: Record<string, string>;
-  /** The fields of the Anki note */
+  /** The fields of the Anki note. Empty if a word does not fit. */
   fields: string[];
   sentences: number;
   cards: string[];
-  audio: string;
-  audio_old: boolean;
+  recordings: NoteRecording[];
   content: string;
   checked: boolean;
   problems: Problem[];
@@ -243,9 +249,9 @@ export interface SentenceNote {
 
 /** The answer for a deck without concepts */
 export interface SentenceCards {
-  deck: Deck & { kind: SentenceKind | "file" };
-  /** Why a deck from files has no notes */
-  error?: string;
+  deck: Deck & { kind: NoteKind };
+  /** The words that a letter or a sound can use */
+  examples: { label: string; text: string; ipa: string }[];
   model: NoteModel;
   names: string[];
   required: string[];

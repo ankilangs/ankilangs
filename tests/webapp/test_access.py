@@ -108,8 +108,10 @@ OPS = {
     "set_sentence_field": {"note": "s0001", "field": "rule", "value": "x", "old": ""},
     "set_sentence_audio": {"note": "s0001", "upload": "", "old": ""},
     "delete_sentence_note": {"note": "s0001"},
+    "move_note": {"note": "s0001"},
 }
 FOR_REVIEWERS = {
+    "create_sentence_note",
     "create_concept",
     "set_word",
     "update_word",

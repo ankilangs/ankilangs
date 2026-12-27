@@ -7,7 +7,7 @@ import { render, showOne, withMedia } from "./template";
 
 const EXTRA_CSS = `
 :host { display: block; }
-.card { box-sizing: border-box; padding: .75em 1em 1.5em; min-height: 22rem; overflow-wrap: anywhere; }
+.card { box-sizing: border-box; padding: .75em 1em 1.5em; min-height: 22rem; overflow-wrap: break-word; }
 .placeholder { max-width: 150px; height: 60px; fill: #e4e4e4; }
 .value--image img { max-height: 100px; width: auto; }
 pre { white-space: pre-wrap; font-family: Gentium, "Gentium Plus", serif; margin: .25em 0 0; }

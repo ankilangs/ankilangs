@@ -41,8 +41,13 @@ def _notes(deck):
 
 
 def test_each_deck_of_the_app_is_in_the_registry(data):
-    assert {d.deck_id for d in DECKS} == set(data.sentence_decks)
-    for deck in DECKS:
+    decks = [
+        d
+        for d in DeckRegistry(REPO / "decks.yaml").all()
+        if d.deck_id not in data.decks
+    ]
+    assert {d.deck_id for d in decks} == set(data.sentence_decks)
+    for deck in decks:
         content = data.sentence_decks[deck.deck_id]
         assert (deck.name, deck.source_locale, deck.target_locale) == (
             content.name,

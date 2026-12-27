@@ -19,7 +19,6 @@ from webapp.server.accounts import SESSION_DAYS, AccountError, Accounts
 from webapp.server.audio import MAX_UPLOAD_BYTES, AudioError, MediaStore
 from webapp.server.config import Config
 from webapp.server.db import Row
-from webapp.server.file_decks import FileDecks
 from webapp.server.middleware import SecurityMiddleware, error_body
 from webapp.server.notify import Notifier
 from webapp.server.ops import AnyOp, Locale
@@ -110,8 +109,7 @@ def create_app(
     clock: Callable[[], datetime] = utc_now,
 ) -> FastAPI:
     media = MediaStore(config.data_dir / "media")
-    files = FileDecks(config.source_dir, config.decks_file)
-    store = Store(config.data_dir / "ankilangs.sqlite", media, clock, files)
+    store = Store(config.data_dir / "ankilangs.sqlite", media, clock, config.source_dir)
     if mailer is None and config.smtp_url:
         mailer = SmtpMailer(config.smtp_url, config.mail_from)
     if github is None and config.github_client_id:
@@ -455,12 +453,8 @@ def create_app(
     @app.get("/api/decks/{deck_id}/cards")
     def get_cards(deck_id: str, caller: SignedIn) -> Row:
         """For a deck made of sentences, the answer has another shape (`kind`)."""
-        if deck_id in store.file_decks:
-            return views.file_cards(store, deck_id, caller.account)
         if check_deck(deck_id) in store.data.sentence_decks:
-            return views.sentence_cards(
-                store, config.source_dir, deck_id, caller.account
-            )
+            return views.own_cards(store, deck_id, caller.account)
         return views.deck_cards(store, config.source_dir, deck_id)
 
     @app.get("/api/decks/{deck_id}/problems")
@@ -532,12 +526,14 @@ def create_app(
     @app.get("/media/audio/{name}")
     def get_audio(name: str) -> Response:
         path = media.audio / _file_name(name)
-        return _file(path if path.is_file() else files.audio(name) or path)
+        return _file(path)
 
     @app.get("/media/fonts/{name}")
     def get_font(name: str) -> Response:
         """The fonts of the cards, for the preview."""
-        if (path := files.font(_file_name(name))) is None:
+        fonts = config.source_dir / "note_models"
+        path = next(fonts.glob(f"*/fonts/{_file_name(name)}"), None)
+        if path is None:
             raise HTTPException(404)
         return FileResponse(path)
 

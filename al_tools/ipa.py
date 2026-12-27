@@ -1,19 +1,14 @@
 """The decks for the sounds of a language and their IPA symbols.
 
-`src/data/ipa/<source>-to-<target>.csv` has one row per sound. The example words are keys of the 625
-words, so text, IPA and recording come from there, and a better recording also gets into this deck.
+The example words are names of concepts, so text, IPA and recording come from there, and a better
+recording also gets into this deck.
 """
 
-import csv
 import re
 from dataclasses import dataclass
-from pathlib import Path
 
-from al_tools.csv_files import csv_rows
-from al_tools.crowdanki import CrowdAnkiNote, new_guid
 from al_tools.i18n import get_card_type_name, get_language_name, get_ui_string
-from al_tools.model import PRIORITIES, Data
-from al_tools.registry import Deck
+from al_tools.model import Data, SentenceNote
 
 TEMPLATES = ("Symbol", "Listening", "Reading")
 KNOWN_SOUND = "3"  # priority of sounds that the learner can already say
@@ -27,7 +22,7 @@ class Example:
     source: str
 
 
-Examples = dict[str, Example]  # by key of the 625 words
+Examples = dict[str, Example]  # by name of the concept
 
 
 def labels(source_locale: str, target_locale: str) -> dict[str, str]:
@@ -60,55 +55,28 @@ def mark(ipa: str, symbol: str, html: str) -> str:
     return article + space + re.sub(pattern, html, word)
 
 
-def _path(data_dir: Path, deck: Deck) -> Path:
-    return data_dir / "ipa" / f"{deck.source_locale}-to-{deck.target_locale}.csv"
-
-
-def ensure_guids(data_dir: Path, deck: Deck) -> int:
-    """New sounds get a GUID, which must stay the same forever."""
-    path = _path(data_dir, deck)
-    rows = csv_rows(path)
-    new = [r for r in rows if not r["guid"]]
-    for row in new:
-        row["guid"] = new_guid()
-    if new:
-        with open(path, "w", encoding="utf-8", newline="") as f:
-            writer = csv.DictWriter(f, list(rows[0]), lineterminator="\n")
-            writer.writeheader()
-            writer.writerows(rows)
-    return len(new)
-
-
-def ipa_notes(
-    data_dir: Path, deck: Deck, examples: Examples, tags: list[str]
-) -> tuple[list[CrowdAnkiNote], set[str]]:
-    """The notes, in the order of the file, and the names of their audio files."""
-    notes, media = [], set()
-    for row in csv_rows(_path(data_dir, deck)):
-        symbol, sources = row["symbol"], []
-        known = row["priority"] == KNOWN_SOUND
-        fields = [symbol, "", row["sound"]]
-        spellings = f"<b>{row['spellings']}</b>"
-        fields.append(get_ui_string(deck.source_locale, "usual_spellings", spellings))
-        fields.append(row["tip"])
-        for number in "123":
-            key = row[f"word {number}"]
-            word = examples.get(key)
-            if word is None or not word.ipa or not word.audio:
-                raise ValueError(
-                    f"{deck.deck_id}, /{symbol}/: {key!r} is not a word with IPA and audio"
-                )
-            ipa = mark(word.ipa, symbol, f"<b>{symbol}</b>")
-            fields += [word.text, ipa, f"[sound:{word.audio}]"]
-            if number == "1":
-                # It is no exercise to hear a sound that English also has.
-                question = mark(word.ipa, symbol, '<span class="gap">?</span>')
-                fields.append("" if known else question)
-            media.add(word.audio)
-            sources.append(word.source)
-        fields.append("Audio:<br>" + "<br><br>".join(dict.fromkeys(sources)))
-        priority = f"AnkiLangs::Priority::{PRIORITIES[row['priority']]}"
-        notes.append(
-            CrowdAnkiNote(row["guid"], fields, deck.note_model_uuid, [*tags, priority])
-        )
-    return notes, media
+def sound_fields(
+    source_locale: str, note: SentenceNote, examples: Examples
+) -> list[str]:
+    row, sources = note.fields, []
+    symbol, known = row["symbol"], row["priority"] == KNOWN_SOUND
+    fields = [symbol, f"[sound:{note.audio}]" if note.audio else "", row["sound"]]
+    spellings = f"<b>{row['spellings']}</b>"
+    fields.append(get_ui_string(source_locale, "usual_spellings", spellings))
+    fields.append(row.get("tip", ""))
+    for number in "123":
+        key = row[f"word_{number}"]
+        word = examples.get(key)
+        if word is None or not word.ipa or not word.audio:
+            raise ValueError(f"{key!r} is not a word with IPA and audio")
+        ipa = mark(word.ipa, symbol, f"<b>{symbol}</b>")
+        fields += [word.text, ipa, f"[sound:{word.audio}]"]
+        if number == "1":
+            # It is no exercise to hear a sound that English also has.
+            question = mark(word.ipa, symbol, '<span class="gap">?</span>')
+            fields.append("" if known else question)
+        sources.append(word.source)
+    if note.audio:
+        sources.append(note.audio_source.replace("\n", "<br>"))
+    fields.append("Audio:<br>" + "<br><br>".join(dict.fromkeys(sources)))
+    return fields

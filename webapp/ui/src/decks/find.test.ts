@@ -15,7 +15,7 @@ const deck = (id: string, kind: Deck["kind"], name: string): Deck => ({
 const decks = [
   deck("en_to_es_625", "concepts", "625 words"),
   deck("en_to_es_grammar", "gap", "Spanish (EN to ES) | Grammar"),
-  deck("en_to_ar_alphabet", "file", "Arabic (EN to AR) | Alphabet"),
+  deck("en_to_ar_alphabet", "letter", "Arabic (EN to AR) | Alphabet"),
 ];
 
 beforeEach(() => {

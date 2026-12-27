@@ -4,6 +4,7 @@ import {
   useMemo,
   useRef,
   useState,
+  Fragment,
   type ReactNode,
 } from "react";
 import { get, messageOf } from "../lib/api";
@@ -18,7 +19,13 @@ import {
 } from "../lib/app";
 import { link } from "../lib/router";
 import { plain, plural, when } from "../lib/text";
-import type { Deck, Op, SentenceCards, SentenceNote } from "../lib/types";
+import type {
+  Deck,
+  NoteRecording,
+  Op,
+  SentenceCards,
+  SentenceNote,
+} from "../lib/types";
 import { audioPath, playSound } from "../review/player";
 import { TextForm } from "../review/Repair";
 import { SoundPanel, type Sound } from "../review/SoundPanel";
@@ -32,7 +39,7 @@ import { useKeys } from "../ui/keys";
 import { toast } from "../ui/toast";
 import { CardPreview } from "./CardPreview";
 import { AnswerSwitch, CardTitle, useAnswers, useCurrentInView } from "./parts";
-import { editOps, FIELDS, whyWrong } from "./sentences";
+import { editOps, fieldInfo, whyWrong } from "./sentences";
 
 type Filter = "unchecked" | "problems" | "comments" | "all";
 const FILTERS: Record<Filter, [string, (note: SentenceNote) => boolean]> = {
@@ -40,6 +47,14 @@ const FILTERS: Record<Filter, [string, (note: SentenceNote) => boolean]> = {
   problems: ["Problems", (n) => n.problems.some((p) => p.level === "serious")],
   comments: ["With comments", (n) => n.issues.length > 0],
   all: ["All", () => true],
+};
+
+const ADD = {
+  word: "Add a word",
+  gap: "Add a sentence",
+  letter: "Add a letter",
+  sound: "Add a sound",
+  pair: "Add a pair",
 };
 
 type Send = (title: string, ops: Op[], files?: Record<number, Blob>) => string;
@@ -165,8 +180,6 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
   if (!cards) return <Loading />;
   const { deck } = cards;
   const open = notes.filter((n) => !n.checked).length;
-  // Letters, sounds and minimal pairs come from files.
-  const isFile = deck.kind === "file";
   const mayCheck =
     account.role === "admin" ||
     [deck.source, deck.target].some((l) => account.locales.includes(l));
@@ -196,18 +209,17 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
             Read the cards of a note, with the answers. Is everything right and
             natural? Then say “It is right”.
           </p>
-          {isFile ? (
+          <p>If not, correct it, or write a comment for the admin.</p>
+          {cards.examples.length > 0 && (
             <p>
-              You cannot edit this deck here. Write a comment, and the admin
-              corrects it.
+              The example words come from the words of the app. If you correct a
+              word there, it changes here too.
             </p>
-          ) : (
-            <p>If not, correct it, or write a comment for the admin.</p>
           )}
           <a {...link("/help#decks")}>More in the help</a>
         </HelpTip>
         <span className="grow" />
-        {account.role === "admin" && !isFile && (
+        {mayCheck && (
           <button
             type="button"
             className="btn small"
@@ -216,7 +228,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
               setShowList(false);
             }}
           >
-            Add a note
+            {ADD[deck.kind]}
           </button>
         )}
         <button
@@ -276,7 +288,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
         <main className="cardpage">
           {adding ? (
             <>
-              <h1>New note</h1>
+              <h1>{ADD[deck.kind]}</h1>
               <NoteForm
                 cards={cards}
                 values={{}}
@@ -290,16 +302,14 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
               cards={cards}
               note={note}
               send={send}
-              mayEdit={mayCheck && !isFile}
+              mayEdit={mayCheck}
               onDeleted={() => setCurrent("")}
             />
           ) : (
             <p className="empty huge">
-              {cards.error
-                ? `This deck has an error: ${cards.error}`
-                : filter === "unchecked" && !query
-                  ? "All notes are checked. Thank you!"
-                  : "No notes here."}
+              {filter === "unchecked" && !query
+                ? "All notes are checked. Thank you!"
+                : "No notes here."}
             </p>
           )}
         </main>
@@ -353,24 +363,26 @@ function NoteReview({
   const { deck, model } = cards;
   const answer = useAnswers(true);
   const [shown, setShown] = useState(0);
-  const [panel, setPanel] = useState<"" | "edit" | "sound" | "comment">("");
-  const close = () => setPanel("");
-  const isFile = deck.kind === "file";
-  const mayRecord =
-    !isFile && (isAdmin || account.locales.includes(deck.target));
+  const [panel, setPanel] = useState<"" | "edit" | "comment" | "move">("");
+  const [recording, setRecording] = useState<NoteRecording>();
+  const close = () => {
+    setPanel("");
+    setRecording(undefined);
+  };
+  const mayRecord = isAdmin || account.locales.includes(deck.target);
   useKeys(mayEdit && !panel ? { e: () => setPanel("edit") } : {});
 
-  const saveSound = ({ blob, upload }: Sound) => {
+  const setAudio = (r: NoteRecording, upload: string): Op => ({
+    op: "set_sentence_audio",
+    note: note.id,
+    slot: r.slot,
+    upload,
+    old: r.audio,
+  });
+  const saveSound = (r: NoteRecording, { blob, upload }: Sound) => {
     send(
-      `New recording: ${note.title}`,
-      [
-        {
-          op: "set_sentence_audio",
-          note: note.id,
-          upload: upload ?? "",
-          old: note.audio,
-        },
-      ],
+      `New recording: ${r.text}`,
+      [setAudio(r, upload ?? "")],
       upload ? undefined : { 0: blob },
     );
     close();
@@ -388,6 +400,7 @@ function NoteReview({
     onDeleted();
   };
 
+  const several = note.recordings.length > 1;
   return (
     <div className="stack">
       <div className="row">
@@ -398,8 +411,8 @@ function NoteReview({
       </div>
       {note.sentences > 1 && (
         <label className="row">
-          Anki shows another {isFile ? "shape" : "sentence"} from day to day.
-          Show day
+          Anki shows another {deck.kind === "letter" ? "shape" : "sentence"}{" "}
+          from day to day. Show day
           <select
             value={shown}
             onChange={(e) => setShown(Number(e.target.value))}
@@ -469,7 +482,7 @@ function NoteReview({
           value=""
           long
           placeholder={
-            isFile
+            cards.examples.length
               ? "For example: the tip is wrong."
               : "For example: nobody says this in Mexico."
           }
@@ -487,24 +500,31 @@ function NoteReview({
           }}
           onCancel={close}
         />
-      ) : panel === "sound" ? (
+      ) : panel === "move" ? (
+        <MoveForm
+          cards={cards}
+          note={note}
+          onMove={(after) => {
+            send(`Moved: ${note.title}`, [
+              { op: "move_note", note: note.id, after },
+            ]);
+            close();
+          }}
+          onCancel={close}
+        />
+      ) : recording ? (
         <SoundPanel
-          note={`It says: ${note.title}`}
-          onUse={saveSound}
+          note={`It says: ${recording.text}`}
+          onUse={(sound) => saveSound(recording, sound)}
           onCancel={close}
         >
-          {note.audio && (
+          {recording.audio && (
             <button
               type="button"
               className="btn"
               onClick={() => {
-                send(`Audio removed: ${note.title}`, [
-                  {
-                    op: "set_sentence_audio",
-                    note: note.id,
-                    upload: "",
-                    old: note.audio,
-                  },
+                send(`Audio removed: ${recording.text}`, [
+                  setAudio(recording, ""),
                 ]);
                 close();
               }}
@@ -524,28 +544,33 @@ function NoteReview({
               Edit <Key>E</Key>
             </button>
           )}
-          {note.audio && (
-            <button
-              type="button"
-              className="btn"
-              onClick={() => {
-                playSound(audioPath(note.audio)).catch((e) =>
-                  toast(messageOf(e)),
-                );
-              }}
-            >
-              <Icon name="play" /> Play
-            </button>
-          )}
-          {mayRecord && (
-            <button
-              type="button"
-              className="btn"
-              onClick={() => setPanel("sound")}
-            >
-              <Icon name="mic" /> {note.audio ? "Change audio" : "Add audio"}
-            </button>
-          )}
+          {note.recordings.map((r) => (
+            <Fragment key={r.slot}>
+              {r.audio && (
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() => {
+                    playSound(audioPath(r.audio)).catch((e) =>
+                      toast(messageOf(e)),
+                    );
+                  }}
+                >
+                  <Icon name="play" /> Play{several && ` “${r.text}”`}
+                </button>
+              )}
+              {mayRecord && (
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() => setRecording(r)}
+                >
+                  <Icon name="mic" /> {r.audio ? "Change audio" : "Add audio"}
+                  {several && ` “${r.text}”`}
+                </button>
+              )}
+            </Fragment>
+          ))}
           <button
             type="button"
             className="btn"
@@ -555,6 +580,13 @@ function NoteReview({
           </button>
           {isAdmin && (
             <>
+              <button
+                type="button"
+                className="btn"
+                onClick={() => setPanel("move")}
+              >
+                Move
+              </button>
               <a className="btn" {...link(`/changes?about=${note.id}`)}>
                 History
               </a>
@@ -573,8 +605,55 @@ function NoteReview({
   );
 }
 
+/** The order is the order of learning. For letters, it says which words they can use. */
+function MoveForm({
+  cards: { notes },
+  note,
+  onMove,
+  onCancel,
+}: {
+  cards: SentenceCards;
+  note: SentenceNote;
+  onMove: (after: string) => void;
+  onCancel: () => void;
+}) {
+  const before = notes[notes.findIndex((n) => n.id === note.id) - 1]?.id ?? "";
+  const [after, setAfter] = useState(before);
+  return (
+    <form
+      className="panel"
+      aria-label="Move"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (after === before) onCancel();
+        else onMove(after);
+      }}
+    >
+      <label>
+        Learners get {note.title} directly after
+        <select value={after} onChange={(e) => setAfter(e.target.value)}>
+          <option value="">nothing: it is the first one</option>
+          {notes
+            .filter((n) => n.id !== note.id)
+            .map((n) => (
+              <option key={n.id} value={n.id}>
+                {n.title} {n.subtitle}
+              </option>
+            ))}
+        </select>
+      </label>
+      <div className="row">
+        <button className="btn primary">Move</button>
+        <button type="button" className="btn quiet" onClick={onCancel}>
+          Cancel
+        </button>
+      </div>
+    </form>
+  );
+}
+
 function NoteForm({
-  cards: { deck, names, required },
+  cards: { deck, names, required, examples },
   values: before,
   onSave,
   onCancel,
@@ -601,15 +680,35 @@ function NoteForm({
       }}
       onSubmit={(e) => {
         e.preventDefault();
-        const wrong = whyWrong(deck.kind, required, values);
+        const labels = examples.map((x) => x.label);
+        const wrong = whyWrong(deck.kind, required, values, labels);
         setProblem(wrong);
         if (!wrong) onSave(values);
       }}
     >
-      <p className="muted">
-        In a sentence, put the words that the card asks for in braces:{" "}
-        {"{like this}"}.
-      </p>
+      {(deck.kind === "word" || deck.kind === "gap") && (
+        <p className="muted">
+          In a sentence, put the words that the card asks for in braces:{" "}
+          {"{like this}"}.
+        </p>
+      )}
+      {examples.length > 0 && (
+        <>
+          <p className="muted">
+            Example words: write or select the name of a concept, for example “
+            {examples[0]?.label}”.
+            {deck.kind === "letter" &&
+              " Or, if no word has the letter: word|/IPA/|meaning"}
+          </p>
+          <datalist id="examples">
+            {examples.map((x) => (
+              <option key={x.label} value={x.label}>
+                {x.text} {x.ipa}
+              </option>
+            ))}
+          </datalist>
+        </>
+      )}
       {names.map((name, i) => (
         <NoteField
           key={name}
@@ -652,15 +751,17 @@ function NoteField({
   onChange: (text: string) => void;
 }): ReactNode {
   const input = useRef<HTMLInputElement>(null);
-  const info = FIELDS[name] ?? { label: name, side: "source" as const };
+  const info = fieldInfo(deck.kind, name);
+  const isIpa = name.startsWith("ipa") || name === "symbol";
   const locale = deck[info.side];
-  const isPlain = name === "ipa" || name === "tags";
   const language =
-    deck.source === deck.target || isPlain ? "" : `, ${languageName(locale)}`;
+    deck.source === deck.target || info.plain || info.example
+      ? ""
+      : `, ${languageName(locale)}`;
   const shared = {
     autoFocus: focus,
     value,
-    ...(isPlain ? {} : textIn(locale)),
+    ...(info.plain ? {} : textIn(locale)),
   };
   return (
     <>
@@ -678,14 +779,15 @@ function NoteField({
           <input
             ref={input}
             type="text"
-            className={name === "ipa" ? "ipa" : ""}
+            className={isIpa ? "ipa" : ""}
+            list={info.example ? "examples" : undefined}
             {...shared}
             onChange={(e) => onChange(e.target.value)}
           />
         )}
         {info.help && <span className="muted">{info.help}</span>}
       </label>
-      {name === "ipa" && <IpaKeys input={input} onChange={onChange} />}
+      {isIpa && <IpaKeys input={input} onChange={onChange} />}
     </>
   );
 }

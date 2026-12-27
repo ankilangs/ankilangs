@@ -5,18 +5,17 @@ import sqlite3
 import threading
 from collections.abc import Callable
 from contextlib import contextmanager
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterator
 
 from al_tools.cards import Note, Problem, deck_notes, find_problems
-from al_tools import sentences
+from al_tools import note_decks, sentences
 from al_tools.model import Data
 from webapp.server import db
 from webapp.server.audio import MediaStore
 from webapp.server.db import Conflict, Row, Transaction
-from webapp.server.file_decks import FileDeck, FileDecks
 from webapp.server.ops import Context, Op, OpError, check_rights
 
 
@@ -36,6 +35,14 @@ class ChangeError(Exception):
         self.errors, self.status = errors, status
 
 
+@dataclass
+class OwnDeck:
+    """A deck with its own notes, as Anki shows it."""
+
+    model: note_decks.Model
+    notes: dict[str, note_decks.Rendered]
+
+
 class _DryRun(Exception):
     pass
 
@@ -46,14 +53,14 @@ class Store:
         path: Path,
         media: MediaStore,
         clock: Callable[[], datetime] = utc_now,
-        files: FileDecks | None = None,
+        source_dir: Path = Path("src"),
     ) -> None:
         self.path = path
         self.conn = db.connect(path)
         self.media = media
         self.clock = clock
-        self.files = files
-        self._file_decks: dict[str, FileDeck] = {}  # like `_notes`
+        self.source_dir = source_dir
+        self._own_decks: dict[str, OwnDeck] = {}  # like `_notes`
         self.lock = threading.RLock()
         self._data: Data | None = None
         self._notes: dict[str, list[Note]] = {}  # they do not depend on `checked`
@@ -73,14 +80,14 @@ class Store:
         with self.lock:
             if self._data is None:
                 self._data, self._notes = db.load(self.conn), {}
-                self._file_decks = {}
+                self._own_decks = {}
                 self._checked_is_old = True
             if self._checked_is_old:
                 self._checked_is_old = False
                 self._data = replace(
                     self._data,
                     checked=db.load_checked(
-                        self.conn, self._data, self._notes_of, self._file_contents
+                        self.conn, self._data, self._notes_of, self._own_contents
                     ),
                 )
             return self._data
@@ -96,30 +103,24 @@ class Store:
             self._notes[deck_id] = deck_notes(self._data, deck_id)
         return self._notes[deck_id]
 
-    @property
-    def file_decks(self) -> list[str]:
-        """Not the decks with a language that the app does not have."""
-        locales = set(self.data.locales)
-        decks = self.files.decks.values() if self.files else ()
-        return [
-            d.deck_id for d in decks if {d.source_locale, d.target_locale} <= locales
-        ]
-
-    def file_deck(self, deck_id: str) -> FileDeck:
+    def own_deck(self, deck_id: str) -> OwnDeck:
         with self.lock:
             _ = self.data
-            return self._file_deck(deck_id)
+            return self._own_deck(deck_id)
 
-    def _file_deck(self, deck_id: str) -> FileDeck:
-        assert self._data is not None and self.files is not None
-        if deck_id not in self._file_decks:
-            self._file_decks[deck_id] = self.files.load(deck_id, self._data)
-        return self._file_decks[deck_id]
+    def _own_deck(self, deck_id: str) -> OwnDeck:
+        assert self._data is not None
+        if deck_id not in self._own_decks:
+            deck = self._data.sentence_decks[deck_id]
+            model = note_decks.note_model(self.source_dir, deck)
+            notes = note_decks.render(self._data, deck, model)
+            self._own_decks[deck_id] = OwnDeck(model, notes)
+        return self._own_decks[deck_id]
 
-    def _file_contents(self, deck_id: str) -> dict[str, str]:
-        if self.files is None or deck_id not in self.files.decks:
-            return {}
-        return {n.id: n.content for n in self._file_deck(deck_id).notes.values()}
+    def _own_contents(self, deck_id: str) -> dict[str, str]:
+        """Without the notes that have an error: nobody can check them."""
+        notes = self._own_deck(deck_id).notes
+        return {id_: n.content for id_, n in notes.items() if not n.error}
 
     def problems(self, deck_id: str) -> list[Problem]:
         with self.lock:
@@ -135,8 +136,10 @@ class Store:
                 return about_word + open_.get((concept, ""), 0)
 
             if deck_id in self.data.sentence_decks:
+                notes = self.own_deck(deck_id).notes
+                errors = {id_: n.error for id_, n in notes.items() if n.error}
                 return sentences.find_problems(
-                    self.data, deck_id, lambda note: open_.get((note, ""), 0)
+                    self.data, deck_id, lambda note: open_.get((note, ""), 0), errors
                 )
             return find_problems(self.data, deck_id, self.notes(deck_id), comments)
 
@@ -168,8 +171,18 @@ class Store:
 
     def fill(self, data: Data) -> None:
         with self.lock:
-            db.save_new(self.conn, data, self.now)
-            self._data = None
+            # To know the content of the notes that somebody checked.
+            self._data, self._own_decks = data, {}
+            try:
+                db.save_new(self.conn, data, self.now, self._own_contents)
+            finally:
+                self._data = None
+
+    def add_missing_decks(self, data: Data) -> dict[str, str]:
+        with self.writing() as conn:
+            media = db.add_missing_decks(conn, data)
+        self.forget()
+        return media
 
     # ------------------------------------------------------------ Changes
 
@@ -192,14 +205,13 @@ class Store:
                     )
                 return json.loads(known["result"])
             data = self.data
-            file_decks = {d: self.file_deck(d) for d in self.file_decks}
 
             def run(tx: Transaction) -> Row:
                 context = Context(
                     tx,
                     data,
                     self._notes_of,
-                    file_decks,
+                    self._own_contents,
                     account,
                     by_agent,
                     self.now,

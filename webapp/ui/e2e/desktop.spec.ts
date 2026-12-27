@@ -145,7 +145,7 @@ test("sentence deck: edit, undo, comment, confirm, record", async ({
   await page.getByRole("link", { name: /Grammar in Sentences/ }).click();
   const title = page.getByRole("heading", { level: 1 });
   await expect(title).toHaveText("Madrid es la capital de España.");
-  await expect(page.getByRole("button", { name: "Add a note" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Delete" })).toHaveCount(0);
 
   await page.keyboard.press("e");
   const form = page.getByRole("form", { name: "Note" });
@@ -190,7 +190,7 @@ test("sentence deck: edit, undo, comment, confirm, record", async ({
 test("sentence deck: the admin adds and deletes a note", async ({ page }) => {
   await signIn(page, info().admin);
   await page.goto("/decks/en_to_en_natural_english");
-  await page.getByRole("button", { name: "Add a note" }).click();
+  await page.getByRole("button", { name: "Add a word" }).click();
   const form = page.getByRole("form", { name: "Note" });
   await form.getByLabel("Word or expression").fill("to give up");
   await form.getByLabel("Explanation").fill("to stop trying");
@@ -217,7 +217,7 @@ test("sentence deck: the admin adds and deletes a note", async ({ page }) => {
   await expect(title).toHaveText("to give up");
 });
 
-test("decks: search, letters from files, answers stay, the list follows", async ({
+test("decks: search, letters, answers stay, the list follows", async ({
   page,
 }) => {
   await signIn(page, info().admins[0]!);
@@ -229,7 +229,6 @@ test("decks: search, letters from files, answers stay, the list follows", async 
 
   const title = page.getByRole("heading", { level: 1 });
   await expect(title).toHaveText("ل");
-  await expect(page.getByRole("button", { name: "Edit" })).toHaveCount(0);
   const card = page.getByRole("region", { name: "Letter", exact: true });
   await expect(card.locator("hr")).toHaveCount(1);
   // No shortcuts yet: neither the keys nor the signs on the buttons.
@@ -329,4 +328,50 @@ test("a reviewer adds a word to a deck", async ({ page }) => {
   await page.getByRole("button", { name: "Undo", exact: true }).click();
   await page.getByLabel("Search").fill("hedgehog");
   await expect(page.getByText("No cards here.")).toBeVisible();
+});
+
+test("letters: edit an example word, move, and see what does not fit", async ({
+  page,
+}) => {
+  await signIn(page, info().admins[1]!);
+  await page.goto("/decks/en_to_ar_alphabet");
+  await page.getByLabel("Search").fill("consonant");
+  const title = page.getByRole("heading", { level: 1 });
+  await page.locator(".list .item", { hasText: "ب" }).click();
+  await expect(title).toHaveText("ب");
+  await page.getByRole("button", { name: "Edit" }).click();
+  const form = page.getByRole("form", { name: "Note" });
+  await form.getByLabel("Example word 2").fill("the unicorn");
+  await form.getByRole("button", { name: "Save" }).click();
+  await expect(form.getByRole("alert")).toContainText("there is no concept");
+  await form.getByRole("button", { name: "Cancel" }).click();
+
+  await page.getByRole("button", { name: "Move" }).click();
+  const last = page
+    .getByLabel(/^Learners get/)
+    .locator("option")
+    .last();
+  await page
+    .getByLabel(/^Learners get/)
+    .selectOption(await last.getAttribute("value"));
+  await page
+    .getByRole("form", { name: "Move" })
+    .getByRole("button", { name: "Move" })
+    .click();
+  // Other letters have words with this one, and now it comes too late.
+  const problems = page.getByLabel("Filter").locator('[value="problems"]');
+  await expect(problems).not.toHaveText("Problems (0)");
+  await page.getByRole("button", { name: "Undo", exact: true }).click();
+  await expect(problems).toHaveText("Problems (0)");
+});
+
+test("a pair has two recordings", async ({ page }) => {
+  await signIn(page, info().admins[1]!);
+  await page.goto("/decks/en_to_de_minimal_pairs");
+  await expect(page.getByRole("button", { name: /^Play “/ })).toHaveCount(2);
+  await page.getByRole("button", { name: "Edit" }).click();
+  const meaning = page.getByLabel(/^Meaning of the first word/);
+  await meaning.fill("of a lot of");
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(page.locator(".cardbox").first()).toContainText("of a lot of");
 });

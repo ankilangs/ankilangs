@@ -4,7 +4,6 @@ import re
 from pathlib import Path
 
 from al_tools import data_files
-from al_tools.csv_files import csv_rows
 
 DATA = Path("src/data")
 README = Path("src/note_models/ipa/fonts/README.md")
@@ -21,13 +20,14 @@ def _letters_of_the_font() -> set[str]:
 
 def test_font_has_all_signs_of_the_ipa():
     known = _letters_of_the_font()
-    ipa = [(w.locale, w.ipa) for w in data_files.read(DATA).words.values()]
+    data = data_files.read(DATA)
+    ipa = [(w.locale, w.ipa) for w in data.words.values()]
     ipa += [
-        (file.name, row[column] or "")
-        for file in DATA.glob("minimal_pairs-*.csv")
-        for row in csv_rows(file)
-        for column in row
-        if column.startswith("ipa")
+        (deck.id, text)
+        for deck in data.sentence_decks.values()
+        for note in deck.notes.values()
+        for name, text in note.fields.items()
+        if name.startswith("ipa") and deck.kind != "letter"
     ]
     assert len(ipa) > 1000
     assert {(place, c) for place, text in ipa for c in set(text) - known} == set()

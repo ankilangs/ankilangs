@@ -123,9 +123,7 @@ ankilangs/
 │   ├── data/                   # Copy of the data of the web app, and small CSV files
 │   │   ├── concepts.json            # Concepts and lists (from the app)
 │   │   ├── words/, decks/           # Words per language, hints and GUIDs per deck (from the app)
-│   │   ├── sentences/               # Decks made of sentences (from the app)
-│   │   ├── ipa/, alphabet/          # Edit here: decks for sounds and letters
-│   │   ├── minimal_pairs-*.csv      # Edit here
+│   │   ├── sentences/               # Decks with own notes: sentences, letters, sounds, pairs (from the app)
 │   │   └── i18n/                    # Edit here: names of languages and card types
 │   │
 │   ├── note_models/            # Anki note type definitions (YAML + HTML)
@@ -179,11 +177,6 @@ ankilangs/
 **`src/data/`** - `concepts.json`, `credits.json`, `words/`, `decks/` and `sentences/` are a copy of the data of the web app. **Never edit them:** the next
 `make pull` replaces them. Change the data in the app.
 
-**`src/data/ipa/`** - The IPA decks: one row per sound, with three example words (names of concepts of the 625 words). Not in the app: edit directly. `make build` adds GUIDs.
-
-**`src/data/alphabet/`** - The alphabet decks: one row per letter, in the order of learning. The examples are names of concepts of the 625 words, or
-`word|/IPA/|meaning`. Word 1 must have only letters that came before. Not in the app: edit directly. `make build` adds GUIDs.
-
 **`src/note_models/`** - Defines how Anki cards look and behave. All 625-word decks share one set of HTML templates and one CSS file. `%LABEL%` is replaced by the language and the card type ("Spanish | Reading"), from `src/data/i18n/`. The names and IDs of the published note types are in `decks.yaml`. Never change them, or the fields and card templates: Anki would then ignore updates.
 
 **`src/media/`** - All audio files and images. Audio files are named systematically (e.g., `al_es_es_the_house.mp3` for Spanish "la casa").
@@ -209,8 +202,7 @@ web app ── make pull ──► src/data (JSON), src/media/audio
 - `make pull` makes `src/data` (JSON) and `src/media/audio` equal to the app. `AL_APP_URL` is another address of the app.
 - `uv run al-tools audio -l es_es` makes the audio that the app needs (missing, out of date, or marked by a reviewer) and
   sends it to the app. It needs a key in `AL_API_KEY`, from the page "Accounts", and a Google Cloud account with
-  [authentication](https://cloud.google.com/docs/authentication/set-up-adc-local-dev-environment). It also makes missing audio of the
-  alphabet decks, directly in `src/media/audio`.
+  [authentication](https://cloud.google.com/docs/authentication/set-up-adc-local-dev-environment).
 - `make build DECKS=en_to_es_625` builds one deck. `build/` in Git changes only at a release. To test all decks, use
   `uv run al-tools build --output /tmp/build`.
 - `al-tools release` gets the newest data, shows the open problems of the deck and asks if you want to release it. The
@@ -311,14 +303,13 @@ This automatically:
 
 After creating, add missing words and hints in the app.
 
-To create an IPA deck for another language: add `src/data/ipa/<source>-to-<target>.csv` (without GUIDs) and a deck with
-`deck_type: ipa` and new IDs to `decks.yaml`. For a new source language, also translate `ipa`, `usual_spellings` and the
-`ipa_…` card types in `src/data/i18n/`.
+To create a deck of sounds, letters or pairs for another language: as an admin, send `create_sentence_deck` to the app
+(`AppClient.change`) with the kind `sound`, `letter` or `pair`, then add the notes on the page of the deck. Then `make pull`, and add
+a deck with `deck_type: ipa`, `alphabet` or `minimal_pairs` and new IDs to `decks.yaml`.
 
-To create an alphabet deck for another language: add `src/data/alphabet/<source>-to-<target>.csv` (without GUIDs) and a deck with
-`deck_type: alphabet` and new IDs to `decks.yaml`. In `al_tools/alphabet.py`, add the language to `ROMANIZATION`, the font
-to `FONTS` and the number of letters before the first word to `NO_READING`. Other scripts than Devanagari and Arabic also need a rule
-in `SYLLABLE`. Put the font into `src/note_models/alphabet/fonts/`.
+- Another source language: translate `ipa`, `usual_spellings` and the `ipa_…` or `alphabet_…` card types in `src/data/i18n/`.
+- Letters: in `al_tools/alphabet.py`, add the language to `ROMANIZATION`, the font to `FONTS` and the number of letters before the first word to
+  `NO_READING`. Other scripts than Devanagari and Arabic also need a rule in `SYLLABLE`. Put the font into `src/note_models/alphabet/fonts/`.
 
 To make the screenshots of a deck for the website and AnkiWeb (needs Chromium or Chrome, and fonts for the language):
 

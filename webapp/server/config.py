@@ -23,7 +23,6 @@ class Config:
     version: str = "dev"
     ui_dir: Path = Path("webapp/ui/dist")
     source_dir: Path = Path("src")
-    decks_file: Path = Path("decks.yaml")
 
     @property
     def https(self) -> bool:

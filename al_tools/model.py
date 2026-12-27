@@ -95,8 +95,15 @@ class ConceptList:
 
 
 @dataclass
+class Recording:
+    audio: str = ""  # file name
+    audio_for: str = ""  # the text that the audio says
+    audio_source: str = ""
+
+
+@dataclass
 class SentenceNote:
-    """One note of a sentence deck. What each field means: `al_tools.sentences`."""
+    """One note of a deck with its own notes. What each field means: `al_tools.sentences`."""
 
     id: str
     guid: str
@@ -104,11 +111,21 @@ class SentenceNote:
     audio: str = ""  # file name
     audio_for: str = ""  # the text that the audio says
     audio_source: str = ""
+    # If the note has several, for example both words of a pair. By name of the field.
+    more_audio: dict[str, Recording] = field(default_factory=dict)
+
+    def recording(self, slot: str = "") -> Recording:
+        if slot:
+            return self.more_audio.get(slot, Recording())
+        return Recording(self.audio, self.audio_for, self.audio_source)
 
 
 @dataclass
 class SentenceDeck:
-    """A deck with its own sentences. It does not use the concepts and words."""
+    """A deck with its own notes: sentences, letters, sounds or pairs of words.
+
+    The notes are in the order of learning. Letters and sounds use words of concepts as examples.
+    """
 
     id: str
     kind: str  # one of `sentences.KINDS`

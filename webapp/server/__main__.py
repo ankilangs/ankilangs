@@ -15,7 +15,9 @@ from webapp.server.store import Store
 
 def _store(config: Config) -> Store:
     return Store(
-        config.data_dir / "ankilangs.sqlite", MediaStore(config.data_dir / "media")
+        config.data_dir / "ankilangs.sqlite",
+        MediaStore(config.data_dir / "media"),
+        source_dir=config.source_dir,
     )
 
 
@@ -31,6 +33,16 @@ def _import(config: Config, source: Path) -> None:
     print(f"{len(data.concepts)} concepts, {len(data.words)} words")
 
 
+def _add_decks(config: Config, source: Path) -> None:
+    """Add the decks with own notes that are in Git but not in the database."""
+    store = _store(config)
+    media = store.add_missing_decks(data_files.read(source / "data"))
+    for file in sorted((source / "media/audio").rglob("*.mp3")):
+        if file.name in media:
+            shutil.copyfile(file, store.media.audio / file.name)
+    print(f"{len(store.data.sentence_decks)} decks with own notes")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(prog="webapp.server")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -42,6 +54,8 @@ def main() -> int:
     )
     load = commands.add_parser("import", help=_import.__doc__)
     load.add_argument("--source", type=Path, default=Path("src"))
+    add = commands.add_parser("add-decks", help=_add_decks.__doc__)
+    add.add_argument("--source", type=Path, default=Path("src"))
     commands.add_parser("local-admin", help="Login link for an admin on this computer")
     backup = commands.add_parser("backup", help="Copy the database, one file per day")
     backup.add_argument("--keep", type=int, default=14)
@@ -61,6 +75,8 @@ def main() -> int:
         )
     elif args.command == "import":
         _import(config, args.source)
+    elif args.command == "add-decks":
+        _add_decks(config, args.source)
     elif args.command == "local-admin":
         if config.https:
             sys.exit("Admins of a public server sign in with GitHub (AL_ADMINS)")

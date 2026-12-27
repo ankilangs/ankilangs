@@ -13,7 +13,7 @@ from typing import Annotated, Any, ClassVar, Literal, Union
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
-from al_tools import sentences
+from al_tools import alphabet, sentences
 from al_tools.cards import Note
 from al_tools.crowdanki import new_guid
 from al_tools.model import EXTRA, MAIN, PRIORITIES, Data, SentenceNote
@@ -24,7 +24,6 @@ from webapp.server.db import (
     ipa_value,
     word_value,
 )
-from webapp.server.file_decks import FileDeck
 
 
 def _clean(text: str) -> str:
@@ -50,7 +49,7 @@ class Context:
     tx: Transaction
     data: Data  # as it was before this set of changes
     notes_of: Callable[[str], list[Note]]  # same
-    file_decks: dict[str, FileDeck]  # by ID
+    own_contents: Callable[[str], dict[str, str]]  # same, for decks with own notes
     account: Row
     by_agent: bool
     now: str
@@ -156,8 +155,6 @@ def _word_locale(ctx: Context, word: str) -> set[str]:
 
 
 def _deck_locales(ctx: Context, deck: str) -> set[str]:
-    if found := ctx.file_decks.get(deck):
-        return {found.deck.source_locale, found.deck.target_locale}
     row = ctx.tx.get("sentence_deck", id=deck) or ctx.deck(deck)
     return {row["source_locale"], row["target_locale"]}
 
@@ -541,6 +538,7 @@ class UpdateConcept(Op):
         value = _clean(self.value)
         if self.field == "label":
             value = _free_label(ctx, value, besides=self.concept)
+            _rename_examples(ctx, self.old, value)
         if self.field == "picture" and value and not re.fullmatch(r"[\w.-]+", value):
             raise OpError("invalid", "this is not a file name", "value")
         if self.field == "priority" and value not in ("", *PRIORITIES):
@@ -562,7 +560,11 @@ class DeleteConcept(Op):
     concept: Id
 
     def apply(self, ctx: Context) -> Row:
-        ctx.concept(self.concept)
+        label = ctx.concept(self.concept)["label"]
+        if used := _notes_with_example(ctx, label):
+            notes = ", ".join(sorted({r["note_id"] for r in used}))
+            message = f"letters or sounds use it as an example: {notes}"
+            raise OpError("in_use", message, "concept")
         _delete_concept(ctx, self.concept)
         return {}
 
@@ -643,10 +645,10 @@ class MergeConcepts(Op):
     other: Id
 
     def apply(self, ctx: Context) -> Row:
-        ctx.concept(self.concept)
-        ctx.concept(self.other)
+        label, other = (ctx.concept(c)["label"] for c in (self.concept, self.other))
         if self.concept == self.other:
             raise OpError("invalid", "a concept cannot merge with itself", "other")
+        _rename_examples(ctx, other, label)
         for x in ctx.tx.rows(
             "SELECT cw.*, w.locale FROM concept_word cw JOIN word w ON w.id = cw.word_id "
             "WHERE cw.concept_id = ? ORDER BY cw.word_id",
@@ -895,13 +897,16 @@ class CreateSentenceDeck(Op):
 
     op: Literal["create_sentence_deck"]
     id: Annotated[str, StringConstraints(pattern=r"^[a-z0-9_]{1,60}$")]
-    kind: Literal["word", "gap"]
+    kind: Literal["word", "gap", "letter", "sound", "pair"]
     name: ShortText
     source_locale: Locale
     target_locale: Locale
 
     def apply(self, ctx: Context) -> Row:
         _free_deck_id(ctx, self.id)
+        if self.kind == "letter" and self.target_locale not in alphabet.FONTS:
+            message = "add the script of this language to al_tools/alphabet.py first"
+            raise OpError("invalid", message, "target_locale")
         ctx.tx.set(
             "sentence_deck",
             {"id": self.id},
@@ -913,10 +918,40 @@ class CreateSentenceDeck(Op):
         return {}
 
 
+def _clean_field(ctx: Context, kind: str, name: str, value: str) -> str:
+    text = _clean(value)
+    if name.startswith("ipa") and kind != "letter":  # a sign can have no sound: –
+        return clean_ipa(text)
+    if name in sentences.EXAMPLES.get(kind, ()) and text and "|" not in text:
+        if not ctx.tx.get("concept", label=text):
+            raise OpError("invalid", f"there is no concept “{text}”", name)
+    return text
+
+
 def _check_fields(kind: str, fields: dict[str, str]) -> None:
     name, error = sentences.note_error(kind, fields)
     if error:
         raise OpError("invalid", error, name)
+
+
+def _notes_with_example(ctx: Context, label: str) -> list[Row]:
+    """Letters and sounds use the names of concepts."""
+    return [
+        r
+        for r in ctx.tx.rows(
+            "SELECT f.note_id, f.name, d.kind FROM sentence_field f "
+            "JOIN sentence_note n ON n.id = f.note_id "
+            "JOIN sentence_deck d ON d.id = n.deck_id WHERE f.value = ?",
+            label,
+        )
+        if r["name"] in sentences.EXAMPLES.get(r["kind"], ())
+    ]
+
+
+def _rename_examples(ctx: Context, old: str, new: str) -> None:
+    for r in _notes_with_example(ctx, old):
+        key = {"note_id": r["note_id"], "name": r["name"]}
+        ctx.tx.set("sentence_field", key, value=new)
 
 
 class CreateSentenceNote(Op):
@@ -925,15 +960,29 @@ class CreateSentenceNote(Op):
     op: Literal["create_sentence_note"]
     deck: Id
     fields: dict[Id, Text]
+    reviewer = True
+
+    def locales(self, ctx: Context) -> set[str]:
+        ctx.sentence_deck(self.deck)
+        return _deck_locales(ctx, self.deck)
 
     def apply(self, ctx: Context) -> Row:
         kind = ctx.sentence_deck(self.deck)["kind"]
-        fields = {k: v for k, text in self.fields.items() if (v := _clean(text))}
-        if "ipa" in fields:
-            fields["ipa"] = clean_ipa(fields["ipa"])
+        cleaned = {k: _clean_field(ctx, kind, k, v) for k, v in self.fields.items()}
+        fields = {k: v for k, v in cleaned.items() if v}
         _check_fields(kind, fields)
         id_ = ctx.new_id("sentence_note")
-        ctx.tx.set("sentence_note", {"id": id_}, deck_id=self.deck, guid=new_guid())
+        last = ctx.tx.rows(
+            "SELECT coalesce(max(position), 0) AS p FROM sentence_note WHERE deck_id = ?",
+            self.deck,
+        )[0]["p"]
+        ctx.tx.set(
+            "sentence_note",
+            {"id": id_},
+            deck_id=self.deck,
+            guid=new_guid(),
+            position=last + 1,
+        )
         for name, value in fields.items():
             ctx.tx.set("sentence_field", {"note_id": id_, "name": name}, value=value)
         return {"note": id_}
@@ -953,7 +1002,7 @@ class SetSentenceField(Op):
     def apply(self, ctx: Context) -> Row:
         deck = ctx.sentence_deck(ctx.sentence_note(self.note)["deck_id"])
         fields = ctx.sentence_fields(self.note)
-        value = clean_ipa(self.value) if self.field == "ipa" else _clean(self.value)
+        value = _clean_field(ctx, deck["kind"], self.field, self.value)
         if error := sentences.field_error(deck["kind"], self.field, value):
             raise OpError("invalid", error, self.field)
         expect(self, self.field, fields.get(self.field, ""), self.old)
@@ -964,10 +1013,14 @@ class SetSentenceField(Op):
 
 
 class SetSentenceAudio(Op):
-    """Use an uploaded recording. An empty upload removes the audio."""
+    """Use an uploaded recording. An empty upload removes the audio.
+
+    `slot`: which recording of the note, see `al_tools.sentences.recordings`.
+    """
 
     op: Literal["set_sentence_audio"]
     note: Id
+    slot: Id = ""
     upload: Annotated[str, StringConstraints(pattern=r"^([0-9a-f]{64})?$")]
     old: str
     source: ShortText = ""
@@ -980,15 +1033,22 @@ class SetSentenceAudio(Op):
     def apply(self, ctx: Context) -> Row:
         row = ctx.sentence_note(self.note)
         deck = ctx.sentence_deck(row["deck_id"])
+        table, key = "sentence_note", {"id": self.note}
+        if self.slot:
+            table, key = "sentence_audio", {"note_id": self.note, "slot": self.slot}
+            row = ctx.tx.get(table, **key) or {"audio": ""}
         expect(self, "audio", row["audio"], self.old)
-        key = {"id": self.note}
         if not self.upload:
-            ctx.tx.set("sentence_note", key, audio="", audio_for="", audio_source="")
+            if row["audio"]:
+                ctx.tx.set(table, key, audio="", audio_for="", audio_source="")
             return {"audio": ""}
-        text = sentences.spoken(deck["kind"], ctx.sentence_fields(self.note))
+        fields = ctx.sentence_fields(self.note)
+        text = sentences.spoken(deck["kind"], fields, self.slot)
+        if not text:
+            raise OpError("invalid", "there is no text for this recording", "slot")
         name = _keep_audio(ctx, self.upload, deck["target_locale"], text)
         ctx.tx.set(
-            "sentence_note",
+            table,
             key,
             audio=name,
             audio_for=text,
@@ -1012,7 +1072,37 @@ class DeleteSentenceNote(Op):
         for table in ("checked", "issue"):
             ctx.tx.delete(table, concept_id=self.note)
         ctx.tx.delete("sentence_field", note_id=self.note)
+        ctx.tx.delete("sentence_audio", note_id=self.note)
         ctx.tx.delete("sentence_note", id=self.note)
+        return {}
+
+
+class MoveNote(Op):
+    """Change the order of learning. `after`: the note before it, empty for the first place."""
+
+    op: Literal["move_note"]
+    note: Id
+    after: Id = ""
+
+    def apply(self, ctx: Context) -> Row:
+        deck = ctx.sentence_note(self.note)["deck_id"]
+        others = ctx.tx.rows(
+            "SELECT id, position FROM sentence_note WHERE deck_id = ? AND id <> ? "
+            "ORDER BY position, id",
+            deck,
+            self.note,
+        )
+        ids = [r["id"] for r in others]
+        if self.after and self.after not in ids:
+            raise OpError("not_found", "the note is in another deck", "after")
+        place = ids.index(self.after) + 1 if self.after else 0
+        before = others[place - 1]["position"] if place else None
+        behind = others[place]["position"] if place < len(others) else None
+        if before is None:
+            position = (behind or 1) - 1
+        else:
+            position = before + 1 if behind is None else (before + behind) / 2
+        ctx.tx.set("sentence_note", {"id": self.note}, position=position)
         return {}
 
 
@@ -1081,11 +1171,6 @@ class Confirm(Op):
         if ctx.tx.get("sentence_deck", id=self.deck):
             self._sentence(ctx)
             return
-        if found := ctx.file_decks.get(self.deck):
-            note = found.notes.get(self.concept)
-            expect(self, "card", note.content if note else None, self.value)
-            ctx.check("card", self.value, concept_id=self.concept, deck_id=self.deck)
-            return
         ctx.deck(self.deck)
         ctx.concept(self.concept)
         notes = {n.key: n.content for n in ctx.notes_of(self.deck)}
@@ -1103,17 +1188,20 @@ class Confirm(Op):
         row = ctx.sentence_note(self.concept)
         if row["deck_id"] != self.deck:
             raise OpError("not_found", "the note is in another deck", "concept")
-        note = SentenceNote(
-            row["id"], row["guid"], ctx.sentence_fields(row["id"]), row["audio"]
-        )
-        expect(self, "card", sentences.content(note), self.value)
+        if ctx.sentence_deck(self.deck)["kind"] in sentences.CARD_TYPES:
+            fields = ctx.sentence_fields(row["id"])
+            note = SentenceNote(row["id"], row["guid"], fields, row["audio"])
+            content = sentences.content(note)
+        else:  # it depends on the words and on the other notes
+            content = ctx.own_contents(self.deck).get(self.concept, "")
+        expect(self, "card", content, self.value)
         ctx.check("card", self.value, concept_id=self.concept, deck_id=self.deck)
 
 
 class OpenIssue(Op):
     """A mark or a comment. Everybody can comment on everything they see.
 
-    `concept` can also be a note of a deck made of sentences or from files.
+    `concept` can also be a note of a deck with its own notes.
     """
 
     op: Literal["open_issue"]
@@ -1128,22 +1216,11 @@ class OpenIssue(Op):
         return set(ctx.account["locales"])
 
     def apply(self, ctx: Context) -> Row:
-        file_deck = ctx.file_decks.get(self.deck)
-        if file_deck and self.concept not in file_deck.notes:
-            raise OpError("not_found", "this note does not exist", "concept")
-        if (
-            self.concept
-            and not file_deck
-            and not ctx.tx.get("sentence_note", id=self.concept)
-        ):
+        if self.concept and not ctx.tx.get("sentence_note", id=self.concept):
             ctx.concept(self.concept)
         if self.word:
             ctx.word(self.word)
-        if (
-            self.deck
-            and not file_deck
-            and not ctx.tx.get("sentence_deck", id=self.deck)
-        ):
+        if self.deck and not ctx.tx.get("sentence_deck", id=self.deck):
             ctx.deck(self.deck)
         if not (self.concept or self.word or self.deck):
             raise OpError("invalid", "say what the comment is about", "concept")
@@ -1216,6 +1293,7 @@ ALL_OPS: tuple[type[Op], ...] = (
     SetSentenceField,
     SetSentenceAudio,
     DeleteSentenceNote,
+    MoveNote,
     Confirm,
     OpenIssue,
     CloseIssue,

@@ -29,12 +29,6 @@ COPY webapp/__init__.py ./webapp/
 COPY webapp/server/ ./webapp/server/
 COPY src/note_models/ ./src/note_models/
 COPY src/data/i18n/ ./src/data/i18n/
-# The decks of letters, sounds and minimal pairs, which are not in the database
-COPY decks.yaml ./
-COPY src/data/alphabet/ ./src/data/alphabet/
-COPY src/data/ipa/ ./src/data/ipa/
-COPY src/data/minimal_pairs-*.csv ./src/data/
-COPY src/media/audio/ ./src/media/audio/
 COPY --from=ui /repo/webapp/ui/dist ./webapp/ui/dist
 ARG VERSION=dev
 ENV PATH=/app/.venv/bin:$PATH PYTHONUNBUFFERED=1 AL_DATA_DIR=/data AL_VERSION=$VERSION

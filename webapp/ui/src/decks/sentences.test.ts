@@ -28,3 +28,11 @@ test("sends only changes, and removes a text after it added another", () => {
     ["sentence_1", "A {fox}.", ""],
   ]);
 });
+
+test("a letter uses the names of concepts, or its own word", () => {
+  const letter = (word: string) =>
+    whyWrong("letter", ["letter"], { letter: "ب", word_1: word }, ["the door"]);
+  expect(letter("the door")).toBe("");
+  expect(letter("بَاب|/baːb/|a door")).toBe("");
+  expect(letter("the unicorn")).toMatch(/no concept “the unicorn”/);
+});

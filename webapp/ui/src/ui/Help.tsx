@@ -100,8 +100,10 @@ export default function HelpPage() {
           card.
         </p>
         <p>
-          Decks with letters, sounds and minimal pairs cannot be edited here.
-          You can check them and write comments.
+          Decks with sentences, letters, sounds or pairs of words have their own
+          notes. You can edit, record and add them on the page of the deck. In a
+          deck with letters, the order matters: a word can have only letters
+          that the learner knows already.
         </p>
       </>,
     ],

@@ -20,7 +20,7 @@ export const KEY_GROUPS: Record<KeyGroup, [title: string, rows: Row[]]> = {
       [["C"], "It is right. Go to the next card"],
       [["→", "J"], "Next card, without a check"],
       [["←", "K"], "Card before"],
-      [["E"], "Edit, in a deck made of sentences"],
+      [["E"], "Edit, in a deck with its own notes"],
       [["N"], "Add a word"],
       [["/"], "Search"],
     ],

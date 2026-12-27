@@ -116,7 +116,12 @@ def _audio_files(files: data_files.Files) -> dict[str, str]:
         if folder == "words":
             locale, words = name, content
         elif folder == "sentences":
-            locale, words = content["target_locale"], content["notes"]
+            locale = content["target_locale"]
+            words = {
+                (id_, slot): recording
+                for id_, note in content["notes"].items()
+                for slot, recording in {"": note, **note.get("more_audio", {})}.items()
+            }
         else:
             continue
         for word in words.values():
@@ -151,6 +156,12 @@ def pull(app: AppClient, source_dir: Path) -> Pulled:
     files = {path: json.loads(text) for path, text in texts.items()}
     if not files.get(data_files.CONCEPTS_FILE, {}).get("concepts"):
         raise AppError("The app has no concepts. Nothing was changed.")
+    old_decks = {f"sentences/{p.name}" for p in data_dir.glob("sentences/*.json")}
+    if missing := sorted(old_decks - files.keys()):
+        raise AppError(
+            f"The app does not have {', '.join(missing)}. To add them: "
+            "uv run python -m webapp.server add-decks"
+        )
     result = Pulled()
     wanted, before = _audio_files(files), _audio_files(_saved_files(data_dir))
     for path, sha256 in sorted(wanted.items()):
@@ -199,7 +210,7 @@ def make_audio(
         print(f"{number} of {len(needed)}: {word['text']} ({word['reason']})")
         upload = app.upload(speak(text, bool(word["tts_is_ssml"]), voice))
         note = word.get("sentence_note")  # or a word
-        about = {"note": note} if note else {"word": word["word"]}
+        about = {"note": note, "slot": word["slot"]} if note else {"word": word["word"]}
         op = {
             "op": "set_sentence_audio" if note else "set_audio",
             **about,

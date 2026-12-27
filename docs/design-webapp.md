@@ -53,10 +53,11 @@ deck_concept(deck_id, concept_id, excluded_reason TEXT, keep_separate BOOLEAN, n
 note(guid TEXT PRIMARY KEY, deck_id, concept_id, word_id)  -- word_id only for small notes
 hint(deck_id, concept_id, word_id, card TEXT, addition TEXT, replacement TEXT)
 
--- Decks made of sentences, without concepts. In `checked`, `issue`: concept_id is the ID of the note.
-sentence_deck(id, kind, name, source_locale, target_locale)   -- kind: 'word' or 'gap'
+-- Decks with their own notes: sentences, letters, sounds, pairs. In `checked`, `issue`: concept_id is the ID of the note.
+sentence_deck(id, kind, name, source_locale, target_locale)   -- kind: word, gap, letter, sound, pair
 sentence_note(id TEXT PRIMARY KEY,                            -- "s0001", never used again
-              deck_id, guid, audio, audio_for, audio_source)
+              deck_id, guid, audio, audio_for, audio_source, position)
+sentence_audio(note_id, slot, audio, audio_for, audio_source)  -- more recordings, e.g. word 2 of a pair
 sentence_field(note_id, name, value)                          -- names: al_tools/sentences.py
 
 checked(account_id, aspect TEXT, concept_id, word_id, deck_id, value TEXT, at TEXT)
@@ -169,7 +170,7 @@ src/media/audio/<locale>/         MP3 files
 - The GitHub job runs `al-tools pull`, then the data checks, then commits. A push with the token of the job
   starts no other workflow, so the checks must run in the job.
 - The CI job that compares `build/` with the source must go: `build/` changes only at a release.
-- `minimal_pairs-*.csv` and `i18n/*.csv` stay as files and are edited in Git. The code reads
+- `i18n/*.csv` stay as files and are edited in Git. The code reads
   them directly ([ADR-006](adr-006-i18n-csv.md)).
 
 ## 8. Move the data

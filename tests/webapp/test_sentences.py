@@ -165,9 +165,9 @@ def test_history_names_the_note_and_the_field(admin):
 def test_audio_belongs_to_the_text(server, ana, recording):
     upload = ana.upload(recording)["upload"]
     ana.send({"op": "set_sentence_audio", "note": "s0001", "upload": upload, "old": ""})
-    note = notes(ana)["s0001"]
-    assert note["audio"].endswith(".mp3") and not note["audio_old"]
-    assert ana.http.get(f"/media/audio/{note['audio']}").status_code == 200
+    (main,) = notes(ana)["s0001"]["recordings"]
+    assert main["audio"].endswith(".mp3") and not main["old"]
+    assert ana.http.get(f"/media/audio/{main['audio']}").status_code == 200
     ana.send(
         RULE
         | {
@@ -176,7 +176,7 @@ def test_audio_belongs_to_the_text(server, ana, recording):
             "old": "Madrid {es} la capital.",
         }
     )
-    assert notes(ana)["s0001"]["audio_old"]
+    assert notes(ana)["s0001"]["recordings"][0]["old"]
 
 
 def test_audio_command_and_pull(server, admin, recording, tmp_path):

@@ -300,7 +300,7 @@ see decision 52.
   recording of single sounds would help later.
 - **Own font in the deck** (85 KB): without it, some devices put the tilde of /ɛ̃/ on the next letter. All other decks with IPA now
   have the regular style of the same font (42 KB). Before, they named a font "Gentium", but did not contain it.
-- **Not in the review app**, like the minimal pairs. The recordings are, as part of the words.
+- **Not in the review app**, like the minimal pairs. The recordings are, as part of the words. (Changed: decision 53.)
 - **Order**: pairs that are easy to confuse come together, vowels first.
 
 **Before the release:** a native speaker should listen to the 108 examples. The descriptions are for American speakers.
@@ -407,15 +407,22 @@ The note type has room for four other shapes per letter, each with a name. `shap
 
 A vowel letter and its sign in Hindi (ई, ी) are not shapes of one letter, but two notes, because you use them in different places.
 
-### 53. Decks of letters, sounds and minimal pairs are in the app, but only to check
+### 53. Letters, sounds and pairs are notes in the app, like sentences
 
-Their data stays in small CSV files in Git. The app reads the files, shows the real cards, and people can check them and write
-comments. To edit them in the app, they would need own tables and forms for each kind, for a few files that rarely change.
+Their data was in CSV files that only a developer could edit. Now it is in the tables of the decks with sentences: a deck has a kind
+(`word`, `gap`, `letter`, `sound`, `pair`), and `KINDS` in `al_tools/sentences.py` has the fields of each kind. So the form, history, undo, comments,
+checks and export are the same code for all.
 
-- **The example words come from the app.** If a corrected word does not fit any more (a letter that comes too early), the deck
-  shows the reason. The build would stop for the same reason.
-- **A check is valid until the content of the note changes**, as for all cards.
-- **`al-tools pull` does not save these checks in Git**, because they are not in the files. They are in the backup of the database.
+- **Example words are names of concepts**, as before. A new name of a concept also changes the notes that use it. A concept that is in use
+  cannot be deleted.
+- **A word that does not fit is a serious problem of the note**, not an error of the whole deck: a sound that is not in the word any more, or a letter
+  that comes too early. The app still saves it, because a new order sometimes needs several steps. The build stops.
+- **The order of the notes is the order of learning.** Admins move notes.
+- **A note can have several recordings:** both words of a pair, or the own words of a letter. A sound can have a recording, but `al-tools audio` does
+  not make one: a voice cannot say a single sound well.
+- **Reviewers add notes**, also in decks of sentences. Only admins delete them.
+- **An older database** gets these decks with `python -m webapp.server add-decks`. Until then, `make pull` stops, because it would delete
+  them in Git.
 
 ### 54. Shortcuts are off until a person wants them
 

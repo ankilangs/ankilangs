@@ -1,5 +1,4 @@
 import argparse
-from functools import partial
 from pathlib import Path
 
 from al_tools.registry import Deck, DeckRegistry
@@ -14,13 +13,12 @@ from al_tools.app_client import (
     make_audio,
     pull,
 )
-from al_tools.alphabet import alphabet_status, make_alphabet_audio
 from al_tools.build import build_decks
-from al_tools.filenames import locale_folder
 from al_tools.model import Data
 from al_tools.prototypes import build_prototypes
 from al_tools.screenshots import make_screenshots
 from al_tools.i18n import get_apkg_filename, get_language_name
+from al_tools.sentences import missing_audio
 from al_tools.tts import synthesize, voices_of
 
 
@@ -33,7 +31,7 @@ def cli():
 
     audio_parser = subparsers.add_parser(
         "audio",
-        description="Make the audio that the web app needs (missing, out of date, or marked by a reviewer) with Google Cloud Text-to-Speech, and send it to the app. Needs AL_API_KEY. Also makes missing audio of the alphabet decks in src/media/audio.",
+        description="Make the audio that the web app needs (missing, out of date, or marked by a reviewer) with Google Cloud Text-to-Speech, and send it to the app. Needs AL_API_KEY.",
         help="Generate audio files via Google Cloud TTS API",
     )
     audio_parser.add_argument(
@@ -226,8 +224,7 @@ def cli():
 
     if args.command == "audio":
         locale = args.locale.lower()
-        made = make_audio_for_app(locale, args.limit, args.delay, args.seed)
-        _alphabet_audio(args, locale, made)
+        make_audio_for_app(locale, args.limit, args.delay, args.seed)
     elif args.command == "screenshots":
         registry = DeckRegistry()
         for deck_id in args.deck_ids:
@@ -329,22 +326,6 @@ def cli():
         parser.print_help()
 
 
-def _alphabet_audio(args: argparse.Namespace, locale: str, already_made: int) -> None:
-    """The letters are not in the app."""
-    from google.cloud import texttospeech
-
-    make_alphabet_audio(
-        Path(args.data_dir),
-        locale,
-        Path("src/media/audio") / locale_folder(locale),
-        voices_of(locale),
-        partial(synthesize, texttospeech.TextToSpeechClient(), locale),
-        limit=None if args.limit is None else max(0, args.limit - already_made),
-        delay=args.delay,
-        seed=args.seed if args.seed == "random" else int(args.seed),
-    )
-
-
 def make_audio_for_app(locale: str, limit: int | None, delay: float, seed: str) -> int:
     from google.cloud import texttospeech
 
@@ -381,18 +362,10 @@ def _newest_data(deck_id: str) -> str | None:
 
 def _percentages(deck: Deck, data: Data) -> tuple[int, int]:
     """How many entries of the deck have a text, and how many have audio."""
-    if deck.deck_type == "alphabet":
-        folder = Path("src/media/audio") / locale_folder(deck.target_locale)
-        data_dir = Path("src/data")
-        return 100, alphabet_status(
-            data_dir, deck.source_locale, deck.target_locale, folder
-        )
     if sentences := data.sentence_decks.get(deck.deck_id):
         notes = sentences.notes.values()
-        return 100, 100 * sum(bool(n.audio) for n in notes) // (len(notes) or 1)
-    if deck.deck_id not in data.decks:
-        # The build stops if a sound or a minimal pair is not complete.
-        return 100, 100
+        done = sum(not missing_audio(sentences, n) for n in notes)
+        return 100, 100 * done // (len(notes) or 1)
     concepts = data.lists[data.decks[deck.deck_id].list].concepts
     words = [data.main_word(c, deck.target_locale) for c in concepts]
     total = len(words) or 1
@@ -599,14 +572,10 @@ def run_release(
 
     # Perform the release
     try:
-        from_app = deck.deck_type in ("625", "phrases", "sentences")
-        problems = ""
-        if from_app:
-            answer = _newest_data(deck_id)
-            if answer is None:
-                print("❌ Aborted.")
-                return
-            problems = answer
+        problems = _newest_data(deck_id)
+        if problems is None:
+            print("❌ Aborted.")
+            return
 
         # Step 2: Run pre-release checks
         print("[2/7] Running pre-release checks...\n")

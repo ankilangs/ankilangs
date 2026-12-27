@@ -1,7 +1,7 @@
 # AnkiLangs Project Instructions
 
 ## Project Structure
-- `src/data/`: `concepts.json`, `words/`, `decks/`, `sentences/`: copy of the data of the web app, never edit. `ipa/`, `alphabet/`, `i18n/`, `minimal_pairs-*.csv`: edit here
+- `src/data/`: `concepts.json`, `words/`, `decks/`, `sentences/`: copy of the data of the web app, never edit. `sentences/` also has the letters, sounds and pairs. `i18n/`: edit here
 - `webapp/`: Web app, the source of words, hints and audio
 - `src/note_models/`: Anki note types, one set of templates for all 625-word decks
 - `src/media/`: Audio files and images

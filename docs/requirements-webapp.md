@@ -147,7 +147,7 @@ blocks a release. The release records the problems that were open.
 | Finer distinctions for advanced learners (chair, armchair) | Needs new lists | Only content: more concepts in a later list |
 | Monolingual decks | Advanced learners need other words than these 629 | Explanations in each language, a new note type |
 | Release in the app | The command works | Export of the `.apkg` without Anki |
-| Interface texts, deck descriptions, minimal pairs in the app | Small and stable | Forms for each. Until then: files in Git |
+| Names of card types, deck descriptions in the app | Small and stable | Forms for each. Until then: files in Git |
 | Difficulty and topic tags (#101) | No use in version 1 | Tags on concepts, tags in the export |
 | `pt_BR` and other variants (#103) | Test of the model, not needed for the app | A new language that starts as a copy |
 | App in other languages | Reviewers so far know English | Translated interface texts |

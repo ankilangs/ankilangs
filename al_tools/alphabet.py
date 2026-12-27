@@ -1,29 +1,20 @@
 """The decks for the script of a language.
 
-`src/data/alphabet/<source>-to-<target>.csv` has one row per letter, in the order of learning. The
-example words are keys of the 625 words, or `word|/IPA/|meaning` if no such word has the letter.
+The notes are in the order of learning. The example words are names of concepts, or
+`word|/IPA/|meaning` if no such word has the letter.
 
 Word 1 is a card of its own, "Read this word". It has only letters that the learner knows already.
-The build stops if a change of the order breaks this.
+The app shows a problem and the build stops if a change of the order breaks this.
 """
 
-import csv
-import random
 import re
-import time
 import unicodedata
-from collections.abc import Callable
 from dataclasses import dataclass
-from pathlib import Path
 
-from al_tools.csv_files import csv_rows
-from al_tools.crowdanki import CrowdAnkiNote, new_guid
 from al_tools.i18n import get_card_type_name, get_language_name, get_ui_string
 from al_tools.ipa import Examples
-from al_tools.model import PRIORITIES
-from al_tools.registry import Deck
+from al_tools.model import Recording, SentenceDeck, SentenceNote
 
-FOLDER = "alphabet"
 TEMPLATES = ("Letter", "Writing", "Shapes", "Reading", "Listening")
 MAX_SHAPES = 4
 CIRCLE = "\u25cc"  # shows where the letter is, for signs that cannot stand alone
@@ -193,6 +184,8 @@ def unknown_letters(text: str, known: list[str], all_letters: list[str]) -> list
 
 
 def show(letter: str) -> str:
+    if not letter:
+        return ""
     if letter.endswith(VIRAMA) and len(letters(letter)) > 1:
         return letter + CIRCLE
     return (
@@ -229,176 +222,84 @@ def romanize(ipa: str, locale: str, text: str = "") -> str:
     return re.sub(pattern, lambda m: table[m[0]], ipa)
 
 
-def _path(data_dir: Path, source: str, target: str) -> Path:
-    return data_dir / FOLDER / f"{source}-to-{target}.csv"
-
-
-def _write(path: Path, rows: list[dict[str, str]]) -> None:
-    with open(path, "w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, list(rows[0]), lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
-
-
-def ensure_guids(data_dir: Path, deck: Deck) -> int:
-    """New letters get a GUID, which must stay the same forever."""
-    path = _path(data_dir, deck.source_locale, deck.target_locale)
-    rows = csv_rows(path)
-    new = [r for r in rows if not r["guid"]]
-    for row in new:
-        row["guid"] = new_guid()
-    if new:
-        _write(path, rows)
-    return len(new)
-
-
-# ---------------------------------------------------------------- Audio
-
-
-def _codes(text: str) -> str:
-    return "_".join(f"{ord(c):04x}" for c in _split(text))
-
-
-def audio_name(locale: str, kind: str, text: str) -> str:
-    """File names have no letters of the script: some programs cannot read them."""
-    return f"al_{locale}_{kind}_{_codes(text)}.mp3"
-
-
-def _own_word(cell: str) -> tuple[str, str, str] | None:
-    if "|" not in cell:
-        return None
-    text, ipa, meaning = cell.split("|")
-    return text, ipa, meaning
-
-
-def make_alphabet_audio(
-    data_dir: Path,
-    locale: str,
-    audio_folder: Path,
-    voices: list[str],
-    speak: Callable[[str, bool, str], bytes],
-    limit: int | None = None,
-    delay: float = 1.0,
-    seed: int | str = 42,
-) -> int:
-    """Makes the missing audio of the letters and of the words that only this deck has."""
-    rng = random.Random(None if seed == "random" else seed)
-    needed: dict[str, str] = {}
-    for path in sorted((data_dir / FOLDER).glob(f"*-to-{locale}.csv")):
-        for row in csv_rows(path):
-            if row["say"]:
-                needed[audio_name(locale, "letter", row["say"])] = row["say"]
-            for number in "123":
-                if own := _own_word(row[f"word {number}"]):
-                    needed[audio_name(locale, "alphabet", own[0])] = own[0]
-    missing = [(n, t) for n, t in needed.items() if not (audio_folder / n).is_file()]
-    missing = missing[:limit]
-    audio_folder.mkdir(parents=True, exist_ok=True)
-    for count, (name, text) in enumerate(missing, 1):
-        print(f"{count} of {len(missing)}: {text}")
-        (audio_folder / name).write_bytes(speak(text, False, rng.choice(voices)))
-        if count < len(missing):
-            time.sleep(delay)
-    return len(missing)
-
-
-def alphabet_status(data_dir: Path, source: str, target: str, audio: Path) -> int:
-    """Percentage of the letters with audio."""
-    rows = [r for r in csv_rows(_path(data_dir, source, target)) if r["say"]]
-    names = [audio_name(target, "letter", r["say"]) for r in rows]
-    return 100 * sum((audio / n).is_file() for n in names) // (len(names) or 1)
+def own_word(cell: str) -> tuple[str, str, str] | None:
+    parts = [p.strip() for p in cell.split("|")]
+    return (parts[0], parts[1], parts[2]) if len(parts) == 3 and all(parts) else None
 
 
 # ---------------------------------------------------------------- Notes
 
 
-def _word(cell: str, locale: str, words: Examples, meanings: Examples) -> Word:
-    if own := _own_word(cell):
-        text, ipa, meaning = own
-        return Word(text, ipa, audio_name(locale, "alphabet", text), "", meaning)
-    word = words.get(cell)
-    if word is None or not word.ipa:
-        raise ValueError(f"{cell!r} is not a word with IPA")
-    return Word(word.text, word.ipa, word.audio, word.source, meanings[cell].text)
+def _sound(name: str) -> str:
+    return f"[sound:{name}]" if name else ""
 
 
-def _sound(name: str, has_audio: Callable[[str], bool]) -> str:
-    return f"[sound:{name}]" if name and has_audio(name) else ""
+class Letters:
+    """Makes the fields of the notes, one after the other in the order of the deck."""
 
+    def __init__(self, deck: SentenceDeck, words: Examples, meanings: Examples) -> None:
+        self.deck, self.words, self.meanings = deck, words, meanings
+        self.order = [n.fields.get("letter", "") for n in deck.notes.values()]
+        self.numbers = {id_: i for i, id_ in enumerate(deck.notes)}
+        self.read: dict[str, str] = {}  # word 1 of which note
 
-def _listening(row: dict[str, str], word: Word, audio: str) -> list[str]:
-    """The word has one of two letters that sound similar. Which one do you hear?"""
-    pair = row["listen for"].split()
-    heard = [p for p in pair if _has(word.text, p)]
-    if len(pair) != 2 or len(heard) != 1 or not audio:
-        raise ValueError(
-            f"{row['letter']}: {word.text} needs audio and one of {row['listen for']}"
-        )
-    options = " &nbsp;or&nbsp; ".join(show(p) for p in pair)
-    return [audio, options, show(heard[0]), mark(word.text, heard[0])]
+    def _word(self, cell: str, own_audio: Recording) -> Word:
+        if own := own_word(cell):
+            source = own_audio.audio_source if own_audio.audio else ""
+            text, ipa, meaning = own
+            return Word(text, ipa, own_audio.audio, source, meaning)
+        word, meaning = self.words.get(cell), self.meanings.get(cell)
+        if word is None or meaning is None or not word.ipa:
+            raise ValueError(f"{cell!r} is not a word with IPA")
+        return Word(word.text, word.ipa, word.audio, word.source, meaning.text)
 
-
-def alphabet_notes(
-    data_dir: Path,
-    deck: Deck,
-    words: Examples,
-    meanings: Examples,
-    has_audio: Callable[[str], bool],
-    tags: list[str],
-) -> tuple[list[CrowdAnkiNote], set[str]]:
-    """The notes, in the order of the file, and the names of their audio files."""
-    locale = deck.target_locale
-    rows = csv_rows(_path(data_dir, deck.source_locale, locale))
-    order = [r["letter"] for r in rows]
-    notes, media, read = [], set(), set()
-    for number, row in enumerate(rows):
-        letter, known = row["letter"], order[: number + 1]
-        found = [
-            _word(row[f"word {n}"], locale, words, meanings)
-            for n in "123"
-            if row[f"word {n}"]
-        ]
-        letter_audio = _sound(audio_name(locale, "letter", row["say"]), has_audio)
+    def fields(self, note: SentenceNote) -> list[str]:
+        """Raises `ValueError` if a word does not fit."""
+        row, locale = note.fields, self.deck.target_locale
+        letter, number = row["letter"], self.numbers[note.id]
+        names = [n for n in ("word_1", "word_2", "word_3") if row.get(n)]
+        found = [self._word(row[n], note.recording(n)) for n in names]
+        audio = _sound(note.audio)
         write = "" if row["romanization"] == "–" else row["romanization"]
-        fields = [show(letter), letter_audio, row["romanization"], row["ipa"]]
-        fields += [row["group"], row["sound"], row["tip"], row["hint"]]
-        fields += [*_shape_fields(letter, deck.source_locale), "", write]
+        fields = [show(letter), audio, row["romanization"], row["ipa"]]
+        fields += [row["group"], row["sound"], row.get("tip", ""), row.get("hint", "")]
+        fields += [*_shape_fields(letter, self.deck.source_locale), "", write]
 
         reading = ""
-        if found and number >= NO_READING[locale]:
-            word = found[0]
-            if new := unknown_letters(word.text, known, order):
-                raise ValueError(
-                    f"{letter}: {word.text} has {' '.join(new)}, too early"
-                )
-            if word.text in read:
-                raise ValueError(f"{letter}: {word.text} is word 1 of two letters")
-            read.add(word.text)
-            reading = word.text
+        if row.get("word_1") and number >= NO_READING[locale]:
+            reading = found[0].text
+            known = self.order[: number + 1]
+            if new := unknown_letters(reading, known, self.order):
+                raise ValueError(f"{reading} has {' '.join(new)}, too early")
+            if self.read.setdefault(reading, note.id) != note.id:
+                raise ValueError(f"{reading} is word 1 of two letters")
         fields.append(reading)
         for word in found:
             fields += [mark(word.text, letter)]
             fields += [romanize(word.ipa, locale, word.text), word.ipa]
-            fields += [_sound(word.audio, has_audio), word.meaning]
+            fields += [_sound(word.audio), word.meaning]
         fields += [""] * (5 * (3 - len(found)))
 
-        if row["listen for"]:
-            word = _word(row["listen to"], locale, words, meanings)
+        if row.get("listen_for"):
+            word = self._word(row.get("listen_to", ""), note.recording("listen_to"))
             found.append(word)
-            fields += _listening(row, word, _sound(word.audio, has_audio))
+            fields += _listening(row["listen_for"], word)
             fields += [f"{romanize(word.ipa, locale, word.text)}: {word.meaning}"]
         else:
             fields += [""] * 5
-        sources = dict.fromkeys(w.source for w in found if w.source)
-        if letter_audio:
-            sources["Google Cloud TTS"] = None
-        fields.append("Audio:<br>" + "<br><br>".join(sources) if sources else "")
-        media |= set(re.findall(r"\[sound:(.+?)\]", "".join(fields)))
-        priority = f"AnkiLangs::Priority::{PRIORITIES[row['priority']]}"
-        kind = f"AnkiLangs::Alphabet::{row['group'].replace(' ', '_').capitalize()}"
-        notes.append(
-            CrowdAnkiNote(
-                row["guid"], fields, deck.note_model_uuid, [*tags, kind, priority]
-            )
-        )
-    return notes, media
+        sources = [w.source for w in found]
+        if audio:
+            sources.append(note.audio_source)
+        shown = dict.fromkeys(s.replace("\n", "<br>") for s in sources if s)
+        fields.append("Audio:<br>" + "<br><br>".join(shown) if shown else "")
+        return fields
+
+
+def _listening(listen_for: str, word: Word) -> list[str]:
+    """The word has one of two letters that sound similar. Which one do you hear?"""
+    pair = listen_for.split()
+    heard = [p for p in pair if _has(word.text, p)]
+    if len(pair) != 2 or len(heard) != 1 or not word.audio:
+        raise ValueError(f"{word.text} needs audio and one of {listen_for}")
+    options = " &nbsp;or&nbsp; ".join(show(p) for p in pair)
+    return [_sound(word.audio), options, show(heard[0]), mark(word.text, heard[0])]
