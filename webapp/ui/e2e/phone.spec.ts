@@ -130,6 +130,18 @@ test("only listen, and choose the words", async ({ page }) => {
   await expect(lines.first()).toContainText(first);
 });
 
+test("a second tap closes a help text", async ({ page }) => {
+  await page.goto("/decks/en_to_es_625");
+  const button = page.getByRole("button", { name: "Help: Reading" });
+  const tip = page.getByText(/The learner reads it/);
+  await button.tap();
+  await expect(tip).toBeVisible();
+  await button.tap();
+  await expect(tip).toBeHidden();
+  await button.tap();
+  await expect(tip).toBeVisible();
+});
+
 test("Persian is from right to left", async ({ page }) => {
   await signIn(page, info().persian);
   await page.goto("/review/fa_ir");

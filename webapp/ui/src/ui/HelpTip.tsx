@@ -18,7 +18,7 @@ export function HelpTip({
   const tip = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [style, setStyle] = useState({});
-  // After a click it stays, until a click somewhere else or Esc.
+  // After a click it stays, until the next click, also somewhere else, or Esc.
   const pinned = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -57,9 +57,12 @@ export function HelpTip({
         aria-expanded={open}
         popoverTarget={id}
         popoverTargetAction="show"
-        onClick={() => {
+        onClick={(e) => {
           clearTimeout(timer.current);
-          pinned.current = true;
+          if (pinned.current) {
+            e.preventDefault(); // the browser would show it again
+            tip.current?.hidePopover();
+          } else pinned.current = true;
         }}
         onPointerEnter={enter}
         onPointerLeave={leave}
