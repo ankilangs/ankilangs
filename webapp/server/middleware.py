@@ -64,6 +64,8 @@ class SecurityMiddleware:
                 elif path.startswith(("/assets/", "/media/audio/")):
                     # The content of such a file never changes.
                     headers["Cache-Control"] = "public, max-age=31536000, immutable"
+                elif path.startswith("/media/uploads/"):  # only for signed-in people
+                    headers["Cache-Control"] = "private, max-age=3600"
                 elif path.startswith("/media/"):
                     headers["Cache-Control"] = "public, max-age=3600"
                 else:

@@ -278,3 +278,24 @@ def test_no_other_files(server, path):
 def test_health_answers_the_container_itself(server):
     answer = server.visitor().http.get("/api/health", headers={"Host": "127.0.0.1"})
     assert answer.status_code == 200
+
+
+def test_ids_of_others_give_no_answer(server, admin, ana):
+    admin.send(OPS["create_list"] | {"op": "create_list"}, id="id-of-the-admin")
+    body = {"id": "id-of-the-admin"}
+    assert ana.http.post("/api/changes/x/undo", json=body).status_code == 409
+
+
+def test_reviewers_cannot_invent_the_source_of_a_recording(server, ana):
+    word = server.word("es_es", "el gato")
+    upload = server.store.media.stage(b"mp3")
+    op = {"op": "set_audio", "word": word.id, "upload": upload, "old": word.audio}
+    ana.send(op | {"source": "https://example.org"})
+    source = server.data.words[word.id].audio_source
+    assert source == "Recording: Ana (CC BY-SA 4.0)"
+
+
+def test_uploads_are_not_in_shared_caches(server, ana):
+    upload = server.store.media.stage(b"mp3")
+    answer = ana.http.get(f"/media/uploads/{upload}.mp3")
+    assert answer.headers["cache-control"].startswith("private")

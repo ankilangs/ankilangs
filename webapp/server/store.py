@@ -198,12 +198,8 @@ class Store:
     ) -> Row:
         """All operations or none. The same ID again gives the same answer."""
         with self.lock:
-            if known := self.row("SELECT * FROM change WHERE id = ?", change_id):
-                if known["account_id"] != account["id"]:
-                    raise ChangeError(
-                        [{"op": None, "code": "exists", "message": "ID is used"}], 409
-                    )
-                return json.loads(known["result"])
+            if known := self._known(account, change_id):
+                return known
             data = self.data
 
             def run(tx: Transaction) -> Row:
@@ -233,6 +229,15 @@ class Store:
             return self._write(
                 run, account, change_id, title, dumped, dry_run, by_agent
             )
+
+    def _known(self, account: Row, change_id: str) -> Row | None:
+        """The answer to a change that this person sent before."""
+        known = self.row("SELECT * FROM change WHERE id = ?", change_id)
+        if known and known["account_id"] != account["id"]:
+            raise ChangeError(
+                [{"op": None, "code": "exists", "message": "ID is used"}], 409
+            )
+        return json.loads(known["result"]) if known else None
 
     def _write(
         self,
@@ -336,8 +341,8 @@ class Store:
     def undo(self, account: Row, change_id: str, undo_id: str) -> Row:
         """Raises `ChangeError` with the fields that somebody changed later."""
         with self.lock:
-            if known := self.row("SELECT * FROM change WHERE id = ?", undo_id):
-                return json.loads(known["result"])
+            if known := self._known(account, undo_id):
+                return known
             change = self.row("SELECT * FROM change WHERE id = ?", change_id)
             if change is None:
                 raise ChangeError([_error("not_found", "change not found")], 404)
@@ -370,8 +375,8 @@ class Store:
     def undo_account(self, admin: Row, account_id: str, undo_id: str) -> Row:
         """Undo all changes of a person. What others changed later stays, and is listed."""
         with self.lock:
-            if known := self.row("SELECT * FROM change WHERE id = ?", undo_id):
-                return json.loads(known["result"])
+            if known := self._known(admin, undo_id):
+                return known
             changes = self.rows(
                 "SELECT * FROM change WHERE account_id = ? AND undone_by = '' "
                 "ORDER BY number DESC",
@@ -401,6 +406,8 @@ class Store:
         target = folder / f"ankilangs-{self.now[:10]}.sqlite"
         part = target.with_suffix(".part")
         part.unlink(missing_ok=True)
+        part.touch()
+        db.keep_private(part)
         source = sqlite3.connect(self.path)
         copy = sqlite3.connect(part)
         try:

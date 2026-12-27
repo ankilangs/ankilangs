@@ -440,3 +440,10 @@ def test_export_gives_the_same_data_and_only_credit_names(server, ana):
     data = data_files.from_files(files)
     data.media = export["media"]
     assert data == server.data
+
+
+def test_control_characters_are_removed(server, ana):
+    word = server.word("es_es", "el gato")
+    op = {"op": "set_word", "concept": "c0004", "word": word.id, "old": "el gato"}
+    ana.send(op | {"text": "el\x00 ga\x1bta"})
+    assert server.data.words[word.id].text == "el gata"

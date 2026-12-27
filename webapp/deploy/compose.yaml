@@ -31,6 +31,7 @@ services:
   # Each day a copy of the database in /data/backups, for 14 days
   backup:
     <<: *app
+    env_file: []  # it needs no secrets
     network_mode: none
     healthcheck:
       disable: true

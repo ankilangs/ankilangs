@@ -3,8 +3,9 @@
 import time
 
 import pytest
+from fastapi.testclient import TestClient
 
-from tests.webapp.conftest import Person, Server, small_data, token_of
+from tests.webapp.conftest import URL, Person, Server, small_data, token_of
 
 
 def _invite(admin, name="Eva", *locales):
@@ -206,3 +207,60 @@ def test_shortcuts_are_off_and_the_admin_can_switch_them(server, admin, ana):
     settings = ana.get("session")["account"]["settings"]
     assert settings == {"speed": 1.2, "shortcuts": True}
     assert ana.http.patch(path, json={"shortcuts": False}).status_code == 403
+
+
+def test_a_removed_name_changes_nothing_of_others(server, admin, ana):
+    """People select their name for the credits, so it can be the one of somebody else."""
+    dieter = server.person("Dieter", "de_de")
+    word = server.word("de_de", "die Katze")
+    upload = server.store.media.stage(b"mp3")
+    op = {"op": "set_audio", "word": word.id, "upload": upload, "old": word.audio}
+    dieter.send(op, title="New audio: die Katze")
+    for name in ("Dieter", "e"):
+        eve = server.person("Eve", "es_es")
+        eve.http.patch("/api/session", json={"credit_name": name})
+        eve.http.delete("/api/session?remove_name=true")
+    assert "Dieter" in server.data.words[word.id].audio_source
+    assert [c["title"] for c in admin.get("changes")] == ["New audio: die Katze"]
+
+
+def test_a_removed_name_is_gone_from_sentences_and_undo(server, admin, ana):
+    upload = server.store.media.stage(b"mp3")
+    ana.send({"op": "set_sentence_audio", "note": "s0001", "upload": upload, "old": ""})
+    assert "Ana" in server.data.sentence_decks["es_gaps"].notes["s0001"].audio_source
+    ana.send(
+        {"op": "set_notes", "deck": "deck", "concept": "c0004", "value": "x", "old": ""}
+    )
+    path = f"/api/accounts/{ana.id}/undo"
+    undone = admin.http.post(path, json={"id": "undo-of-all-1"})
+    assert undone.status_code == 200
+    assert admin.http.post(
+        "/api/changes/undo-of-all-1/undo", json={"id": "undo-again-1"}
+    ).is_success
+    admin.http.delete(f"/api/accounts/{ana.id}?remove_name=true")
+    assert "Ana" not in "\n".join(server.store.conn.iterdump())
+
+
+@pytest.mark.parametrize("text", ['"\\ud800"', "NaN", "1e999"])
+def test_settings_that_no_answer_can_have(server, admin, ana, text):
+    json_type = {"Content-Type": "application/json"}
+    body = f'{{"settings": {{"x": {text}}}}}'
+    answer = ana.http.patch("/api/session", content=body, headers=json_type)
+    assert answer.status_code == 422
+    assert admin.get("accounts") and ana.get("session")["account"]
+
+
+def test_one_household_has_one_limit(server):
+    """An IPv6 network has more addresses than any limit."""
+    statuses = []
+    for n in range(31):
+        http = TestClient(server.app, base_url=URL, client=(f"2001:db8::{n:x}", 1))
+        login = {"email": f"{n}@example.org", "password": "wrong"}
+        statuses.append(http.post("/api/login/password", json=login).status_code)
+    assert statuses == [401] * 30 + [429]
+
+
+def test_other_users_of_the_computer_cannot_read_the_database(server, tmp_path):
+    backup = server.store.backup(tmp_path / "backups")
+    files = [*tmp_path.glob("ankilangs.sqlite*"), backup]
+    assert {f.stat().st_mode & 0o777 for f in files} == {0o600}

@@ -80,4 +80,12 @@ def _smtp(env: Mapping[str, str], password: str) -> Smtp | None:
     user = env.get("AL_SMTP_USER", "")
     if bool(user) != bool(password):
         raise ValueError("AL_SMTP_USER and AL_SMTP_PASSWORD belong together")
+    if (
+        password
+        and security == "none"
+        and host not in ("localhost", "127.0.0.1", "::1")
+    ):
+        raise ValueError(
+            "AL_SMTP_SECURITY=none sends AL_SMTP_PASSWORD without encryption"
+        )
     return Smtp(host, int(port), security, user, password, sender)

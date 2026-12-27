@@ -1,5 +1,6 @@
 """The HTTP API. The logic is in the other modules."""
 
+import json
 import re
 import secrets
 
@@ -60,7 +61,7 @@ class LoginBody(EmailBody):
 
 class ProfileBody(Body):
     credit_name: Annotated[str, Field(max_length=100)] | None = None
-    known_locales: list[Locale] | None = None
+    known_locales: Annotated[list[Locale], Field(max_length=100)] | None = None
     can_read_ipa: bool | None = None
     accept_license: Literal[True] | None = None
     settings: dict[str, bool | float | str] | None = None
@@ -253,7 +254,7 @@ def create_app(
         return request.headers.get("accept-language", "")
 
     def _address(request: Request) -> str:
-        return request.client.host if request.client else ""
+        return client_of(request.client.host) if request.client else ""
 
     def _set_cookie(response: Response, token: str) -> None:
         response.set_cookie(
@@ -292,13 +293,19 @@ def create_app(
             exclude_none=True, include={"credit_name", "known_locales", "can_read_ipa"}
         )
         if body.credit_name is not None:
-            values["credit_name"] = body.credit_name.strip()
+            values["credit_name"] = " ".join(body.credit_name.split())
         if body.accept_license and not account["license_accepted_at"]:
             values["license_accepted_at"] = store.now
         if body.settings is not None:
             settings = {**account["settings"], **body.settings}
             if len(str(settings)) > 5000:
                 raise AccountError("too_large", "too many settings")
+            try:
+                json.dumps(settings, ensure_ascii=False, allow_nan=False).encode()
+            except (
+                ValueError
+            ) as e:  # no answer could have it, also not the one for admins
+                raise AccountError("invalid", "these settings cannot be saved") from e
             values["settings"] = settings
         account = accounts.update(account["id"], **values)
         if body.password is not None:
@@ -444,7 +451,7 @@ def create_app(
         """The account. The answers are large, so visitors have a limit."""
         if caller:
             return caller.account
-        accounts.limits.use(f"visitor {client_of(_address(request))}", 300, 10)
+        accounts.limits.use(f"visitor {_address(request)}", 300, 10)
         return None
 
     @app.get("/api/review/{locale}")
@@ -493,8 +500,9 @@ def create_app(
         return views.one_note(store, folder, check_deck(deck_id), note_id, account)
 
     @app.get("/api/decks/{deck_id}/problems")
-    def get_problems(deck_id: str, _: MaybeCaller) -> list[Row]:
+    def get_problems(deck_id: str, caller: MaybeCaller, request: Request) -> list[Row]:
         """Public, like the export: `al-tools release` shows them."""
+        read(caller, request)
         return views.deck_problems(store, check_deck(deck_id))
 
     # ------------------------------------------------------------ Feedback of visitors
@@ -553,7 +561,8 @@ def create_app(
         return store.undo(caller.account, change_id, body.id)
 
     @app.get("/api/export")
-    def get_export() -> Row:
+    def get_export(caller: MaybeCaller, request: Request) -> Row:
+        read(caller, request)
         return views.export(store)
 
     # ------------------------------------------------------------ Audio and files

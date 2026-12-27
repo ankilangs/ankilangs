@@ -20,7 +20,8 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: { "/api": proxy, "/auth": proxy, "/media": proxy },
-    fs: { allow: ["../.."] },
+    // Not the whole repository: it can have webapp-data/ and app.env.
+    fs: { allow: [".", "../../src/media"] },
   },
   build: { assetsInlineLimit: 0 },
   test: { environment: "node", include: ["src/**/*.test.ts"] },

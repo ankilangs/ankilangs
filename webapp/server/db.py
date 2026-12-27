@@ -3,6 +3,7 @@
 import json
 import re
 import sqlite3
+from contextlib import suppress
 from functools import partial
 from pathlib import Path
 from typing import Any, Callable, Iterable
@@ -185,11 +186,18 @@ Row = dict[str, Any]
 Insert = Callable[[str, list[tuple[Any, ...]]], None]
 
 
+def keep_private(path: Path) -> None:
+    """It has e-mail addresses and hashes of passwords: not for other users of the computer."""
+    with suppress(OSError):  # the file of somebody else
+        path.chmod(0o600)
+
+
 def connect(path: Path) -> sqlite3.Connection:
     """Open the database. Makes the tables if the file is new."""
     path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(path, check_same_thread=False, isolation_level=None)
     conn.row_factory = sqlite3.Row
+    keep_private(path)  # before the other files of SQLite, which get the same rights
     conn.execute("PRAGMA journal_mode = WAL")
     conn.execute("PRAGMA foreign_keys = ON")
     conn.execute("PRAGMA secure_delete = ON")  # the privacy notice says "deleted"

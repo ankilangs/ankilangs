@@ -27,6 +27,10 @@ from webapp.server.db import (
 
 
 def _clean(text: str) -> str:
+    """Without control characters and halves of characters, which can break files and answers."""
+    text = "".join(
+        c for c in text if c in "\n\t" or unicodedata.category(c) not in ("Cc", "Cs")
+    )
     return unicodedata.normalize("NFC", text).strip()
 
 
@@ -357,8 +361,9 @@ def _keep_audio(ctx: Context, upload: str, locale: str, label: str) -> str:
 
 
 def _audio_source(ctx: Context, given: str) -> str:
+    """Only `al-tools` says where a recording is from. A reviewer sends their own."""
     who = ctx.account["credit_name"] or ctx.account["name"]
-    return _clean(given) or f"Recording: {who} (CC BY-SA 4.0)"
+    return (_clean(given) if ctx.is_admin else "") or f"Recording: {who} (CC BY-SA 4.0)"
 
 
 class SetAudio(Op):
@@ -539,7 +544,11 @@ class UpdateConcept(Op):
         if self.field == "label":
             value = _free_label(ctx, value, besides=self.concept)
             _rename_examples(ctx, self.old, value)
-        if self.field == "picture" and value and not re.fullmatch(r"[\w.-]+", value):
+        if (
+            self.field == "picture"
+            and value
+            and not re.fullmatch(r"[\w-][\w.-]*", value)
+        ):
             raise OpError("invalid", "this is not a file name", "value")
         if self.field == "priority" and value not in ("", *PRIORITIES):
             raise OpError("invalid", "the priority is 1, 2, 3 or empty", "value")

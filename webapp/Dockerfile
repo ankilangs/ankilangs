@@ -36,4 +36,5 @@ USER app
 VOLUME /data
 EXPOSE 8000
 HEALTHCHECK --interval=30s --start-period=30s CMD ["python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/api/health', timeout=5)"]
-CMD ["python", "-m", "webapp.server", "serve", "--host", "0.0.0.0", "--proxy", "*"]
+# Only proxies in private networks, like Traefik. With `*`, a client could send any address and avoid the limits.
+CMD ["python", "-m", "webapp.server", "serve", "--host", "0.0.0.0", "--proxy", "127.0.0.1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,fd00::/8"]

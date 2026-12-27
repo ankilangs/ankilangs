@@ -66,7 +66,7 @@ class Smtp:
 @dataclass(frozen=True)
 class Github:
     client_id: str
-    client_secret: str
+    client_secret: str = field(repr=False)
     redirect_uri: str
 
     def url(self, state: str) -> str:

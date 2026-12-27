@@ -508,3 +508,12 @@ From Ultimate History, with other limits.
 - **One e-mail for many messages** to `AL_MAIL_TO`, 30 minutes after the last one, like for the changes of reviewers.
 - **A link on an old card finds the note that its concept was joined with.** If there is none, the page says that the card is gone.
 - **Search engines do not list the app.** The website is the better first page for learners.
+
+### 62. Security review, December 2026
+
+- **Each text in a field goes through `al_tools/markup.py`.** Learners run what is in a field. This also stops `[sound:…]` and `[latex]` in a
+  text: Anki acts on them, and the deck build would copy the file.
+- **Removal of a name changes only what this person changed,** because people select their name for the credits. It also covers sentences.
+- **The server writes no access log.** It would save IP addresses, and the privacy notice says that the app does not.
+- **Only proxies in private networks can give the address of a client.** Otherwise a client can send any address and avoid the limits.
+- **Only admins (`al-tools`) can give the source of a recording.** For reviewers, it is always their name.

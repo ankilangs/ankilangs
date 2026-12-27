@@ -162,24 +162,44 @@ class Accounts:
                     (id_,),
                 )
                 for name in names:
-                    self._remove_name(conn, name)
+                    self._remove_name(conn, id_, name)
         if remove_name:
             self.store.forget()
 
     @staticmethod
-    def _remove_name(conn: Any, name: str) -> None:
-        """Also from the source of their recordings and from the history."""
+    def _remove_name(conn: Any, account: str, name: str) -> None:
+        """Also from the source of their recordings and from the history.
+
+        Only where this person changed something: they select the name, so it can be the one of
+        somebody else, or one letter.
+        """
         old, new = f"Recording: {name} (", "Recording: a volunteer ("
-        conn.execute(
-            "UPDATE word SET audio_source = replace(audio_source, ?, ?)", (old, new)
+        theirs = (
+            "(SELECT a.about FROM change_about a JOIN change c ON c.id = a.change_id "
+            "WHERE c.account_id = ?)"
         )
+        for table, key in (
+            ("word", "id"),
+            ("sentence_note", "id"),
+            ("sentence_audio", "note_id"),
+        ):
+            conn.execute(
+                f"UPDATE {table} SET audio_source = replace(audio_source, ?, ?) "
+                f"WHERE {key} IN {theirs}",
+                (old, new, account),
+            )
         for column in ("ops", "inverse"):
             conn.execute(
-                f"UPDATE change SET {column} = replace({column}, ?, ?)",
-                (json.dumps(old, ensure_ascii=False)[1:-1], new),
+                f"UPDATE change SET {column} = replace({column}, ?, ?) WHERE id IN "
+                f"(SELECT change_id FROM change_about WHERE about IN {theirs})",
+                (json.dumps(old, ensure_ascii=False)[1:-1], new, account),
             )
+        # The title of `Store.undo_account`, and of its undo
+        title = "Undo all changes of "
         conn.execute(
-            "UPDATE change SET title = replace(title, ?, 'a deleted account')", (name,)
+            "UPDATE change SET title = replace(title, ?, ?) "
+            "WHERE substr(title, -length(?)) = ?",
+            (title + name, f"{title}a deleted account", title + name, title + name),
         )
 
     # ------------------------------------------------------------ Tokens

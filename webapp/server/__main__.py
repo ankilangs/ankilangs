@@ -50,7 +50,7 @@ def main() -> int:
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8000)
     serve.add_argument(
-        "--proxy", default="", help="Trust the client address from this proxy (IP or *)"
+        "--proxy", default="", help="Trust the client address from these proxies"
     )
     load = commands.add_parser("import", help=_import.__doc__)
     load.add_argument("--source", type=Path, default=Path("src"))
@@ -72,6 +72,8 @@ def main() -> int:
             proxy_headers=bool(args.proxy),
             forwarded_allow_ips=args.proxy or None,
             server_header=False,
+            # It would save IP addresses, and the codes of the GitHub login.
+            access_log=False,
         )
     elif args.command == "import":
         _import(config, args.source)

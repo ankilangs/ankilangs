@@ -95,6 +95,12 @@ def test_mail_settings():
         ({"AL_SMTP_HOST": "smtp.example.org"}, "AL_MAIL_FROM"),
         (MAIL | {"AL_SMTP_SECURITY": "ssl"}, "AL_SMTP_SECURITY"),
         (MAIL | {"AL_SMTP_USER": "me"}, "AL_SMTP_PASSWORD"),
+        (
+            MAIL
+            | {"AL_SMTP_USER": "me", "AL_SMTP_PASSWORD": "secret"}
+            | {"AL_SMTP_SECURITY": "none"},
+            "without encryption",
+        ),
     ],
 )
 def test_wrong_mail_settings(env: dict[str, str], name: str):
