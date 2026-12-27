@@ -633,6 +633,10 @@ legend {
 .row.nowrap {
   flex-wrap: nowrap;
 }
+.row.nowrap .btn {
+  flex: none;
+  white-space: nowrap;
+}
 .row.middle {
   justify-content: center;
 }
