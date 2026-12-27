@@ -386,6 +386,9 @@ test("the app in German: help, cards, history", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("lang", "de");
 
   await page.goto("/decks/en_to_de_minimal_pairs");
+  // Another test changes the first pair at the same time.
+  await page.getByRole("button", { name: "bieten / bitten" }).click();
+  await expect(page.locator(".cardbox").first()).toContainText("bitten");
   await page.getByRole("button", { name: "Stimmt" }).click();
   await expect(page.locator("#toast")).toContainText("Geprüft:");
   await saved(page);
