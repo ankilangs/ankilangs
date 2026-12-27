@@ -438,6 +438,35 @@ def test_history_of_a_word_shows_old_and_new_values(server, admin, ana):
     )
 
 
+def test_the_list_says_what_was_checked_and_marked(server, admin, ana):
+    gato = server.word("es_es", "el gato")
+    check = {"op": "confirm", "word": gato.id}
+    ana.send(
+        check | {"aspect": "word", "concept": CAT, "value": "el gato"},
+        check | {"aspect": "audio", "value": f'["el gato","{gato.audio}"]'},
+    )
+    mark = {"op": "open_issue", "kind": "audio", "word": gato.id}
+    ana.send(mark | {"text": "too fast"})
+    marked, checked = admin.get("changes")
+    (line,) = checked["about"]
+    assert (line["kind"], line["word"], line["label"]) == (
+        "checked",
+        "el gato",
+        "the cat",
+    )
+    assert line["aspects"] == ["word", "audio"]
+    (line,) = marked["about"]
+    assert (line["issue"], line["word"], line["text"]) == (
+        "audio",
+        "el gato",
+        "too fast",
+    )
+    admin.undo(marked["id"])
+    undo, marked, _ = admin.get("changes")
+    assert marked["about"][0]["text"] == "too fast"  # the mark itself is gone
+    assert undo["about"] == []
+
+
 def test_export_gives_the_same_data_and_only_credit_names(server, ana):
     from al_tools import data_files
 

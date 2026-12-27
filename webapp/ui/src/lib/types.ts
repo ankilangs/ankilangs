@@ -292,6 +292,22 @@ export interface ChangeDetail {
   card: string;
 }
 
+/** Something that a person checked, marked or commented */
+export interface ChangeAbout {
+  kind: "checked" | "issue" | "closed";
+  aspects: ("word" | "audio" | "ipa" | "card")[];
+  /** The kind of a mark or comment */
+  issue: "" | "text" | "audio" | "concept" | "unclear" | "comment";
+  text: string;
+  /** For the address of the card */
+  note: string;
+  label: string;
+  word: string;
+  audio: string;
+  locale: string;
+  deck: string;
+}
+
 export interface Change {
   id: string;
   number: number;
@@ -302,6 +318,7 @@ export interface Change {
   title: string;
   undone_by: string;
   details: ChangeDetail[];
+  about: ChangeAbout[];
 }
 
 export interface AccountRow extends Account {

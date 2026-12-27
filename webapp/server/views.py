@@ -758,10 +758,66 @@ def changes(
         sql += " AND c.number < ?"
         values.append(before)
     rows = store.rows(f"{sql} ORDER BY c.number DESC LIMIT {HISTORY_LENGTH}", *values)
+    all_issues = {r["id"]: r for r in store.rows("SELECT * FROM issue")}
     for row in rows:
         row["by_agent"] = bool(row["by_agent"])
-        row["details"] = _details(store.data, json.loads(row.pop("inverse")))
+        patches = json.loads(row.pop("inverse"))
+        row["details"] = _details(store.data, patches)
+        row["about"] = _about(store.data, patches, all_issues)
     return rows
+
+
+def _about(data: Data, patches: list[Row], all_issues: dict[str, Row]) -> list[Row]:
+    """What a person checked, marked or commented. Checks of one word are one line."""
+    out: dict[tuple[str, ...], Row] = {}
+    sentence_notes = _sentence_notes(data)
+    for patch in patches:
+        if patch["after"] is None:  # an undo: its title says of what
+            continue
+        before, after = patch["before"] or {}, patch["after"]
+        if patch["table"] == "checked":
+            row, kind, aspect = patch["key"], "checked", patch["key"]["aspect"]
+        elif patch["table"] == "issue":
+            # After an undo, only the change itself still has it.
+            row = all_issues.get(patch["key"]["id"], {}) | before | after
+            kind, aspect = "closed" if after.get("state") == "closed" else "issue", ""
+        else:
+            continue
+        concept_id, word_id = row.get("concept_id", ""), row.get("word_id", "")
+        deck_id = row.get("deck_id", "")
+        card = deck_id if aspect == "card" else ""
+        thing = word_id or concept_id
+        key = (kind, card, concept_id if card else "", thing)
+        if kind != "checked":
+            key += (patch["key"]["id"],)
+        if key not in out:
+            word, concept = data.words.get(word_id), data.concepts.get(concept_id)
+            label, locale = (
+                concept.label if concept else "",
+                word.locale if word else "",
+            )
+            if word and not concept:
+                found = data.concepts_of(word.id)
+                label = ", ".join(data.concepts[c].label for c in found)
+            if about := sentence_notes.get(concept_id):
+                deck, note = about
+                label = sentences.title(deck.kind, note.fields)
+                locale = deck.target_locale
+            out[key] = {
+                "kind": kind,
+                "aspects": [],
+                "issue": row.get("kind", ""),
+                "text": row.get("text", ""),
+                "note": "-".join(x for x in (concept_id, word_id) if x),
+                "label": label,
+                "word": word.text if word else "",
+                "audio": word.audio if word else "",
+                "locale": locale,
+                "deck": deck_id,
+            }
+        if aspect and aspect not in out[key]["aspects"]:
+            out[key]["aspects"].append(aspect)
+    return list(out.values())
 
 
 _SHOWN = {

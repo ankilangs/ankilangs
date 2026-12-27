@@ -128,10 +128,16 @@ function RepairWord({
       },
     ]);
   };
-  const report = (kind: IssueKind, title: string, text = "") => {
+  /** `title` is for the history, `answer` is for the person now. */
+  const report = (
+    kind: IssueKind,
+    title: string,
+    text = "",
+    answer = title,
+  ) => {
     const concept = word.concepts.length === 1 ? word.concepts[0] : "";
     send(title, [{ op: "open_issue", kind, word: word.id, concept, text }]);
-    finish(tx(title));
+    finish(tx(answer));
   };
 
   const saveText = async (text: string) => {
@@ -261,7 +267,14 @@ function RepairWord({
           <button
             type="button"
             className="btn quiet"
-            onClick={() => report("unclear", "Left to the admin")}
+            onClick={() =>
+              report(
+                "unclear",
+                `Something is wrong: ${word.text}`,
+                "",
+                "Left to the admin",
+              )
+            }
           >
             {t("I do not know, leave it to the admin")}
           </button>
@@ -308,7 +321,14 @@ function RepairWord({
           value=""
           long
           placeholder={t("For example: this word is only for animals.")}
-          onSave={(text) => report("concept", "Comment sent. Thank you!", text)}
+          onSave={(text) =>
+            report(
+              "concept",
+              `Comment on ${word.text}`,
+              text,
+              "Comment sent. Thank you!",
+            )
+          }
           onCancel={() => setPanel("choices")}
         />
       )}
@@ -355,7 +375,12 @@ function RepairWord({
             className="btn"
             onClick={() =>
               panel === "sound"
-                ? report("audio", "The admin will make new audio")
+                ? report(
+                    "audio",
+                    `Audio is wrong: ${word.text}`,
+                    "",
+                    "The admin will make new audio",
+                  )
                 : finish(t("Text corrected. The admin will make new audio."))
             }
           >

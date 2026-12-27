@@ -817,5 +817,16 @@ const messages: Messages = {
     "Du kannst die Wörter der Sprachen korrigieren, die du prüfst: Klick doppelt auf ein Wort. Zu allen anderen schreib einen Kommentar.",
   "Is a word wrong or missing? Select it, and report the mistake.":
     "Ist ein Wort falsch oder fehlt es? Wähl es aus und melde den Fehler.",
+  "checked: {parts}": "geprüft: {parts}",
+  "closed: {what}": "geschlossen: {what}",
+  card: "Karte",
+  "the text is wrong": "der Text ist falsch",
+  "the audio is wrong": "das Audio ist falsch",
+  "another meaning": "andere Bedeutung",
+  "something is wrong": "etwas stimmt nicht",
+  comment: "Kommentar",
+  "Comment on {word}": "Kommentar zu {word}",
+  "Audio is wrong: {word}": "Audio ist falsch: {word}",
+  "Something is wrong: {word}": "Etwas stimmt nicht: {word}",
 };
 export default messages;

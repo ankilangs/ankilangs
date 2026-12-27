@@ -1,5 +1,5 @@
 import { tx } from "../i18n/known";
-import { msg, plural, t } from "../lib/i18n";
+import { listOf, msg, plural, t } from "../lib/i18n";
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, get, messageOf, post } from "../lib/api";
 import {
@@ -12,7 +12,8 @@ import {
 import { newId } from "../lib/queue";
 import { link, usePath } from "../lib/router";
 import { when } from "../lib/text";
-import type { Change, ChangeDetail } from "../lib/types";
+import type { Change, ChangeAbout, ChangeDetail } from "../lib/types";
+import { audioPath, playSound } from "../review/player";
 import { ask } from "../ui/Dialog";
 import { Frame } from "../ui/Frame";
 import { toast } from "../ui/toast";
@@ -189,6 +190,7 @@ export default function ChangesPage() {
                 )}
                 {c.by_agent && ` (${t("agent")})`} · {when(c.at)}
               </div>
+              <About about={c.about} />
               <Details details={c.details} />
             </li>
           ))}
@@ -207,6 +209,82 @@ export default function ChangesPage() {
   );
 }
 
+const ASPECTS: Record<string, string> = {
+  word: msg("text"),
+  audio: msg("audio"),
+  ipa: msg("IPA"),
+  card: msg("card"),
+};
+const ISSUES: Record<string, string> = {
+  text: msg("the text is wrong"),
+  audio: msg("the audio is wrong"),
+  concept: msg("another meaning"),
+  unclear: msg("something is wrong"),
+  comment: msg("comment"),
+};
+
+/** Everything that this person checked, marked or commented, to decide about an undo */
+function About({ about }: { about: ChangeAbout[] }) {
+  const decks = useDecks();
+  if (!about.length) return null;
+  const rows = about.map((a, i) => {
+    const deck = decks.find((d) => d.id === a.deck);
+    const place = [
+      a.word && a.label,
+      a.locale && languageName(a.locale),
+      deck && deckName(deck),
+    ].filter(Boolean);
+    const what =
+      a.kind === "checked"
+        ? t("checked: {parts}", {
+            parts: listOf(a.aspects.map((x) => t(ASPECTS[x] ?? x))),
+          })
+        : a.kind === "closed"
+          ? t("closed: {what}", { what: t(ISSUES[a.issue] ?? a.issue) })
+          : t(ISSUES[a.issue] ?? a.issue);
+    const name = a.word || a.label;
+    return (
+      <li key={i}>
+        {deck && a.note ? (
+          <a {...link(`/n/${deck.id}/${a.note}`)}>{name}</a>
+        ) : (
+          <b>{name || t("Deck")}</b>
+        )}
+        {a.audio && <Play name={a.audio} />}
+        {place.length > 0 && ` (${place.join(", ")})`}: {what}
+        {a.text && <q className="plaintext">{a.text}</q>}
+      </li>
+    );
+  });
+  if (rows.length <= 3) return <ul>{rows}</ul>;
+  const names = about.map((a) => a.word || a.label);
+  return (
+    <details>
+      <summary>
+        {names.slice(0, 5).join(", ")}
+        {names.length > 5 && ` … (${names.length})`}
+      </summary>
+      <ul>{rows}</ul>
+    </details>
+  );
+}
+
+const Play = ({ name }: { name: string }) => (
+  <button
+    type="button"
+    className="btn small quiet"
+    aria-label={t("Play")}
+    title={name}
+    onClick={() => playSound(audioPath(name)).catch((e) => toast(messageOf(e)))}
+  >
+    ▶
+  </button>
+);
+
+/** A recording is a button: its file name says nothing. */
+const Value = ({ field, value }: { field: string; value: string | number }) =>
+  value && /^audio/.test(field) ? <Play name={String(value)} /> : value || "–";
+
 function Details({ details }: { details: ChangeDetail[] }) {
   const decks = useDecks();
   if (!details.length) return null;
@@ -221,8 +299,14 @@ function Details({ details }: { details: ChangeDetail[] }) {
     ];
     return (
       <li key={i}>
-        {place.filter(Boolean).join(", ")}: <del>{d.old || "–"}</del> →{" "}
-        <ins>{d.new || "–"}</ins>
+        {place.filter(Boolean).join(", ")}:{" "}
+        <del>
+          <Value field={d.field} value={d.old} />
+        </del>{" "}
+        →{" "}
+        <ins>
+          <Value field={d.field} value={d.new} />
+        </ins>
       </li>
     );
   });
