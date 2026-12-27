@@ -88,8 +88,6 @@ const messages: Messages = {
     "La question est-elle assez claire pour qu’on ne puisse penser qu’à cette réponse ? Alors dites « C’est clair ».",
   "If not, add a hint: a short text that says which meaning you want, without the answer.":
     "Sinon, ajoutez un indice : un texte court qui dit quel sens vous voulez, sans la réponse.",
-  "“More than one meaning” has the cards that need this most. Start there.":
-    "« Plus d’un sens » contient les cartes qui en ont le plus besoin. Commencez par là.",
   List: "Liste",
   Cards: "Cartes",
   Filter: "Filtre",
@@ -825,5 +823,7 @@ const messages: Messages = {
   "Comment on {word}": "Commentaire sur {word}",
   "Audio is wrong: {word}": "L’audio est faux : {word}",
   "Something is wrong: {word}": "Quelque chose ne va pas : {word}",
+  "The list has all cards. Select “More than one meaning” there to see only the open cards that need this most.":
+    "La liste a toutes les cartes. Choisissez-y « Plus d’un sens » pour voir seulement les cartes ouvertes qui en ont le plus besoin.",
 };
 export default messages;

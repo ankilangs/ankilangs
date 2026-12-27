@@ -68,7 +68,7 @@ export default function DeckReview({ deckId }: { deckId: string }) {
     [loaded, confirmed],
   );
   const [problem, setProblem] = useState("");
-  const [filter, setFilter] = useState<Filter>("unclear");
+  const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
   const [current, setCurrent] = useState(linkedNote);
   const [showList, setShowList] = useState(false);
@@ -103,9 +103,11 @@ export default function DeckReview({ deckId }: { deckId: string }) {
       ? [...found].sort((a, b) => groupOf(a).localeCompare(groupOf(b)))
       : found;
   }, [cards, filter, query, current]);
+  const chosen = notes.findIndex((n) => keyOf(n) === current);
+  // At the start: the first one that is still open.
   const index = Math.max(
     0,
-    notes.findIndex((n) => keyOf(n) === current),
+    chosen >= 0 ? chosen : notes.findIndex((n) => !n.checked),
   );
   const note = notes[index];
   const list = useCurrentInView(note ? keyOf(note) : "");
@@ -215,7 +217,7 @@ export default function DeckReview({ deckId }: { deckId: string }) {
           </p>
           <p>
             {t(
-              "“More than one meaning” has the cards that need this most. Start there.",
+              "The list has all cards. Select “More than one meaning” there to see only the open cards that need this most.",
             )}
           </p>
           <a {...link("/help#decks")}>{t("More in the help")}</a>

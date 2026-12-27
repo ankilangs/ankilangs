@@ -89,8 +89,6 @@ const messages: Messages = {
     "Ist die Frage so klar, dass Lernende nur diese Antwort meinen können? Dann sag „Ist klar“.",
   "If not, add a hint: a short text that says which meaning you want, without the answer.":
     "Wenn nicht, füge einen Hinweis hinzu: einen kurzen Text, der sagt, welche Bedeutung gemeint ist, ohne die Antwort.",
-  "“More than one meaning” has the cards that need this most. Start there.":
-    "„Mehr als eine Bedeutung“ enthält die Karten, die das am meisten brauchen. Fang dort an.",
   List: "Liste",
   Cards: "Karten",
   Filter: "Filter",
@@ -828,5 +826,7 @@ const messages: Messages = {
   "Comment on {word}": "Kommentar zu {word}",
   "Audio is wrong: {word}": "Audio ist falsch: {word}",
   "Something is wrong: {word}": "Etwas stimmt nicht: {word}",
+  "The list has all cards. Select “More than one meaning” there to see only the open cards that need this most.":
+    "Die Liste hat alle Karten. Wähl dort „Mehr als eine Bedeutung“, um nur die offenen Karten zu sehen, die das am meisten brauchen.",
 };
 export default messages;

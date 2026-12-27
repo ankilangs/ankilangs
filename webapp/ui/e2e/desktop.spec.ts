@@ -23,8 +23,6 @@ test("deck review: a hint for all decks, then the next card", async ({
   await reading.getByRole("button", { name: "Save" }).click();
   await expect(reading.getByText("where gods live")).toBeVisible();
   await page.keyboard.press("c");
-  await expect(page.getByText("No cards here.")).toBeVisible();
-  await page.getByLabel("Filter").selectOption("all");
   await expect(page.getByText("checked", { exact: true })).toBeVisible();
   await saved(page);
   const history = (await (await page.request.get("/api/changes")).json()) as {

@@ -77,7 +77,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
   // Confirmed here. An older answer of the server must not take it back.
   const [confirmed, setConfirmed] = useState<ReadonlySet<string>>(new Set());
   const [problem, setProblem] = useState("");
-  const [filter, setFilter] = useState<Filter>("unchecked");
+  const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
   const [current, setCurrent] = useState(
     () => new URLSearchParams(location.search).get("note") ?? "",
@@ -118,9 +118,11 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
         (!q || plain(Object.values(n.values).join(" ")).includes(q)),
     );
   }, [cards, filter, query, current]);
+  const chosen = notes.findIndex((n) => n.id === current);
+  // At the start: the first one that is still open.
   const index = Math.max(
     0,
-    notes.findIndex((n) => n.id === current),
+    chosen >= 0 ? chosen : notes.findIndex((n) => !n.checked),
   );
   const note = notes[index];
   const list = useCurrentInView(note?.id ?? "");
