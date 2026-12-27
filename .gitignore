@@ -2,6 +2,7 @@
 .DS_STORE
 .idea/
 /.coverage
+/.coverage.*
 __pycache__
 build/ankiweb_*
 # Old files that can still be on a computer
