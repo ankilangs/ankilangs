@@ -354,7 +354,7 @@ const messages: Messages = {
   },
   "Say what is wrong": "Sagen, was falsch ist",
   "Leave them to the admin": "Dem Admin überlassen",
-  "Listen to more words": "Weitere Wörter hören",
+  "Continue with review": "Weiter prüfen",
   Finish: "Fertig",
   "Speed: {n} ×": "Tempo: {n} ×",
   Stop: "Stopp",
@@ -764,7 +764,7 @@ const messages: Messages = {
   "Also the words that are checked already":
     "Auch die Wörter, die schon geprüft sind",
   Reset: "Zurücksetzen",
-  "No, I only listened": "Nein, ich habe nur zugehört",
+  "No, don't confirm": "Nein, nicht bestätigen",
   "Remove the marks": "Markierungen entfernen",
   "No open words here. Change your choice below.":
     "Hier sind keine offenen Wörter. Ändere unten deine Auswahl.",

@@ -91,7 +91,7 @@ export function Confirm({
               : t("Yes, confirm the {n}", { n: open.length })}
           </button>
           <button type="button" className="btn" onClick={dismiss}>
-            {t("No, I only listened")}
+            {t("No, don't confirm")}
           </button>
         </>
       ) : (
@@ -131,7 +131,7 @@ export function Confirm({
         </section>
       )}
       <button type="button" className="btn" onClick={onMore}>
-        {t("Listen to more words")}
+        {t("Continue with review")}
       </button>
       {open.length === 0 && marked.length === 0 && (
         <button type="button" className="btn" onClick={onEnd}>

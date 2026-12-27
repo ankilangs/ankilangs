@@ -353,7 +353,7 @@ const messages: Messages = {
   },
   "Say what is wrong": "Decir qué está mal",
   "Leave them to the admin": "Dejarlas al administrador",
-  "Listen to more words": "Escuchar más palabras",
+  "Continue with review": "Continuar la revisión",
   Finish: "Terminar",
   "Speed: {n} ×": "Velocidad: {n} ×",
   Stop: "Parar",
@@ -764,7 +764,7 @@ const messages: Messages = {
   "Also the words that are checked already":
     "También las palabras ya revisadas",
   Reset: "Restablecer",
-  "No, I only listened": "No, solo escuché",
+  "No, don't confirm": "No, no confirmar",
   "Remove the marks": "Quitar las marcas",
   "No open words here. Change your choice below.":
     "No hay palabras pendientes aquí. Cambia tu selección abajo.",

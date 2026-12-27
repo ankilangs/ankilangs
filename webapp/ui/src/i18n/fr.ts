@@ -351,7 +351,7 @@ const messages: Messages = {
   "{n} marked word": { one: "{n} mot marqué", other: "{n} mots marqués" },
   "Say what is wrong": "Dire ce qui est faux",
   "Leave them to the admin": "Les laisser à l’administrateur",
-  "Listen to more words": "Écouter d’autres mots",
+  "Continue with review": "Continuer la vérification",
   Finish: "Terminer",
   "Speed: {n} ×": "Vitesse : {n} ×",
   Stop: "Arrêter",
@@ -761,7 +761,7 @@ const messages: Messages = {
   "Words for later": "Mots pour plus tard",
   "Also the words that are checked already": "Aussi les mots déjà vérifiés",
   Reset: "Réinitialiser",
-  "No, I only listened": "Non, j’ai seulement écouté",
+  "No, don't confirm": "Non, ne pas confirmer",
   "Remove the marks": "Enlever les marques",
   "No open words here. Change your choice below.":
     "Aucun mot à vérifier ici. Changez votre choix ci-dessous.",

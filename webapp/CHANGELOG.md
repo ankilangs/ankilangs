@@ -9,6 +9,10 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 
 - The page "Help" shows the version of the app at the bottom.
 
+### Changed
+
+- After listening, two buttons have clearer names: "No, don't confirm" and "Continue with review".
+
 ## 0.3.0 - 2026-12-27
 
 ### New

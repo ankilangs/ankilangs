@@ -527,7 +527,7 @@ From Ultimate History, with other limits.
 
 ### 63. The review asks, and does not force
 
-- **"No, I only listened"** at the end: the words stay open, and the next visit starts at the first of them. Marks can be removed too.
+- **"No, don't confirm"** at the end: the words stay open, and the next visit starts at the first of them. Marks can be removed too.
   Without this, people confirm words that they did not check, only to leave the page.
 - **Filters** (deck, importance, search) are in a closed box, because most people take all words that nobody checked. A review with a filter
   keeps the place and the other words of the last visit.

@@ -108,7 +108,7 @@ test("only listen, and choose the words", async ({ page }) => {
   await expect(lines.first().locator(".ipa")).toBeVisible();
   await expect(lines.nth(2)).toHaveClass(/now/, { timeout: 15_000 });
   await page.getByRole("button", { name: "Stop", exact: true }).click();
-  await page.getByRole("button", { name: "No, I only listened" }).click();
+  await page.getByRole("button", { name: "No, don't confirm" }).click();
   await expect(page.getByText("Nothing to confirm.")).toBeVisible();
   await page.getByRole("button", { name: "Finish" }).click();
 
