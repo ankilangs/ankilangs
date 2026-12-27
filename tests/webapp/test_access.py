@@ -12,6 +12,10 @@ PUBLIC = {
     "GET /api/health",
     "GET /api/privacy",
     "GET /api/decks/{deck_id}/problems",
+    "GET /api/decks",
+    "GET /api/decks/{deck_id}/cards",
+    "GET /api/decks/{deck_id}/notes/{note_id}",
+    "POST /api/feedback",
     "GET /auth/github",
     "GET /auth/callback",
     "GET /media/audio/{name}",
@@ -31,8 +35,6 @@ SIGNED_IN = {
     "GET /api/concepts",
     "GET /api/concepts/{concept_id}",
     "GET /api/words",
-    "GET /api/decks",
-    "GET /api/decks/{deck_id}/cards",
     "GET /api/issues",
     "GET /api/changes",
     "POST /api/changes",
@@ -52,6 +54,8 @@ ADMIN_IN_BROWSER = {
     "GET /api/keys",
     "POST /api/keys",
     "DELETE /api/keys/{key_id}",
+    "GET /api/feedback",
+    "DELETE /api/feedback/{message_id}",
 }
 
 CAT = "c0004"

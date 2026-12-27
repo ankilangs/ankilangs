@@ -592,7 +592,6 @@ const messages: Messages = {
   "Admins: sign in with GitHub": "Administradores: entrar con GitHub",
   "Who is responsible:": "Quién es responsable:",
   "the person who runs this server": "la persona que administra este servidor",
-  "What we save": "Qué guardamos",
   "The name that the admin or you entered, your languages, your settings, and the day of your last visit.":
     "El nombre que escribió el administrador o tú, tus idiomas, tus ajustes y el día de tu última visita.",
   "Your e-mail address and password, only if you enter them.":
@@ -676,5 +675,30 @@ const messages: Messages = {
   "{key} goes to a page, deck or concept.":
     "{key} va a una página, un mazo o un concepto.",
   "All shortcuts": "Todos los atajos",
+  Feedback: "Comentarios",
+  "Report a mistake": "Avisar de un error",
+  "Send feedback": "Enviar comentarios",
+  "Thank you! An admin will read your message.":
+    "¡Gracias! Un administrador leerá tu mensaje.",
+  "What is wrong or missing?": "¿Qué está mal o falta?",
+  "Your message": "Tu mensaje",
+  "How can we reach you, if we have a question? (optional)":
+    "¿Cómo podemos contactarte si tenemos una pregunta? (opcional)",
+  "Only the admins read this.": "Solo los administradores leen esto.",
+  "Here you can read all cards of the AnkiLangs decks. Did you find a mistake? Tell us, you need no account.":
+    "Aquí puedes leer todas las tarjetas de los mazos de AnkiLangs. ¿Encontraste un error? Dínoslo, no necesitas una cuenta.",
+  "This card does not exist any more.": "Esta tarjeta ya no existe.",
+  "It was deleted after the version of the deck that you have. You can still send us feedback about it.":
+    "Se eliminó después de la versión del mazo que tienes. Aun así puedes enviarnos comentarios sobre ella.",
+  "Check or correct it": "Revisar o corregir",
+  "All cards of this deck": "Todas las tarjetas de este mazo",
+  "If you have no account": "Si no tienes una cuenta",
+  "You can read everything here without cookies and without tracking. Your browser sends its IP address, because the server needs it for the answer. The app does not save it.":
+    "Puedes leer todo aquí sin cookies y sin seguimiento. Tu navegador envía su dirección IP, porque el servidor la necesita para responder. La aplicación no la guarda.",
+  "If you send feedback, we save your text, the time, the card that it is about, and your contact if you write one. We use the contact only to answer you. Your IP address stays in memory for about an hour, to limit the number of messages. Only the admins read your message, also as an e-mail. They delete it when they are done, at the latest after 12 months. Backups keep it for up to 14 more days.":
+    "Si envías comentarios, guardamos tu texto, la hora, la tarjeta de la que se trata y tu contacto si lo escribes. Usamos el contacto solo para responderte. Tu dirección IP queda en la memoria alrededor de una hora, para limitar el número de mensajes. Solo los administradores leen tu mensaje, también por correo electrónico. Lo eliminan cuando terminan, como máximo después de 12 meses. Las copias de seguridad lo conservan hasta 14 días más.",
+  "The reason is our interest to correct mistakes (GDPR, article 6.1.f). You can object to this.":
+    "El motivo es nuestro interés en corregir errores (RGPD, artículo 6.1.f). Puedes oponerte a ello.",
+  "What we save if you have an account": "Qué guardamos si tienes una cuenta",
 };
 export default messages;

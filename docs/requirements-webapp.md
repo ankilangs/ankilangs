@@ -17,7 +17,7 @@ The maintainer edits all data in one place. The app replaces the CSV files as th
 | Admin | GitHub | Everything. Only admins split and merge concepts, manage accounts and release decks |
 | Agent | API key of an admin | The same as the admin, through the API |
 
-There is no access without an account in version 1.
+Without an account, people can read all decks and send feedback. They see no comments, names or history, and change nothing.
 
 ## Core user flow
 
@@ -140,8 +140,7 @@ blocks a release. The release records the problems that were open.
 
 | Topic | Why not now | What it needs |
 |---|---|---|
-| Suggestions from the public | An invitation is easy to make | List of suggestions with accept and reject, limits against abuse, privacy notice |
-| Feedback link on the cards | Depends on the topic above | Only a template change if the link uses existing fields. A new field stops updates |
+| Suggestions from the public that an admin accepts or rejects | Feedback as a text is enough | A list of suggestions, and a form for each field |
 | Voice and AI services in the app (Google Cloud and others) | The admin uses their own accounts | Keys on the server, a monthly limit |
 | Everyday sentences and expressions as decks ([ADR-003](adr-003-sentences.md), #102) | Words first. The model is ready | A new list, links from sentences to words per language |
 | Finer distinctions for advanced learners (chair, armchair) | Needs new lists | Only content: more concepts in a later list |

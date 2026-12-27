@@ -53,13 +53,21 @@ ALTER TABLE sentence_note ADD COLUMN position REAL NOT NULL DEFAULT 0;
 UPDATE sentence_note SET position = CAST(substr(id, 2) AS INTEGER);
 """
 
-SCHEMA_VERSION = 5
+# Messages of visitors. Not in the history, and deleted when an admin is done.
+FEEDBACK_TABLE = """
+CREATE TABLE feedback(
+    id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, deck_id TEXT NOT NULL,
+    note_id TEXT NOT NULL, text TEXT NOT NULL, contact TEXT NOT NULL);
+"""
+
+SCHEMA_VERSION = 6
 # From version n to n + 1. A new database gets the whole schema at once.
 MIGRATIONS = {
     1: "ALTER TABLE concept ADD COLUMN priority TEXT NOT NULL DEFAULT ''",
     2: SENTENCE_TABLES,
     3: STATE_TABLE,
     4: AUDIO_TABLE + POSITION_COLUMN,
+    5: FEEDBACK_TABLE,
 }
 
 # "" means "nothing" in all text columns, so that it can be in a primary key and in a comparison.
@@ -68,6 +76,7 @@ SCHEMA = (
     + STATE_TABLE
     + AUDIO_TABLE
     + POSITION_COLUMN
+    + FEEDBACK_TABLE
     + """
 CREATE TABLE concept(
     id TEXT PRIMARY KEY, label TEXT UNIQUE NOT NULL,
@@ -183,6 +192,7 @@ def connect(path: Path) -> sqlite3.Connection:
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA journal_mode = WAL")
     conn.execute("PRAGMA foreign_keys = ON")
+    conn.execute("PRAGMA secure_delete = ON")  # the privacy notice says "deleted"
     version = conn.execute("PRAGMA user_version").fetchone()[0]
     if version == 0:
         conn.executescript(

@@ -20,6 +20,10 @@ const DeckReview = lazy(() => import("./decks/DeckReview"));
 const SentenceReview = lazy(() => import("./decks/SentenceReview"));
 const ChangesPage = lazy(() => import("./admin/Changes"));
 const AccountsPage = lazy(() => import("./admin/Accounts"));
+const FeedbackPage = lazy(() => import("./admin/Feedback"));
+const NotePage = lazy(() => import("./public/NotePage"));
+const PublicDeck = lazy(() => import("./public/PublicDeck"));
+const PublicDecks = lazy(() => import("./public/PublicDecks"));
 const HelpPage = lazy(() => import("./ui/Help"));
 const Palette = lazy(() => import("./admin/Palette"));
 const TablePage = lazy(() => import("./admin/Table"));
@@ -79,8 +83,11 @@ export function App() {
 function Page(): ReactNode {
   const account = useStore(session)?.account;
   const url = new URL(usePath(), location.origin);
-  const [, page = ""] = url.pathname.split("/");
+  const [, page = "", id = "", note = ""] = url.pathname.split("/");
   if (page === "privacy") return <Privacy />;
+  if (page === "n") return <NotePage key={id + note} deck={id} note={note} />;
+  if (!account && (page === "" || page === "decks"))
+    return id ? <PublicDeck key={id} deckId={id} /> : <PublicDecks />;
   if (page === "login" || !account)
     return (
       <LoginPage
@@ -129,6 +136,8 @@ function CurrentPage({ url, isAdmin }: { url: URL; isAdmin: boolean }) {
       return <ChangesPage />;
     case "accounts":
       return isAdmin ? <AccountsPage /> : <NotFound />;
+    case "feedback":
+      return isAdmin ? <FeedbackPage /> : <NotFound />;
     case "table":
       return isAdmin ? <TablePage /> : <NotFound />;
     default:

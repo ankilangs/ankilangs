@@ -589,7 +589,6 @@ const messages: Messages = {
   "Admins: sign in with GitHub": "Admins: mit GitHub anmelden",
   "Who is responsible:": "Wer verantwortlich ist:",
   "the person who runs this server": "die Person, die diesen Server betreibt",
-  "What we save": "Was wir speichern",
   "The name that the admin or you entered, your languages, your settings, and the day of your last visit.":
     "Den Namen, den der Admin oder du eingegeben hat, deine Sprachen, deine Einstellungen und den Tag deines letzten Besuchs.",
   "Your e-mail address and password, only if you enter them.":
@@ -673,5 +672,31 @@ const messages: Messages = {
   "{key} goes to a page, deck or concept.":
     "{key} geht zu einer Seite, einem Deck oder einem Begriff.",
   "All shortcuts": "Alle Tastenkürzel",
+  Feedback: "Feedback",
+  "Report a mistake": "Einen Fehler melden",
+  "Send feedback": "Feedback senden",
+  "Thank you! An admin will read your message.":
+    "Danke! Ein Admin wird deine Nachricht lesen.",
+  "What is wrong or missing?": "Was ist falsch oder fehlt?",
+  "Your message": "Deine Nachricht",
+  "How can we reach you, if we have a question? (optional)":
+    "Wie können wir dich erreichen, wenn wir eine Frage haben? (freiwillig)",
+  "Only the admins read this.": "Nur die Admins lesen das.",
+  "Here you can read all cards of the AnkiLangs decks. Did you find a mistake? Tell us, you need no account.":
+    "Hier kannst du alle Karten der AnkiLangs-Decks lesen. Hast du einen Fehler gefunden? Sag es uns, du brauchst kein Konto.",
+  "This card does not exist any more.": "Diese Karte gibt es nicht mehr.",
+  "It was deleted after the version of the deck that you have. You can still send us feedback about it.":
+    "Sie wurde nach der Version des Decks gelöscht, die du hast. Du kannst uns trotzdem Feedback dazu senden.",
+  "Check or correct it": "Prüfen oder korrigieren",
+  "All cards of this deck": "Alle Karten dieses Decks",
+  "If you have no account": "Wenn du kein Konto hast",
+  "You can read everything here without cookies and without tracking. Your browser sends its IP address, because the server needs it for the answer. The app does not save it.":
+    "Du kannst hier alles ohne Cookies und ohne Tracking lesen. Dein Browser sendet seine IP-Adresse, weil der Server sie für die Antwort braucht. Die App speichert sie nicht.",
+  "If you send feedback, we save your text, the time, the card that it is about, and your contact if you write one. We use the contact only to answer you. Your IP address stays in memory for about an hour, to limit the number of messages. Only the admins read your message, also as an e-mail. They delete it when they are done, at the latest after 12 months. Backups keep it for up to 14 more days.":
+    "Wenn du Feedback sendest, speichern wir deinen Text, die Zeit, die Karte, um die es geht, und deinen Kontakt, wenn du einen angibst. Wir benutzen den Kontakt nur, um dir zu antworten. Deine IP-Adresse bleibt etwa eine Stunde im Arbeitsspeicher, um die Zahl der Nachrichten zu begrenzen. Nur die Admins lesen deine Nachricht, auch als E-Mail. Sie löschen sie, wenn sie fertig sind, spätestens nach 12 Monaten. Backups behalten sie bis zu 14 Tage länger.",
+  "The reason is our interest to correct mistakes (GDPR, article 6.1.f). You can object to this.":
+    "Der Grund ist unser Interesse, Fehler zu korrigieren (DSGVO, Artikel 6.1.f). Du kannst dem widersprechen.",
+  "What we save if you have an account":
+    "Was wir speichern, wenn du ein Konto hast",
 };
 export default messages;

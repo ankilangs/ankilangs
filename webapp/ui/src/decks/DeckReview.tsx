@@ -38,6 +38,12 @@ const FILTERS: Record<Filter, [string, (note: DeckNote) => boolean]> = {
   all: [msg("All"), () => true],
 };
 
+/** `?note=c0001` or `?note=c0001-w00002`, from the page of a card */
+const linkedNote = (): string => {
+  const id = new URLSearchParams(location.search).get("note") ?? "";
+  const [concept = "", word = ""] = id.split("-");
+  return id && `${concept} ${word}`;
+};
 const keyOf = (note: DeckNote) => `${note.concept} ${note.word}`;
 
 export default function DeckReview({ deckId }: { deckId: string }) {
@@ -57,7 +63,7 @@ export default function DeckReview({ deckId }: { deckId: string }) {
   const [problem, setProblem] = useState("");
   const [filter, setFilter] = useState<Filter>("unclear");
   const [query, setQuery] = useState("");
-  const [current, setCurrent] = useState("");
+  const [current, setCurrent] = useState(linkedNote);
   const [showList, setShowList] = useState(false);
   const [adding, setAdding] = useState(false);
   const account = useAccount();

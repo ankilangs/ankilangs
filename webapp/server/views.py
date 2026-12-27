@@ -413,9 +413,11 @@ def _own_notes(store: Store) -> dict[str, tuple[str, str, str]]:
     return out
 
 
-def _issues_of_notes(store: Store, account: Row) -> dict[str, list[Row]]:
-    """Reviewers see only their own comments."""
+def _issues_of_notes(store: Store, account: Row | None) -> dict[str, list[Row]]:
+    """Reviewers see only their own comments, and visitors none."""
     out: dict[str, list[Row]] = defaultdict(list)
+    if account is None:
+        return out
     for issue in issues(store):
         if account["role"] == "admin" or issue["account_id"] == account["id"]:
             out[issue["concept_id"]].append(
@@ -424,12 +426,12 @@ def _issues_of_notes(store: Store, account: Row) -> dict[str, list[Row]]:
     return out
 
 
-def own_cards(store: Store, deck_id: str, account: Row) -> Row:
+def own_cards(store: Store, deck_id: str, account: Row | None) -> Row:
     """All notes of a deck with its own notes, with the real templates."""
     data = store.data
     deck, own = data.sentence_decks[deck_id], store.own_deck(deck_id)
     problems: dict[str, list[Row]] = defaultdict(list)
-    for p in store.problems(deck_id):
+    for p in store.problems(deck_id) if account else ():
         problems[p.concept].append({"level": p.level, "kind": p.kind, "text": p.text})
     issues_of = _issues_of_notes(store, account)
     notes = []
@@ -499,11 +501,13 @@ def _shown_model(model: Row) -> Row:
     }
 
 
-def deck_cards(store: Store, source_dir: Path, deck_id: str) -> Row:
+def deck_cards(
+    store: Store, source_dir: Path, deck_id: str, account: Row | None
+) -> Row:
     data = store.data
     deck = data.decks[deck_id]
     problems: dict[str, list[Row]] = defaultdict(list)
-    for p in store.problems(deck_id):
+    for p in store.problems(deck_id) if account else ():
         problems[p.word or p.concept].append(
             {"level": p.level, "kind": p.kind, "text": p.text}
         )
@@ -524,6 +528,7 @@ def deck_cards(store: Store, source_dir: Path, deck_id: str) -> Row:
         source = data.main_word(note.concept, deck.source_locale)
         notes.append(
             {
+                "id": note.link_id,
                 "concept": note.concept,
                 "concepts": note.concepts,
                 "word": note.word if note.small else "",
@@ -561,8 +566,64 @@ def deck_cards(store: Store, source_dir: Path, deck_id: str) -> Row:
     }
 
 
+def cards(store: Store, source_dir: Path, deck_id: str, account: Row | None) -> Row:
+    """Visitors (no account) get no comments and no problems, which also take the most time."""
+    if deck_id in store.data.sentence_decks:
+        return own_cards(store, deck_id, account)
+    return deck_cards(store, source_dir, deck_id, account)
+
+
+def _note_of(page: Row, note_id: str) -> Row | None:
+    """Also the note that a concept was joined with, for links on old cards."""
+    concept, _, word = note_id.partition("-")
+    tests = (
+        lambda n: n["id"] == note_id,
+        lambda n: word and n["target_word"] == word and concept in n["concepts"],
+        lambda n: concept in n["concepts"],
+    )
+    own = page["deck"]["kind"] != "concepts"
+    for test in tests[:1] if own else tests:
+        if found := next(filter(test, page["notes"]), None):
+            return found
+    return None
+
+
+def one_note(
+    store: Store, source_dir: Path, deck_id: str, note_id: str, account: Row | None
+) -> Row:
+    """Like the cards of a deck, with one note or none. For the links on the cards."""
+    page = cards(store, source_dir, deck_id, account)
+    note = _note_of(page, note_id)
+    return page | {"notes": [note] if note else [], "examples": []}
+
+
+def note_title(store: Store, source_dir: Path, deck_id: str, note_id: str) -> str:
+    data = store.data
+    if not note_id or deck_id not in {*data.decks, *data.sentence_decks}:
+        return ""
+    note = _note_of(cards(store, source_dir, deck_id, None), note_id)
+    if note is None:
+        return ""
+    return note.get("title") or f"{note['source_text']} ↔ {note['target_text']}"
+
+
 def deck_problems(store: Store, deck_id: str) -> list[Row]:
     return [dict(vars(p)) for p in store.problems(deck_id)]
+
+
+def public_decks(store: Store) -> list[Row]:
+    """Fast: many visitors must not slow down the reviewers."""
+    data = store.data
+    return [
+        *(
+            _deck(data, d) | {"notes": len(store.notes(d.id))}
+            for d in data.decks.values()
+        ),
+        *(
+            _deck(data, d) | {"notes": len(d.notes)}
+            for d in data.sentence_decks.values()
+        ),
+    ]
 
 
 def deck_list(store: Store) -> list[Row]:

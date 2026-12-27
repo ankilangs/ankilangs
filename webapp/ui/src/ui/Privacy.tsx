@@ -18,7 +18,23 @@ export function Privacy() {
         {who.operator || t("the person who runs this server")}
         {who.contact && `, ${who.contact}`}
       </p>
-      <h2>{t("What we save")}</h2>
+      <h2>{t("If you have no account")}</h2>
+      <p>
+        {t(
+          "You can read everything here without cookies and without tracking. Your browser sends its IP address, because the server needs it for the answer. The app does not save it.",
+        )}
+      </p>
+      <p>
+        {t(
+          "If you send feedback, we save your text, the time, the card that it is about, and your contact if you write one. We use the contact only to answer you. Your IP address stays in memory for about an hour, to limit the number of messages. Only the admins read your message, also as an e-mail. They delete it when they are done, at the latest after 12 months. Backups keep it for up to 14 more days.",
+        )}
+      </p>
+      <p>
+        {t(
+          "The reason is our interest to correct mistakes (GDPR, article 6.1.f). You can object to this.",
+        )}
+      </p>
+      <h2>{t("What we save if you have an account")}</h2>
       <ul>
         <li>
           {t(

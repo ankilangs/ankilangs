@@ -411,3 +411,32 @@ test.describe("a browser in Spanish", () => {
     await expect(page.getByText(/lien de connexion/).first()).toBeVisible();
   });
 });
+
+test("without an account: find a deck and read it", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".deckline").first()).toBeVisible();
+  await page.getByLabel("Find a deck").fill("alphabet arabic");
+  await page.getByLabel("Find a deck").press("Enter");
+  await page.getByLabel("Search").fill("ب");
+  await page.locator(".list .item", { hasText: "ب" }).first().click();
+  await expect(page).toHaveURL(/note=s\d+/);
+  await expect(page.getByRole("region", { name: "Shape 2" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Edit" })).toHaveCount(0);
+
+  await page.goto("/n/en_to_es_625/c9999");
+  await expect(page.getByText("does not exist any more")).toBeVisible();
+  await page.getByRole("link", { name: "Sign in" }).click();
+  await expect(page.getByText("Do you have a login link?")).toBeVisible();
+});
+
+test("a reviewer opens the link on a card and goes on to correct it", async ({
+  page,
+}) => {
+  await signIn(page, info().admins[1]!);
+  await page.goto("/n/en_to_es_625/c0002");
+  const title = await page.getByRole("heading", { level: 1 }).innerText();
+  await page.getByRole("link", { name: "Check or correct it" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    title.split(" ↔ ")[0]!,
+  );
+});

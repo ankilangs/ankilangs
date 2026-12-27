@@ -68,3 +68,29 @@ test("the admin gets an e-mail about a comment", async ({ page }) => {
   const mail = await mailTo(page, info().admin_mail, "sounds like a robot");
   expect(mail.Text).toContain("Ana 5");
 });
+
+test("a learner follows the link on a card and reports a mistake", async ({
+  page,
+  browser,
+}) => {
+  await page.goto("/n/en_to_es_625/c0002");
+  await expect(page.getByRole("region", { name: "Reading" })).toBeVisible();
+  await page.getByRole("button", { name: "Report a mistake" }).click();
+  await page.getByLabel("What is wrong or missing?").fill("The hint is wrong");
+  await page.getByLabel(/^How can we reach you/).fill("eve@example.org");
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+  await expect(page.getByText("An admin will read your message")).toBeVisible();
+
+  const mail = await mailTo(page, info().admin_mail, "The hint is wrong");
+  expect(mail.Text).toContain("eve@example.org");
+  expect(mail.Text).toContain("/n/en_to_es_625/c0002");
+
+  const admin = await (await browser.newContext()).newPage();
+  await signIn(admin, info().admins[1]!);
+  await admin.goto("/feedback");
+  const message = admin.getByRole("region", { name: "Message" });
+  await expect(message).toContainText("The hint is wrong");
+  await message.getByRole("button", { name: "Done" }).click();
+  await expect(admin.getByText("No messages.")).toBeVisible();
+  await admin.context().close();
+});

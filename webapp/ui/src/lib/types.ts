@@ -192,6 +192,8 @@ export interface SameQuestion {
 }
 
 export interface DeckNote {
+  /** For links, also from the cards in Anki */
+  id: string;
   concept: string;
   concepts: string[];
   word: string;

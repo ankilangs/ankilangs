@@ -31,6 +31,7 @@ export function Frame({
     items.push(
       ["/table", t("Table")],
       ["/changes", t("Changes")],
+      ["/feedback", t("Feedback")],
       ["/accounts", t("Accounts")],
     );
   const isHere = (to: string) =>

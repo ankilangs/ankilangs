@@ -61,6 +61,7 @@ sentence_audio(note_id, slot, audio, audio_for, audio_source)  -- more recording
 sentence_field(note_id, name, value)                          -- names: al_tools/sentences.py
 
 checked(account_id, aspect TEXT, concept_id, word_id, deck_id, value TEXT, at TEXT)
+feedback(id, at, deck_id, note_id, text, contact)      -- messages of visitors, deleted when done
 issue(id, account_id, kind TEXT, concept_id, word_id, deck_id, text TEXT, state TEXT)
 
 account(id, name, email UNIQUE NULL, password_hash NULL, role, locales, known_locales, can_read_ipa,
@@ -118,6 +119,8 @@ GET    /api/review/{locale}?known=en_us       concepts, words, status, position
 GET    /api/concepts?locales=&filter=         table and to-do lists
 GET    /api/decks/{id}/cards, /api/decks/{id}/problems
 POST   /api/audio                  recording or file → normalized MP3 to listen to, then used in a change
+GET    /api/decks/{id}/notes/{note}  one note, for the links on the cards of learners (/n/<deck>/<note>)
+POST   /api/feedback               public: a message for the admins, GET and DELETE for admins
 GET    /api/export                 public: JSON, and names and hashes of the audio files
        /api/session, /api/accounts, /api/issues, /media/{file}
 ```

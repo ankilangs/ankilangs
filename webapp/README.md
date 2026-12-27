@@ -5,7 +5,7 @@ Design: [docs/design-webapp.md](../docs/design-webapp.md). Decisions made during
 
 - `server/`: FastAPI and SQLite. The rules for cards and data are in `al_tools/`, shared with the deck build.
 - `ui/`: React, no other libraries at runtime. `src/review` (listen, repair, confirm), `src/decks` (cards),
-  `src/admin` (table, changes, accounts), `src/lib` (server, queue of changes, routes).
+  `src/admin` (table, changes, feedback, accounts), `src/public` (pages without an account), `src/lib` (server, queue of changes, routes).
 - `e2e_server.py`: the app with a copy of the real data in a temporary folder, for the browser tests.
 
 ## Try it

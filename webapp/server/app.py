@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from datetime import datetime
 from typing import Annotated, Any, Literal
 
-from fastapi import Depends, FastAPI, HTTPException, Request, Response
+from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from pydantic import BaseModel, ConfigDict, Field
@@ -19,6 +19,7 @@ from webapp.server.accounts import SESSION_DAYS, AccountError, Accounts
 from webapp.server.audio import MAX_UPLOAD_BYTES, AudioError, MediaStore
 from webapp.server.config import Config
 from webapp.server.db import Row
+from webapp.server.feedback import MAX_CONTACT, MAX_TEXT, Feedback, client_of
 from webapp.server.middleware import SecurityMiddleware, error_body
 from webapp.server.notify import Notifier
 from webapp.server.ops import AnyOp, Locale
@@ -82,6 +83,14 @@ class ApiKeyBody(Body):
     label: Annotated[str, Field(max_length=100)] = ""
 
 
+class FeedbackBody(Body):
+    # A note can be gone, and the message is still useful.
+    deck: Annotated[str, Field(pattern=r"^[a-z0-9_]{0,60}$")] = ""
+    note: Annotated[str, Field(pattern=r"^[a-z0-9-]{0,40}$")] = ""
+    text: Annotated[str, Field(max_length=MAX_TEXT)]
+    contact: Annotated[str, Field(max_length=MAX_CONTACT)] = ""
+
+
 class Caller:
     """Who sends the request."""
 
@@ -121,6 +130,7 @@ def create_app(
     accounts = Accounts(store, mailer, config.ui_url or config.public_url)
     cookie = "__Host-session" if config.https else "session"
 
+    feedback = Feedback(store, mailer, config.mail_to, config.public_url)
     notifier = None
     if mailer and config.mail_to:
         notifier = Notifier(store, mailer, config.mail_to, config.public_url)
@@ -137,6 +147,7 @@ def create_app(
         title="AnkiLangs", version=config.version, docs_url=None, lifespan=lifespan
     )
     app.state.store, app.state.accounts = store, accounts
+    app.state.feedback = feedback
     app.add_middleware(GZipMiddleware, minimum_size=1000)
     app.add_middleware(
         SecurityMiddleware,
@@ -264,8 +275,7 @@ def create_app(
                 "license_accepted_at settings has_password"
             ).split()
             body["account"] = {k: caller.account[k] for k in keys}
-            body |= views.overview(store)
-        return body
+        return body | views.overview(store)
 
     @app.get("/api/session")
     def get_session(caller: MaybeCaller) -> Row:
@@ -426,6 +436,13 @@ def create_app(
             raise HTTPException(404, error_body("not_found", "no such deck"))
         return deck_id
 
+    def read(caller: Caller | None, request: Request) -> Row | None:
+        """The account. The answers are large, so visitors have a limit."""
+        if caller:
+            return caller.account
+        accounts.limits.use(f"visitor {client_of(_address(request))}", 300, 10)
+        return None
+
     @app.get("/api/review/{locale}")
     def get_review(locale: str, caller: SignedIn, known: str = "") -> Row:
         languages = check_locales(known) or ["en_us"]
@@ -451,20 +468,59 @@ def create_app(
         return views.todo(store, check_locales(locales) or store.data.locales)
 
     @app.get("/api/decks")
-    def get_decks(_: SignedIn) -> list[Row]:
-        return views.deck_list(store)
+    def get_decks(caller: MaybeCaller, request: Request) -> list[Row]:
+        """Everybody can read the decks, like the copy in Git."""
+        account = read(caller, request)
+        return views.deck_list(store) if account else views.public_decks(store)
 
     @app.get("/api/decks/{deck_id}/cards")
-    def get_cards(deck_id: str, caller: SignedIn) -> Row:
+    def get_cards(deck_id: str, caller: MaybeCaller, request: Request) -> Row:
         """For a deck made of sentences, the answer has another shape (`kind`)."""
-        if check_deck(deck_id) in store.data.sentence_decks:
-            return views.own_cards(store, deck_id, caller.account)
-        return views.deck_cards(store, config.source_dir, deck_id)
+        account = read(caller, request)
+        return views.cards(store, config.source_dir, check_deck(deck_id), account)
+
+    @app.get("/api/decks/{deck_id}/notes/{note_id}")
+    def get_note(
+        deck_id: str, note_id: str, caller: MaybeCaller, request: Request
+    ) -> Row:
+        """The links on the cards of learners lead here. This must always work."""
+        account = read(caller, request)
+        folder = config.source_dir
+        return views.one_note(store, folder, check_deck(deck_id), note_id, account)
 
     @app.get("/api/decks/{deck_id}/problems")
     def get_problems(deck_id: str, _: MaybeCaller) -> list[Row]:
         """Public, like the export: `al-tools release` shows them."""
         return views.deck_problems(store, check_deck(deck_id))
+
+    # ------------------------------------------------------------ Feedback of visitors
+
+    @app.post("/api/feedback", status_code=204)
+    def send_feedback(
+        body: FeedbackBody, request: Request, background: BackgroundTasks
+    ) -> None:
+        text, contact = body.text.strip(), " ".join(body.contact.split())
+        if not text:
+            message = "the text is empty"
+            raise HTTPException(422, error_body("invalid", message, "text"))
+        feedback.add(_address(request), body.deck, body.note, text, contact)
+        title = views.note_title(store, config.source_dir, body.deck, body.note)
+        background.add_task(feedback.tell, body.deck, body.note, title, text, contact)
+
+    @app.get("/api/feedback")
+    def get_feedback(_: AdminInBrowser) -> list[Row]:
+        folder = config.source_dir
+        return [
+            m | {"title": views.note_title(store, folder, m["deck_id"], m["note_id"])}
+            for m in feedback.messages()
+        ]
+
+    @app.delete("/api/feedback/{message_id}", status_code=204)
+    def close_feedback(message_id: int, _: AdminInBrowser) -> None:
+        if not feedback.close(message_id):
+            raise HTTPException(404, error_body("not_found", "closed already"))
+
+    # ------------------------------------------------------------ Comments and changes
 
     @app.get("/api/issues")
     def get_issues(caller: SignedIn) -> list[Row]:
