@@ -22,6 +22,17 @@ export function render(
   );
 }
 
+/** Not the IPA of minimal pairs and sounds: there it is what people learn. */
+const IPA_FIELDS = ["Target IPA", "IPA"];
+export const hasIpa = (model: { fields: string[] }): boolean =>
+  model.fields.some((f) => IPA_FIELDS.includes(f));
+export const withoutIpa = (
+  fields: Record<string, string>,
+): Record<string, string> => ({
+  ...fields,
+  ...Object.fromEntries(IPA_FIELDS.map((f) => [f, ""])),
+});
+
 const sounds = (html: string): string =>
   html.replace(
     /\[sound:([^\]]+)\]/g,

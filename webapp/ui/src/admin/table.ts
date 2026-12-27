@@ -1,4 +1,5 @@
 /** The data of the table, and what the filters do. Without React, so that it can be tested. */
+import { msg } from "../lib/i18n";
 import { plain } from "../lib/text";
 import type {
   Op,
@@ -39,28 +40,29 @@ const OTHER: Record<
   [label: string, test: (w: TableWord, uses: Uses) => boolean]
 > = {
   shared: [
-    "Word with several concepts",
+    msg("Word with several concepts"),
     (w, uses) => (uses.get(w.id) ?? 0) > 1,
   ],
-  unchecked: ["Text not checked", (w) => !w.checked?.includes("word")],
+  unchecked: [msg("Text not checked"), (w) => !w.checked?.includes("word")],
   unheard: [
-    "Audio not checked",
+    msg("Audio not checked"),
     (w) => !!w.audio && !w.checked?.includes("audio"),
   ],
 };
 
 export const PRIORITIES: [value: Priority, label: string][] = [
-  ["1", "1: essential"],
-  ["2", "2: useful"],
-  ["3", "3: later"],
-  ["", "Not set"],
+  ["1", msg("1: essential")],
+  ["2", msg("2: useful")],
+  ["3", msg("3: later")],
+  ["", msg("Not set")],
 ];
 const PRIORITY = "priority_";
 
+export const TODO_GROUP = "To do";
 export const FILTERS: [group: string, [key: string, label: string][]][] = [
-  ["To do", Object.entries(TODO)],
-  ["Priority", PRIORITIES.map(([key, label]) => [PRIORITY + key, label])],
-  ["Other", Object.entries(OTHER).map(([key, [label]]) => [key, label])],
+  [TODO_GROUP, Object.entries(TODO)],
+  [msg("Priority"), PRIORITIES.map(([key, label]) => [PRIORITY + key, label])],
+  [msg("Other"), Object.entries(OTHER).map(([key, [label]]) => [key, label])],
 ];
 
 export type Todo = Record<string, TodoEntry[]>;

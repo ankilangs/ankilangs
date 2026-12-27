@@ -38,6 +38,17 @@ def test_a_visitor_reads_decks_but_no_names_or_comments(server, ana):
         assert not any(n["problems"] for n in page["notes"])
 
 
+def test_a_visitor_reads_the_table_but_not_the_lists(server, ana):
+    mark = {"op": "open_issue", "kind": "comment", "text": "secret comment"}
+    ana.send(mark | {"concept": "c0004"})
+    visitor = server.visitor()
+    table = visitor.get("concepts?locales=en_us,es_es")
+    assert {"en_us", "es_es"} == table["concepts"][0]["cells"].keys()
+    text = json.dumps(table)
+    assert "secret comment" not in text and "Ana" not in text
+    assert visitor.http.get("/api/concepts/c0004").status_code == 401
+
+
 def test_the_link_on_a_card_opens_its_note(server):
     page = server.visitor().get(f"decks/{DECK}/notes/{NOTE}")
     assert [n["id"] for n in page["notes"]] == [NOTE]

@@ -461,7 +461,9 @@ def create_app(
         return views.review(store, caller.account, locale, languages)
 
     @app.get("/api/concepts")
-    def get_table(_: SignedIn, locales: str) -> Row:
+    def get_table(caller: MaybeCaller, request: Request, locales: str) -> Row:
+        """Everybody can read the table, like the decks. Only admins edit it."""
+        read(caller, request)
         return views.table(store, check_locales(locales))
 
     @app.get("/api/concepts/{concept_id}")

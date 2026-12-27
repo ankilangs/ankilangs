@@ -3,7 +3,14 @@ import { textIn } from "../lib/app";
 import { t } from "../lib/i18n";
 import type { DeckCards, DeckNote, SentenceCards } from "../lib/types";
 import { CardPreview } from "../decks/CardPreview";
-import { CardTitle } from "../decks/parts";
+import {
+  AnswerSwitch,
+  CardTitle,
+  IpaSwitch,
+  useAnswers,
+  useIpa,
+} from "../decks/parts";
+import { hasIpa } from "../decks/template";
 import { Icon } from "../ui/Icon";
 import { FeedbackForm } from "./FeedbackForm";
 
@@ -29,7 +36,8 @@ export function PublicNote({
   cards: AnyCards;
   note: AnyNote;
 }) {
-  const [answers, setAnswers] = useState(true);
+  const answers = useAnswers(true);
+  const ipa = useIpa();
   const [writing, setWriting] = useState(false);
   const [source, target] = textsOf(note);
   return (
@@ -48,14 +56,10 @@ export function PublicNote({
           <Icon name="comment" /> {t("Report a mistake")}
         </button>
       </div>
-      <label className="check">
-        <input
-          type="checkbox"
-          checked={answers}
-          onChange={(e) => setAnswers(e.target.checked)}
-        />
-        {t("Show the answers")}
-      </label>
+      <div className="row switches">
+        <AnswerSwitch answers={answers} />
+        {hasIpa(cards.model) && <IpaSwitch />}
+      </div>
       <div className="cards">
         {note.cards.map((card) => (
           <section key={card} className="cardbox" aria-label={card}>
@@ -65,6 +69,7 @@ export function PublicNote({
               note={note}
               card={card}
               answer={answers}
+              ipa={ipa}
             />
           </section>
         ))}

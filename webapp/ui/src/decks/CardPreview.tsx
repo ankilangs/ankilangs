@@ -3,7 +3,7 @@ import { messageOf } from "../lib/api";
 import type { NoteModel } from "../lib/types";
 import { audioPath, playSound } from "../review/player";
 import { toast } from "../ui/toast";
-import { render, showOne, withMedia } from "./template";
+import { render, showOne, withMedia, withoutIpa } from "./template";
 
 const EXTRA_CSS = `
 :host { display: block; }
@@ -11,6 +11,7 @@ const EXTRA_CSS = `
 .placeholder { max-width: 150px; height: 60px; fill: #e4e4e4; }
 .value--image img { max-height: 100px; width: auto; }
 pre { white-space: pre-wrap; font-family: Gentium, "Gentium Plus", serif; margin: .25em 0 0; }
+pre:empty { display: none; }
 .sound { min-width: 48px; min-height: 40px; font-size: 16px; border: 1px solid #a9bdc0;
   border-radius: 20px; background: #fff; color: #0b6a73; cursor: pointer; }
 `;
@@ -37,6 +38,7 @@ export function CardPreview({
   card,
   answer,
   shown = 0,
+  ipa = true,
 }: {
   model: NoteModel;
   note: { fields: string[] };
@@ -44,6 +46,7 @@ export function CardPreview({
   answer: boolean;
   /** Which sentence, if the card shows another one from day to day */
   shown?: number;
+  ipa?: boolean;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const html = useMemo(() => {
@@ -54,9 +57,9 @@ export function CardPreview({
     const side = answer ? back : front;
     // Our own styles come after, so that a card fits into the page.
     return `<style>${model.css}${EXTRA_CSS}</style><div class="card">${withMedia(
-      render(side, fields),
+      render(side, ipa ? fields : withoutIpa(fields)),
     )}</div>`;
-  }, [model, note, card, answer]);
+  }, [model, note, card, answer, ipa]);
   useEffect(() => {
     loadFonts(model.css);
     const element = host.current;

@@ -26,10 +26,10 @@ export function Frame({
   const items: [string, string][] = [
     ["/", t("Review")],
     ["/decks", t("Decks")],
+    ["/table", t("Table")],
   ];
   if (account.role === "admin")
     items.push(
-      ["/table", t("Table")],
       ["/changes", t("Changes")],
       ["/feedback", t("Feedback")],
       ["/accounts", t("Accounts")],

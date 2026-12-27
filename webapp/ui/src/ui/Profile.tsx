@@ -339,6 +339,7 @@ export function ProfilePage() {
         </div>
         <p className="muted">
           <a {...link("/help")}>{t("Help")}</a> ·{" "}
+          <a {...link("/about")}>{t("About")}</a> ·{" "}
           <a {...link("/privacy")}>{t("Privacy")}</a>
         </p>
       </main>

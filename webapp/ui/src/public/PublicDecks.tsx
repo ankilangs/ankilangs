@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { byLanguage, findDecks } from "../decks/find";
 import { get, messageOf } from "../lib/api";
 import { deckName } from "../lib/app";
 import { plural, t } from "../lib/i18n";
 import { go, link } from "../lib/router";
 import type { Deck } from "../lib/types";
+import { useKeys, useShortcuts } from "../ui/keys";
 import { PublicFrame } from "./PublicFrame";
 
 type PublicDeck = Deck & { notes: number };
@@ -13,6 +14,9 @@ export default function PublicDecks() {
   const [decks, setDecks] = useState<PublicDeck[]>();
   const [problem, setProblem] = useState("");
   const [query, setQuery] = useState("");
+  const search = useRef<HTMLInputElement>(null);
+  const shortcuts = useShortcuts();
+  useKeys({ "/": () => search.current?.select() });
   useEffect(() => {
     get<PublicDeck[]>("/api/decks")
       .then(setDecks)
@@ -34,8 +38,11 @@ export default function PublicDecks() {
             }}
           >
             <input
+              ref={search}
               type="search"
-              placeholder={t("Find a deck")}
+              placeholder={
+                shortcuts ? `${t("Find a deck")} ( / )` : t("Find a deck")
+              }
               aria-label={t("Find a deck")}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -45,7 +52,8 @@ export default function PublicDecks() {
         <p>
           {t(
             "Here you can read all cards of the AnkiLangs decks. Did you find a mistake? Tell us, you need no account.",
-          )}
+          )}{" "}
+          <a {...link("/about")}>{t("More about this app")}</a>
         </p>
         {problem && <p role="alert">{problem}</p>}
         {!decks && !problem && <p role="status">{t("Loading …")}</p>}

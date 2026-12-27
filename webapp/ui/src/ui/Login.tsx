@@ -34,6 +34,7 @@ const Page = ({ children }: { children: ReactNode }) => (
     {children}
     <LanguageSelect />
     <p className="muted">
+      <a {...link("/about")}>{t("About")}</a> ·{" "}
       <a {...link("/privacy")}>{t("Privacy")}</a>
     </p>
   </main>

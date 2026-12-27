@@ -1,14 +1,14 @@
 import { tx } from "../i18n/known";
 import { msg, t } from "../lib/i18n";
 import { useEffect, useRef, type ReactNode, type RefObject } from "react";
-import { saveSettings, useAccount } from "../lib/app";
+import { saveSettings, useSettings } from "../lib/app";
 import { HelpTip } from "../ui/HelpTip";
 import { useKeys } from "../ui/keys";
 import { Key } from "../ui/Shortcuts";
 
 /** Stays the same for the next cards, and for the next visit. */
 export function useAnswers(standard: boolean): boolean {
-  const answers = useAccount().settings.show_answers ?? standard;
+  const answers = useSettings().show_answers ?? standard;
   useKeys({ Space: () => saveSettings({ show_answers: !answers }) });
   return answers;
 }
@@ -21,6 +21,19 @@ export const AnswerSwitch = ({ answers }: { answers: boolean }) => (
       onChange={(e) => saveSettings({ show_answers: e.target.checked })}
     />
     {t("Show the answers")} <Key>{t("Space")}</Key>
+  </label>
+);
+
+export const useIpa = (): boolean => useSettings().show_ipa ?? true;
+
+export const IpaSwitch = () => (
+  <label className="check">
+    <input
+      type="checkbox"
+      checked={useIpa()}
+      onChange={(e) => saveSettings({ show_ipa: e.target.checked })}
+    />
+    {t("Show the IPA")}
   </label>
 );
 

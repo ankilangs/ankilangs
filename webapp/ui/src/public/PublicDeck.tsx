@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useCurrentInView } from "../decks/parts";
 import { get, messageOf } from "../lib/api";
 import { deckName, textIn } from "../lib/app";
@@ -7,6 +7,8 @@ import { go, link, usePath } from "../lib/router";
 import { plain } from "../lib/text";
 import { Loading } from "../ui/Frame";
 import { Icon } from "../ui/Icon";
+import { useKeys } from "../ui/keys";
+import { Key } from "../ui/Shortcuts";
 import {
   PublicNote,
   textsOf,
@@ -46,6 +48,16 @@ export default function PublicDeck({ deckId }: { deckId: string }) {
     setShowList(false);
     document.querySelector(".cardpage")?.scrollTo(0, 0);
   };
+  const search = useRef<HTMLInputElement>(null);
+  const next = () => select(index + 1);
+  const back = () => select(index - 1);
+  useKeys({
+    ArrowRight: next,
+    ArrowLeft: back,
+    j: next,
+    k: back,
+    "/": () => search.current?.select(),
+  });
   if (problem)
     return (
       <PublicFrame>
@@ -81,6 +93,7 @@ export default function PublicDeck({ deckId }: { deckId: string }) {
         <aside aria-label={t("Cards")}>
           <div className="asidetools">
             <input
+              ref={search}
               type="search"
               placeholder={t("Search")}
               aria-label={t("Search")}
@@ -121,17 +134,17 @@ export default function PublicDeck({ deckId }: { deckId: string }) {
             type="button"
             className="btn"
             disabled={index === 0}
-            onClick={() => select(index - 1)}
+            onClick={back}
           >
-            {t("Back")}
+            {t("Back")} <Key>←</Key>
           </button>
           <button
             type="button"
             className="btn"
             disabled={index === notes.length - 1}
-            onClick={() => select(index + 1)}
+            onClick={next}
           >
-            {t("Next")}
+            {t("Next")} <Key>→</Key>
           </button>
         </footer>
       )}

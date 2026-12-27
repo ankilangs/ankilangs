@@ -4,18 +4,11 @@ import { useAccount } from "../lib/app";
 import { link } from "../lib/router";
 import { ConceptSection } from "./ConceptHelp";
 import { Frame } from "./Frame";
-import { useShortcuts } from "./keys";
-import {
-  KEY_GROUPS,
-  KeyGroupTable,
-  ShortcutSwitch,
-  type KeyGroup,
-} from "./Shortcuts";
+import { ShortcutsSection } from "./Shortcuts";
 
 /** The most important things in one place. The (?) in the pages explain the details. */
 export default function HelpPage() {
   const isAdmin = useAccount().role === "admin";
-  const on = useShortcuts();
   useEffect(() => {
     // The page loads after the browser looked for the place.
     if (location.hash)
@@ -46,6 +39,12 @@ export default function HelpPage() {
             )}
           </li>
         </ul>
+        <p>
+          {rich(
+            "To compare the words of several languages, look at the <a>table</a>.",
+            { a: (x) => <a {...link("/table")}>{x}</a> },
+          )}
+        </p>
         <p>
           {t(
             "You cannot break anything. Every change can be undone, and you can stop at any time.",
@@ -144,7 +143,7 @@ export default function HelpPage() {
       <ul key="admin">
         <li>
           {rich(
-            "<a>Table</a>: all words of all languages. The filter has the to-do lists, for example comments and missing audio.",
+            "<a>Table</a>: edit all words of all languages. The filter has the to-do lists, for example comments and missing audio.",
             { a: (x) => <a {...link("/table")}>{x}</a> },
           )}
         </li>
@@ -171,26 +170,7 @@ export default function HelpPage() {
             x: <span className="helptip">?</span>,
           })}
         </p>
-        <section className="panel callout onlykeyboard" id="shortcuts">
-          <h2>
-            {on ? t("You use shortcuts") : t("Work faster with the keyboard")}
-          </h2>
-          <p>
-            {rich(
-              "Do you check more than a few cards or words on a computer? Try the keyboard shortcuts: {key} shows the answer, {key2} confirms and goes to the next card. Your hand does not have to move, and you learn the keys in some minutes: the buttons show them.",
-              { key: <kbd>{t("Space")}</kbd>, key2: <kbd>C</kbd> },
-            )}
-          </p>
-          <ShortcutSwitch />
-          {(Object.keys(KEY_GROUPS) as KeyGroup[])
-            .filter((group) => group !== "table" || isAdmin)
-            .map((group) => (
-              <details key={group} open={on}>
-                <summary>{t(KEY_GROUPS[group][0])}</summary>
-                <KeyGroupTable group={group} />
-              </details>
-            ))}
-        </section>
+        <ShortcutsSection />
         {sections.map(([id, title, content]) => (
           <section key={id} id={id} className="stack">
             <h2>{title}</h2>

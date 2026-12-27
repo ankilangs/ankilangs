@@ -529,3 +529,10 @@ From Ultimate History, with other limits.
 - **Filters** (deck, importance, search) are in a closed box, because most people take all words that nobody checked. A review with a filter
   keeps the place and the other words of the last visit.
 - **The IPA is visible until somebody switches it off.** "I can read IPA" only decides who is asked to confirm it.
+
+### 64. Visitors can read the table, and have settings
+
+- **Everybody can read the table, only admins edit it.** Its data is in Git and in `/api/export` anyway. The page of a concept and the to-do
+  lists stay private: they have comments with names. The limit for visitors (decision 61) is also for the table.
+- **Settings of visitors** (shortcuts, IPA, answers, columns) are in the local storage of the browser. The server does not get them.
+- **"About" is for visitors, the help is for people with an account.**

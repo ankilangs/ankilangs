@@ -92,12 +92,40 @@ export async function undoChange(id: string): Promise<void> {
   await post(`/api/changes/${id}/undo`, { id: newId() });
 }
 
+const DEVICE = "settings";
+function readDevice(): Settings {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(DEVICE) ?? "{}");
+    return saved && typeof saved === "object" ? saved : {};
+  } catch {
+    return {};
+  }
+}
+/** The settings of visitors stay in their browser. */
+const device = new Store<Settings>(readDevice());
+
+/** Of the account, or of this browser if nobody is signed in */
+export const currentSettings = (): Settings =>
+  session.get()?.account?.settings ?? device.get();
+export function useSettings(): Settings {
+  const visitor = useStore(device);
+  return useStore(session)?.account?.settings ?? visitor;
+}
+
 let settingsTimer: ReturnType<typeof setTimeout> | undefined;
 let unsaved: Settings = {};
 /** Shows a setting at once, and saves it a moment later. */
 export function saveSettings(change: Settings): void {
   const current = session.get();
-  if (!current?.account) return;
+  if (!current?.account) {
+    device.set((old) => ({ ...old, ...change }));
+    try {
+      localStorage.setItem(DEVICE, JSON.stringify(device.get()));
+    } catch {
+      // Without storage, the settings are only for this visit.
+    }
+    return;
+  }
   const settings = { ...current.account.settings, ...change };
   session.set({ ...current, account: { ...current.account, settings } });
   unsaved = { ...unsaved, ...change };

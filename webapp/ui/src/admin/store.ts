@@ -1,6 +1,12 @@
 import { useEffect } from "react";
 import { get, messageOf } from "../lib/api";
-import { change, queue, session, undoChange } from "../lib/app";
+import {
+  change,
+  currentSettings,
+  queue,
+  session,
+  undoChange,
+} from "../lib/app";
 import { Store } from "../lib/store";
 import type { Op, TableConcept } from "../lib/types";
 import { toast } from "../ui/toast";
@@ -14,10 +20,14 @@ export const columns = new Store<string[]>([]);
 
 const WANTED = ["en_us", "de_de", "es_es", "fr_fr"];
 
+let owner: string | undefined;
 export function startColumns(): void {
-  if (columns.get().length) return;
+  // After a sign-in, the columns of the account replace the ones of the visitor.
+  const account = session.get()?.account?.id ?? "";
+  if (columns.get().length && owner === account) return;
+  owner = account;
   const all = session.get()?.languages?.map((l) => l.locale) ?? [];
-  const saved = session.get()?.account?.settings.table_locales?.split(",");
+  const saved = currentSettings().table_locales?.split(",");
   const found = (saved ?? WANTED).filter((l) => all.includes(l));
   columns.set(found.length ? found : all.slice(0, 4));
 }
@@ -30,7 +40,11 @@ export async function loadTable(): Promise<void> {
   // A change that still waits would disappear for a moment.
   const isNewest = () => mine === number && !queue.state.get().waiting.length;
   try {
-    const lists = get<Todo>(`/api/todo?locales=${locales}`);
+    // The to-do lists are for admins.
+    const lists =
+      session.get()?.account?.role === "admin"
+        ? get<Todo>(`/api/todo?locales=${locales}`)
+        : Promise.resolve({});
     // If the table fails, nobody waits for the lists.
     lists.catch(() => undefined);
     const table = await get<{ concepts: TableConcept[] }>(

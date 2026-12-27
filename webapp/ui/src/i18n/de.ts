@@ -546,8 +546,6 @@ const messages: Messages = {
   "The <a>history</a> has all of them. There you can undo a change later too.":
     "Der <a>Verlauf</a> zeigt sie alle. Dort kannst du eine Änderung auch später rückgängig machen.",
   "For admins": "Für Admins",
-  "<a>Table</a>: all words of all languages. The filter has the to-do lists, for example comments and missing audio.":
-    "<a>Tabelle</a>: alle Wörter aller Sprachen. Der Filter hat die Aufgabenlisten, zum Beispiel Kommentare und fehlendes Audio.",
   "<a>Changes</a>: who changed what. You can undo one change, or all changes of a person.":
     "<a>Änderungen</a>: wer was geändert hat. Du kannst eine Änderung rückgängig machen, oder alle einer Person.",
   "<a>Accounts</a>: invite reviewers, make a new login link, and switch shortcuts on for a person.":
@@ -700,6 +698,67 @@ const messages: Messages = {
     "Was wir speichern, wenn du ein Konto hast",
   "We have too many messages now. Try again in some days.":
     "Wir haben gerade zu viele Nachrichten. Versuch es in einigen Tagen noch einmal.",
+  "All concepts": "Alle Konzepte",
+  Languages: "Sprachen",
+  "the signs in the table": "die Zeichen in der Tabelle",
+  "One line per concept (a meaning), one column per language with its word.":
+    "Eine Zeile pro Konzept (eine Bedeutung), eine Spalte pro Sprache mit ihrem Wort.",
+  "<b>Green dot:</b> text and audio are checked. <b>Ring:</b> only one of them.":
+    "<b>Grüner Punkt:</b> Text und Audio sind geprüft. <b>Ring:</b> nur eins davon.",
+  "<b>×2:</b> the word has two concepts. <b>+1:</b> the concept has one more word. <b>old:</b> the audio or IPA belongs to an older text.":
+    "<b>×2:</b> Das Wort hat zwei Konzepte. <b>+1:</b> Das Konzept hat ein weiteres Wort. <b>alt:</b> Audio oder IPA gehören zu einem älteren Text.",
+  "{n} of {all}": "{n} von {all}",
+  "Concepts and languages": "Konzepte und Sprachen",
+  "Nothing here. Change the search or the filter.":
+    "Hier ist nichts. Ändere die Suche oder den Filter.",
+  "partly checked": "teilweise geprüft",
+  "not checked": "nicht geprüft",
+  "This word has {n} concepts": "Dieses Wort hat {n} Konzepte",
+  "Audio out of date": "Audio veraltet",
+  "IPA out of date": "IPA veraltet",
+  old: "alt",
+  "Selected word": "Ausgewähltes Wort",
+  "no IPA": "kein IPA",
+  "No word": "Kein Wort",
+  "also: {words}": "auch: {words}",
+  "extra: {words}": "weitere: {words}",
+  "in {decks}": "in {decks}",
+  "Language {n}": "Sprache {n}",
+  "Nothing here.": "Hier ist nichts.",
+  "Languages in the table": "Sprachen in der Tabelle",
+  "The order is the order of your clicks.":
+    "Die Reihenfolge ist die deiner Klicks.",
+  "Word with several concepts": "Wort mit mehreren Konzepten",
+  "Text not checked": "Text nicht geprüft",
+  "Audio not checked": "Audio nicht geprüft",
+  "1: essential": "1: unverzichtbar",
+  "2: useful": "2: nützlich",
+  "3: later": "3: später",
+  "Not set": "Nicht festgelegt",
+  Other: "Anderes",
+  "About this app": "Über diese App",
+  "AnkiLangs makes free decks to learn the words of a language with Anki, an app to learn with cards. In this app, we check and correct the words, the sound and the cards of these decks.":
+    "AnkiLangs macht kostenlose Decks, mit denen man die Wörter einer Sprache mit Anki lernt, einer App zum Lernen mit Karten. In dieser App prüfen und korrigieren wir die Wörter, den Ton und die Karten dieser Decks.",
+  "Do you only want to learn? Then get the finished decks on <a>ankilangs.org</a>.":
+    "Willst du nur lernen? Dann hol dir die fertigen Decks auf <a>ankilangs.org</a>.",
+  "What you can do without an account": "Was du ohne Konto tun kannst",
+  "<a>Decks</a>: read all cards as learners see them, and hear the audio.":
+    "<a>Decks</a>: Lies alle Karten so, wie Lernende sie sehen, und hör das Audio.",
+  "<a>Table</a>: compare the words of several languages next to each other.":
+    "<a>Tabelle</a>: Vergleiche die Wörter mehrerer Sprachen nebeneinander.",
+  "<b>Feedback:</b> report a mistake on a card, or send us a message.":
+    "<b>Feedback:</b> Melde einen Fehler auf einer Karte, oder schick uns eine Nachricht.",
+  "What reviewers do": "Was Prüfer tun",
+  "A computer made many of the texts and recordings. Reviewers know the language well: they listen to the words, correct mistakes, record better audio, and check if the cards are clear. The next version of the decks has their corrections.":
+    "Ein Computer hat viele der Texte und Aufnahmen gemacht. Prüfer kennen die Sprache gut: Sie hören die Wörter an, korrigieren Fehler, nehmen besseres Audio auf und prüfen, ob die Karten klar sind. Die nächste Version der Decks enthält ihre Korrekturen.",
+  "Reviewers get an account from an admin. Do you want to help? Write to us which languages you know, and how we can reach you.":
+    "Prüfer bekommen ihr Konto von einem Admin. Willst du helfen? Schreib uns, welche Sprachen du kannst und wie wir dich erreichen.",
+  "Write to us": "Schreib uns",
+  License: "Lizenz",
+  "You can use, change and share AnkiLangs with the license <a>CC BY-SA 4.0</a>.":
+    "Du kannst AnkiLangs mit der Lizenz <a>CC BY-SA 4.0</a> benutzen, ändern und teilen.",
+  "More about this app": "Mehr über diese App",
+  About: "Über die App",
   "Choose the words": "Wörter auswählen",
   Deck: "Deck",
   "How important for beginners": "Wie wichtig für Anfänger",
@@ -717,5 +776,15 @@ const messages: Messages = {
   "Do not confirm": "Nicht bestätigen",
   "In this table, each picture is a concept. The words are only names for it:":
     "In dieser Tabelle ist jedes Bild ein Konzept. Die Wörter sind nur Namen dafür:",
+  More: "Mehr",
+  "To compare the words of several languages, look at the <a>table</a>.":
+    "Um die Wörter mehrerer Sprachen zu vergleichen, sieh dir die <a>Tabelle</a> an.",
+  "<a>Table</a>: edit all words of all languages. The filter has the to-do lists, for example comments and missing audio.":
+    "<a>Tabelle</a>: Bearbeite alle Wörter aller Sprachen. Der Filter hat die To-do-Listen, zum Beispiel Kommentare und fehlendes Audio.",
+  "If you change a setting, for example the language or the shortcuts, only your browser saves it. It is not sent to us.":
+    "Wenn du eine Einstellung änderst, zum Beispiel die Sprache oder die Tastenkürzel, speichert sie nur dein Browser. Sie wird nicht an uns gesendet.",
+  "Next card": "Nächste Karte",
+  "Play the audio": "Das Audio abspielen",
+  "Select the languages": "Die Sprachen auswählen",
 };
 export default messages;

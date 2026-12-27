@@ -1562,6 +1562,16 @@ button.helptip[aria-expanded="true"] {
   cursor: pointer;
   font-weight: 600;
 }
+details.callout {
+  display: block;
+}
+.callout summary h2,
+.callout h3 {
+  display: inline;
+}
+.callout > .stack {
+  margin-top: 0.6rem;
+}
 details.choose {
   display: block;
 }
@@ -1733,10 +1743,46 @@ table.example.concepts th:first-child {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem 1.5rem;
-  padding: 1rem;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0.8rem 1rem;
   border-top: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+.publicfooter nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+.publicfooter nav a {
+  padding: 0.6rem 0;
+}
+.publicfooter .language {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.6rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.publicfooter .language select {
+  width: auto;
+  min-height: 38px;
+  padding-block: 0.2rem;
+  color: var(--text);
+}
+.row.switches {
+  gap: 0 1.5rem;
+}
+.inspect label.check {
+  min-height: 34px;
+}
+@media (max-width: 799px) {
+  .notphone {
+    display: none;
+  }
 }
 .deckline.public {
   grid-template-columns: minmax(0, 1fr) auto;

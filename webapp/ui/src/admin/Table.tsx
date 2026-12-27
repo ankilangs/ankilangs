@@ -1,4 +1,4 @@
-import { plural } from "../lib/i18n";
+import { plural, rich, t } from "../lib/i18n";
 import {
   memo,
   useCallback,
@@ -13,6 +13,7 @@ import {
 import {
   languageName,
   saveSettings,
+  session,
   textIn,
   useConceptDecks,
   useLanguages,
@@ -20,6 +21,8 @@ import {
 import { go, usePath } from "../lib/router";
 import { useStore } from "../lib/store";
 import type { TableConcept, TableWord } from "../lib/types";
+import { IpaSwitch, useIpa } from "../decks/parts";
+import { PublicFrame } from "../public/PublicFrame";
 import { Dialog } from "../ui/Dialog";
 import { Frame } from "../ui/Frame";
 import { Key } from "../ui/Shortcuts";
@@ -34,6 +37,7 @@ import {
   markOf,
   marksFor,
   TODO,
+  TODO_GROUP,
   type Marks,
   type Uses,
 } from "./table";
@@ -77,9 +81,15 @@ function useAddress() {
   };
 }
 
+/** Admins edit the table. All others can only read it, also without an account. */
 export default function TablePage() {
+  const account = useStore(session)?.account;
+  const mayEdit = account?.role === "admin";
+  const Page = account ? Frame : PublicFrame;
   useTableData();
-  const { filter, concept, set } = useAddress();
+  const address = useAddress();
+  const { filter, set } = address;
+  const concept = mayEdit ? address.concept : "";
   const isPhone = usePhone();
   const all = useStore(rows);
   const lists = useStore(todo);
@@ -112,21 +122,25 @@ export default function TablePage() {
     {
       "/": () => search.current?.select(),
       c: () => setDialog("columns"),
-      n: () => setDialog("new"),
-      u: () => void undo(),
+      ...(mayEdit && {
+        n: () => setDialog("new"),
+        u: () => void undo(),
+      }),
     },
     !concept,
   );
   useKeys({ Escape: close, u: () => void undo() }, !!concept);
 
   return (
-    <Frame full keys="table">
+    <Page full keys="table">
       <div className="tools table">
         <input
           ref={search}
           type="search"
-          placeholder={shortcuts && !isPhone ? "Search ( / )" : "Search"}
-          aria-label="Search"
+          placeholder={
+            shortcuts && !isPhone ? `${t("Search")} ( / )` : t("Search")
+          }
+          aria-label={t("Search")}
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -140,24 +154,26 @@ export default function TablePage() {
           }}
         />
         <select
-          aria-label="Filter"
+          aria-label={t("Filter")}
           value={filter}
           onChange={(e) => {
             set({ filter: e.target.value }, true);
             setKeep("");
           }}
         >
-          <option value="">All concepts</option>
-          {FILTERS.map(([group, items]) => (
-            <optgroup key={group} label={group}>
-              {items.map(([key, label]) => (
-                <option key={key} value={key}>
-                  {label}
-                  {key in lists && ` (${lists[key]?.length ?? 0})`}
-                </option>
-              ))}
-            </optgroup>
-          ))}
+          <option value="">{t("All concepts")}</option>
+          {FILTERS.filter(([group]) => mayEdit || group !== TODO_GROUP).map(
+            ([group, items]) => (
+              <optgroup key={group} label={t(group)}>
+                {items.map(([key, label]) => (
+                  <option key={key} value={key}>
+                    {t(label)}
+                    {key in lists && ` (${lists[key]?.length ?? 0})`}
+                  </option>
+                ))}
+              </optgroup>
+            ),
+          )}
         </select>
         {!isPhone && (
           <button
@@ -165,33 +181,41 @@ export default function TablePage() {
             className="btn small"
             onClick={() => setDialog("columns")}
           >
-            Languages <Key>C</Key>
+            {t("Languages")} <Key>C</Key>
           </button>
         )}
-        <button
-          type="button"
-          className="btn small"
-          onClick={() => setDialog("new")}
-        >
-          {isPhone ? "New" : "New concept"} <Key>N</Key>
-        </button>
-        <HelpTip about="the signs in the table">
+        {mayEdit && (
+          <button
+            type="button"
+            className="btn small"
+            onClick={() => setDialog("new")}
+          >
+            {isPhone ? "New" : "New concept"} <Key>N</Key>
+          </button>
+        )}
+        <HelpTip about={t("the signs in the table")}>
           <p>
-            One line per concept (a meaning), one column per language with its
-            word. Double-click a word to edit it. Click a concept to see all its
-            languages.
+            {t(
+              "One line per concept (a meaning), one column per language with its word.",
+            )}{" "}
+            {mayEdit &&
+              "Double-click a word to edit it. Click a concept to see all its languages."}
           </p>
           <p>
-            <b>Green dot:</b> text and audio are checked. <b>Ring:</b> only one
-            of them.
+            {rich(
+              "<b>Green dot:</b> text and audio are checked. <b>Ring:</b> only one of them.",
+            )}
           </p>
           <p>
-            <b>×2:</b> the word has two concepts. <b>+1:</b> the concept has one
-            more word. <b>old:</b> the audio or IPA belongs to an older text.
+            {rich(
+              "<b>×2:</b> the word has two concepts. <b>+1:</b> the concept has one more word. <b>old:</b> the audio or IPA belongs to an older text.",
+            )}
           </p>
         </HelpTip>
         <span className="count" role="status">
-          {all ? `${shown.length} of ${all.length}` : "Loading …"}
+          {all
+            ? t("{n} of {all}", { n: shown.length, all: all.length })
+            : t("Loading …")}
         </span>
       </div>
       {error && (
@@ -201,7 +225,12 @@ export default function TablePage() {
       )}
       {all &&
         (isPhone ? (
-          <PhoneList shown={shown} marks={marks} uses={uses} onOpen={open} />
+          <PhoneList
+            shown={shown}
+            marks={marks}
+            uses={uses}
+            onOpen={mayEdit ? open : undefined}
+          />
         ) : (
           <Grid
             key={`${filter} ${query}`}
@@ -214,6 +243,7 @@ export default function TablePage() {
             onOpen={open}
             onEdit={setKeep}
             active={!concept && !dialog}
+            mayEdit={mayEdit}
           />
         ))}
       {concept && <ConceptPanel key={concept} id={concept} onClose={close} />}
@@ -224,7 +254,7 @@ export default function TablePage() {
           onCreated={() => setDialog("")}
         />
       )}
-    </Frame>
+    </Page>
   );
 }
 
@@ -250,6 +280,7 @@ function Grid({
   onOpen,
   onEdit,
   active,
+  mayEdit,
 }: {
   box: React.RefObject<HTMLDivElement | null>;
   shown: TableConcept[];
@@ -260,6 +291,7 @@ function Grid({
   onOpen: (id: string) => void;
   onEdit: (id: string) => void;
   active: boolean;
+  mayEdit: boolean;
 }) {
   const [position, setPosition] = useState<Position>({ row: 0, col: 0 });
   const [editing, setEditing] = useState<string | null>(null);
@@ -352,15 +384,19 @@ function Grid({
     PageUp: () => move(row - page, col),
     Home: () => move(0, col),
     End: () => move(shown.length - 1, col),
-    Enter: () => setEditing(word?.text ?? ""),
-    F2: () => setEditing(word?.text ?? ""),
+    ...(mayEdit && {
+      Enter: () => setEditing(word?.text ?? ""),
+      F2: () => setEditing(word?.text ?? ""),
+    }),
   };
   const shortcuts: Keys = {
     Space: () => say(word),
-    o: () => concept && onOpen(concept.id),
-    r: () => word && setDialog("sound"),
-    i: () => word && setDialog("ipa"),
-    m: nextMark,
+    ...(mayEdit && {
+      o: () => concept && onOpen(concept.id),
+      r: () => word && setDialog("sound"),
+      i: () => word && setDialog("ipa"),
+      m: nextMark,
+    }),
   };
   useKeys(keys, active && editing === null && !dialog, true);
   useKeys(shortcuts, active && editing === null && !dialog);
@@ -418,7 +454,7 @@ function Grid({
         ref={box}
         className="sheet"
         role="grid"
-        aria-label="Concepts and languages"
+        aria-label={t("Concepts and languages")}
         aria-rowcount={shown.length + 1}
         aria-activedescendant={concept ? `cell-${row}-${col}` : undefined}
         tabIndex={0}
@@ -438,7 +474,7 @@ function Grid({
             style={{ gridTemplateColumns: template, width }}
           >
             <div className="cell first" role="columnheader">
-              Concept
+              {t("Concept")}
             </div>
             {locales.map((l) => (
               <div key={l} className="cell" role="columnheader">
@@ -459,12 +495,13 @@ function Grid({
               current={start + i === row ? col : -1}
               editing={start + i === row ? editing : null}
               actions={actions}
+              mayEdit={mayEdit}
             />
           ))}
         </div>
         {!shown.length && (
           <p className="empty">
-            Nothing here. Change the search or the filter.
+            {t("Nothing here. Change the search or the filter.")}
           </p>
         )}
       </div>
@@ -473,6 +510,7 @@ function Grid({
           concept={concept}
           word={word}
           locale={locale}
+          mayEdit={mayEdit}
           mark={
             marks
               ? markOf(marks, concept.id, locale) ||
@@ -520,6 +558,7 @@ const Row = memo(function Row({
   current,
   editing,
   actions,
+  mayEdit,
 }: {
   index: number;
   concept: TableConcept;
@@ -531,6 +570,7 @@ const Row = memo(function Row({
   current: number;
   editing: string | null;
   actions: Actions;
+  mayEdit: boolean;
 }) {
   return (
     <div
@@ -539,16 +579,26 @@ const Row = memo(function Row({
       aria-rowindex={index + 2}
       style={{ gridTemplateColumns: template, width, top: (index + 1) * ROW }}
     >
-      <button
-        type="button"
-        tabIndex={-1}
-        className="cell first"
-        role="rowheader"
-        title={concept.clarification || "All languages"}
-        onClick={() => actions.open(concept.id)}
-      >
-        <span className="t">{concept.label}</span>
-      </button>
+      {mayEdit ? (
+        <button
+          type="button"
+          tabIndex={-1}
+          className="cell first"
+          role="rowheader"
+          title={concept.clarification || "All languages"}
+          onClick={() => actions.open(concept.id)}
+        >
+          <span className="t">{concept.label}</span>
+        </button>
+      ) : (
+        <div
+          className="cell first"
+          role="rowheader"
+          title={concept.clarification}
+        >
+          <span className="t">{concept.label}</span>
+        </div>
+      )}
       {locales.map((locale, col) => {
         const words = concept.cells[locale] ?? [];
         const [word] = words;
@@ -567,7 +617,7 @@ const Row = memo(function Row({
               actions.select(index, col);
             }}
             onDoubleClick={() => {
-              if (editing === null) actions.edit(word?.text ?? "");
+              if (mayEdit && editing === null) actions.edit(word?.text ?? "");
             }}
           >
             {isCurrent && editing !== null ? (
@@ -588,7 +638,7 @@ const Row = memo(function Row({
                 <Dot word={word} />
                 <span className="t" {...textIn(locale)}>
                   {word?.text ??
-                    (concept.none.includes(locale) ? "no own word" : "–")}
+                    (concept.none.includes(locale) ? t("no own word") : "–")}
                 </span>
                 <Badges words={words} uses={uses} />
               </>
@@ -605,10 +655,10 @@ export function Dot({ word }: { word?: TableWord }) {
   const complete =
     checked.includes("word") && (!word?.audio || checked.includes("audio"));
   const text = complete
-    ? "checked"
+    ? t("checked")
     : checked.length
-      ? `checked: ${checked.join(", ")}`
-      : "not checked";
+      ? t("partly checked")
+      : t("not checked");
   if (!word) return <span className="dot none" />;
   return (
     <span
@@ -638,16 +688,19 @@ function Badges({ words, uses }: { words: TableWord[]; uses: Uses }) {
         </span>
       )}
       {count > 1 && (
-        <span className="badge" title={`This word has ${count} concepts`}>
+        <span
+          className="badge"
+          title={t("This word has {n} concepts", { n: count })}
+        >
           ×{count}
         </span>
       )}
       {(word.audio_old || word.ipa_old) && (
         <span
           className="badge warn"
-          title={`${word.audio_old ? "Audio" : "IPA"} out of date`}
+          title={word.audio_old ? t("Audio out of date") : t("IPA out of date")}
         >
-          old
+          {t("old")}
         </span>
       )}
     </>
@@ -658,6 +711,7 @@ function Inspector({
   concept,
   word,
   locale,
+  mayEdit,
   mark,
   place,
   onDialog,
@@ -667,6 +721,7 @@ function Inspector({
   concept: TableConcept;
   word?: TableWord;
   locale: string;
+  mayEdit: boolean;
   mark: string;
   place: Parameters<typeof splitText>[1] | null;
   onDialog: (kind: WordDialogKind) => void;
@@ -677,20 +732,25 @@ function Inspector({
     (d) => d.source === locale || d.target === locale,
   ).length;
   const others = place?.concepts.filter((c) => c.id !== concept.id) ?? [];
+  const ipa = useIpa();
   const extra = concept.cells[locale]?.slice(1) ?? [];
   return (
-    <section className="inspect" aria-label="Selected word">
+    <section className="inspect" aria-label={t("Selected word")}>
       <div className="line">
         {word ? (
           <>
             <span className="big" {...textIn(locale)}>
               {word.text}
             </span>
-            <span className="ipa">{word.ipa ?? "no IPA"}</span>
+            {(ipa || mayEdit) && (
+              <span className="ipa">{word.ipa ?? t("no IPA")}</span>
+            )}
           </>
         ) : (
           <span className="muted">
-            No word. Double-click or press Enter to add one.
+            {mayEdit
+              ? "No word. Double-click or press Enter to add one."
+              : t("No word")}
           </span>
         )}
         <span className="muted">
@@ -699,43 +759,54 @@ function Inspector({
         </span>
         {others.length > 0 && (
           <span className="badge">
-            also: {others.map((c) => c.label).join(", ")}
+            {t("also: {words}", {
+              words: others.map((c) => c.label).join(", "),
+            })}
           </span>
         )}
         {extra.length > 0 && (
           <span className="badge">
-            extra: {extra.map((w) => w.text).join(", ")}
+            {t("extra: {words}", {
+              words: extra.map((w) => w.text).join(", "),
+            })}
           </span>
         )}
-        <span className="muted">in {plural(decks, "deck")}</span>
+        <span className="muted">
+          {t("in {decks}", { decks: plural(decks, "deck") })}
+        </span>
         {mark && <span className="problem">{mark}</span>}
       </div>
       <div className="line">
         {word?.audio && (
           <button type="button" className="btn small" onClick={() => say(word)}>
-            Play <Key>Space</Key>
+            {t("Play")} <Key>{t("Space")}</Key>
           </button>
         )}
-        <button
-          type="button"
-          className="btn small"
-          disabled={!word}
-          onClick={() => onDialog("sound")}
-        >
-          Record <Key>R</Key>
-        </button>
-        <button
-          type="button"
-          className="btn small"
-          disabled={!word}
-          onClick={() => onDialog("ipa")}
-        >
-          IPA <Key>I</Key>
-        </button>
-        <button type="button" className="btn small" onClick={onOpen}>
-          All languages <Key>O</Key>
-        </button>
-        {word && place && (
+        {!mayEdit && <IpaSwitch />}
+        {mayEdit && (
+          <>
+            <button
+              type="button"
+              className="btn small"
+              disabled={!word}
+              onClick={() => onDialog("sound")}
+            >
+              Record <Key>R</Key>
+            </button>
+            <button
+              type="button"
+              className="btn small"
+              disabled={!word}
+              onClick={() => onDialog("ipa")}
+            >
+              IPA <Key>I</Key>
+            </button>
+            <button type="button" className="btn small" onClick={onOpen}>
+              All languages <Key>O</Key>
+            </button>
+          </>
+        )}
+        {mayEdit && word && place && (
           <WordActions word={word} split={() => splitText(word, place)} />
         )}
         {onNextMark && (
@@ -797,7 +868,8 @@ function PhoneList({
   shown: TableConcept[];
   marks: Marks | null;
   uses: Uses;
-  onOpen: (id: string) => void;
+  /** Not for readers: they hear the second word. */
+  onOpen?: (id: string) => void;
 }) {
   const locales = useStore(columns);
   const languages = useLanguages();
@@ -815,13 +887,13 @@ function PhoneList({
         {two.map((value, i) => (
           <select
             key={i}
-            aria-label={`Language ${i + 1}`}
+            aria-label={t("Language {n}", { n: i + 1 })}
             value={value}
             onChange={(e) => pick(i, e.target.value)}
           >
             {languages.map((l) => (
               <option key={l.locale} value={l.locale}>
-                {l.name}
+                {languageName(l.locale)}
               </option>
             ))}
           </select>
@@ -833,7 +905,9 @@ function PhoneList({
             <button
               type="button"
               className="item two"
-              onClick={() => onOpen(c.id)}
+              onClick={() =>
+                onOpen ? onOpen(c.id) : say(c.cells[two[1] ?? ""]?.[0])
+              }
             >
               {two.map((l, i) => (
                 <span
@@ -850,7 +924,7 @@ function PhoneList({
             </button>
           </li>
         ))}
-        {!shown.length && <li className="empty">Nothing here.</li>}
+        {!shown.length && <li className="empty">{t("Nothing here.")}</li>}
       </ul>
     </>
   );
@@ -867,9 +941,9 @@ function Columns({ onClose }: { onClose: () => void }) {
   const selected = useStore(columns);
   const languages = useLanguages();
   return (
-    <Dialog title="Languages in the table" onClose={onClose} wide>
+    <Dialog title={t("Languages in the table")} onClose={onClose} wide>
       <div className="chips">
-        {languages.map(({ locale, name }) => (
+        {languages.map(({ locale }) => (
           <label key={locale} className="chip">
             <input
               type="checkbox"
@@ -883,21 +957,21 @@ function Columns({ onClose }: { onClose: () => void }) {
                 )
               }
             />
-            {name}
+            {languageName(locale)}
           </label>
         ))}
       </div>
-      <p className="muted">The order is the order of your clicks.</p>
+      <p className="muted">{t("The order is the order of your clicks.")}</p>
       <div className="row">
         <button type="button" className="btn primary" onClick={onClose}>
-          Done
+          {t("Done")}
         </button>
         <button
           type="button"
           className="btn"
           onClick={() => setColumns(languages.map((l) => l.locale))}
         >
-          All
+          {t("All")}
         </button>
       </div>
     </Dialog>

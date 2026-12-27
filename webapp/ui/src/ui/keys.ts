@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
-import { session } from "../lib/app";
-import { useStore } from "../lib/store";
+import { currentSettings, useSettings } from "../lib/app";
 
 export type Keys = Record<string, (event: KeyboardEvent) => void>;
 
@@ -9,10 +8,8 @@ const isTyping = (target: EventTarget | null): boolean =>
   target.matches("input:not([type=checkbox]), textarea, select");
 
 /** Shortcuts are off until somebody switches them on: a wrong key must not confirm a card. */
-const areOn = (): boolean =>
-  session.get()?.account?.settings.shortcuts === true;
-export const useShortcuts = (): boolean =>
-  useStore(session)?.account?.settings.shortcuts === true;
+const areOn = (): boolean => currentSettings().shortcuts === true;
+export const useShortcuts = (): boolean => useSettings().shortcuts === true;
 
 /**
  * Keys of a page. Names: `x`, `Space`, `ArrowLeft`, `Ctrl+k`. Not while somebody types.

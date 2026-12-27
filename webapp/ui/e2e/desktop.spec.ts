@@ -281,6 +281,8 @@ test("help: on hover, on click, and the central page", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Work faster with the keyboard" }),
   ).toBeVisible();
+  await expect(page.getByRole("switch")).toBeHidden();
+  await page.getByText("Work faster with the keyboard").click();
   await page.getByRole("switch").check();
   await expect(
     page.getByRole("heading", { name: "You use shortcuts" }),
@@ -427,6 +429,62 @@ test("without an account: find a deck and read it", async ({ page }) => {
   await expect(page.getByText("does not exist any more")).toBeVisible();
   await page.getByRole("link", { name: "Sign in" }).click();
   await expect(page.getByText("Do you have a login link?")).toBeVisible();
+});
+
+test("without an account: shortcuts and IPA stay in the browser", async ({
+  page,
+}) => {
+  await page.goto("/decks/en_to_es_625");
+  const title = page.getByRole("heading", { level: 1 });
+  const first = await title.innerText();
+  const card = page.getByRole("region", { name: "Pronunciation" });
+  await expect(card.locator("pre")).toContainText("/");
+  await page.keyboard.press("j");
+  await expect(title).toHaveText(first);
+  await page.getByRole("button", { name: "Shortcuts: off" }).click();
+  await expect(page.getByText("Add a word")).toHaveCount(0);
+  await page.getByRole("switch").check();
+  await page.getByRole("button", { name: "Done" }).click();
+  await page.keyboard.press("j");
+  await expect(title).not.toHaveText(first);
+  await page.getByLabel("Show the IPA").uncheck();
+  await expect(card.locator("pre")).toBeHidden();
+
+  await page.reload();
+  await expect(page.locator(".bottom kbd")).toHaveCount(2);
+  await expect(page.getByLabel("Show the IPA")).not.toBeChecked();
+  await page.keyboard.press("Space");
+  await expect(card.locator("hr")).toHaveCount(1);
+  await expect(page.getByLabel(/Show the answers/)).not.toBeChecked();
+});
+
+test("without an account: the table is only to read", async ({ page }) => {
+  const refused: string[] = [];
+  page.on("response", (r) => {
+    if (r.status() >= 400) refused.push(r.url());
+  });
+  await page.goto("/about");
+  await page.getByRole("main").getByRole("link", { name: "Table" }).click();
+  await page.getByLabel("Search").fill("arbol");
+  await expect(page.getByText(/^1 of \d+$/)).toBeVisible();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  const cell = page.getByRole("gridcell", { selected: true });
+  await expect(cell).toContainText("el árbol");
+  await page.keyboard.press("Enter");
+  await cell.dblclick();
+  await expect(cell.getByRole("textbox")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Play/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Record|New/ })).toHaveCount(0);
+  await expect(page.locator("optgroup[label='To do']")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Languages" }).click();
+  await page.getByLabel("French").uncheck();
+  await page.getByRole("button", { name: "Done" }).click();
+  await page.reload();
+  await expect(page.getByRole("columnheader")).toHaveCount(4);
+  expect(refused).toEqual([]);
 });
 
 test("a reviewer opens the link on a card and goes on to correct it", async ({

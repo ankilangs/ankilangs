@@ -21,6 +21,7 @@ const SentenceReview = lazy(() => import("./decks/SentenceReview"));
 const ChangesPage = lazy(() => import("./admin/Changes"));
 const AccountsPage = lazy(() => import("./admin/Accounts"));
 const FeedbackPage = lazy(() => import("./admin/Feedback"));
+const About = lazy(() => import("./public/About"));
 const NotePage = lazy(() => import("./public/NotePage"));
 const PublicDeck = lazy(() => import("./public/PublicDeck"));
 const PublicDecks = lazy(() => import("./public/PublicDecks"));
@@ -85,9 +86,11 @@ function Page(): ReactNode {
   const url = new URL(usePath(), location.origin);
   const [, page = "", id = "", note = ""] = url.pathname.split("/");
   if (page === "privacy") return <Privacy />;
+  if (page === "about") return <About />;
   if (page === "n") return <NotePage key={id + note} deck={id} note={note} />;
   if (!account && (page === "" || page === "decks"))
     return id ? <PublicDeck key={id} deckId={id} /> : <PublicDecks />;
+  if (!account && page === "table") return <TablePage />;
   if (page === "login" || !account)
     return (
       <LoginPage
@@ -139,7 +142,7 @@ function CurrentPage({ url, isAdmin }: { url: URL; isAdmin: boolean }) {
     case "feedback":
       return isAdmin ? <FeedbackPage /> : <NotFound />;
     case "table":
-      return isAdmin ? <TablePage /> : <NotFound />;
+      return <TablePage />;
     default:
       return <NotFound />;
   }
