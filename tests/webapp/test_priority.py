@@ -1,6 +1,6 @@
 import sqlite3
 
-from webapp.server.db import connect
+from webapp.server.db import SCHEMA_VERSION, connect
 
 
 def test_admin_sets_the_priority(server, admin):
@@ -15,6 +15,7 @@ def test_database_of_version_1_gets_the_column(tmp_path):
     old = connect(path)
     old.executescript(
         "DROP TABLE sentence_field; DROP TABLE sentence_note; DROP TABLE sentence_deck;"
+        "DROP TABLE state;"
         "ALTER TABLE concept DROP COLUMN priority; PRAGMA user_version = 1;"
     )
     old.execute("INSERT INTO concept(id, label) VALUES ('c1', 'sky')")
@@ -26,4 +27,6 @@ def test_database_of_version_1_gets_the_column(tmp_path):
     )
     assert conn.execute("SELECT count(*) FROM sentence_note").fetchone()[0] == 0
     conn.close()
-    assert sqlite3.connect(path).execute("PRAGMA user_version").fetchone() == (3,)
+    assert sqlite3.connect(path).execute("PRAGMA user_version").fetchone() == (
+        SCHEMA_VERSION,
+    )

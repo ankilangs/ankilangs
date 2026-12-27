@@ -3,7 +3,8 @@
 import re
 import secrets
 
-from collections.abc import Callable
+from collections.abc import AsyncIterator, Callable
+from contextlib import asynccontextmanager
 from datetime import datetime
 from typing import Annotated, Any, Literal
 
@@ -20,6 +21,7 @@ from webapp.server.config import Config
 from webapp.server.db import Row
 from webapp.server.file_decks import FileDecks
 from webapp.server.middleware import SecurityMiddleware, error_body
+from webapp.server.notify import Notifier
 from webapp.server.ops import AnyOp, Locale
 from webapp.server.outside import Github, GithubLogin, LoginError, Mailer, SmtpMailer
 from webapp.server.store import ChangeError, Store, utc_now
@@ -121,7 +123,21 @@ def create_app(
     accounts = Accounts(store, mailer, config.ui_url or config.public_url)
     cookie = "__Host-session" if config.https else "session"
 
-    app = FastAPI(title="AnkiLangs", version=config.version, docs_url=None)
+    notifier = None
+    if mailer and config.notify:
+        notifier = Notifier(store, mailer, config.notify, config.public_url)
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        if notifier:
+            notifier.start()
+        yield
+        if notifier:
+            notifier.stop()
+
+    app = FastAPI(
+        title="AnkiLangs", version=config.version, docs_url=None, lifespan=lifespan
+    )
     app.state.store, app.state.accounts = store, accounts
     app.add_middleware(GZipMiddleware, minimum_size=1000)
     app.add_middleware(

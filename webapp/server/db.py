@@ -37,16 +37,20 @@ CREATE TABLE sentence_field(
     value TEXT NOT NULL, PRIMARY KEY(note_id, name));
 """
 
-SCHEMA_VERSION = 3
+STATE_TABLE = "CREATE TABLE state(name TEXT PRIMARY KEY, value TEXT NOT NULL);"
+
+SCHEMA_VERSION = 4
 # From version n to n + 1. A new database gets the whole schema at once.
 MIGRATIONS = {
     1: "ALTER TABLE concept ADD COLUMN priority TEXT NOT NULL DEFAULT ''",
     2: SENTENCE_TABLES,
+    3: STATE_TABLE,
 }
 
 # "" means "nothing" in all text columns, so that it can be in a primary key and in a comparison.
 SCHEMA = (
     SENTENCE_TABLES
+    + STATE_TABLE
     + """
 CREATE TABLE concept(
     id TEXT PRIMARY KEY, label TEXT UNIQUE NOT NULL,

@@ -17,6 +17,7 @@ class Config:
     github_client_secret: str = field(default="", repr=False)
     smtp_url: str = field(default="", repr=False)
     mail_from: str = ""
+    notify: tuple[str, ...] = ()  # who gets an e-mail about changes
     operator: str = ""
     contact: str = ""
     version: str = "dev"
@@ -50,6 +51,7 @@ class Config:
             github_client_secret=secret("AL_GITHUB_CLIENT_SECRET"),
             smtp_url=secret("AL_SMTP_URL"),
             mail_from=env.get("AL_MAIL_FROM", ""),
+            notify=tuple(env.get("AL_NOTIFY", "").replace(",", " ").split()),
             operator=env.get("AL_OPERATOR", ""),
             contact=env.get("AL_CONTACT", ""),
             version=env.get("AL_VERSION", "dev"),
@@ -62,4 +64,6 @@ class Config:
             )
         if config.smtp_url and not config.mail_from:
             raise ValueError("AL_SMTP_URL needs AL_MAIL_FROM")
+        if config.notify and not config.smtp_url:
+            raise ValueError("AL_NOTIFY needs AL_SMTP_URL")
         return config

@@ -193,6 +193,7 @@ Done on 2026-12-26. The import made the new data from the CSV files:
 - Sessions in `HttpOnly`, `Secure`, `SameSite=Lax` cookies. Tokens are stored only as hashes, passwords with
   Argon2.
 - Login links open a page with a button. Only the click uses the token.
+- Optional e-mail to the admins about the work of reviewers (`notify.py`, decision 57).
 - Limits for logins, e-mails and uploads. The same answer for known and unknown e-mail addresses.
 - Reject other origins and hosts, security headers, container without root (copy from UH).
 - Tests list all write routes and ops and check that a reviewer of another language cannot use them.

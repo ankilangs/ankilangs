@@ -438,3 +438,13 @@ so they look for it there. The server asks for a word in one of their languages.
 - **The concept is in the list, so all decks with this list get it.** Until the other languages have a word, their decks show the
   problem "no word". Only an admin adds these words, with the to-do list "word missing".
 - **A meaning is asked only if the word has several.** It becomes the hint and a part of the name.
+
+### 57. E-mail to the admins: one per session of work
+
+`AL_NOTIFY` has the addresses. It is optional and needs `AL_SMTP_URL`. The server sends one e-mail when no reviewer changed anything for 30
+minutes, or after 24 hours if somebody works all day. An e-mail per change would be a hundred on a good day.
+
+- **It has the changes and the text of comments,** for each person, with a link to undo. Checks are only counted.
+  Only checks, the work of admins, and changes that were undone in the meantime are no reason for an e-mail.
+- **The addresses are in the settings of the server,** as the list of admins. Admins sign in with GitHub and have no address in the app.
+- **If the mail server does not answer,** the next e-mail has these changes too. The table `state` has the last change that was sent.

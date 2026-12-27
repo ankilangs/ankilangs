@@ -142,7 +142,9 @@ class Store:
 
     def rows(self, sql: str, *args: Any) -> list[Row]:
         with self.lock:
-            return [dict(r) for r in self.conn.execute(sql, args)]
+            named = len(args) == 1 and isinstance(args[0], dict)
+            found = self.conn.execute(sql, args[0] if named else args)
+            return [dict(r) for r in found]
 
     def row(self, sql: str, *args: Any) -> Row | None:
         return next(iter(self.rows(sql, *args)), None)
