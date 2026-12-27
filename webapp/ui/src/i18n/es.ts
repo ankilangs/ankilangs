@@ -558,6 +558,7 @@ const messages: Messages = {
     "¿Revisas más de unas pocas tarjetas o palabras en un ordenador? Prueba los atajos de teclado: {key} muestra la respuesta, {key2} confirma y pasa a la tarjeta siguiente. No tienes que mover la mano, y aprendes las teclas en unos minutos: los botones las muestran.",
   "More questions? Ask the person who invited you. <a>Privacy</a>":
     "¿Más preguntas? Pregunta a la persona que te invitó. <a>Privacidad</a>",
+  "Version {version}": "Versión {version}",
   "Help: {about}": "Ayuda: {about}",
   "Which language do you want to check?": "¿Qué idioma quieres revisar?",
   "IPA characters": "Caracteres AFI",

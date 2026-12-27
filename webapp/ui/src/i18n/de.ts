@@ -556,6 +556,7 @@ const messages: Messages = {
     "Prüfst du mehr als ein paar Karten oder Wörter am Computer? Probier die Tastenkürzel: {key} zeigt die Antwort, {key2} bestätigt und geht zur nächsten Karte. Deine Hand bleibt liegen, und du lernst die Tasten in ein paar Minuten: Die Knöpfe zeigen sie an.",
   "More questions? Ask the person who invited you. <a>Privacy</a>":
     "Noch Fragen? Frag die Person, die dich eingeladen hat. <a>Datenschutz</a>",
+  "Version {version}": "Version {version}",
   "Help: {about}": "Hilfe: {about}",
   "Which language do you want to check?": "Welche Sprache möchtest du prüfen?",
   "IPA characters": "IPA-Zeichen",

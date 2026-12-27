@@ -554,6 +554,7 @@ const messages: Messages = {
     "Vous vérifiez plus que quelques cartes ou mots sur un ordinateur ? Essayez les raccourcis clavier : {key} montre la réponse, {key2} confirme et passe à la carte suivante. Votre main n’a pas à bouger, et vous apprenez les touches en quelques minutes : les boutons les montrent.",
   "More questions? Ask the person who invited you. <a>Privacy</a>":
     "D’autres questions ? Demandez à la personne qui vous a invité. <a>Confidentialité</a>",
+  "Version {version}": "Version {version}",
   "Help: {about}": "Aide : {about}",
   "Which language do you want to check?":
     "Quelle langue voulez-vous vérifier ?",

@@ -1,7 +1,8 @@
 import { rich, t } from "../lib/i18n";
 import { useEffect, type ReactNode } from "react";
-import { useAccount } from "../lib/app";
+import { session, useAccount } from "../lib/app";
 import { link } from "../lib/router";
+import { useStore } from "../lib/store";
 import { ConceptSection } from "./ConceptHelp";
 import { Frame } from "./Frame";
 import { ShortcutsSection } from "./Shortcuts";
@@ -9,6 +10,7 @@ import { ShortcutsSection } from "./Shortcuts";
 /** The most important things in one place. The (?) in the pages explain the details. */
 export default function HelpPage() {
   const isAdmin = useAccount().role === "admin";
+  const version = useStore(session)?.version ?? "";
   useEffect(() => {
     // The page loads after the browser looked for the place.
     if (location.hash)
@@ -208,6 +210,7 @@ export default function HelpPage() {
             { a: (x) => <a {...link("/privacy")}>{x}</a> },
           )}
         </p>
+        <p className="muted">{t("Version {version}", { version })}</p>
       </main>
     </Frame>
   );

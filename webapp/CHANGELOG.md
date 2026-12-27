@@ -5,6 +5,10 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 
 ## Unreleased
 
+### New
+
+- The page "Help" shows the version of the app at the bottom.
+
 ## 0.3.0 - 2026-12-27
 
 ### New
