@@ -369,7 +369,8 @@ class Accounts:
             target=mailer.send, args=(email, subject, text), daemon=True
         ).start()
 
-    def set_password(self, account: Row, password: str) -> None:
+    def set_password(self, account: Row, password: str, session: str) -> None:
+        """Signs out all other devices: somebody else may use one of them."""
         if not account["email"]:
             raise AccountError("needs_email", "Confirm an e-mail address first.")
         if len(password) < MIN_PASSWORD:
@@ -377,6 +378,12 @@ class Accounts:
                 "invalid", f"Use at least {MIN_PASSWORD} characters.", field="password"
             )
         self.update(account["id"], password_hash=self.hasher.hash(password[:500]))
+        with self.store.writing() as conn:
+            conn.execute(
+                "DELETE FROM credential WHERE account_id = ? AND kind = 'session' "
+                "AND token_hash <> ?",
+                (account["id"], token_hash(session)),
+            )
 
     def login(self, value: str, password: str, address: str) -> str:
         email = value.strip().lower()

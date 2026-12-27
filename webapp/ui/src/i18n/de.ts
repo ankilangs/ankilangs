@@ -642,7 +642,8 @@ const messages: Messages = {
   "Open the link in the e-mail that we sent you":
     "Öffne den Link in der E-Mail, die wir dir geschickt haben",
   "New e-mail address": "Neue E-Mail-Adresse",
-  "Password saved": "Passwort gespeichert",
+  "Password saved. All other devices are signed out.":
+    "Passwort gespeichert. Alle anderen Geräte sind abgemeldet.",
   "New password (at least 10 characters)":
     "Neues Passwort (mindestens 10 Zeichen)",
   "Password (at least 10 characters)": "Passwort (mindestens 10 Zeichen)",

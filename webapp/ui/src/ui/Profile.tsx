@@ -294,9 +294,10 @@ export function ProfilePage() {
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  void attempt(save({ password }), t("Password saved")).then(
-                    () => setPassword(""),
-                  );
+                  void attempt(
+                    save({ password }),
+                    t("Password saved. All other devices are signed out."),
+                  ).then(() => setPassword(""));
                 }}
               >
                 <label>

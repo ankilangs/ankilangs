@@ -114,6 +114,16 @@ def test_password(server, ana):
     assert person.get("session")["account"]["name"] == "Ana"
 
 
+def test_a_new_password_signs_out_the_other_devices(server, ana):
+    _with_email(server, ana, "ana@example.org")
+    other, stranger = Person(server, ana.id), server.person("Bea", "es_es")
+    ana.http.patch("/api/session", json={"password": "short"})
+    assert other.get("session")["account"]
+    ana.http.patch("/api/session", json={"password": "long enough 1"})
+    assert other.get("session")["account"] is None
+    assert ana.get("session")["account"] and stranger.get("session")["account"]
+
+
 def test_too_many_logins(server):
     http = server.visitor().http
     login = {"email": "ana@example.org", "password": "guess"}

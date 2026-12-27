@@ -309,7 +309,8 @@ def create_app(
             values["settings"] = settings
         account = accounts.update(account["id"], **values)
         if body.password is not None:
-            accounts.set_password(account, body.password)
+            session = request.cookies.get(cookie, "")
+            accounts.set_password(account, body.password, session)
         if body.email is not None:
             accounts.change_email(account, body.email, _accept(request))
         return session_body(Caller(accounts.get(account["id"]), False))

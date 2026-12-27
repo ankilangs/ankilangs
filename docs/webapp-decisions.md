@@ -516,4 +516,5 @@ From Ultimate History, with other limits.
 - **Removal of a name changes only what this person changed,** because people select their name for the credits. It also covers sentences.
 - **The server writes no access log.** It would save IP addresses, and the privacy notice says that the app does not.
 - **Only proxies in private networks can give the address of a client.** Otherwise a client can send any address and avoid the limits.
+- **A new password signs out all other devices.** Login links that are still valid continue to work: "Cancel access" stops them.
 - **Only admins (`al-tools`) can give the source of a recording.** For reviewers, it is always their name.
