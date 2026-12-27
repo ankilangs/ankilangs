@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- The source of the preview images. See "Preview images" in website/README.md. -->
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden; position: relative;
+    font-family: "Noto Sans", "Noto Sans Devanagari", "Noto Sans Arabic", sans-serif;
+    color: #fff;
+    background:
+      radial-gradient(900px 600px at 100% 0%, #17a08f 0%, transparent 65%),
+      radial-gradient(700px 500px at 0% 100%, #083f52 0%, transparent 70%),
+      #0b6a73;
+  }
+  .brand { position: absolute; left: 72px; top: 60px; display: flex; align-items: center; gap: 20px; font-size: 34px; font-weight: 700; }
+  .brand img { width: 72px; }
+  .card {
+    position: absolute; width: 330px; height: 190px; border-radius: 22px; background: #fff; color: #12292e;
+    box-shadow: 0 18px 40px #0427314d; display: grid; place-content: center; text-align: center; gap: 6px;
+  }
+  .card b { font-size: 46px; line-height: 1.25; }
+  .card span { font-size: 25px; color: #4d686d; }
+  .card i { position: absolute; left: 0; right: 0; top: 0; height: 12px; border-radius: 22px 22px 0 0; }
+  .text { display: none; }
+  .app .text { display: block; position: absolute; left: 72px; top: 205px; width: 610px; }
+  .app h1 { font-size: 66px; line-height: 1.12; }
+  .app p { font-size: 31px; line-height: 1.4; margin-top: 24px; color: #d7efec; }
+</style>
+<body>
+  <div class="brand"><img src="../../static/logo.png" /> <span id="name">AnkiLangs</span></div>
+  <div class="text">
+    <h1>Are these words right?</h1>
+    <p>Listen, read and correct the words of free Anki decks.</p>
+  </div>
+  <div class="card" style="left: 800px; top: 48px; transform: rotate(5deg)"><i style="background: #d9364a"></i><b>el perro</b><span>/el ˈpe.ro/</span></div>
+  <div class="card" style="left: 728px; top: 222px; transform: rotate(-4deg)"><i style="background: #f0a030"></i><b dir="rtl">كَلْب</b><span>/kalb/</span></div>
+  <div class="card" style="left: 822px; top: 396px; transform: rotate(3deg)"><i style="background: #8cc63f"></i><b>le chien</b><span>/lə ʃjɛ̃/</span></div>
+  <script>
+    if (location.hash === "#app") {
+      document.body.className = "app";
+      document.getElementById("name").textContent = "AnkiLangs Review";
+    }
+  </script>
+</body>

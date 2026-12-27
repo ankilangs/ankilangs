@@ -1,5 +1,6 @@
 ---
 title: "Inspiration & Resources"
+description: "Projects, ideas and resources that influenced AnkiLangs, and that can help you to learn a language."
 weight: 80
 aliases:
   - /docs/inspiration/

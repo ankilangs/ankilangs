@@ -1,5 +1,6 @@
 ---
 title: "Roadmap"
+description: "What could come next for AnkiLangs: more languages, more kinds of decks and better tools."
 weight: 50
 aliases:
   - /docs/roadmap/

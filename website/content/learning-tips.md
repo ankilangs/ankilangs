@@ -1,5 +1,6 @@
 ---
 title: "Learning Tips"
+description: "Tips to learn a language with Anki: study habits, deck options and the four kinds of cards."
 weight: 30
 aliases:
   - /docs/learning-tips/

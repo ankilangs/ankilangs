@@ -1,5 +1,6 @@
 ---
 title: "Installation"
+description: "How to install Anki, import an AnkiLangs deck and update it later, on a computer or a phone."
 weight: 10
 aliases:
   - /docs/installation/

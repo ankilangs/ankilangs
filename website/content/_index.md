@@ -1,6 +1,6 @@
 ---
 weight: 1
-description: "High quality, open source Anki decks for language learning."
+description: "Free, open source Anki decks to learn languages: first words, phrases, alphabets and sounds, with audio and IPA."
 # bookFlatSection: false
 # bookToc: true
 # bookHidden: false

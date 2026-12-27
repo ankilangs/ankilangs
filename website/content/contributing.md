@@ -1,5 +1,6 @@
 ---
 title: "Contributing"
+description: "How to help AnkiLangs to make free Anki decks for more languages."
 weight: 60
 aliases:
   - /docs/contributing/

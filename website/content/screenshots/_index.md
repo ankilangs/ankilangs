@@ -1,5 +1,6 @@
 ---
 title: "Screenshots"
+description: "See the cards of the AnkiLangs decks: pronunciation, listening, reading and spelling."
 weight: 40
 aliases:
   - /docs/screenshots/

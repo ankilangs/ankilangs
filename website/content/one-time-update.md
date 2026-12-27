@@ -1,5 +1,6 @@
 ---
 title: "One-Time Update"
+description: "How to update an old AnkiLangs deck to the 2027 version without losing your learning progress."
 weight: 11
 ---
 

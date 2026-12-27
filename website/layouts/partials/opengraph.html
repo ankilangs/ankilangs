@@ -1,0 +1,40 @@
+{{- /* Preview in chats and social networks. The image has the title of the page. */ -}}
+{{- $title := partial "docs/title" . -}}
+{{- $big := $title -}}{{- $small := "Free Anki decks to learn languages" -}}
+{{- if .IsHome -}}
+  {{- $title = "AnkiLangs: free Anki decks to learn languages" -}}
+  {{- $big = "Learn languages with Anki" -}}{{- $small = "Free and open source decks" -}}
+{{- else if in $title " | " -}}
+  {{- $parts := split $title " | " -}}
+  {{- $big = replaceRE ` \(.+\)$` "" (index $parts 0) -}}{{- $small = index $parts 1 -}}
+  {{- with findRE `\(.+\)` $title }}{{ $small = printf "%s %s" $small (index . 0) }}{{ end -}}
+{{- end -}}
+{{- $font := resources.Get "og/NotoSans-Bold.ttf" -}}
+{{- $text := slice -}}{{- $line := "" -}}
+{{- range split $big " " -}}
+  {{- $longer := trim (printf "%s %s" $line .) " " -}}
+  {{- if gt (strings.RuneCount $longer) 16 -}}
+    {{- with $line }}{{ $text = $text | append . }}{{ end -}}{{- $line = . -}}
+  {{- else -}}{{- $line = $longer -}}{{- end -}}
+{{- end -}}
+{{- $text = $text | append $line -}}
+{{- $filters := slice -}}{{- $y := sub 330 (mul 42 (len $text)) -}}
+{{- range $text -}}
+  {{- $filters = $filters | append (images.Text . (dict "font" $font "size" 66 "color" "#ffffff" "x" 72 "y" $y)) -}}
+  {{- $y = add $y 80 -}}
+{{- end -}}
+{{- $filters = $filters | append (images.Text $small (dict "font" $font "size" 32 "color" "#bfe6e1" "x" 72 "y" (add $y 24))) -}}
+{{- $image := (resources.Get "og/base.png") | images.Filter $filters -}}
+{{- $image = $image.Process "jpg q88" -}}
+{{- $description := or .Description .Summary | plainify | htmlUnescape | chomp -}}
+<meta property="og:site_name" content="AnkiLangs">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="{{ $image.Permalink }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ $title }}, with cards in Spanish, Arabic and French">
+<meta name="twitter:card" content="summary_large_image">

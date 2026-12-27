@@ -1,5 +1,6 @@
 ---
 title: "Credits"
+description: "The projects, fonts and people that AnkiLangs builds on: thank you!"
 weight: 70
 aliases:
   - /docs/credits/

@@ -1,5 +1,6 @@
 ---
 title: "Decks"
+description: "All free AnkiLangs decks: first words, phrases, alphabets, sounds and sentences in many languages, with audio and IPA."
 aliases:
   - /docs/decks/
 weight: 5
