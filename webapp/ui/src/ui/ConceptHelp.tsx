@@ -1,5 +1,6 @@
 import { rich, t } from "../lib/i18n";
 import { link } from "../lib/router";
+import { BankPicture, BenchPicture, RiverPicture } from "./ConceptPictures";
 import { HelpTip } from "./HelpTip";
 
 /** Used everywhere the difference matters. The long text is in the help. */
@@ -26,7 +27,12 @@ export const ConceptSection = () => (
         "A <b>concept</b> is one meaning. It belongs to no language. A <b>word</b> belongs to one language: a text with its sound and its IPA. A phrase like “good morning” is a word here too.",
       )}
     </p>
-    <table className="example">
+    <p>
+      {t(
+        "In this table, each picture is a concept. The words are only names for it:",
+      )}
+    </p>
+    <table className="example concepts">
       <thead>
         <tr>
           <th>{t("Concept")}</th>
@@ -36,17 +42,23 @@ export const ConceptSection = () => (
       </thead>
       <tbody>
         <tr>
-          <td>{t("the bank (for money)")}</td>
+          <td>
+            <BankPicture label={t("the bank (for money)")} />
+          </td>
           <td>{t("the bank")}</td>
           <td>el banco</td>
         </tr>
         <tr>
-          <td>{t("the bank (of a river)")}</td>
+          <td>
+            <RiverPicture label={t("the bank (of a river)")} />
+          </td>
           <td>{t("the bank")}</td>
           <td>la orilla</td>
         </tr>
         <tr>
-          <td>{t("the bench")}</td>
+          <td>
+            <BenchPicture label={t("the bench")} />
+          </td>
           <td>{t("the bench")}</td>
           <td>el banco</td>
         </tr>

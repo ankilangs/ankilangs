@@ -1718,6 +1718,16 @@ table.example th {
   background: var(--surface-2);
 }
 
+table.example.concepts th:first-child {
+  width: 9rem;
+}
+.conceptpicture {
+  display: block;
+  width: 100%;
+  max-width: 8rem;
+  border-radius: 6px;
+}
+
 /* Pages without an account */
 .publicfooter {
   display: flex;

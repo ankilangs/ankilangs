@@ -715,5 +715,7 @@ const messages: Messages = {
   "No open words here. Change your choice below.":
     "Hier sind keine offenen Wörter. Ändere unten deine Auswahl.",
   "Do not confirm": "Nicht bestätigen",
+  "In this table, each picture is a concept. The words are only names for it:":
+    "In dieser Tabelle ist jedes Bild ein Konzept. Die Wörter sind nur Namen dafür:",
 };
 export default messages;
