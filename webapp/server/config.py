@@ -11,6 +11,7 @@ from urllib.parse import urlparse
 class Config:
     data_dir: Path
     public_url: str = "http://localhost:8000"
+    ui_url: str = ""  # for login links, if Vite serves the UI
     admins: frozenset[str] = frozenset()  # GitHub logins, lower case
     github_client_id: str = ""
     github_client_secret: str = field(default="", repr=False)
@@ -42,6 +43,7 @@ class Config:
         config = Config(
             data_dir=Path(env.get("AL_DATA_DIR", "webapp-data")),
             public_url=env.get("AL_PUBLIC_URL", Config.public_url).rstrip("/"),
+            ui_url=env.get("AL_UI_URL", "").rstrip("/"),
             admins=frozenset(a.lower() for a in admins),
             github_client_id=env.get("AL_GITHUB_CLIENT_ID", ""),
             github_client_secret=secret("AL_GITHUB_CLIENT_SECRET"),

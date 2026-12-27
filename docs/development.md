@@ -23,7 +23,7 @@ All platforms require:
 - **uv** - Fast Python package installer and project manager
 - **Anki** - Flashcard application (for testing decks)
 - **CrowdAnki add-on** - Anki add-on for importing/exporting decks
-- **Just** (optional) - Task runner for simplified commands
+- **Make** (optional) - Task runner for simplified commands
 - **ffmpeg** (optional) - Required only for the web app and its tests
 
 ### Linux Setup
@@ -33,13 +33,10 @@ All platforms require:
 ```bash
 # Install system dependencies
 sudo apt update
-sudo apt install python3 python3-pip git ffmpeg
+sudo apt install python3 python3-pip git ffmpeg make
 
 # Install uv (Python package manager)
 curl -LsSf https://astral.sh/uv/install.sh | sh
-
-# Install Just (task runner) - optional but recommended
-curl --proto '=https' --tlsv1.2 -sSf https://just.systems/install.sh | bash -s -- --to ~/.local/bin
 
 # Install Anki
 # Download from https://apps.ankiweb.net/#download
@@ -64,7 +61,7 @@ Follow analogous instructions to the ones for Ubuntu/Debian above.
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
 # Install system dependencies
-brew install python git ffmpeg just
+brew install python git ffmpeg make
 
 # Install uv
 curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -173,19 +170,19 @@ ankilangs/
 ├── webapp/                     # Web app: the place to edit words, hints and audio
 ├── pyproject.toml              # Python project configuration
 ├── uv.lock                     # Locked dependency versions
-├── Justfile                    # Task runner commands
+├── Makefile                    # Task runner commands
 └── README.md                   # Project overview
 ```
 
 ### Key Directories Explained
 
 **`src/data/`** - `concepts.json`, `credits.json`, `words/`, `decks/` and `sentences/` are a copy of the data of the web app. **Never edit them:** the next
-`just pull` replaces them. Change the data in the app.
+`make pull` replaces them. Change the data in the app.
 
-**`src/data/ipa/`** - The IPA decks: one row per sound, with three example words (names of concepts of the 625 words). Not in the app: edit directly. `just build` adds GUIDs.
+**`src/data/ipa/`** - The IPA decks: one row per sound, with three example words (names of concepts of the 625 words). Not in the app: edit directly. `make build` adds GUIDs.
 
 **`src/data/alphabet/`** - The alphabet decks: one row per letter, in the order of learning. The examples are names of concepts of the 625 words, or
-`word|/IPA/|meaning`. Word 1 must have only letters that came before. Not in the app: edit directly. `just build` adds GUIDs.
+`word|/IPA/|meaning`. Word 1 must have only letters that came before. Not in the app: edit directly. `make build` adds GUIDs.
 
 **`src/note_models/`** - Defines how Anki cards look and behave. All 625-word decks share one set of HTML templates and one CSS file. `%LABEL%` is replaced by the language and the card type ("Spanish | Reading"), from `src/data/i18n/`. The names and IDs of the published note types are in `decks.yaml`. Never change them, or the fields and card templates: Anki would then ignore updates.
 
@@ -200,28 +197,28 @@ ankilangs/
 People change words, IPA, hints and audio only in the [web app](../webapp/README.md). Git has a copy:
 
 ```
-web app ── just pull ──► src/data (JSON), src/media/audio
+web app ── make pull ──► src/data (JSON), src/media/audio
                                    │  + note models, decks.yaml, small CSV files
-                                   ▼  just build
+                                   ▼  make build
                          build/<deck>/ (CrowdAnki format)
                                    │  CrowdAnki add-on
                                    ▼
                               Anki → .apkg
 ```
 
-- `just pull` makes `src/data` (JSON) and `src/media/audio` equal to the app. `AL_APP_URL` is another address of the app.
+- `make pull` makes `src/data` (JSON) and `src/media/audio` equal to the app. `AL_APP_URL` is another address of the app.
 - `uv run al-tools audio -l es_es` makes the audio that the app needs (missing, out of date, or marked by a reviewer) and
   sends it to the app. It needs a key in `AL_API_KEY`, from the page "Accounts", and a Google Cloud account with
   [authentication](https://cloud.google.com/docs/authentication/set-up-adc-local-dev-environment). It also makes missing audio of the
   alphabet decks, directly in `src/media/audio`.
-- `just build en_to_es_625` builds one deck. `build/` in Git changes only at a release. To test all decks, use
+- `make build DECKS=en_to_es_625` builds one deck. `build/` in Git changes only at a release. To test all decks, use
   `uv run al-tools build --output /tmp/build`.
 - `al-tools release` gets the newest data, shows the open problems of the deck and asks if you want to release it. The
   problems are saved in the release commit.
 - A scheduled job updates one pull request with new data each night, when the repository variable `AL_APP_IS_SOURCE` is `true`.
 
 While the app is not hosted, run it on your computer ([webapp/README.md](../webapp/README.md)): import, change the data, then
-`AL_APP_URL=http://localhost:8000 just pull` and commit. Only one app can be the source at a time.
+`AL_APP_URL=http://localhost:8000 make pull` and commit. Only one app can be the source at a time.
 
 ### Import into Anki
 
@@ -239,8 +236,8 @@ This project uses [Ruff](https://docs.astral.sh/ruff/) for linting and formattin
 Before committing code:
 
 ```bash
-just check-code  # Format + lint
-just test        # Run tests
+make check-code  # Format + lint
+make test        # Run tests
 ```
 
 ## Testing
@@ -249,7 +246,7 @@ Run the test suite:
 
 ```bash
 uv run pytest
-# Or: just test
+# Or: make test
 ```
 
 ### Writing Tests
@@ -275,7 +272,7 @@ Both fixtures resolve to a directory scoped to the current test function (e.g., 
 If you intentionally change test output:
 
 ```bash
-just test-update-golden
+make test-update-golden
 ```
 
 ## Learning Hints
@@ -330,7 +327,7 @@ uv run --group anki al-tools screenshots en_to_es_625
 ```
 
 To create a deck made of sentences (words in context, or grammar with gaps): as an admin, send `create_sentence_deck` to the app
-(`AppClient.change`), then add the notes on the page of the deck, or with `create_sentence_note`. Then `just pull`, and add a deck with
+(`AppClient.change`), then add the notes on the page of the deck, or with `create_sentence_note`. Then `make pull`, and add a deck with
 `deck_type: sentences`, the same ID, name and languages, and new IDs for Anki to `decks.yaml`. A new source language also needs the
 `sentence_…` card types in `src/data/i18n/`.
 
@@ -375,15 +372,15 @@ fix: correct IPA transcription for German "ich"
 docs: explain the release checklist
 ```
 
-## Task Runner (Just)
+## Task Runner (Make)
 
-The `Justfile` is a modern replacement of the `Makefile`. View all commands:
+View all commands:
 
 ```bash
-just
+make
 ```
 
-**Note:** Just is optional. All commands can be run directly with `uv run`.
+**Note:** Make is optional. All commands can be run directly with `uv run`.
 
 ## Release Process
 

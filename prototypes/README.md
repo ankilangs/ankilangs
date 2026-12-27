@@ -6,7 +6,7 @@ Small decks to try new kinds of cards, before a kind is built for real. **No nat
 files here are the old state and do not change the decks.
 
 ```bash
-just prototypes
+make prototypes
 ```
 
 This makes `.apkg` files for Anki and `preview.html` (all cards, in the browser) in `build/prototypes/`. Learning progress

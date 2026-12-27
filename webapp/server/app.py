@@ -115,7 +115,7 @@ def create_app(
             config.github_client_secret,
             f"{config.public_url}/auth/callback",
         )
-    accounts = Accounts(store, mailer, config.public_url)
+    accounts = Accounts(store, mailer, config.ui_url or config.public_url)
     cookie = "__Host-session" if config.https else "session"
 
     app = FastAPI(title="AnkiLangs", version=config.version, docs_url=None)
@@ -547,7 +547,7 @@ def create_app(
             return _file(config.ui_dir / path)
         index = config.ui_dir / "index.html"
         if not index.is_file():
-            raise HTTPException(404, error_body("no_ui", "run: just webapp-build"))
+            raise HTTPException(404, error_body("no_ui", "run: make webapp-build"))
         return FileResponse(index)
 
     return app

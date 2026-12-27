@@ -12,12 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: astral-sh/setup-uv@v7
-      - uses: extractions/setup-just@v4
-      - run: just check-code
+      - run: make check-code
       - name: Check no files were modified
         run: |
           if [ -n "$(git status --porcelain)" ]; then
-            echo "::error::Code formatting is out of date. Run 'just check-code' locally and commit the changes."
+            echo "::error::Code formatting is out of date. Run 'make check-code' locally and commit the changes."
             echo ""
             git diff
             exit 1
@@ -29,10 +28,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: astral-sh/setup-uv@v7
-      - uses: extractions/setup-just@v4
       - name: Install ffmpeg (for the recordings in the web app)
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
-      - run: just test
+      - run: make test
 
   webapp:
     runs-on: ubuntu-latest
@@ -40,17 +38,16 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: astral-sh/setup-uv@v7
-      - uses: extractions/setup-just@v4
       - uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
           cache-dependency-path: webapp/ui/package-lock.json
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
-      - run: just webapp-install webapp-check
+      - run: make webapp-install webapp-check
       - run: git diff --exit-code
       - run: cd webapp/ui && npx playwright install --with-deps chromium
-      - run: just webapp-e2e
+      - run: make webapp-e2e
 
   build:
     runs-on: ubuntu-latest
@@ -58,6 +55,5 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: astral-sh/setup-uv@v7
-      - uses: extractions/setup-just@v4
       # `build/` changes only at a release.
       - run: uv run al-tools build --output "$RUNNER_TEMP/build"

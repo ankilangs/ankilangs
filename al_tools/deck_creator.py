@@ -219,8 +219,8 @@ class DeckCreator:
         print("\n✓ Deck creation complete!")
         print("\nNext steps:")
         print("1. Add missing words and hints in the web app")
-        print("2. Get the data: just pull")
-        print(f"3. Build the deck: just build {self.deck_id}_625")
+        print("2. Get the data: make pull")
+        print(f"3. Build the deck: make build DECKS={self.deck_id}_625")
 
 
 def create_625_deck(source_locale: str, target_locale: str, version: str = "0.1.0-dev"):

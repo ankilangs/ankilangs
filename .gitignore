@@ -10,4 +10,5 @@ build/ankiweb_*
 build/review/
 build/prototypes/
 /webapp-data/
+/webapp-data-dev/
 /webapp/deploy/app.env

@@ -10,21 +10,36 @@ Design: [docs/design-webapp.md](../docs/design-webapp.md). Decisions made during
 
 ## Try it
 
-Needs `uv`, `just`, Node.js 22 or later, and `ffmpeg`.
+Needs `uv`, `make`, Node.js 22 or later, and `ffmpeg`.
 
 ```bash
-just webapp-install webapp-build
-uv run python -m webapp.server import       # data from src/ into webapp-data/
-uv run python -m webapp.server local-admin  # prints a login link for you
-just webapp-dev                             # http://localhost:8000
+make dev
 ```
 
-To work on the UI, also run `just webapp-ui` and open http://localhost:5173.
+This installs the UI packages, imports the data from `src/` and makes an admin and reviewers. Then it starts the server and the
+UI with live reload, and prints a login link for each user. Your test changes stay in `webapp-data-dev/` until `make clean`.
+
+- `make dev EMPTY=1`: users, but no data. It has its own database.
+- `make dev DATA=<folder>`: data in another folder. If it has a database, `make dev` adds no users.
+- `make clean dev`: start again with the newest data from `src/`.
+
+After a change of the Python code, stop `make dev` and start it again.
+
+## Real data
+
+While the app is not hosted, the real data is in `webapp-data/`. `make clean` does not delete it.
+
+```bash
+make webapp-build
+uv run python -m webapp.server import       # only once: data from src/ into webapp-data/
+uv run python -m webapp.server local-admin  # prints a login link for you
+make webapp-server                          # http://localhost:8000
+```
 
 ## Checks
 
 ```bash
-just test          # includes the server
-just webapp-check  # format, lint, types and unit tests of the UI
-just webapp-e2e    # browser tests: phone and desktop
+make test          # includes the server
+make webapp-check  # format, lint, types and unit tests of the UI
+make webapp-e2e    # browser tests: phone and desktop
 ```

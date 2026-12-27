@@ -15,7 +15,7 @@ labels and the file names of releases do not change.
 
 ### 2. The CSV files are gone before the app is hosted
 
-Decided by the maintainer (2026-12-26). `just build` uses the JSON files and the new card rules. The
+Decided by the maintainer (2026-12-26). `make build` uses the JSON files and the new card rules. The
 [report of differences](concept-model-differences.md) shows what changed. Until the app is hosted, data is changed with the app on
 a computer.
 

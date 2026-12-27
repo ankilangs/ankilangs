@@ -583,11 +583,11 @@ def run_release(
 
     if dry_run:
         print("\n✓ Validation passed. Here's what would be done:\n")
-        print("  1. Run pre-release checks (just check-code)")
+        print("  1. Run pre-release checks (make check-code)")
         print(f"  2. Update versions to {target_version}")
         print(f"     • {deck.description_file} (full regeneration)")
         print("     • decks.yaml")
-        print(f"  3. Run build (just build {deck_id})")
+        print(f"  3. Run build (make build DECKS={deck_id})")
         print("  4. Generate website page")
         print(
             f"  5. Create release commit: 'release: {deck.tag_name} {target_version}'"
@@ -612,7 +612,7 @@ def run_release(
         print("[2/7] Running pre-release checks...\n")
         print("  • Running code checks...")
         result = subprocess.run(
-            ["just", "check-code"],
+            ["make", "check-code"],
             capture_output=True,
             text=True,
             check=False,
@@ -640,7 +640,7 @@ def run_release(
         # Step 4: Build
         print("[4/7] Running build...\n")
         # `build/` of a deck changes only when it is released.
-        command = ["just", "build", deck_id]
+        command = ["make", "build", f"DECKS={deck_id}"]
         print(f"  • Running {' '.join(command)}...")
         result = subprocess.run(
             command,
@@ -915,9 +915,9 @@ def finalize_release(registry: DeckRegistry, deck_id: str, apkg_path: Path):
     # Step 6: Build with dev version and create post-release commit
     print("[6/6] Building and creating post-release commit...\n")
 
-    print("  • Running just build...")
+    print("  • Running make build...")
     build_result = subprocess.run(
-        ["just", "build"],
+        ["make", "build"],
         capture_output=True,
         text=True,
         check=False,

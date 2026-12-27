@@ -2,7 +2,7 @@ import type { ClientRequest } from "node:http";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
-// `just webapp-dev`: Vite has the pages, the Python server has the data.
+// `make dev`: Vite has the pages, the Python server has the data.
 const BACKEND = "http://localhost:8000";
 const proxy = {
   target: BACKEND,

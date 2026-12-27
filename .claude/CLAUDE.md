@@ -17,15 +17,15 @@
 
 ## Code Verification
 Before committing code, always:
-1. `just check-code && just test`
+1. `make check-code && make test`
 
 Before committing language data changes, always:
 1. `uv run al-tools build --output /tmp/build` (builds all decks). `build/` changes only at a release.
 
 ## Language Data Management
 **CRITICAL**: Never edit `concepts.json`, `credits.json`, `words/`, `decks/` or `sentences/` in `src/data/`. Change the data in the web app, by hand or
-through its API, then `just pull`. See `docs/development.md` ("Data from the Web App"). The app is not hosted yet: run it locally
-(`webapp/README.md`) and use `AL_APP_URL=http://localhost:8000`.
+through its API, then `make pull`. See `docs/development.md` ("Data from the Web App"). The app is not hosted yet: run it locally
+(`webapp/README.md`, "Real data") and use `AL_APP_URL=http://localhost:8000`.
 
 - API: `POST /api/changes` with operations (`webapp/server/ops.py`), key in `AL_API_KEY`. Use `AppClient` in `al_tools/app_client.py`.
 - IPA must be enclosed in forward slashes: `/ˈɛksæmpəl/`. Every word needs text and IPA.
@@ -85,11 +85,12 @@ Hints disambiguate ambiguous words without revealing the translation. There are 
 Follow the testing guidelines in `docs/development.md`.
 
 ## Common Commands
-- `just build <deck>`: Build a deck into `build/`
-- `just pull`: Get the newest data from the app
-- `just check-code`: Format and lint code
-- `just test`: Run tests
-- `just test-update-golden`: Update expected test output files
+- `make build DECKS=<deck>`: Build a deck into `build/`
+- `make dev`: Run the web app with test data and test users
+- `make pull`: Get the newest data from the app
+- `make check-code`: Format and lint code
+- `make test`: Run tests
+- `make test-update-golden`: Update expected test output files
 
 ## Documentation
 - `docs/development.md`: Workflows and instructions for developers
