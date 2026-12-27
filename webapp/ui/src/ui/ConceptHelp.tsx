@@ -29,6 +29,11 @@ export const ConceptSection = () => (
     </p>
     <p>
       {t(
+        "The concept of “good morning” is a friendly greeting between people at the start of the day. So the Spanish word for it is “buenos días”. It literally says “good days”, but people use it for the same greeting.",
+      )}
+    </p>
+    <p>
+      {t(
         "In this table, each picture is a concept. The words are only names for it:",
       )}
     </p>

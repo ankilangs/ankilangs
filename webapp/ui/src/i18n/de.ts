@@ -471,6 +471,8 @@ const messages: Messages = {
     "„The bank“ ist ein englisches Wort mit zwei Begriffen: die Bank für Geld und das Ufer eines Flusses. Spanisch hat dafür zwei Wörter: „el banco“ und „la orilla“.",
   "A <b>concept</b> is one meaning. It belongs to no language. A <b>word</b> belongs to one language: a text with its sound and its IPA. A phrase like “good morning” is a word here too.":
     "Ein <b>Begriff</b> ist eine Bedeutung. Er gehört zu keiner Sprache. Ein <b>Wort</b> gehört zu einer Sprache: ein Text mit seinem Klang und seiner IPA. Auch ein Ausdruck wie „good morning“ ist hier ein Wort.",
+  "The concept of “good morning” is a friendly greeting between people at the start of the day. So the Spanish word for it is “buenos días”. It literally says “good days”, but people use it for the same greeting.":
+    "Der Begriff hinter „good morning“ ist ein freundlicher Gruß zwischen Menschen am Anfang des Tages. Deshalb ist das spanische Wort dafür „buenos días“. Wörtlich heißt das „gute Tage“, aber man benutzt es für denselben Gruß.",
   Concept: "Begriff",
   "English word": "Englisches Wort",
   "Spanish word": "Spanisches Wort",

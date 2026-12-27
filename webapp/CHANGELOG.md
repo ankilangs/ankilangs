@@ -11,6 +11,7 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 
 ### Changed
 
+- The help explains better why a phrase such as "good morning" is one concept.
 - After listening, two buttons have clearer names: "No, don't confirm" and "Continue with review".
 
 ## 0.3.0 - 2026-12-27
