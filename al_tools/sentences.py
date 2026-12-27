@@ -14,7 +14,6 @@ The examples of letters and sounds are names of concepts. A letter can also have
 """
 
 import hashlib
-import html
 import json
 import re
 from collections import defaultdict
@@ -23,6 +22,7 @@ from collections.abc import Callable, Mapping
 from al_tools.cards import INFO, SERIOUS, Problem
 from al_tools.i18n import get_card_type_name, get_language_name
 from al_tools.alphabet import own_word, show as show_letter
+from al_tools.markup import to_html
 from al_tools.model import PRIORITIES, Check, Data, SentenceDeck, SentenceNote
 
 ASKED = re.compile(r"\{(.+?)\}")
@@ -96,12 +96,8 @@ CARD_TYPES = {
 # ---------------------------------------------------------------- Text
 
 
-def _html(text: str) -> str:
-    return html.escape(text, quote=False).replace("\n", "<br>")
-
-
 def show(sentence: str) -> str:
-    return ASKED.sub(r"<b>\1</b>", _html(sentence))
+    return ASKED.sub(r"<b>\1</b>", to_html(sentence))
 
 
 def gap(sentence: str, first_letter: bool = False) -> str:
@@ -109,11 +105,11 @@ def gap(sentence: str, first_letter: bool = False) -> str:
 
     def hide(asked: str) -> str:
         words = [w if len(w) == 1 else f"{w[0]}…" for w in asked.split()]
-        shown = _html(" ".join(words)) if first_letter else "…"
+        shown = to_html(" ".join(words)) if first_letter else "…"
         return f'<span class="gap">{shown}</span>'
 
     parts = ASKED.split(sentence)  # text, asked, text, asked, text
-    return "".join(hide(p) if n % 2 else _html(p) for n, p in enumerate(parts))
+    return "".join(hide(p) if n % 2 else to_html(p) for n, p in enumerate(parts))
 
 
 def sentences_of(fields: Mapping[str, str]) -> list[str]:
@@ -199,7 +195,7 @@ def anki_fields(deck: SentenceDeck, note: SentenceNote) -> dict[str, str]:
     """The fields of the note type, as HTML."""
     raw = note.fields
     out = {
-        column: _html(raw.get(name, ""))
+        column: to_html(raw.get(name, ""))
         for name, column in KINDS[deck.kind].items()
         if column
     }
@@ -221,10 +217,10 @@ def pair_fields(note: SentenceNote) -> list[str]:
     for number, slot in ((1, ""), (2, "text_2")):
         audio = note.recording(slot).audio
         out += [
-            _html(raw[f"text_{number}"]),
+            to_html(raw[f"text_{number}"]),
             f"[sound:{audio}]" if audio else "",
-            _html(raw[f"ipa_{number}"]),
-            _html(raw[f"meaning_{number}"]),
+            to_html(raw[f"ipa_{number}"]),
+            to_html(raw[f"meaning_{number}"]),
         ]
     return out
 

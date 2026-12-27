@@ -13,6 +13,7 @@ from dataclasses import dataclass
 
 from al_tools.i18n import get_card_type_name, get_language_name, get_ui_string
 from al_tools.ipa import Examples
+from al_tools.markup import to_html
 from al_tools.model import Recording, SentenceDeck, SentenceNote
 
 MAX_SHAPES = 4  # each has a card template
@@ -210,9 +211,8 @@ def show(letter: str) -> str:
 
 
 def mark(text: str, letter: str) -> str:
-    """Marks the syllable with the letter. A part of a syllable cannot have its own color."""
-
-    text = _split(text)
+    """HTML that marks the syllable with the letter. A part of a syllable cannot have its own color."""
+    text = to_html(_split(text))
 
     def color(match: re.Match[str]) -> str:
         if not _has(match[0], letter):
@@ -277,9 +277,13 @@ class Letters:
         found = [self._word(row[n], note.recording(n)) for n in names]
         audio = _sound(note.audio)
         write = "" if row["romanization"] == "–" else row["romanization"]
-        fields = [show(letter), audio, row["romanization"], row["ipa"]]
-        fields += [row["group"], row["sound"], row.get("tip", ""), row.get("hint", "")]
-        fields += [*_shape_fields(letter, self.deck.source_locale), "", write]
+        fields = [to_html(show(letter)), audio]
+        fields += [
+            to_html(row.get(name, ""))
+            for name in ("romanization", "ipa", "group", "sound", "tip", "hint")
+        ]
+        shapes_ = _shape_fields(letter, self.deck.source_locale)
+        fields += [*map(to_html, shapes_), "", to_html(write)]
 
         reading = ""
         if row.get("word_1") and number >= NO_READING[locale]:
@@ -289,24 +293,25 @@ class Letters:
                 raise ValueError(f"{reading} has {' '.join(new)}, too early")
             if self.read.setdefault(reading, note.id) != note.id:
                 raise ValueError(f"{reading} is word 1 of two letters")
-        fields.append(reading)
+        fields.append(to_html(reading))
         for word in found:
             fields += [mark(word.text, letter)]
-            fields += [romanize(word.ipa, locale, word.text), word.ipa]
-            fields += [_sound(word.audio), word.meaning]
+            fields += [to_html(romanize(word.ipa, locale, word.text))]
+            fields += [to_html(word.ipa), _sound(word.audio), to_html(word.meaning)]
         fields += [""] * (5 * (3 - len(found)))
 
         if row.get("listen_for"):
             word = self._word(row.get("listen_to", ""), note.recording("listen_to"))
             found.append(word)
             fields += _listening(row["listen_for"], word)
-            fields += [f"{romanize(word.ipa, locale, word.text)}: {word.meaning}"]
+            romanized = romanize(word.ipa, locale, word.text)
+            fields += [to_html(f"{romanized}: {word.meaning}")]
         else:
             fields += [""] * 5
         sources = [w.source for w in found]
         if audio:
             sources.append(note.audio_source)
-        shown = dict.fromkeys(s.replace("\n", "<br>") for s in sources if s)
+        shown = dict.fromkeys(to_html(s) for s in sources if s)
         fields.append("Audio:<br>" + "<br><br>".join(shown) if shown else "")
         return fields
 
@@ -317,5 +322,10 @@ def _listening(listen_for: str, word: Word) -> list[str]:
     heard = [p for p in pair if _has(word.text, p)]
     if len(pair) != 2 or len(heard) != 1 or not word.audio:
         raise ValueError(f"{word.text} needs audio and one of {listen_for}")
-    options = " &nbsp;or&nbsp; ".join(show(p) for p in pair)
-    return [_sound(word.audio), options, show(heard[0]), mark(word.text, heard[0])]
+    options = " &nbsp;or&nbsp; ".join(to_html(show(p)) for p in pair)
+    return [
+        _sound(word.audio),
+        options,
+        to_html(show(heard[0])),
+        mark(word.text, heard[0]),
+    ]

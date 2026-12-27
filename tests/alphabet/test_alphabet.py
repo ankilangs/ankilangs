@@ -233,3 +233,23 @@ def test_marked_arabic_letters_keep_their_shape():
 )
 def test_romanization_of_arabic(ipa, text, expected):
     assert romanize(ipa, "ar_xa", text) == expected
+
+
+@pytest.mark.parametrize("deck_id", ["en_to_ar_alphabet", "en_to_hi_alphabet"])
+def test_texts_are_escaped(deck_id):
+    data = data_files.read(REPO / "src/data")
+    deck = data.sentence_decks[deck_id]
+    bad, safe = "<img src=x>[sound:../x]", "&lt;img src=x&gt;&#91;sound:../x]"
+    names = ("ipa", "group", "sound", "tip", "hint")
+    for note in deck.notes.values():
+        note.fields |= dict.fromkeys(names, bad)
+    for word in data.words.values():
+        word.audio_source = bad
+        if word.locale == "en_us":  # the meaning
+            word.text = bad
+    model = note_decks.note_model(REPO / "src", deck)
+    for done in note_decks.render(data, deck, model).values():
+        assert not done.error
+        html = "".join(done.fields)
+        assert html.count(safe) >= len(names)
+        assert "<img" not in html and "../x" not in done.media

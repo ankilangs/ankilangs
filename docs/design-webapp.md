@@ -79,7 +79,7 @@ change(id TEXT PRIMARY KEY, account_id, at TEXT, title TEXT, ops JSON, inverse J
   again"), `closed`.
 - **GUIDs stay forever,** also for a note that is merged into another. If the notes separate again, the old GUID
   comes back.
-- **All texts are plain text.** The export escapes them. (No text, hint or note has HTML today.)
+- **All texts are plain text.** `al_tools/markup.py` escapes them for Anki and the preview. (No text, hint or note has HTML today.)
 - Names, versions and AnkiWeb IDs of the decks stay in `decks.yaml`.
 
 ## 3. Card rules

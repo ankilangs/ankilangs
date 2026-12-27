@@ -8,6 +8,7 @@ import re
 from dataclasses import dataclass
 
 from al_tools.i18n import get_card_type_name, get_language_name, get_ui_string
+from al_tools.markup import to_html
 from al_tools.model import Data, SentenceNote
 
 TEMPLATES = ("Symbol", "Listening", "Reading")
@@ -37,22 +38,24 @@ def examples_from_data(data: Data, locale: str) -> Examples:
     out = {}
     for concept in data.concepts.values():
         if word := data.main_word(concept.id, locale):
-            source = word.audio_source.replace("\n", "<br>")
-            out[concept.label] = Example(word.text, word.valid_ipa, word.audio, source)
+            out[concept.label] = Example(
+                word.text, word.valid_ipa, word.audio, word.audio_source
+            )
     return out
 
 
 def mark(ipa: str, symbol: str, html: str) -> str:
-    """Puts `html` in the place of the symbol: `/lə vɛ̃/` and /ɛ̃/.
+    """The IPA as HTML, with `html` in the place of the symbol: `/lə vɛ̃/` and /ɛ̃/.
 
     Only the last word counts, not the article before it. A vowel with a tilde is another sound than
     the one without.
     """
     article, space, word = ipa.rpartition(" ")
     pattern = re.escape(symbol) + "(?!\u0303)"
-    if len(re.findall(pattern, word)) != 1:
+    parts = re.split(pattern, word)
+    if len(parts) != 2:
         raise ValueError(f"/{symbol}/ must be once in {ipa}")
-    return article + space + re.sub(pattern, html, word)
+    return to_html(article + space + parts[0]) + html + to_html(parts[1])
 
 
 def sound_fields(
@@ -60,23 +63,24 @@ def sound_fields(
 ) -> list[str]:
     row, sources = note.fields, []
     symbol, known = row["symbol"], row["priority"] == KNOWN_SOUND
-    fields = [symbol, f"[sound:{note.audio}]" if note.audio else "", row["sound"]]
-    spellings = f"<b>{row['spellings']}</b>"
+    fields = [to_html(symbol), f"[sound:{note.audio}]" if note.audio else ""]
+    fields.append(to_html(row["sound"]))
+    spellings = f"<b>{to_html(row['spellings'])}</b>"
     fields.append(get_ui_string(source_locale, "usual_spellings", spellings))
-    fields.append(row.get("tip", ""))
+    fields.append(to_html(row.get("tip", "")))
     for number in "123":
         key = row[f"word_{number}"]
         word = examples.get(key)
         if word is None or not word.ipa or not word.audio:
             raise ValueError(f"{key!r} is not a word with IPA and audio")
-        ipa = mark(word.ipa, symbol, f"<b>{symbol}</b>")
-        fields += [word.text, ipa, f"[sound:{word.audio}]"]
+        ipa = mark(word.ipa, symbol, f"<b>{to_html(symbol)}</b>")
+        fields += [to_html(word.text), ipa, f"[sound:{word.audio}]"]
         if number == "1":
             # It is no exercise to hear a sound that English also has.
             question = mark(word.ipa, symbol, '<span class="gap">?</span>')
             fields.append("" if known else question)
         sources.append(word.source)
     if note.audio:
-        sources.append(note.audio_source.replace("\n", "<br>"))
-    fields.append("Audio:<br>" + "<br><br>".join(dict.fromkeys(sources)))
+        sources.append(note.audio_source)
+    fields.append("Audio:<br>" + "<br><br>".join(map(to_html, dict.fromkeys(sources))))
     return fields

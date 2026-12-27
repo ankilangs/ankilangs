@@ -13,6 +13,8 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Iterable
 
 from al_tools.i18n import get_ui_string_or_english
+from al_tools.markup import to_html as line
+from al_tools.markup import with_links
 from al_tools.model import (
     CARDS,
     EXTRA,
@@ -289,13 +291,6 @@ def _hint(deck: DeckData, note: Note, card: str) -> str:
 
 def note_fields(note: Note) -> list[str]:
     """The fields of the Anki note, as HTML."""
-
-    def line(text: str) -> str:
-        return html.escape(text, quote=False).replace("\n", "<br>")
-
-    def link(text: str) -> str:
-        return re.sub(r"(https?://[^\s<]+)", r'<a href="\1">\1</a>', line(text))
-
     return [
         line(note.source_text),
         line(note.target_text),
@@ -306,7 +301,7 @@ def note_fields(note: Note) -> list[str]:
         *(line(note.hints.get(card, "")) for card in CARDS[:2]),
         line(note.hints.get(READING, "")),
         line(note.hints.get(LISTENING, "")),
-        link(note.source),
+        with_links(note.source),
         note.link_id,
     ]
 

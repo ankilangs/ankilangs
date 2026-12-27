@@ -209,6 +209,17 @@ def test_fields_are_escaped_html():
     )
 
 
+def test_texts_cannot_leave_their_place():
+    b = Builder()
+    b.concept("cat", en="[sound:../../x.mp3]", es="[LaTeX]x[/latex]")
+    word = b.word("es", "[LaTeX]x[/latex]")
+    word.audio_source = 'https://x"onmouseover="alert(1)'
+    fields = note_fields(make_notes(b.data, "deck")[0])
+    assert fields[0] == "&#91;sound:../../x.mp3]"
+    assert fields[1] == "&#91;LaTeX]x&#91;/latex]"
+    assert '<a href="https://x">https://x</a>"onmouseover' in fields[10]
+
+
 # --- Problems
 
 

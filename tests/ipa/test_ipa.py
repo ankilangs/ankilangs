@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from al_tools import data_files
+from al_tools import data_files, note_decks
 from al_tools.build import build_decks
 from al_tools.ipa import examples_from_data, mark
 from al_tools.registry import DeckRegistry
@@ -106,3 +106,21 @@ def test_word_without_the_sound_stops_the_build(tmp_path):
             REPO / "decks.yaml",
             [DECK.deck_id],
         )
+
+
+def test_texts_are_escaped():
+    data = data_files.read(REPO / "src/data")
+    deck = data.sentence_decks[DECK.deck_id]
+    bad, safe = "<img src=x>[sound:../x]", "&lt;img src=x&gt;&#91;sound:../x]"
+    note = next(iter(deck.notes.values()))
+    note.fields |= {"sound": bad, "spellings": bad, "tip": bad}
+    for concept in data.concepts.values():
+        if concept.label == note.fields["word_1"]:
+            word = data.main_word(concept.id, "fr_fr")
+    word.text = word.ipa_for = word.audio_source = bad
+    model = note_decks.note_model(REPO / "src", deck)
+    done = note_decks.render(data, deck, model)[note.id]
+    assert not done.error
+    html = "".join(done.fields)
+    assert html.count(safe) == 5
+    assert "<img" not in html and "../x" not in done.media
