@@ -604,8 +604,6 @@ const messages: Messages = {
   "We need the data to work with you on the language decks, because you asked for that (GDPR, article 6.1.b), and to undo abuse (article 6.1.f). We give it to nobody, and there is no tracking. You can ask what we know about you, and have it corrected, deleted or exported. You can also complain to a data protection authority.":
     "Wir brauchen die Daten, um mit dir an den Sprachdecks zu arbeiten, weil du das wolltest (DSGVO, Artikel 6.1.b), und um Missbrauch rückgängig zu machen (Artikel 6.1.f). Wir geben sie niemandem, und es gibt kein Tracking. Du kannst fragen, was wir über dich wissen, und es korrigieren, löschen oder exportieren lassen. Du kannst dich auch bei einer Datenschutzbehörde beschweren.",
   "Which languages do you also know?": "Welche Sprachen kannst du noch?",
-  "The app shows the meaning of the words in the first one that you select.":
-    "Die App zeigt die Bedeutung der Wörter in der ersten Sprache, die du auswählst.",
   first: "erste",
   "You check: {languages}. The words play one after the other. Tap a word when something is wrong.":
     "Du prüfst: {languages}. Die Wörter laufen nacheinander ab. Tippe auf ein Wort, wenn etwas falsch ist.",
@@ -623,7 +621,6 @@ const messages: Messages = {
   "Delete it, and remove my name": "Löschen und meinen Namen entfernen",
   "Your e-mail address and logins are deleted. Your corrections and recordings stay in AnkiLangs.":
     "Deine E-Mail-Adresse und Logins werden gelöscht. Deine Korrekturen und Aufnahmen bleiben in AnkiLangs.",
-  "Your languages: {languages}": "Deine Sprachen: {languages}",
   Saved: "Gespeichert",
   "I can read IPA": "Ich kann IPA lesen",
   "Name for the credits (public)": "Name für die Danksagung (öffentlich)",
@@ -786,5 +783,21 @@ const messages: Messages = {
   "Play the audio": "Das Audio abspielen",
   "Select the languages": "Die Sprachen auswählen",
   "Accept and continue": "Zustimmen und weiter",
+  "The app shows the meaning of a word in the first one that you select, so that you can say if the word is right. This does not change what you can check.":
+    "Die App zeigt die Bedeutung eines Wortes in der ersten, die du auswählst, damit du sagen kannst, ob das Wort stimmt. Das ändert nicht, was du prüfen kannst.",
+  "You check: {languages}.": "Du prüfst: {languages}.",
+  "An admin selected this for you. You can correct and confirm the words and cards of these languages.":
+    "Ein Admin hat das für dich ausgewählt. Du kannst die Wörter und Karten dieser Sprachen korrigieren und bestätigen.",
+  "You see all decks with at least one language that you check: {languages}.":
+    "Du siehst alle Decks mit mindestens einer Sprache, die du prüfst: {languages}.",
+  "Your languages": "Deine Sprachen",
+  "The app needs to know two things about you:":
+    "Die App muss zwei Dinge über dich wissen:",
+  "<b>Which languages you check.</b> An admin selects them, because you know them very well. You can correct and confirm the words and cards of these languages. For everything else, you can write a comment.":
+    "<b>Welche Sprachen du prüfst.</b> Ein Admin wählt sie aus, weil du sie sehr gut kannst. Du kannst die Wörter und Karten dieser Sprachen korrigieren und bestätigen. Zu allem anderen kannst du einen Kommentar schreiben.",
+  "<b>Which languages you also know.</b> You select them in your <a>profile</a>. The app shows the meaning of a word in one of them, so that you can say if the word is right. They change nothing else.":
+    "<b>Welche Sprachen du auch kannst.</b> Du wählst sie in deinem <a>Profil</a> aus. Die App zeigt die Bedeutung eines Wortes in einer davon, damit du sagen kannst, ob das Wort stimmt. Sonst ändern sie nichts.",
+  "A deck has two languages: the one that the learner knows, and the new one. You see all decks with at least one language that you check. If you check English, these are almost all decks. Check only the cards of decks where you understand both languages.":
+    "Ein Deck hat zwei Sprachen: die, die der Lernende kann, und die neue. Du siehst alle Decks mit mindestens einer Sprache, die du prüfst. Wenn du Englisch prüfst, sind das fast alle Decks. Prüfe nur die Karten von Decks, bei denen du beide Sprachen verstehst.",
 };
 export default messages;

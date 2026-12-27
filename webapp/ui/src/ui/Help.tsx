@@ -53,6 +53,31 @@ export default function HelpPage() {
       </>,
     ],
     [
+      "languages",
+      t("Your languages"),
+      <>
+        <p>{t("The app needs to know two things about you:")}</p>
+        <ul>
+          <li>
+            {rich(
+              "<b>Which languages you check.</b> An admin selects them, because you know them very well. You can correct and confirm the words and cards of these languages. For everything else, you can write a comment.",
+            )}
+          </li>
+          <li>
+            {rich(
+              "<b>Which languages you also know.</b> You select them in your <a>profile</a>. The app shows the meaning of a word in one of them, so that you can say if the word is right. They change nothing else.",
+              { a: (x) => <a {...link("/profile")}>{x}</a> },
+            )}
+          </li>
+        </ul>
+        <p>
+          {t(
+            "A deck has two languages: the one that the learner knows, and the new one. You see all decks with at least one language that you check. If you check English, these are almost all decks. Check only the cards of decks where you understand both languages.",
+          )}
+        </p>
+      </>,
+    ],
+    [
       "words",
       t("Listen to words"),
       <ol key="words">

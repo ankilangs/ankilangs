@@ -1,7 +1,7 @@
-import { number, plural, rich, t } from "../lib/i18n";
+import { listOf, number, plural, rich, t } from "../lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import { get, messageOf } from "../lib/api";
-import { deckName, useAccount } from "../lib/app";
+import { deckName, languageName, useAccount } from "../lib/app";
 import { go, link } from "../lib/router";
 import type { DeckSummary } from "../lib/types";
 import { Frame } from "../ui/Frame";
@@ -42,6 +42,14 @@ export default function DeckList() {
                   "Here you see the cards as learners see them in Anki. Open a deck and say for each card if it is clear, or correct it.",
                 )}
               </p>
+              {locales.length > 0 && (
+                <p>
+                  {t(
+                    "You see all decks with at least one language that you check: {languages}.",
+                    { languages: listOf(locales.map(languageName)) },
+                  )}
+                </p>
+              )}
               <p>
                 {rich(
                   "<b>Problems</b> must be solved before a release, for example two cards with the same question.",

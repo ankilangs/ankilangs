@@ -37,7 +37,7 @@ function KnownLanguages({
       <legend>{t("Which languages do you also know?")}</legend>
       <p className="muted">
         {t(
-          "The app shows the meaning of the words in the first one that you select.",
+          "The app shows the meaning of a word in the first one that you select, so that you can say if the word is right. This does not change what you can check.",
         )}
       </p>
       <div className="chips">
@@ -201,9 +201,14 @@ export function ProfilePage() {
         <h1>{account.name}</h1>
         {account.locales.length > 0 && (
           <p>
-            {t("Your languages: {languages}", {
-              languages: account.locales.map(languageName).join(", "),
-            })}
+            {t("You check: {languages}.", {
+              languages: listOf(account.locales.map(languageName)),
+            })}{" "}
+            {account.role !== "admin" &&
+              t(
+                "An admin selected this for you. You can correct and confirm the words and cards of these languages.",
+              )}{" "}
+            <a {...link("/help#languages")}>{t("More in the help")}</a>
           </p>
         )}
         <section className="panel">

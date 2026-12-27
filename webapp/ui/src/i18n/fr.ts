@@ -603,8 +603,6 @@ const messages: Messages = {
     "Nous avons besoin des données pour travailler avec vous sur les paquets de langues, parce que vous l’avez demandé (RGPD, article 6.1.b), et pour annuler les abus (article 6.1.f). Nous ne les donnons à personne, et il n’y a pas de suivi. Vous pouvez demander ce que nous savons de vous, et le faire corriger, supprimer ou exporter. Vous pouvez aussi porter plainte auprès d’une autorité de protection des données.",
   "Which languages do you also know?":
     "Quelles autres langues connaissez-vous ?",
-  "The app shows the meaning of the words in the first one that you select.":
-    "L’application montre le sens des mots dans la première que vous choisissez.",
   first: "première",
   "You check: {languages}. The words play one after the other. Tap a word when something is wrong.":
     "Vous vérifiez : {languages}. Les mots jouent l’un après l’autre. Touchez un mot quand quelque chose est faux.",
@@ -622,7 +620,6 @@ const messages: Messages = {
   "Delete it, and remove my name": "Le supprimer, et retirer mon nom",
   "Your e-mail address and logins are deleted. Your corrections and recordings stay in AnkiLangs.":
     "Votre adresse e-mail et vos connexions sont supprimées. Vos corrections et enregistrements restent dans AnkiLangs.",
-  "Your languages: {languages}": "Vos langues : {languages}",
   Saved: "Enregistré",
   "I can read IPA": "Je sais lire l’API",
   "Name for the credits (public)": "Nom pour les remerciements (public)",
@@ -783,5 +780,21 @@ const messages: Messages = {
   "Play the audio": "Écouter l’audio",
   "Select the languages": "Choisir les langues",
   "Accept and continue": "Accepter et continuer",
+  "The app shows the meaning of a word in the first one that you select, so that you can say if the word is right. This does not change what you can check.":
+    "L’application montre le sens d’un mot dans la première que vous choisissez, pour que vous puissiez dire si le mot est juste. Cela ne change pas ce que vous pouvez vérifier.",
+  "You check: {languages}.": "Vous vérifiez : {languages}.",
+  "An admin selected this for you. You can correct and confirm the words and cards of these languages.":
+    "Un administrateur l’a choisi pour vous. Vous pouvez corriger et confirmer les mots et les cartes de ces langues.",
+  "You see all decks with at least one language that you check: {languages}.":
+    "Vous voyez tous les paquets avec au moins une langue que vous vérifiez : {languages}.",
+  "Your languages": "Vos langues",
+  "The app needs to know two things about you:":
+    "L’application doit savoir deux choses sur vous :",
+  "<b>Which languages you check.</b> An admin selects them, because you know them very well. You can correct and confirm the words and cards of these languages. For everything else, you can write a comment.":
+    "<b>Quelles langues vous vérifiez.</b> Un administrateur les choisit, car vous les connaissez très bien. Vous pouvez corriger et confirmer les mots et les cartes de ces langues. Pour tout le reste, vous pouvez écrire un commentaire.",
+  "<b>Which languages you also know.</b> You select them in your <a>profile</a>. The app shows the meaning of a word in one of them, so that you can say if the word is right. They change nothing else.":
+    "<b>Quelles langues vous connaissez aussi.</b> Vous les choisissez dans votre <a>profil</a>. L’application montre le sens d’un mot dans l’une d’elles, pour que vous puissiez dire si le mot est juste. Elles ne changent rien d’autre.",
+  "A deck has two languages: the one that the learner knows, and the new one. You see all decks with at least one language that you check. If you check English, these are almost all decks. Check only the cards of decks where you understand both languages.":
+    "Un paquet a deux langues : celle que l’apprenant connaît, et la nouvelle. Vous voyez tous les paquets avec au moins une langue que vous vérifiez. Si vous vérifiez l’anglais, ce sont presque tous les paquets. Vérifiez seulement les cartes des paquets dont vous comprenez les deux langues.",
 };
 export default messages;

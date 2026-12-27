@@ -606,8 +606,6 @@ const messages: Messages = {
   "We need the data to work with you on the language decks, because you asked for that (GDPR, article 6.1.b), and to undo abuse (article 6.1.f). We give it to nobody, and there is no tracking. You can ask what we know about you, and have it corrected, deleted or exported. You can also complain to a data protection authority.":
     "Necesitamos los datos para trabajar contigo en los mazos de idiomas, porque tú lo pediste (RGPD, artículo 6.1.b), y para deshacer abusos (artículo 6.1.f). No se los damos a nadie, y no hay rastreo. Puedes preguntar qué sabemos de ti y pedir que se corrija, se borre o se exporte. También puedes reclamar ante una autoridad de protección de datos.",
   "Which languages do you also know?": "¿Qué otros idiomas sabes?",
-  "The app shows the meaning of the words in the first one that you select.":
-    "La aplicación muestra el significado de las palabras en el primero que eliges.",
   first: "primero",
   "You check: {languages}. The words play one after the other. Tap a word when something is wrong.":
     "Revisas: {languages}. Las palabras suenan una tras otra. Toca una palabra cuando algo está mal.",
@@ -625,7 +623,6 @@ const messages: Messages = {
   "Delete it, and remove my name": "Borrarla y quitar mi nombre",
   "Your e-mail address and logins are deleted. Your corrections and recordings stay in AnkiLangs.":
     "Se borran tu dirección de correo y tus accesos. Tus correcciones y grabaciones se quedan en AnkiLangs.",
-  "Your languages: {languages}": "Tus idiomas: {languages}",
   Saved: "Guardado",
   "I can read IPA": "Sé leer el AFI",
   "Name for the credits (public)": "Nombre para los créditos (público)",
@@ -786,5 +783,21 @@ const messages: Messages = {
   "Play the audio": "Reproducir el audio",
   "Select the languages": "Elegir los idiomas",
   "Accept and continue": "Aceptar y continuar",
+  "The app shows the meaning of a word in the first one that you select, so that you can say if the word is right. This does not change what you can check.":
+    "La aplicación muestra el significado de una palabra en el primero que elijas, para que puedas decir si la palabra está bien. Esto no cambia lo que puedes revisar.",
+  "You check: {languages}.": "Revisas: {languages}.",
+  "An admin selected this for you. You can correct and confirm the words and cards of these languages.":
+    "Un administrador lo eligió para ti. Puedes corregir y confirmar las palabras y tarjetas de estos idiomas.",
+  "You see all decks with at least one language that you check: {languages}.":
+    "Ves todos los mazos con al menos un idioma que revisas: {languages}.",
+  "Your languages": "Tus idiomas",
+  "The app needs to know two things about you:":
+    "La aplicación necesita saber dos cosas sobre ti:",
+  "<b>Which languages you check.</b> An admin selects them, because you know them very well. You can correct and confirm the words and cards of these languages. For everything else, you can write a comment.":
+    "<b>Qué idiomas revisas.</b> Un administrador los elige, porque los sabes muy bien. Puedes corregir y confirmar las palabras y tarjetas de estos idiomas. Sobre todo lo demás puedes escribir un comentario.",
+  "<b>Which languages you also know.</b> You select them in your <a>profile</a>. The app shows the meaning of a word in one of them, so that you can say if the word is right. They change nothing else.":
+    "<b>Qué idiomas sabes además.</b> Los eliges en tu <a>perfil</a>. La aplicación muestra el significado de una palabra en uno de ellos, para que puedas decir si la palabra está bien. No cambian nada más.",
+  "A deck has two languages: the one that the learner knows, and the new one. You see all decks with at least one language that you check. If you check English, these are almost all decks. Check only the cards of decks where you understand both languages.":
+    "Un mazo tiene dos idiomas: el que ya sabe quien aprende, y el nuevo. Ves todos los mazos con al menos un idioma que revisas. Si revisas inglés, son casi todos. Revisa solo las tarjetas de mazos en los que entiendes los dos idiomas.",
 };
 export default messages;

@@ -284,6 +284,15 @@ function AccountForm({
         </label>
         <fieldset>
           <legend>Which languages does this person check?</legend>
+          <p className="muted">
+            Select the languages that this person knows very well. They can
+            correct and confirm the words of these languages, and see the decks
+            that have one of them. Only an admin can change this.
+          </p>
+          <p className="muted">
+            The person selects which languages they also know. This only decides
+            in which language they see the meaning of a word.
+          </p>
           <div className="chips">
             {languages.map((l) => (
               <label key={l.locale} className="chip">
