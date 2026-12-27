@@ -26,7 +26,7 @@ Without an account, people can read all decks and send feedback. They see no com
 1. The admin enters a name and languages, copies the login link and sends it, for example by chat.
 2. The reviewer opens the link and taps "Start". At the first visit they select the languages that they
    know, enter the name for the credits, say if they can read IPA, and accept CC BY-SA 4.0.
-3. The first word plays. An e-mail address or a password is optional, for people who want to come back.
+3. The start page of the review opens. The words play after a tap on "Start". An e-mail address or a password is optional, for people who want to come back.
 
 ### 2. Language review: is this the correct word, IPA and audio for the concept?
 

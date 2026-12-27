@@ -612,7 +612,6 @@ const messages: Messages = {
     "Je sais lire l’API, l’alphabet phonétique, par exemple {x}",
   "Name for the credits (optional, public)":
     "Nom pour les remerciements (facultatif, public)",
-  "Accept and start": "Accepter et commencer",
   "With this, you accept that your corrections and recordings are public with the license <a>CC BY-SA 4.0</a>, as all of AnkiLangs. <a2>Privacy</a2>":
     "Ainsi, vous acceptez que vos corrections et enregistrements soient publics avec la licence <a>CC BY-SA 4.0</a>, comme tout AnkiLangs. <a2>Confidentialité</a2>",
   "Some changes are not sent yet. Connect first.":
@@ -783,5 +782,6 @@ const messages: Messages = {
   "Next card": "Carte suivante",
   "Play the audio": "Écouter l’audio",
   "Select the languages": "Choisir les langues",
+  "Accept and continue": "Accepter et continuer",
 };
 export default messages;

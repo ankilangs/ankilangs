@@ -613,7 +613,6 @@ const messages: Messages = {
     "Ich kann IPA lesen, die Lautschrift, zum Beispiel {x}",
   "Name for the credits (optional, public)":
     "Name für die Danksagung (optional, öffentlich)",
-  "Accept and start": "Zustimmen und starten",
   "With this, you accept that your corrections and recordings are public with the license <a>CC BY-SA 4.0</a>, as all of AnkiLangs. <a2>Privacy</a2>":
     "Damit stimmst du zu, dass deine Korrekturen und Aufnahmen öffentlich sind, mit der Lizenz <a>CC BY-SA 4.0</a>, wie alles von AnkiLangs. <a2>Datenschutz</a2>",
   "Some changes are not sent yet. Connect first.":
@@ -786,5 +785,6 @@ const messages: Messages = {
   "Next card": "Nächste Karte",
   "Play the audio": "Das Audio abspielen",
   "Select the languages": "Die Sprachen auswählen",
+  "Accept and continue": "Zustimmen und weiter",
 };
 export default messages;

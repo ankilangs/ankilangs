@@ -11,7 +11,7 @@ export function Home() {
   const locales = account.locales.length ? account.locales : all;
   const [only] = locales;
   if (locales.length === 1 && only)
-    return <ReviewPage locale={only} selection="open" startNow={false} />;
+    return <ReviewPage locale={only} selection="open" />;
   return (
     <Frame>
       <main className="page wide">

@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { get, messageOf } from "../lib/api";
 import { languageName, queue, saveSettings, useAccount } from "../lib/app";
 import { read, write } from "../lib/idb";
-import { go, link } from "../lib/router";
+import { link } from "../lib/router";
 import { useStore } from "../lib/store";
 import { minutes } from "../lib/text";
 import type { Review, Settings } from "../lib/types";
@@ -42,11 +42,9 @@ const optionsOf = (settings: Settings): Options => ({
 export function ReviewPage({
   locale,
   selection: wanted,
-  startNow,
 }: {
   locale: string;
   selection: Selection;
-  startNow: boolean;
 }) {
   const account = useAccount();
   const [review, setReview] = useState<Review | null>(null);
@@ -105,7 +103,6 @@ export function ReviewPage({
       saved={saved}
       progressKey={key}
       wanted={wanted}
-      startNow={startNow}
       filter={filter}
       onFilter={setFilter}
       onReload={reload}
@@ -118,7 +115,6 @@ function LoadedReview({
   saved: loaded,
   progressKey,
   wanted,
-  startNow,
   filter,
   onFilter,
   onReload,
@@ -127,7 +123,6 @@ function LoadedReview({
   saved: Progress | undefined;
   progressKey: string;
   wanted: Selection;
-  startNow: boolean;
   filter: Filter;
   onFilter: (filter: Filter) => void;
   onReload: () => void;
@@ -191,15 +186,6 @@ function LoadedReview({
     setStage("listen");
     session.play();
   }, [session]);
-  const [started, setStarted] = useState(false);
-  useEffect(() => {
-    if (!startNow || started) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- once, after the welcome page
-    setStarted(true);
-    go(location.pathname, true);
-    begin();
-  }, [startNow, started, begin]);
-
   const finish = useCallback(() => {
     session.pause();
     setStage(session.state.get().marks.size ? "repair" : "confirm");

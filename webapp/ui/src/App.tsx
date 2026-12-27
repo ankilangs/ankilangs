@@ -126,7 +126,6 @@ function CurrentPage({ url, isAdmin }: { url: URL; isAdmin: boolean }) {
           key={id}
           locale={id}
           selection={url.searchParams.has("again") ? "again" : "open"}
-          startNow={url.searchParams.has("start")}
         />
       );
     case "decks":

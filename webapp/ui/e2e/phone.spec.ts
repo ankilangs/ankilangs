@@ -11,9 +11,10 @@ test("login link → listen → mark → record → confirm", async ({ page }) =
   await page.getByRole("button", { name: "Start" }).click();
   await expect(page.getByLabel("English", { exact: true })).toBeChecked();
   await page.getByLabel("Name for the credits").fill("Ana M.");
-  await page.getByRole("button", { name: "Accept and start" }).click();
+  await page.getByRole("button", { name: "Accept and continue" }).click();
 
-  // The first word plays without another tap.
+  // Nothing plays before the reviewer wants it.
+  await page.getByRole("button", { name: /^Start \(/ }).click();
   const lines = page.locator(".stream li");
   await expect(page.getByRole("button", { name: "Pause" })).toBeVisible();
   await expect(lines.nth(2)).toHaveClass(/now/, { timeout: 15_000 });

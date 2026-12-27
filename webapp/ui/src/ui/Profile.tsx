@@ -13,7 +13,6 @@ import {
 import { go, link } from "../lib/router";
 import { useStore } from "../lib/store";
 import type { Session } from "../lib/types";
-import { unlockSound } from "../review/player";
 import { ask } from "./Dialog";
 import { Frame } from "./Frame";
 import { ShortcutSwitch } from "./Shortcuts";
@@ -67,7 +66,7 @@ function KnownLanguages({
   );
 }
 
-/** The first visit. Short: the first word should play in less than a minute. */
+/** The first visit. Short: only what the app must know. */
 export function Welcome() {
   const account = useAccount();
   const [known, setKnown] = useState<string[]>(
@@ -82,7 +81,6 @@ export function Welcome() {
   const [problem, setProblem] = useState("");
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    unlockSound();
     try {
       await save({
         known_locales: known,
@@ -90,8 +88,7 @@ export function Welcome() {
         can_read_ipa: ipa,
         accept_license: true,
       });
-      const [first] = account.locales;
-      go(first ? `/review/${first}?start` : "/", true);
+      go("/", true); // the start page explains the review, and nothing plays yet
     } catch (e) {
       setProblem(messageOf(e));
     }
@@ -132,7 +129,9 @@ export function Welcome() {
           />
         </label>
         {problem && <p role="alert">{problem}</p>}
-        <button className="btn primary large">{t("Accept and start")}</button>
+        <button className="btn primary large">
+          {t("Accept and continue")}
+        </button>
         <p className="muted">
           {rich(
             "With this, you accept that your corrections and recordings are public with the license <a>CC BY-SA 4.0</a>, as all of AnkiLangs. <a2>Privacy</a2>",
