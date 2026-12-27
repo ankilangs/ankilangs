@@ -479,12 +479,45 @@ test("without an account: the table is only to read", async ({ page }) => {
   await expect(page.getByRole("button", { name: /Record|New/ })).toHaveCount(0);
   await expect(page.locator("optgroup[label='To do']")).toHaveCount(0);
 
+  await page.getByRole("button", { name: "Report a mistake" }).click();
+  await page.getByLabel("What is wrong or missing?").fill("Or el palo?");
+  await page.getByRole("button", { name: "Send" }).click();
+  await expect(page.getByText("Thank you! An admin")).toBeVisible();
+  await page.getByRole("button", { name: "Close" }).click();
+
   await page.getByRole("button", { name: "Languages" }).click();
   await page.getByLabel("French").uncheck();
   await page.getByRole("button", { name: "Done" }).click();
   await page.reload();
   await expect(page.getByRole("columnheader")).toHaveCount(4);
   expect(refused).toEqual([]);
+});
+
+test("a reviewer corrects their words in the table, and comments on others", async ({
+  page,
+}) => {
+  await signIn(page, info().reviewers[5]!);
+  await page.goto("/table");
+  await page.getByLabel("Search").fill("the lamp");
+  await expect(page.getByText(/^1 of \d+$/)).toBeVisible();
+  await page.keyboard.press("Enter");
+  const cell = page.getByRole("gridcell", { selected: true });
+  await page.keyboard.press("Enter");
+  await expect(cell.getByRole("textbox")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Edit" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Comment" }).click();
+  await page.getByLabel("Your comment for the admin").fill("Or the light?");
+  await page.getByRole("button", { name: "Send" }).click();
+  await expect(page.getByText("Comment sent. Thank you!")).toBeVisible();
+
+  await page.getByRole("gridcell").nth(2).dblclick();
+  await page.keyboard.type("la lamparita");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("gridcell").nth(2)).toContainText("la lamparita");
+  await saved(page);
+  await expect(page.getByText("not saved")).toHaveCount(0);
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(page.getByRole("gridcell").nth(2)).toContainText("la lámpara");
 });
 
 test("a reviewer opens the link on a card and goes on to correct it", async ({

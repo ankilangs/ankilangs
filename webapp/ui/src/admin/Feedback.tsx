@@ -160,12 +160,19 @@ export default function FeedbackPage() {
                   <div className="grow">
                     <p className="row">
                       {m.note_id && (
-                        <a {...link(`/n/${m.deck_id}/${m.note_id}`)}>
+                        <a
+                          {...link(
+                            m.deck_id
+                              ? `/n/${m.deck_id}/${m.note_id}`
+                              : `/table?concept=${m.note_id.split("-")[0]}`,
+                          )}
+                        >
                           {m.title || `${m.note_id} (gone)`}
                         </a>
                       )}
                       <span className="muted">
-                        {nameOf(m.deck_id)} · {when(m.at)}
+                        {m.note_id && !m.deck_id ? "Table" : nameOf(m.deck_id)}{" "}
+                        · {when(m.at)}
                       </span>
                     </p>
                     <p className="plaintext">{m.text}</p>

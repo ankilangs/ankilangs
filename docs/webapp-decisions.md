@@ -443,7 +443,7 @@ At most 23rem. A sentence breaks into lines as it does for most learners. The fo
 
 ### 56. Reviewers add words in a deck
 
-"Add a word" in a deck makes a new concept with a word in both languages of the deck, and in English. Reviewers see decks and cannot edit the table,
+"Add a word" in a deck makes a new concept with a word in both languages of the deck, and in English. In the table, they cannot add words,
 so they look for it there. The server asks for a word in one of their languages. Only that word counts as checked.
 
 - **The concept is in the list, so all decks with this list get it.** Until the other languages have a word, their decks show the
@@ -530,9 +530,10 @@ From Ultimate History, with other limits.
   keeps the place and the other words of the last visit.
 - **The IPA is visible until somebody switches it off.** "I can read IPA" only decides who is asked to confirm it.
 
-### 64. Visitors can read the table, and have settings
+### 64. The table is for everybody, and visitors have settings
 
-- **Everybody can read the table, only admins edit it.** Its data is in Git and in `/api/export` anyway. The page of a concept and the to-do
+- **Everybody can read the table.** Admins edit it, reviewers correct the words of their languages and comment on all others, and visitors
+  report mistakes to the page "Feedback". Its data is in Git and in `/api/export` anyway. The page of a concept and the to-do
   lists stay private: they have comments with names. The limit for visitors (decision 61) is also for the table.
 - **Settings of visitors** (shortcuts, IPA, answers, columns) are in the local storage of the browser. The server does not get them.
 - **"About" is for visitors, the help is for people with an account.**

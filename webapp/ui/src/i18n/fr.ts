@@ -796,5 +796,23 @@ const messages: Messages = {
     "<b>Quelles langues vous connaissez aussi.</b> Vous les choisissez dans votre <a>profil</a>. L’application montre le sens d’un mot dans l’une d’elles, pour que vous puissiez dire si le mot est juste. Elles ne changent rien d’autre.",
   "A deck has two languages: the one that the learner knows, and the new one. You see all decks with at least one language that you check. If you check English, these are almost all decks. Check only the cards of decks where you understand both languages.":
     "Un paquet a deux langues : celle que l’apprenant connaît, et la nouvelle. Vous voyez tous les paquets avec au moins une langue que vous vérifiez. Si vous vérifiez l’anglais, ce sont presque tous les paquets. Vérifiez seulement les cartes des paquets dont vous comprenez les deux langues.",
+  "Connected to the existing word “{word}”": "Relié au mot existant « {word} »",
+  "Record or upload audio": "Enregistrer ou envoyer un audio",
+  "Edit the IPA": "Modifier l’API",
+  "Undo your last change": "Annuler votre dernière modification",
+  "Edit. Again: save and go down":
+    "Modifier. Encore une fois : enregistrer et descendre",
+  "Save and go to the next language":
+    "Enregistrer et passer à la langue suivante",
+  "Cancel, or close": "Annuler ou fermer",
+  "No audio": "Pas d’audio",
+  "Audio of {word}": "Audio de {word}",
+  Undone: "Annulé",
+  "Nothing to undo here. Older changes: page “Changes”":
+    "Rien à annuler ici. Modifications plus anciennes : « Vos modifications » dans le profil",
+  "You can correct the words of the languages that you check: double-click a word. For all others, write a comment.":
+    "Vous pouvez corriger les mots des langues que vous vérifiez : double-cliquez sur un mot. Pour tous les autres, écrivez un commentaire.",
+  "Is a word wrong or missing? Select it, and report the mistake.":
+    "Un mot est faux ou manque ? Sélectionnez-le et signalez l’erreur.",
 };
 export default messages;

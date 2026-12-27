@@ -799,5 +799,22 @@ const messages: Messages = {
     "<b>Qué idiomas sabes además.</b> Los eliges en tu <a>perfil</a>. La aplicación muestra el significado de una palabra en uno de ellos, para que puedas decir si la palabra está bien. No cambian nada más.",
   "A deck has two languages: the one that the learner knows, and the new one. You see all decks with at least one language that you check. If you check English, these are almost all decks. Check only the cards of decks where you understand both languages.":
     "Un mazo tiene dos idiomas: el que ya sabe quien aprende, y el nuevo. Ves todos los mazos con al menos un idioma que revisas. Si revisas inglés, son casi todos. Revisa solo las tarjetas de mazos en los que entiendes los dos idiomas.",
+  "Connected to the existing word “{word}”":
+    "Conectada con la palabra existente «{word}»",
+  "Record or upload audio": "Grabar o subir audio",
+  "Edit the IPA": "Editar el AFI",
+  "Undo your last change": "Deshacer tu último cambio",
+  "Edit. Again: save and go down": "Editar. Otra vez: guardar y bajar",
+  "Save and go to the next language": "Guardar e ir al siguiente idioma",
+  "Cancel, or close": "Cancelar o cerrar",
+  "No audio": "Sin audio",
+  "Audio of {word}": "Audio de {word}",
+  Undone: "Deshecho",
+  "Nothing to undo here. Older changes: page “Changes”":
+    "No hay nada que deshacer aquí. Cambios anteriores: «Tus cambios» en el perfil",
+  "You can correct the words of the languages that you check: double-click a word. For all others, write a comment.":
+    "Puedes corregir las palabras de los idiomas que revisas: haz doble clic en una palabra. Sobre las demás, escribe un comentario.",
+  "Is a word wrong or missing? Select it, and report the mistake.":
+    "¿Una palabra está mal o falta? Selecciónala e informa del error.",
 };
 export default messages;

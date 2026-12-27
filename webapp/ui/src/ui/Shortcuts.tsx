@@ -47,23 +47,23 @@ const KEY_GROUPS: Record<KeyGroup, [title: string, rows: Row[]]> = {
     msg("Table"),
     [
       [[msg("Space")], msg("Play the audio")],
-      [["R"], "Record or upload audio", 2],
-      [["I"], "Edit the IPA", 2],
+      [["R"], msg("Record or upload audio"), 1],
+      [["I"], msg("Edit the IPA"), 1],
       [["O"], "Open the concept with all languages", 2],
       [["M"], "Go to the next mark of the to-do list", 2],
       [["N"], "New concept", 2],
       [["C"], msg("Select the languages")],
       [["/"], msg("Search")],
-      [["U"], "Undo your last change", 2],
+      [["U"], msg("Undo your last change"), 1],
     ],
   ],
 };
 /** These work for everybody, as in every spreadsheet. */
 const TABLE_KEYS: Row[] = [
   [["↑", "↓", "←", "→"], msg("Move")],
-  [["Enter"], "Edit. Again: save and go down", 2],
-  [["Tab"], "Save and go to the next language", 2],
-  [["Esc"], "Cancel, or close", 2],
+  [["Enter"], msg("Edit. Again: save and go down"), 1],
+  [["Tab"], msg("Save and go to the next language"), 1],
+  [["Esc"], msg("Cancel, or close"), 1],
 ];
 
 const useLevel = (): Level => {

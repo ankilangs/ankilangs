@@ -632,7 +632,20 @@ def with_titles(store: Store, messages: list[Row]) -> list[Row]:
         page = pages.get(m["deck_id"]) if m["note_id"] else None
         note = _note_of(page, m["note_id"]) if page else None
         m["title"] = _title(note) if note else ""
+        if m["note_id"] and not m["deck_id"]:
+            m["title"] = _title_in_table(data, m["note_id"])
     return messages
+
+
+def _title_in_table(data: Data, note_id: str) -> str:
+    """A message about the table has the concept, and the word if there is one."""
+    concept_id, _, word_id = note_id.partition("-")
+    concept, word = data.concepts.get(concept_id), data.words.get(word_id)
+    if concept is None:
+        return ""
+    if word is None:
+        return concept.label
+    return f"{concept.label}: {word.text} ({language(word.locale)['name']})"
 
 
 def _title(note: Row) -> str:

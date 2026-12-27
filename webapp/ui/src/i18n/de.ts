@@ -799,5 +799,23 @@ const messages: Messages = {
     "<b>Welche Sprachen du auch kannst.</b> Du wählst sie in deinem <a>Profil</a> aus. Die App zeigt die Bedeutung eines Wortes in einer davon, damit du sagen kannst, ob das Wort stimmt. Sonst ändern sie nichts.",
   "A deck has two languages: the one that the learner knows, and the new one. You see all decks with at least one language that you check. If you check English, these are almost all decks. Check only the cards of decks where you understand both languages.":
     "Ein Deck hat zwei Sprachen: die, die der Lernende kann, und die neue. Du siehst alle Decks mit mindestens einer Sprache, die du prüfst. Wenn du Englisch prüfst, sind das fast alle Decks. Prüfe nur die Karten von Decks, bei denen du beide Sprachen verstehst.",
+  "Connected to the existing word “{word}”":
+    "Mit dem vorhandenen Wort „{word}“ verbunden",
+  "Record or upload audio": "Audio aufnehmen oder hochladen",
+  "Edit the IPA": "Das IPA bearbeiten",
+  "Undo your last change": "Deine letzte Änderung rückgängig machen",
+  "Edit. Again: save and go down":
+    "Bearbeiten. Noch einmal: speichern und nach unten",
+  "Save and go to the next language": "Speichern und zur nächsten Sprache",
+  "Cancel, or close": "Abbrechen oder schließen",
+  "No audio": "Kein Audio",
+  "Audio of {word}": "Audio von {word}",
+  Undone: "Rückgängig gemacht",
+  "Nothing to undo here. Older changes: page “Changes”":
+    "Hier gibt es nichts rückgängig zu machen. Ältere Änderungen: „Deine Änderungen“ im Profil",
+  "You can correct the words of the languages that you check: double-click a word. For all others, write a comment.":
+    "Du kannst die Wörter der Sprachen korrigieren, die du prüfst: Klick doppelt auf ein Wort. Zu allen anderen schreib einen Kommentar.",
+  "Is a word wrong or missing? Select it, and report the mistake.":
+    "Ist ein Wort falsch oder fehlt es? Wähl es aus und melde den Fehler.",
 };
 export default messages;

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { tx } from "../i18n/known";
 import { get, messageOf } from "../lib/api";
 import {
   change,
@@ -7,6 +8,7 @@ import {
   session,
   undoChange,
 } from "../lib/app";
+import { t } from "../lib/i18n";
 import { Store } from "../lib/store";
 import type { Op, TableConcept } from "../lib/types";
 import { toast } from "../ui/toast";
@@ -87,15 +89,16 @@ export function edit(title: string, ops: Op[], files?: Record<number, Blob>) {
   for (const op of ops) rows.set((old) => old && applyLocally(old, op));
   const id = change(title, ops, { files });
   mine.push(id);
-  toast(title, ["Undo", () => void undo(id)]);
+  toast(tx(title), [t("Undo"), () => void undo(id)]);
 }
 
 export async function undo(id = mine.at(-1)): Promise<void> {
-  if (!id) return toast("Nothing to undo here. Older changes: page “Changes”");
+  if (!id)
+    return toast(t("Nothing to undo here. Older changes: page “Changes”"));
   try {
     await undoChange(id);
     mine.splice(mine.indexOf(id), 1);
-    toast("Undone");
+    toast(t("Undone"));
   } catch (error) {
     toast(messageOf(error));
   }

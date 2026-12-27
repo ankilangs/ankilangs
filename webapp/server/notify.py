@@ -81,7 +81,10 @@ class Notifier:
         parts = []
         for m in views.with_titles(self.store, messages[:MAX_LINES]):
             note = f"{m['deck_id']}/{m['note_id']}"
-            lines = [f"{m['title'] or note}: {self.url}/n/{note}"]
+            place = f"n/{note}"
+            if not m["deck_id"]:
+                place = f"table?concept={m['note_id'].partition('-')[0]}"
+            lines = [f"{m['title'] or note}: {self.url}/{place}"]
             lines = lines if m["note_id"] else [m["deck_id"] or "General"]
             lines += [f"    {line}" for line in m["text"].splitlines()]
             lines += [f"    Contact: {m['contact']}"] if m["contact"] else []

@@ -1,8 +1,9 @@
 /** Actions with a word, for the table and for the panel of a concept. */
 import { useState, type ReactNode } from "react";
 import { messageOf } from "../lib/api";
-import { languageName, textIn } from "../lib/app";
+import { languageName, languageOf, textIn } from "../lib/app";
 import { editText, findWord } from "../lib/edit";
+import { t } from "../lib/i18n";
 import { pair, parts } from "../lib/text";
 import type { Op, TableWord } from "../lib/types";
 import { TextForm } from "../review/Repair";
@@ -21,7 +22,7 @@ export interface Place {
 
 export function say(word?: TableWord): void {
   if (!word) return;
-  if (!word.audio) return toast("No audio");
+  if (!word.audio) return toast(t("No audio"));
   playSound(audioPath(word.audio)).catch((e) => toast(messageOf(e)));
 }
 
@@ -91,6 +92,75 @@ export function splitText(word: TableWord, place: Place): void {
 export const canSplit = (word: TableWord) =>
   word.text.includes(";") && parts(word.text).length > 1;
 
+export const TextDialog = ({
+  word,
+  place,
+  onClose,
+}: {
+  word: TableWord;
+  place: Place;
+  onClose: () => void;
+}) => (
+  <Dialog title={word.text} onClose={onClose}>
+    <TextForm
+      label={t("Correct text")}
+      value={word.text}
+      attributes={textIn(place.locale)}
+      onSave={(text) => {
+        onClose();
+        void correctText(word, place, text);
+      }}
+      onCancel={onClose}
+    />
+  </Dialog>
+);
+
+/** For words that the person cannot change, and for a language without a word */
+export function CommentDialog({
+  concept,
+  word,
+  locale,
+  onClose,
+}: {
+  concept: { id: string; label: string };
+  word?: TableWord;
+  locale: string;
+  onClose: () => void;
+}) {
+  return (
+    <Dialog
+      title={`${concept.label}: ${word?.text ?? languageName(locale)}`}
+      onClose={onClose}
+    >
+      <TextForm
+        label={t("Your comment for the admin")}
+        value=""
+        long
+        onSave={(value) => {
+          edit("Comment sent. Thank you!", [
+            {
+              op: "open_issue",
+              kind: "comment",
+              concept: concept.id,
+              word: word?.id ?? "",
+              text: aboutLanguage(value, word, locale),
+            },
+          ]);
+          onClose();
+        }}
+        onCancel={onClose}
+      />
+    </Dialog>
+  );
+}
+
+/** Without a word, the text must say which language it is about. */
+export const aboutLanguage = (
+  text: string,
+  word: TableWord | undefined,
+  locale: string,
+): string => (word ? text : `${languageOf(locale).name}: ${text}`);
+
 export type WordDialogKind = "sound" | "ipa";
 
 export function WordDialog({
@@ -110,7 +180,10 @@ export function WordDialog({
   const [old] = useState(word);
   if (kind === "sound")
     return (
-      <Dialog title={`Audio of ${old.text}`} onClose={onClose}>
+      <Dialog
+        title={t("Audio of {word}", { word: old.text })}
+        onClose={onClose}
+      >
         <p>
           <b {...textIn(locale)}>{old.text}</b>{" "}
           <span className="ipa">{old.ipa}</span>
@@ -137,11 +210,11 @@ export function WordDialog({
     );
   return (
     <Dialog
-      title={`IPA, ${languageName(locale)}: ${old.text}`}
+      title={`${t("IPA")}, ${languageName(locale)}: ${old.text}`}
       onClose={onClose}
     >
       <TextForm
-        label="IPA"
+        label={t("IPA")}
         value={old.ipa ?? ""}
         ipa
         onSave={(value) => {

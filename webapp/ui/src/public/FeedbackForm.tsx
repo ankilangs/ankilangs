@@ -15,9 +15,12 @@ const last = { contact: "" };
 /** A message that only the admins read. It changes nothing. */
 export function FeedbackForm({
   about,
+  prefix = "",
   onClose,
 }: {
   about?: About;
+  /** Comes before the text, for example the language */
+  prefix?: string;
   onClose: () => void;
 }) {
   const [text, setText] = useState("");
@@ -31,7 +34,12 @@ export function FeedbackForm({
     setProblem("");
     try {
       const { deck = "", note = "" } = about ?? {};
-      await post("/api/feedback", { deck, note, text, contact });
+      await post("/api/feedback", {
+        deck,
+        note,
+        text: prefix + text,
+        contact,
+      });
       last.contact = contact;
       setState("sent");
     } catch (error) {
@@ -59,7 +67,7 @@ export function FeedbackForm({
             data-focus
             required
             rows={5}
-            maxLength={2000}
+            maxLength={2000 - prefix.length}
             value={text}
             onChange={(e) => setText(e.target.value)}
           />

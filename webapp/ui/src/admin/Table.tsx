@@ -22,6 +22,7 @@ import { go, usePath } from "../lib/router";
 import { useStore } from "../lib/store";
 import type { TableConcept, TableWord } from "../lib/types";
 import { IpaSwitch, useIpa } from "../decks/parts";
+import { FeedbackForm } from "../public/FeedbackForm";
 import { PublicFrame } from "../public/PublicFrame";
 import { Dialog } from "../ui/Dialog";
 import { Frame } from "../ui/Frame";
@@ -42,12 +43,15 @@ import {
   type Uses,
 } from "./table";
 import {
+  aboutLanguage,
   addWord,
   canSplit,
+  CommentDialog,
   correctText,
   say,
   splitText,
   stillRight,
+  TextDialog,
   WordDialog,
   type WordDialogKind,
 } from "./words";
@@ -63,6 +67,7 @@ const usePhone = () =>
   );
 
 const NONE: TableConcept[] = [];
+const NO_LOCALES: string[] = [];
 
 /** The address has the filter and the open concept, so "back" and links work. */
 function useAddress() {
@@ -81,10 +86,14 @@ function useAddress() {
   };
 }
 
-/** Admins edit the table. All others can only read it, also without an account. */
+/**
+ * Admins edit everything. Reviewers correct the words of their languages, and comment on the others.
+ * Visitors read it, and report mistakes.
+ */
 export default function TablePage() {
   const account = useStore(session)?.account;
   const mayEdit = account?.role === "admin";
+  const mine = account?.locales ?? NO_LOCALES;
   const Page = account ? Frame : PublicFrame;
   useTableData();
   const address = useAddress();
@@ -98,6 +107,9 @@ export default function TablePage() {
   const [query, setQuery] = useState("");
   const [keep, setKeep] = useState("");
   const [dialog, setDialog] = useState<"" | "columns" | "new">("");
+  /** The concept that a reader opened on a phone */
+  const [reading, setReading] = useState("");
+  const readingConcept = all?.find((c) => c.id === reading);
   const shortcuts = useShortcuts();
   const search = useRef<HTMLInputElement>(null);
   const grid = useRef<HTMLDivElement>(null);
@@ -122,10 +134,8 @@ export default function TablePage() {
     {
       "/": () => search.current?.select(),
       c: () => setDialog("columns"),
-      ...(mayEdit && {
-        n: () => setDialog("new"),
-        u: () => void undo(),
-      }),
+      ...(mayEdit && { n: () => setDialog("new") }),
+      ...(account && { u: () => void undo() }),
     },
     !concept,
   );
@@ -200,6 +210,14 @@ export default function TablePage() {
             )}{" "}
             {mayEdit &&
               "Double-click a word to edit it. Click a concept to see all its languages."}
+            {!mayEdit &&
+              (account
+                ? t(
+                    "You can correct the words of the languages that you check: double-click a word. For all others, write a comment.",
+                  )
+                : t(
+                    "Is a word wrong or missing? Select it, and report the mistake.",
+                  ))}
           </p>
           <p>
             {rich(
@@ -229,7 +247,7 @@ export default function TablePage() {
             shown={shown}
             marks={marks}
             uses={uses}
-            onOpen={mayEdit ? open : undefined}
+            onOpen={mayEdit ? open : setReading}
           />
         ) : (
           <Grid
@@ -244,9 +262,17 @@ export default function TablePage() {
             onEdit={setKeep}
             active={!concept && !dialog}
             mayEdit={mayEdit}
+            mine={mine}
           />
         ))}
       {concept && <ConceptPanel key={concept} id={concept} onClose={close} />}
+      {isPhone && readingConcept && (
+        <PhoneConcept
+          concept={readingConcept}
+          all={all ?? NONE}
+          onClose={() => setReading("")}
+        />
+      )}
       {dialog === "columns" && <Columns onClose={() => setDialog("")} />}
       {dialog === "new" && (
         <NewConcept
@@ -281,6 +307,7 @@ function Grid({
   onEdit,
   active,
   mayEdit,
+  mine,
 }: {
   box: React.RefObject<HTMLDivElement | null>;
   shown: TableConcept[];
@@ -292,6 +319,8 @@ function Grid({
   onEdit: (id: string) => void;
   active: boolean;
   mayEdit: boolean;
+  /** The languages of the reviewer */
+  mine: string[];
 }) {
   const [position, setPosition] = useState<Position>({ row: 0, col: 0 });
   const [editing, setEditing] = useState<string | null>(null);
@@ -304,6 +333,10 @@ function Grid({
   const concept = shown[row];
   const locale = locales[col] ?? "";
   const word = concept?.cells[locale]?.[0];
+
+  const mayEditWord = mayEdit || (!!word && mine.includes(locale));
+  const mayEditIpa =
+    mayEdit || (mayEditWord && !!session.get()?.account?.can_read_ipa);
 
   useLayoutEffect(() => {
     const element = box.current;
@@ -348,11 +381,8 @@ function Grid({
   };
   const page = Math.max(1, Math.floor(size.height / ROW) - 2);
 
-  const place = (c: TableConcept, w: TableWord, at: string) => ({
-    locale: at,
-    concept: c.id,
-    concepts: all.filter((x) => x.cells[at]?.some((y) => y.id === w.id)),
-  });
+  const place = (c: TableConcept, w: TableWord, at: string) =>
+    placeOf(all, c, w, at);
   const save = async (text: string) => {
     if (!concept) return;
     const value = text.trim();
@@ -384,7 +414,7 @@ function Grid({
     PageUp: () => move(row - page, col),
     Home: () => move(0, col),
     End: () => move(shown.length - 1, col),
-    ...(mayEdit && {
+    ...(mayEditWord && {
       Enter: () => setEditing(word?.text ?? ""),
       F2: () => setEditing(word?.text ?? ""),
     }),
@@ -393,10 +423,10 @@ function Grid({
     Space: () => say(word),
     ...(mayEdit && {
       o: () => concept && onOpen(concept.id),
-      r: () => word && setDialog("sound"),
-      i: () => word && setDialog("ipa"),
       m: nextMark,
     }),
+    ...(mayEditWord && { r: () => word && setDialog("sound") }),
+    ...(mayEditIpa && { i: () => word && setDialog("ipa") }),
   };
   useKeys(keys, active && editing === null && !dialog, true);
   useKeys(shortcuts, active && editing === null && !dialog);
@@ -496,6 +526,7 @@ function Grid({
               editing={start + i === row ? editing : null}
               actions={actions}
               mayEdit={mayEdit}
+              mine={mine}
             />
           ))}
         </div>
@@ -539,6 +570,17 @@ function Grid({
   );
 }
 
+const placeOf = (
+  all: TableConcept[],
+  concept: TableConcept,
+  word: TableWord,
+  locale: string,
+) => ({
+  locale,
+  concept: concept.id,
+  concepts: all.filter((c) => c.cells[locale]?.some((w) => w.id === word.id)),
+});
+
 interface Actions {
   select: (row: number, col: number) => void;
   edit: (text: string) => void;
@@ -559,6 +601,7 @@ const Row = memo(function Row({
   editing,
   actions,
   mayEdit,
+  mine,
 }: {
   index: number;
   concept: TableConcept;
@@ -571,6 +614,7 @@ const Row = memo(function Row({
   editing: string | null;
   actions: Actions;
   mayEdit: boolean;
+  mine: string[];
 }) {
   return (
     <div
@@ -617,7 +661,11 @@ const Row = memo(function Row({
               actions.select(index, col);
             }}
             onDoubleClick={() => {
-              if (mayEdit && editing === null) actions.edit(word?.text ?? "");
+              if (
+                editing === null &&
+                (mayEdit || (word && mine.includes(locale)))
+              )
+                actions.edit(word?.text ?? "");
             }}
           >
             {isCurrent && editing !== null ? (
@@ -782,7 +830,18 @@ function Inspector({
             {t("Play")} <Key>{t("Space")}</Key>
           </button>
         )}
-        {!mayEdit && <IpaSwitch />}
+        {!mayEdit && (
+          <>
+            <ReaderActions
+              concept={concept}
+              word={word}
+              locale={locale}
+              place={place}
+              onDialog={onDialog}
+            />
+            <IpaSwitch />
+          </>
+        )}
         {mayEdit && (
           <>
             <button
@@ -816,6 +875,86 @@ function Inspector({
         )}
       </div>
     </section>
+  );
+}
+
+/** What a reviewer or a visitor can do with a word */
+function ReaderActions({
+  concept,
+  word,
+  locale,
+  place,
+  onDialog,
+}: {
+  concept: TableConcept;
+  word?: TableWord;
+  locale: string;
+  place: Parameters<typeof splitText>[1] | null;
+  onDialog: (kind: WordDialogKind) => void;
+}) {
+  const account = useStore(session)?.account;
+  const [open, setOpen] = useState<"" | "text" | "comment">("");
+  const close = () => setOpen("");
+  const isMine = !!word && !!account?.locales.includes(locale);
+  return (
+    <>
+      {isMine && (
+        <>
+          <button
+            type="button"
+            className="btn small"
+            onClick={() => setOpen("text")}
+          >
+            {t("Edit")}
+          </button>
+          <button
+            type="button"
+            className="btn small"
+            onClick={() => onDialog("sound")}
+          >
+            {t("Record it")} <Key>R</Key>
+          </button>
+          {account?.can_read_ipa && (
+            <button
+              type="button"
+              className="btn small"
+              onClick={() => onDialog("ipa")}
+            >
+              {t("IPA")} <Key>I</Key>
+            </button>
+          )}
+        </>
+      )}
+      <button
+        type="button"
+        className="btn small"
+        onClick={() => setOpen("comment")}
+      >
+        {account ? t("Comment") : t("Report a mistake")}
+      </button>
+      {open === "text" && word && place && (
+        <TextDialog word={word} place={place} onClose={close} />
+      )}
+      {open === "comment" &&
+        (account ? (
+          <CommentDialog
+            concept={concept}
+            word={word}
+            locale={locale}
+            onClose={close}
+          />
+        ) : (
+          <FeedbackForm
+            about={{
+              deck: "",
+              note: word ? `${concept.id}-${word.id}` : concept.id,
+              title: `${concept.label}: ${word?.text ?? languageName(locale)}`,
+            }}
+            prefix={aboutLanguage("", word, locale)}
+            onClose={close}
+          />
+        ))}
+    </>
   );
 }
 
@@ -868,8 +1007,7 @@ function PhoneList({
   shown: TableConcept[];
   marks: Marks | null;
   uses: Uses;
-  /** Not for readers: they hear the second word. */
-  onOpen?: (id: string) => void;
+  onOpen: (id: string) => void;
 }) {
   const locales = useStore(columns);
   const languages = useLanguages();
@@ -905,9 +1043,7 @@ function PhoneList({
             <button
               type="button"
               className="item two"
-              onClick={() =>
-                onOpen ? onOpen(c.id) : say(c.cells[two[1] ?? ""]?.[0])
-              }
+              onClick={() => onOpen(c.id)}
             >
               {two.map((l, i) => (
                 <span
@@ -927,6 +1063,55 @@ function PhoneList({
         {!shown.length && <li className="empty">{t("Nothing here.")}</li>}
       </ul>
     </>
+  );
+}
+
+/** For readers: the two words with their actions. Admins have the panel of the concept. */
+function PhoneConcept({
+  concept,
+  all,
+  onClose,
+}: {
+  concept: TableConcept;
+  all: TableConcept[];
+  onClose: () => void;
+}) {
+  const locales = useStore(columns).slice(0, 2);
+  const [dialog, setDialog] = useState<{
+    kind: WordDialogKind;
+    locale: string;
+  }>();
+  const open = dialog && concept.cells[dialog.locale]?.[0];
+  return (
+    <Dialog title={concept.label} onClose={onClose}>
+      {locales.map((locale) => {
+        const word = concept.cells[locale]?.[0];
+        return (
+          <Inspector
+            key={locale}
+            concept={concept}
+            word={word}
+            locale={locale}
+            mayEdit={false}
+            mark=""
+            place={word ? placeOf(all, concept, word, locale) : null}
+            onDialog={(kind) => setDialog({ kind, locale })}
+            onOpen={onClose}
+          />
+        );
+      })}
+      <button type="button" className="btn primary" onClick={onClose}>
+        {t("Close")}
+      </button>
+      {dialog && open && (
+        <WordDialog
+          kind={dialog.kind}
+          word={open}
+          locale={dialog.locale}
+          onClose={() => setDialog(undefined)}
+        />
+      )}
+    </Dialog>
   );
 }
 

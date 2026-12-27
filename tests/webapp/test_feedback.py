@@ -49,6 +49,15 @@ def test_a_visitor_reads_the_table_but_not_the_lists(server, ana):
     assert visitor.http.get("/api/concepts/c0004").status_code == 401
 
 
+def test_a_message_about_a_word_in_the_table(server, admin):
+    gato = server.word("es_es", "el gato")
+    _send(server.visitor(), note=f"c0004-{gato.id}", text="Or la gata?")
+    server.clock.wait(seconds=11)
+    _send(server.visitor(), note="c0004", text="French: le chat")
+    titles = [m["title"] for m in admin.get("feedback")]
+    assert sorted(titles) == ["the cat", "the cat: el gato (Spanish)"]
+
+
 def test_the_link_on_a_card_opens_its_note(server):
     page = server.visitor().get(f"decks/{DECK}/notes/{NOTE}")
     assert [n["id"] for n in page["notes"]] == [NOTE]

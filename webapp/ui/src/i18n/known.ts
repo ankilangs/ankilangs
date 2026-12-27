@@ -12,6 +12,7 @@ export const KNOWN = [
   msg("New note"),
   msg("Checked: {word}"),
   msg("Corrected: {word}"),
+  msg("Connected to the existing word “{word}”"),
   msg("Moved: {word}"),
   msg("Deleted: {word}"),
   msg("New recording: {word}"),
