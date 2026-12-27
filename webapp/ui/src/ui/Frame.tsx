@@ -6,15 +6,19 @@ import { plural } from "../lib/text";
 import type { Failed } from "../lib/queue";
 import { Dialog } from "./Dialog";
 import { Icon } from "./Icon";
+import { ShortcutsButton, type KeyGroup } from "./Shortcuts";
 
 /** The normal page: navigation at the top. */
 export function Frame({
   children,
   full,
+  keys = "listen",
 }: {
   children: ReactNode;
   /** The page scrolls inside, not as a whole */
   full?: boolean;
+  /** Which shortcuts the button shows first */
+  keys?: KeyGroup;
 }) {
   const account = useAccount();
   const path = usePath();
@@ -47,6 +51,16 @@ export function Frame({
           ))}
         </nav>
         <SyncState />
+        <ShortcutsButton group={keys} />
+        <a
+          {...link("/help")}
+          className="iconbtn plain"
+          aria-label="Help"
+          title="Help"
+          aria-current={path.startsWith("/help") ? "page" : undefined}
+        >
+          <Icon name="question" />
+        </a>
         <a
           {...link("/profile")}
           className="iconbtn plain"

@@ -12,7 +12,9 @@ import { minutes } from "../lib/text";
 import type { Review, ReviewWord } from "../lib/types";
 import { Dialog } from "../ui/Dialog";
 import { IconButton } from "../ui/Icon";
-import { useKeys } from "../ui/keys";
+import { HelpTip } from "../ui/HelpTip";
+import { ShortcutsButton } from "../ui/Shortcuts";
+import { useKeys, useShortcuts } from "../ui/keys";
 import { toast } from "../ui/toast";
 import { averageSeconds, currentSeconds, keepAwake } from "./player";
 import { secondsLeft, type Options, type ReviewSession } from "./session";
@@ -35,6 +37,7 @@ export function Listen({
 }) {
   const state = useStore(session.state);
   const { words, index, phase, marks, heard, turn } = state;
+  const shortcuts = useShortcuts();
   const [follow, setFollow] = useState(true);
   const [settings, setSettings] = useState(false);
   const list = useRef<HTMLOListElement>(null);
@@ -118,9 +121,17 @@ export function Listen({
             aria-label="Progress"
           />
         </div>
+        <HelpTip about="how to listen">
+          Tap a word when the text, the sound or the meaning is wrong. You say
+          later what is wrong. If the next word plays already, the app marks the
+          word before. Words without a mark count as right only when you confirm
+          them at the end.
+        </HelpTip>
+        <ShortcutsButton group="listen" />
         <IconButton
           icon="gear"
-          label="Settings (S)"
+          label="Settings"
+          shortcut="S"
           className="plain"
           onClick={openSettings}
         />
@@ -165,47 +176,57 @@ export function Listen({
             speed={session.options.speed}
           />
           <div className="transport">
-            <IconButton icon="back" label="Back (←)" onClick={session.back} />
+            <IconButton
+              icon="back"
+              label="Back"
+              shortcut="←"
+              onClick={session.back}
+            />
             <IconButton
               icon={running ? "pause" : "play"}
-              label={running ? "Pause (Space)" : "Play (Space)"}
+              label={running ? "Pause" : "Play"}
+              shortcut="Space"
               className="big"
               onClick={session.toggle}
             />
             <IconButton
               icon="repeat"
-              label="Repeat (R)"
+              label="Repeat"
+              shortcut="R"
               onClick={session.repeat}
             />
             <IconButton
               icon="x"
-              label="Wrong (X)"
+              label="Wrong"
+              shortcut="X"
               className="wrong"
               onClick={session.markCurrent}
             />
           </div>
         </div>
       </div>
-      <div className="keys">
-        <span>
-          <kbd>X</kbd> wrong
-        </span>
-        <span>
-          <kbd>←</kbd> back, or move the mark
-        </span>
-        <span>
-          <kbd>Space</kbd> pause
-        </span>
-        <span>
-          <kbd>R</kbd> repeat
-        </span>
-        <span>
-          <kbd>+</kbd> <kbd>−</kbd> speed
-        </span>
-        <span>
-          <kbd>click</kbd> marks any word
-        </span>
-      </div>
+      {shortcuts && (
+        <div className="keys">
+          <span>
+            <kbd>X</kbd> wrong
+          </span>
+          <span>
+            <kbd>←</kbd> back, or move the mark
+          </span>
+          <span>
+            <kbd>Space</kbd> pause
+          </span>
+          <span>
+            <kbd>R</kbd> repeat
+          </span>
+          <span>
+            <kbd>+</kbd> <kbd>−</kbd> speed
+          </span>
+          <span>
+            <kbd>click</kbd> marks any word
+          </span>
+        </div>
+      )}
       {settings && (
         <ListenSettings
           options={session.options}
@@ -271,12 +292,14 @@ const Line = memo(function Line(props: {
           {props.known}
         </span>
       </button>
-      <IconButton
-        icon="play"
-        label={`Play from here: ${word.text}`}
-        className="plain from"
-        onClick={() => props.onPlay(index)}
-      />
+      {word.audio && (
+        <IconButton
+          icon="play"
+          label={`Play from here: ${word.text}`}
+          className="plain from"
+          onClick={() => props.onPlay(index)}
+        />
+      )}
     </li>
   );
 });

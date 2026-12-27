@@ -41,6 +41,7 @@ export default function Palette({ onClose }: { onClose: () => void }) {
       ["Accounts and API keys", "/accounts"],
       ["Decks", "/decks"],
       ["Your profile", "/profile"],
+      ["Help", "/help"],
     ] as const;
     return [
       ...pages.map(([label, to]) => ({ kind: "Page", label, to })),

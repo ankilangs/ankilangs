@@ -16,10 +16,13 @@ import { plain, plural } from "../lib/text";
 import type { Card, DeckCards, DeckNote, Op } from "../lib/types";
 import { TextForm } from "../review/Repair";
 import { Frame, Loading } from "../ui/Frame";
+import { HelpTip } from "../ui/HelpTip";
 import { Icon } from "../ui/Icon";
+import { Key } from "../ui/Shortcuts";
 import { useKeys } from "../ui/keys";
 import { toast } from "../ui/toast";
 import { CardPreview } from "./CardPreview";
+import { AnswerSwitch, CardTitle, useAnswers, useCurrentInView } from "./parts";
 
 type Filter = "unclear" | "problems" | "unchecked" | "all";
 const FILTERS: Record<Filter, [string, (note: DeckNote) => boolean]> = {
@@ -84,6 +87,8 @@ export default function DeckReview({ deckId }: { deckId: string }) {
     notes.findIndex((n) => keyOf(n) === current),
   );
   const note = notes[index];
+  const list = useCurrentInView(note ? keyOf(note) : "");
+  const search = useRef<HTMLInputElement>(null);
   const select = (i: number) => {
     const next = notes[i];
     if (!next) return;
@@ -131,6 +136,7 @@ export default function DeckReview({ deckId }: { deckId: string }) {
     ArrowLeft: () => select(index - 1),
     j: () => select(index + 1),
     k: () => select(index - 1),
+    "/": () => search.current?.select(),
   });
 
   if (problem && !cards)
@@ -145,12 +151,28 @@ export default function DeckReview({ deckId }: { deckId: string }) {
   if (!cards) return <Loading />;
   const open = notes.filter((n) => !n.checked).length;
   return (
-    <Frame full>
+    <Frame full keys="cards">
       <div className="tools">
         <a {...link("/decks")} className="iconbtn plain" aria-label="All decks">
           <Icon name="left" />
         </a>
-        <b className="grow">{deckName(cards.deck)}</b>
+        <b>{deckName(cards.deck)}</b>
+        <HelpTip about="how to check cards">
+          <p>
+            Is the question clear, so that a learner can only mean this answer?
+            Then say “It is clear”.
+          </p>
+          <p>
+            If not, add a hint: a short text that says which meaning you want,
+            without the answer.
+          </p>
+          <p>
+            “More than one meaning” has the cards that need this most. Start
+            there.
+          </p>
+          <a {...link("/help#decks")}>More in the help</a>
+        </HelpTip>
+        <span className="grow" />
         <button
           type="button"
           className="btn small onlyphone"
@@ -178,6 +200,7 @@ export default function DeckReview({ deckId }: { deckId: string }) {
               ))}
             </select>
             <input
+              ref={search}
               type="search"
               placeholder="Search"
               aria-label="Search"
@@ -185,7 +208,7 @@ export default function DeckReview({ deckId }: { deckId: string }) {
               onChange={(e) => setQuery(e.target.value)}
             />
           </div>
-          <ul className="list">
+          <ul ref={list} className="list">
             {notes.map((n, i) => (
               <li key={keyOf(n)}>
                 <button
@@ -229,12 +252,12 @@ export default function DeckReview({ deckId }: { deckId: string }) {
             disabled={index === 0}
             onClick={() => select(index - 1)}
           >
-            Back <kbd>←</kbd>
+            Back <Key>←</Key>
           </button>
           <span className="muted">{plural(open, "card")} left</span>
           <button type="button" className="btn primary" onClick={confirm}>
             {note.checked ? "Next" : "It is clear"}{" "}
-            <kbd>{note.checked ? "→" : "C"}</kbd>
+            <Key>{note.checked ? "→" : "C"}</Key>
           </button>
         </footer>
       )}
@@ -260,13 +283,12 @@ function NoteReview({
 }) {
   const account = useAccount();
   const { deck, model } = cards;
-  const [answer, setAnswer] = useState(false);
+  const answer = useAnswers(false);
   const [editing, setEditing] = useState<Editing>(null);
   const close = () => setEditing(null);
   const mayEdit = (locale: string) =>
     account.role === "admin" || account.locales.includes(locale);
   const mayHint = mayEdit(deck.source) || mayEdit(deck.target);
-  useKeys({ Space: () => setAnswer(!answer) });
 
   const correct = async (side: "source" | "target", text: string) => {
     const locale = deck[side];
@@ -320,14 +342,7 @@ function NoteReview({
         </h1>
         {note.checked && <span className="badge">checked</span>}
         {note.small && <span className="badge">extra word: 2 cards</span>}
-        <label className="check">
-          <input
-            type="checkbox"
-            checked={answer}
-            onChange={(e) => setAnswer(e.target.checked)}
-          />
-          Show the answers <kbd>Space</kbd>
-        </label>
+        <AnswerSwitch answers={answer} />
       </div>
       {note.problems
         .filter((p) => p.level === "serious")
@@ -339,8 +354,7 @@ function NoteReview({
       <div className="cards">
         {note.cards.map((card) => (
           <section key={card} className="cardbox" aria-label={card}>
-            <h2>
-              {card}
+            <CardTitle card={card}>
               {mayHint && (
                 <button
                   type="button"
@@ -350,7 +364,7 @@ function NoteReview({
                   {note.hints[card] ? "Edit hint" : "Add hint"}
                 </button>
               )}
-            </h2>
+            </CardTitle>
             <CardPreview
               model={model}
               note={note}

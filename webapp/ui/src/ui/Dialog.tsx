@@ -16,11 +16,13 @@ export function Dialog({
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const before = document.activeElement;
+    // After a click, a button with the focus would take the space key.
+    const goBack = before?.matches(":focus-visible, :not(button)");
     ref.current?.showModal();
     // The browser selects the first field, and React does not write `autofocus` into the page.
     ref.current?.querySelector<HTMLElement>("[data-focus]")?.focus();
     return () => {
-      if (before instanceof HTMLElement) before.focus();
+      if (goBack && before instanceof HTMLElement) before.focus();
     };
   }, []);
   return (

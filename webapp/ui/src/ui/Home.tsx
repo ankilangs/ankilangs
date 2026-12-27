@@ -13,9 +13,9 @@ export function Home() {
     return <ReviewPage locale={only} selection="open" startNow={false} />;
   return (
     <Frame>
-      <main className="page">
+      <main className="page wide">
         <h1>Which language do you want to check?</h1>
-        <div className="choices">
+        <div className="choices many">
           {locales.map((locale) => (
             <a key={locale} className="choice" {...link(`/review/${locale}`)}>
               <b>{languageName(locale)}</b>

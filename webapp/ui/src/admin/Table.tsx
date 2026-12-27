@@ -22,8 +22,9 @@ import { plural } from "../lib/text";
 import type { TableConcept, TableWord } from "../lib/types";
 import { Dialog } from "../ui/Dialog";
 import { Frame } from "../ui/Frame";
-import { Icon } from "../ui/Icon";
-import { useKeys, type Keys } from "../ui/keys";
+import { Key } from "../ui/Shortcuts";
+import { HelpTip } from "../ui/HelpTip";
+import { useKeys, useShortcuts, type Keys } from "../ui/keys";
 import { ConceptPanel, NewConcept } from "./Concept";
 import { columns, problem, rows, todo, undo, useTableData } from "./store";
 import {
@@ -86,7 +87,8 @@ export default function TablePage() {
   const error = useStore(problem);
   const [query, setQuery] = useState("");
   const [keep, setKeep] = useState("");
-  const [dialog, setDialog] = useState<"" | "columns" | "new" | "help">("");
+  const [dialog, setDialog] = useState<"" | "columns" | "new">("");
+  const shortcuts = useShortcuts();
   const search = useRef<HTMLInputElement>(null);
   const grid = useRef<HTMLDivElement>(null);
 
@@ -112,19 +114,18 @@ export default function TablePage() {
       c: () => setDialog("columns"),
       n: () => setDialog("new"),
       u: () => void undo(),
-      "?": () => setDialog("help"),
     },
     !concept,
   );
   useKeys({ Escape: close, u: () => void undo() }, !!concept);
 
   return (
-    <Frame full>
+    <Frame full keys="table">
       <div className="tools table">
         <input
           ref={search}
           type="search"
-          placeholder={isPhone ? "Search" : "Search ( / )"}
+          placeholder={shortcuts && !isPhone ? "Search ( / )" : "Search"}
           aria-label="Search"
           value={query}
           onChange={(e) => {
@@ -164,7 +165,7 @@ export default function TablePage() {
             className="btn small"
             onClick={() => setDialog("columns")}
           >
-            Languages <kbd>C</kbd>
+            Languages <Key>C</Key>
           </button>
         )}
         <button
@@ -172,17 +173,22 @@ export default function TablePage() {
           className="btn small"
           onClick={() => setDialog("new")}
         >
-          {isPhone ? "New" : "New concept"} <kbd>N</kbd>
+          {isPhone ? "New" : "New concept"} <Key>N</Key>
         </button>
-        {!isPhone && (
-          <button
-            type="button"
-            className="btn small quiet"
-            onClick={() => setDialog("help")}
-          >
-            Keys <kbd>?</kbd>
-          </button>
-        )}
+        <HelpTip about="the signs in the table">
+          <p>
+            One line per concept, one column per language. Double-click a word
+            to edit it. Click a concept to see all its languages.
+          </p>
+          <p>
+            <b>Green dot:</b> text and audio are checked. <b>Ring:</b> only one
+            of them.
+          </p>
+          <p>
+            <b>×2:</b> the word has two concepts. <b>+1:</b> the concept has one
+            more word. <b>old:</b> the audio or IPA belongs to an older text.
+          </p>
+        </HelpTip>
         <span className="count" role="status">
           {all ? `${shown.length} of ${all.length}` : "Loading …"}
         </span>
@@ -217,7 +223,6 @@ export default function TablePage() {
           onCreated={() => setDialog("")}
         />
       )}
-      {dialog === "help" && <Help onClose={() => setDialog("")} />}
     </Frame>
   );
 }
@@ -348,13 +353,16 @@ function Grid({
     End: () => move(shown.length - 1, col),
     Enter: () => setEditing(word?.text ?? ""),
     F2: () => setEditing(word?.text ?? ""),
+  };
+  const shortcuts: Keys = {
     Space: () => say(word),
     o: () => concept && onOpen(concept.id),
     r: () => word && setDialog("sound"),
     i: () => word && setDialog("ipa"),
     m: nextMark,
   };
-  useKeys(keys, active && editing === null && !dialog);
+  useKeys(keys, active && editing === null && !dialog, true);
+  useKeys(shortcuts, active && editing === null && !dialog);
 
   const isEditing = useRef(false);
   const back = () => {
@@ -680,7 +688,9 @@ function Inspector({
             <span className="ipa">{word.ipa ?? "no IPA"}</span>
           </>
         ) : (
-          <span className="muted">No word. Press Enter to add one.</span>
+          <span className="muted">
+            No word. Double-click or press Enter to add one.
+          </span>
         )}
         <span className="muted">
           {concept.label}
@@ -700,21 +710,18 @@ function Inspector({
         {mark && <span className="problem">{mark}</span>}
       </div>
       <div className="line">
-        <button
-          type="button"
-          className="btn small"
-          disabled={!word?.audio}
-          onClick={() => say(word)}
-        >
-          Play <kbd>Space</kbd>
-        </button>
+        {word?.audio && (
+          <button type="button" className="btn small" onClick={() => say(word)}>
+            Play <Key>Space</Key>
+          </button>
+        )}
         <button
           type="button"
           className="btn small"
           disabled={!word}
           onClick={() => onDialog("sound")}
         >
-          Record <kbd>R</kbd>
+          Record <Key>R</Key>
         </button>
         <button
           type="button"
@@ -722,17 +729,17 @@ function Inspector({
           disabled={!word}
           onClick={() => onDialog("ipa")}
         >
-          IPA <kbd>I</kbd>
+          IPA <Key>I</Key>
         </button>
         <button type="button" className="btn small" onClick={onOpen}>
-          All languages <kbd>O</kbd>
+          All languages <Key>O</Key>
         </button>
         {word && place && (
           <WordActions word={word} split={() => splitText(word, place)} />
         )}
         {onNextMark && (
           <button type="button" className="btn small" onClick={onNextMark}>
-            Next <kbd>M</kbd>
+            Next <Key>M</Key>
           </button>
         )}
       </div>
@@ -895,42 +902,3 @@ function Columns({ onClose }: { onClose: () => void }) {
     </Dialog>
   );
 }
-
-const HELP: [string, string][] = [
-  ["↑ ↓ ← →", "Move. Page up, page down, home and end work too"],
-  ["Enter", "Edit. Again: save and go down"],
-  ["Tab", "Save and go to the next language"],
-  ["Esc", "Cancel, or close"],
-  ["Space", "Play the audio"],
-  ["R", "Record or upload audio"],
-  ["I", "Edit the IPA"],
-  ["O", "Open the concept with all languages"],
-  ["M", "Go to the next mark of the to-do list"],
-  ["N", "New concept"],
-  ["C", "Select the languages"],
-  ["/", "Search"],
-  ["U", "Undo your last change"],
-  ["Ctrl K", "Go to a page, deck or concept"],
-];
-
-const Help = ({ onClose }: { onClose: () => void }) => (
-  <Dialog title="Keys" onClose={onClose}>
-    <dl className="help">
-      {HELP.map(([key, text]) => (
-        <div key={key}>
-          <dt>
-            <kbd>{key}</kbd>
-          </dt>
-          <dd>{text}</dd>
-        </div>
-      ))}
-    </dl>
-    <p className="muted">
-      Green dot: text and audio are checked. Ring: one of them. ×2: the word has
-      two concepts. +1: the concept has one more word.
-    </p>
-    <button type="button" className="btn" onClick={onClose}>
-      <Icon name="check" /> Close
-    </button>
-  </Dialog>
-);

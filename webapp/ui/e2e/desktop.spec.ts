@@ -4,7 +4,7 @@ import { info, saved, send, signIn } from "./helpers";
 test("deck review: a hint for all decks, then the next card", async ({
   page,
 }) => {
-  await signIn(page, info().reviewers[3]!);
+  await signIn(page, info().reviewers[3]!, true);
   await page.goto("/decks");
   await page
     .getByRole("link", { name: /English → Spanish · 625 words/ })
@@ -34,7 +34,7 @@ test("deck review: a hint for all decks, then the next card", async ({
 test("table: edit with the keyboard, undo, and the panel of a concept", async ({
   page,
 }) => {
-  await signIn(page, info().admin);
+  await signIn(page, info().admin, true);
   await page.goto("/table");
   await expect(page.getByText(/of \d+$/)).toBeVisible();
   await page.getByLabel("Search").fill("arbol");
@@ -65,7 +65,7 @@ test("table: edit with the keyboard, undo, and the panel of a concept", async ({
 });
 
 test("split a concept, then merge it back", async ({ page }) => {
-  await signIn(page, info().admin);
+  await signIn(page, info().admin, true);
   await page.goto("/table");
   await expect(page.getByText(/of \d+$/)).toBeVisible();
   await page.keyboard.press("Control+k");
@@ -140,7 +140,7 @@ test("invite a reviewer, and undo all their changes", async ({
 test("sentence deck: edit, undo, comment, confirm, record", async ({
   page,
 }) => {
-  await signIn(page, info().reviewers[4]!);
+  await signIn(page, info().reviewers[4]!, true);
   await page.goto("/decks");
   await page.getByRole("link", { name: /Grammar in Sentences/ }).click();
   const title = page.getByRole("heading", { level: 1 });
@@ -215,4 +215,92 @@ test("sentence deck: the admin adds and deletes a note", async ({ page }) => {
   await page.getByRole("button", { name: "Undo" }).click();
   await page.getByLabel("Search").fill("give up");
   await expect(title).toHaveText("to give up");
+});
+
+test("decks: search, letters from files, answers stay, the list follows", async ({
+  page,
+}) => {
+  await signIn(page, info().admins[0]!);
+  await page.goto("/decks");
+  await expect(page.getByRole("region", { name: "Spanish" })).toBeVisible();
+  await page.getByLabel("Find a deck").fill("alphabet arabic");
+  await expect(page.locator(".deckline")).toHaveCount(1);
+  await page.keyboard.press("Enter");
+
+  const title = page.getByRole("heading", { level: 1 });
+  await expect(title).toHaveText("ل");
+  await expect(page.getByRole("button", { name: "Edit" })).toHaveCount(0);
+  const card = page.getByRole("region", { name: "Letter", exact: true });
+  await expect(card.locator("hr")).toHaveCount(1);
+  // No shortcuts yet: neither the keys nor the signs on the buttons.
+  await expect(page.locator(".bottom kbd")).toHaveCount(0);
+  await page.keyboard.press("Space");
+  await page.keyboard.press("j");
+  await expect(title).toHaveText("ل");
+  await expect(card.locator("hr")).toHaveCount(1);
+
+  await page.getByRole("button", { name: "Shortcuts: off" }).click();
+  await page.getByRole("switch").check();
+  await page.getByRole("button", { name: "Done" }).click();
+  await expect(page.locator(".bottom kbd")).toHaveCount(2);
+  await page.keyboard.press("Space");
+  await expect(card.locator("hr")).toHaveCount(0);
+  for (let i = 0; i < 25; i++) await page.keyboard.press("j");
+  await expect(title).not.toHaveText("ل");
+  await expect(card.locator("hr")).toHaveCount(0);
+  await expect(page.locator(".list [aria-current]")).toBeInViewport();
+  for (let i = 0; i < 25; i++) await page.keyboard.press("k");
+  await expect(title).toHaveText("ل");
+  await expect(page.locator(".list [aria-current]")).toBeInViewport();
+
+  await page.waitForTimeout(1200); // the setting is saved a moment later
+  await page.reload();
+  await expect(card).toBeVisible();
+  await expect(card.locator("hr")).toHaveCount(0);
+  expect((await card.boundingBox())!.width).toBeLessThan(400);
+});
+
+test("help: on hover, on click, and the central page", async ({ page }) => {
+  await signIn(page, info().reviewers[5]!);
+  await page.goto("/decks/en_to_es_625");
+  const button = page.getByRole("button", { name: "Help: how to check cards" });
+  const tip = page.getByText("Is the question clear", { exact: false });
+  await button.hover();
+  await expect(tip).toBeVisible();
+  await page.mouse.move(600, 600);
+  await expect(tip).toBeHidden();
+  await button.click();
+  await page.mouse.move(600, 600);
+  await page.waitForTimeout(500);
+  await expect(tip).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(tip).toBeHidden();
+
+  await page.getByRole("link", { name: "Help", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Work faster with the keyboard" }),
+  ).toBeVisible();
+  await page.getByRole("switch").check();
+  await expect(
+    page.getByRole("heading", { name: "You use shortcuts" }),
+  ).toBeVisible();
+});
+
+test("the admin switches shortcuts for a person; no play button without audio", async ({
+  page,
+}) => {
+  await signIn(page, info().admins[1]!);
+  await page.goto("/accounts");
+  const pari = page.getByRole("listitem").filter({ hasText: "Pari" });
+  await pari.getByRole("button", { name: "Edit" }).click();
+  await page.getByLabel(/Keyboard shortcuts/).check();
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(pari).toContainText("uses shortcuts");
+
+  await page.goto("/table?concept=c0702");
+  const spanish = page.getByRole("group", { name: "Spanish" });
+  await expect(spanish.getByLabel("Text, Spanish")).toHaveValue(
+    "Un café, por favor.",
+  );
+  await expect(spanish.getByRole("button", { name: /^Play/ })).toHaveCount(0);
 });

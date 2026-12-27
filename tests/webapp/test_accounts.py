@@ -196,3 +196,13 @@ def test_profile(server, ana):
     assert account["settings"] == {"pause": 2, "speed": 0.8}
     assert (account["known_locales"], account["can_read_ipa"]) == (["de_de"], True)
     assert isinstance(ana, Person)
+
+
+def test_shortcuts_are_off_and_the_admin_can_switch_them(server, admin, ana):
+    assert "shortcuts" not in ana.get("session")["account"]["settings"]
+    ana.http.patch("/api/session", json={"settings": {"speed": 1.2}})
+    path = f"/api/accounts/{ana.id}"
+    assert admin.http.patch(path, json={"shortcuts": True}).status_code == 200
+    settings = ana.get("session")["account"]["settings"]
+    assert settings == {"speed": 1.2, "shortcuts": True}
+    assert ana.http.patch(path, json={"shortcuts": False}).status_code == 403

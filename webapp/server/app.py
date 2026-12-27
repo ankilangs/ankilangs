@@ -74,6 +74,7 @@ class NewAccountBody(Body):
 class AccountBody(Body):
     name: Annotated[str, Field(min_length=1, max_length=100)] | None = None
     locales: list[Locale] | None = None
+    shortcuts: bool | None = None  # a setting of the person
 
 
 class ApiKeyBody(Body):
@@ -357,7 +358,9 @@ def create_app(
     def change_account(account_id: str, body: AccountBody, _: AdminInBrowser) -> Row:
         values = body.model_dump(exclude_none=True)
         # An admin can select their own languages.
-        accounts.get(account_id)
+        settings = accounts.get(account_id)["settings"]
+        if (shortcuts := values.pop("shortcuts", None)) is not None:
+            values["settings"] = {**settings, "shortcuts": shortcuts}
         return accounts.update(account_id, **values)
 
     @app.post("/api/accounts/{account_id}/link")

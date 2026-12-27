@@ -88,7 +88,14 @@ export function saveSettings(change: Settings): void {
     unsaved = {};
     // Not important: without a connection, the settings are only for this visit.
     void api<Session>("PATCH", "/api/session", body)
-      .then(setSession)
+      .then((saved) => {
+        setSession(saved);
+        // A newer change waits already. The answer must not take it back.
+        if (saved.account && Object.keys(unsaved).length) {
+          const settings = { ...saved.account.settings, ...unsaved };
+          session.set({ ...saved, account: { ...saved.account, settings } });
+        }
+      })
       .catch(() => undefined);
   }, 800);
 }

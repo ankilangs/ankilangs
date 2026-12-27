@@ -7,13 +7,28 @@ import { render, showOne, withMedia } from "./template";
 
 const EXTRA_CSS = `
 :host { display: block; }
-.card { padding: .75em .5em 1em; min-height: 9rem; overflow-wrap: anywhere; }
+.card { box-sizing: border-box; padding: .75em 1em 1.5em; min-height: 22rem; overflow-wrap: anywhere; }
 .placeholder { max-width: 150px; height: 60px; fill: #e4e4e4; }
 .value--image img { max-height: 100px; width: auto; }
 pre { white-space: pre-wrap; font-family: Gentium, "Gentium Plus", serif; margin: .25em 0 0; }
 .sound { min-width: 48px; min-height: 40px; font-size: 16px; border: 1px solid #a9bdc0;
   border-radius: 20px; background: #fff; color: #0b6a73; cursor: pointer; }
 `;
+
+const loaded = new Set<string>();
+/** Fonts work only in the page itself, not inside of the card. */
+function loadFonts(css: string): void {
+  for (const [face] of css.matchAll(/@font-face\s*\{[^}]*\}/g)) {
+    if (loaded.has(face)) continue;
+    loaded.add(face);
+    const style = document.createElement("style");
+    style.textContent = face.replace(
+      /url\("([^"/:]+)"\)/g,
+      'url("/media/fonts/$1")',
+    );
+    document.head.append(style);
+  }
+}
 
 /** One side of a card, with the real template and the real style. */
 export function CardPreview({
@@ -43,6 +58,7 @@ export function CardPreview({
     )}</div>`;
   }, [model, note, card, answer]);
   useEffect(() => {
+    loadFonts(model.css);
     const element = host.current;
     if (!element) return;
     // The style of the cards must not change the page, and the other way round.
@@ -57,6 +73,6 @@ export function CardPreview({
     };
     root.addEventListener("click", play);
     return () => root.removeEventListener("click", play);
-  }, [html, shown]);
+  }, [html, shown, model.css]);
   return <div ref={host} />;
 }

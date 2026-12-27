@@ -1369,18 +1369,6 @@ del {
   grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
   gap: 0.6rem;
 }
-.help {
-  margin: 0;
-  display: grid;
-  gap: 0.3rem;
-}
-.help div {
-  display: grid;
-  grid-template-columns: 6rem 1fr;
-}
-.help dd {
-  margin: 0;
-}
 .accounts,
 .plainlist {
   list-style: none;
@@ -1493,4 +1481,207 @@ del {
 .voice summary {
   color: var(--muted);
   cursor: pointer;
+}
+
+/* Help */
+.helptip {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  padding: 0;
+  position: relative;
+  vertical-align: middle;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 650;
+  line-height: 1;
+}
+/* A finger needs more room than the circle. */
+button.helptip::after {
+  content: "";
+  position: absolute;
+  inset: -11px;
+}
+button.helptip:hover,
+button.helptip[aria-expanded="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.tip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  font-size: 0.92rem;
+  font-weight: 400;
+  text-align: start;
+  white-space: normal;
+}
+.tip p + p,
+.tip p + a {
+  margin-top: 0.5rem;
+}
+.tip p + a {
+  display: inline-block;
+}
+.page.help {
+  width: min(46rem, 100%);
+  gap: 1.6rem;
+}
+.page.help h2 {
+  font-size: 1.2rem;
+}
+.page.help li + li {
+  margin-top: 0.4rem;
+}
+.page.help section {
+  scroll-margin-top: 1rem;
+}
+.page.help .stack {
+  gap: 0.6rem;
+}
+.callout {
+  border: 2px solid var(--accent);
+  background: var(--accent-soft);
+}
+.callout summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.keylist {
+  margin: 0.4rem 0;
+  display: grid;
+  gap: 0.4rem;
+}
+.keylist div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  align-items: center;
+}
+.keylist dt {
+  display: flex;
+  gap: 0.25rem;
+}
+.keylist dd {
+  margin: 0;
+}
+.btn.shortcuts {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.nav .iconbtn[aria-current] {
+  color: var(--accent);
+}
+@media (max-width: 799px) {
+  .btn.shortcuts {
+    display: none;
+  }
+}
+@media (hover: none) and (pointer: coarse) {
+  .btn.shortcuts,
+  .onlykeyboard {
+    display: none;
+  }
+}
+
+/* Lists of decks and languages: use the room of a computer */
+.page.wide {
+  width: min(72rem, 100%);
+}
+.choices.many {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+.decksearch {
+  flex: 0 1 22rem;
+}
+.deckline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16rem 9rem 10rem;
+  align-items: center;
+  gap: 0.2rem 1rem;
+  min-height: 42px;
+  padding: 0.3rem 0.9rem;
+  color: inherit;
+  text-decoration: none;
+}
+.deckline + .deckline {
+  border-top: 1px solid var(--line);
+}
+.deckline:hover {
+  background: var(--surface-2);
+}
+.deckline:focus-visible {
+  outline-offset: -3px;
+}
+.deckline b {
+  font-weight: 550;
+}
+.deckline .badges {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+.deckline progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--accent);
+}
+.deckline > .muted {
+  font-size: 0.88rem;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.box h2 .muted {
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+@media (max-width: 799px) {
+  .decksearch {
+    flex: 1 1 100%;
+  }
+  .deckline {
+    grid-template-columns: 1fr auto;
+    min-height: 60px;
+    padding: 0.6rem 0.9rem;
+  }
+  .deckline b {
+    grid-column: 1 / -1;
+  }
+  .deckline .badges {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+  .deckline .badges:empty {
+    display: none;
+  }
+}
+@media (min-width: 800px) {
+  .accounts {
+    grid-template-columns: repeat(auto-fill, minmax(28rem, 1fr));
+  }
+  .accounts > li {
+    align-content: space-between;
+  }
+}
+
+/* A card is as wide as on a phone, where most people learn. */
+.cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 23rem));
+  align-items: stretch;
+}
+.cardbox {
+  max-width: 23rem;
+}
+.cardbox h2 .row {
+  flex-wrap: nowrap;
 }

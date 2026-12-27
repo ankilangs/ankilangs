@@ -416,3 +416,16 @@ comments. To edit them in the app, they would need own tables and forms for each
   shows the reason. The build would stop for the same reason.
 - **A check is valid until the content of the note changes**, as for all cards.
 - **`al-tools pull` does not save these checks in Git**, because they are not in the files. They are in the backup of the database.
+
+### 54. Shortcuts are off until a person wants them
+
+Many reviewers do not expect that a single key does something, and a wrong `C` confirms a card. So each person switches shortcuts on
+in the dialog "Shortcuts", in the help or in the profile. The admin can do it for a person.
+
+- **The button "Shortcuts: off" is in the bar of every page** on a computer. A switch only in the settings would not be found.
+- **Buttons show their key only if shortcuts are on.**
+- **`Esc`, and the arrows, `Enter` and `Tab` in the table always work**, because everybody expects them there.
+
+### 55. The preview of a card is as wide as a phone
+
+At most 23rem. A sentence breaks into lines as it does for most learners. The fonts are the ones of the deck.

@@ -24,11 +24,14 @@ import { TextForm } from "../review/Repair";
 import { SoundPanel, type Sound } from "../review/SoundPanel";
 import { ask } from "../ui/Dialog";
 import { Frame, Loading } from "../ui/Frame";
+import { HelpTip } from "../ui/HelpTip";
 import { Icon } from "../ui/Icon";
 import { IpaKeys } from "../ui/IpaKeys";
+import { Key } from "../ui/Shortcuts";
 import { useKeys } from "../ui/keys";
 import { toast } from "../ui/toast";
 import { CardPreview } from "./CardPreview";
+import { AnswerSwitch, CardTitle, useAnswers, useCurrentInView } from "./parts";
 import { editOps, FIELDS, whyWrong } from "./sentences";
 
 type Filter = "unchecked" | "problems" | "comments" | "all";
@@ -41,7 +44,7 @@ const FILTERS: Record<Filter, [string, (note: SentenceNote) => boolean]> = {
 
 type Send = (title: string, ops: Op[], files?: Record<number, Blob>) => string;
 
-/** A deck made of sentences: read the cards, correct them, confirm them. */
+/** A deck without concepts: read the cards, correct them, confirm them. */
 export default function SentenceReview({ deckId }: { deckId: string }) {
   const account = useAccount();
   const [loaded, setLoaded] = useState<SentenceCards>();
@@ -94,6 +97,8 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
     notes.findIndex((n) => n.id === current),
   );
   const note = notes[index];
+  const list = useCurrentInView(note?.id ?? "");
+  const search = useRef<HTMLInputElement>(null);
 
   const select = (i: number) => {
     const next = notes[i];
@@ -145,6 +150,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
     ArrowLeft: () => select(index - 1),
     j: () => select(index + 1),
     k: () => select(index - 1),
+    "/": () => search.current?.select(),
   });
 
   if (problem && !cards)
@@ -159,7 +165,9 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
   if (!cards) return <Loading />;
   const { deck } = cards;
   const open = notes.filter((n) => !n.checked).length;
-  const mayEdit =
+  // Letters, sounds and minimal pairs come from files.
+  const isFile = deck.kind === "file";
+  const mayCheck =
     account.role === "admin" ||
     [deck.source, deck.target].some((l) => account.locales.includes(l));
   const add = (values: Record<string, string>) => {
@@ -177,13 +185,29 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
     setAdding(false);
   };
   return (
-    <Frame full>
+    <Frame full keys="cards">
       <div className="tools">
         <a {...link("/decks")} className="iconbtn plain" aria-label="All decks">
           <Icon name="left" />
         </a>
-        <b className="grow">{deckName(deck)}</b>
-        {account.role === "admin" && (
+        <b>{deckName(deck)}</b>
+        <HelpTip about="how to check notes">
+          <p>
+            Read the cards of a note, with the answers. Is everything right and
+            natural? Then say “It is right”.
+          </p>
+          {isFile ? (
+            <p>
+              You cannot edit this deck here. Write a comment, and the admin
+              corrects it.
+            </p>
+          ) : (
+            <p>If not, correct it, or write a comment for the admin.</p>
+          )}
+          <a {...link("/help#decks")}>More in the help</a>
+        </HelpTip>
+        <span className="grow" />
+        {account.role === "admin" && !isFile && (
           <button
             type="button"
             className="btn small"
@@ -222,6 +246,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
               ))}
             </select>
             <input
+              ref={search}
               type="search"
               placeholder="Search"
               aria-label="Search"
@@ -229,12 +254,12 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
               onChange={(e) => setQuery(e.target.value)}
             />
           </div>
-          <ul className="list">
+          <ul ref={list} className="list">
             {notes.map((n, i) => (
               <li key={n.id}>
                 <button
                   type="button"
-                  className="item"
+                  className={n.subtitle ? "item two" : "item"}
                   aria-current={(!adding && n === note) || undefined}
                   onClick={() => select(i)}
                 >
@@ -242,6 +267,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
                     {n.checked && "✓ "}
                     {n.title}
                   </span>
+                  {n.subtitle && <span className="muted">{n.subtitle}</span>}
                 </button>
               </li>
             ))}
@@ -264,14 +290,16 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
               cards={cards}
               note={note}
               send={send}
-              mayEdit={mayEdit}
+              mayEdit={mayCheck && !isFile}
               onDeleted={() => setCurrent("")}
             />
           ) : (
             <p className="empty huge">
-              {filter === "unchecked" && !query
-                ? "All notes are checked. Thank you!"
-                : "No notes here."}
+              {cards.error
+                ? `This deck has an error: ${cards.error}`
+                : filter === "unchecked" && !query
+                  ? "All notes are checked. Thank you!"
+                  : "No notes here."}
             </p>
           )}
         </main>
@@ -284,13 +312,13 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
             disabled={index === 0}
             onClick={() => select(index - 1)}
           >
-            Back <kbd>←</kbd>
+            Back <Key>←</Key>
           </button>
           <span className="muted">{plural(open, "note")} left</span>
-          {mayEdit ? (
+          {mayCheck ? (
             <button type="button" className="btn primary" onClick={confirm}>
               {note.checked ? "Next" : "It is right"}{" "}
-              <kbd>{note.checked ? "→" : "C"}</kbd>
+              <Key>{note.checked ? "→" : "C"}</Key>
             </button>
           ) : (
             <button
@@ -298,7 +326,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
               className="btn primary"
               onClick={() => select(index + 1)}
             >
-              Next <kbd>→</kbd>
+              Next <Key>→</Key>
             </button>
           )}
         </footer>
@@ -323,15 +351,14 @@ function NoteReview({
   const account = useAccount();
   const isAdmin = account.role === "admin";
   const { deck, model } = cards;
-  const [answer, setAnswer] = useState(true);
+  const answer = useAnswers(true);
   const [shown, setShown] = useState(0);
   const [panel, setPanel] = useState<"" | "edit" | "sound" | "comment">("");
   const close = () => setPanel("");
-  const mayRecord = isAdmin || account.locales.includes(deck.target);
-  useKeys({
-    Space: () => setAnswer(!answer),
-    ...(mayEdit && !panel ? { e: () => setPanel("edit") } : {}),
-  });
+  const isFile = deck.kind === "file";
+  const mayRecord =
+    !isFile && (isAdmin || account.locales.includes(deck.target));
+  useKeys(mayEdit && !panel ? { e: () => setPanel("edit") } : {});
 
   const saveSound = ({ blob, upload }: Sound) => {
     send(
@@ -367,18 +394,12 @@ function NoteReview({
         <h1 {...textIn(deck.target)}>{note.title}</h1>
         {note.checked && <span className="badge">checked</span>}
         {note.values.tags && <span className="badge">{note.values.tags}</span>}
-        <label className="check">
-          <input
-            type="checkbox"
-            checked={answer}
-            onChange={(e) => setAnswer(e.target.checked)}
-          />
-          Show the answers <kbd>Space</kbd>
-        </label>
+        <AnswerSwitch answers={answer} />
       </div>
       {note.sentences > 1 && (
-        <label className="row middle">
-          Anki shows another sentence from day to day. Show day
+        <label className="row">
+          Anki shows another {isFile ? "shape" : "sentence"} from day to day.
+          Show day
           <select
             value={shown}
             onChange={(e) => setShown(Number(e.target.value))}
@@ -420,7 +441,7 @@ function NoteReview({
       <div className="cards">
         {note.cards.map((card) => (
           <section key={card} className="cardbox" aria-label={card}>
-            <h2>{card}</h2>
+            <CardTitle card={card} />
             <CardPreview
               model={model}
               note={note}
@@ -447,7 +468,11 @@ function NoteReview({
           label="Your comment for the admin"
           value=""
           long
-          placeholder="For example: nobody says this in Mexico."
+          placeholder={
+            isFile
+              ? "For example: the tip is wrong."
+              : "For example: nobody says this in Mexico."
+          }
           onSave={(text) => {
             send("Comment sent. Thank you!", [
               {
@@ -496,7 +521,7 @@ function NoteReview({
               className="btn"
               onClick={() => setPanel("edit")}
             >
-              Edit <kbd>E</kbd>
+              Edit <Key>E</Key>
             </button>
           )}
           {note.audio && (

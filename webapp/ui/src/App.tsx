@@ -19,6 +19,7 @@ const DeckReview = lazy(() => import("./decks/DeckReview"));
 const SentenceReview = lazy(() => import("./decks/SentenceReview"));
 const ChangesPage = lazy(() => import("./admin/Changes"));
 const AccountsPage = lazy(() => import("./admin/Accounts"));
+const HelpPage = lazy(() => import("./ui/Help"));
 const Palette = lazy(() => import("./admin/Palette"));
 const TablePage = lazy(() => import("./admin/Table"));
 
@@ -117,6 +118,8 @@ function CurrentPage({ url, isAdmin }: { url: URL; isAdmin: boolean }) {
       );
     case "decks":
       return id ? <DeckPage key={id} id={id} /> : <DeckList />;
+    case "help":
+      return <HelpPage />;
     case "profile":
       return <ProfilePage />;
     case "changes":

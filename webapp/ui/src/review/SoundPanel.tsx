@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { messageOf, post } from "../lib/api";
 import { Icon } from "../ui/Icon";
+import { Key } from "../ui/Shortcuts";
 import { useKeys } from "../ui/keys";
 import { toast } from "../ui/toast";
 import { playSound, stopSound } from "./player";
@@ -176,10 +177,10 @@ export function SoundPanel({
             className="btn"
             onClick={() => listen(recording.url)}
           >
-            Play again <kbd>P</kbd>
+            Play again <Key>P</Key>
           </button>
           <button type="button" className="btn" onClick={() => void record()}>
-            Record again <kbd>R</kbd>
+            Record again <Key>R</Key>
           </button>
           <button
             type="button"
@@ -200,7 +201,7 @@ export function SoundPanel({
         onClick={() => void record()}
       >
         <span className="row middle">
-          <Icon name="mic" /> Record it <kbd>R</kbd>
+          <Icon name="mic" /> Record it <Key>R</Key>
         </span>
       </button>
       <div className="row">
@@ -209,7 +210,7 @@ export function SoundPanel({
           className="btn"
           onClick={() => file.current?.click()}
         >
-          Upload a file <kbd>U</kbd>
+          Upload a file <Key>U</Key>
         </button>
         {children}
         <button type="button" className="btn quiet" onClick={onCancel}>

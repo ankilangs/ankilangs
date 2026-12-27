@@ -9,8 +9,11 @@ export interface Language {
 
 export interface Deck {
   id: string;
-  /** "word" and "gap": a deck made of sentences, without concepts */
-  kind: "concepts" | SentenceKind;
+  /**
+   * "word" and "gap": a deck made of sentences, without concepts.
+   * "file": letters, sounds or minimal pairs. The app cannot edit them.
+   */
+  kind: "concepts" | SentenceKind | "file";
   list: string;
   list_name: string;
   source: string;
@@ -24,6 +27,8 @@ export interface Settings {
   late?: number;
   show_ipa?: boolean;
   table_locales?: string;
+  shortcuts?: boolean;
+  show_answers?: boolean;
 }
 
 export interface Account {
@@ -220,6 +225,8 @@ export type SentenceKind = "word" | "gap";
 export interface SentenceNote {
   id: string;
   title: string;
+  /** Of a letter: how to say it */
+  subtitle?: string;
   /** What a person edits. Empty ones are left out. */
   values: Record<string, string>;
   /** The fields of the Anki note */
@@ -234,9 +241,11 @@ export interface SentenceNote {
   issues: Pick<Issue, "id" | "kind" | "text" | "name" | "at">[];
 }
 
-/** The answer for a deck of the kinds `SentenceKind` */
+/** The answer for a deck without concepts */
 export interface SentenceCards {
-  deck: Deck & { kind: SentenceKind };
+  deck: Deck & { kind: SentenceKind | "file" };
+  /** Why a deck from files has no notes */
+  error?: string;
   model: NoteModel;
   names: string[];
   required: string[];

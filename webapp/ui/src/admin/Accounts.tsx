@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, get, messageOf, post } from "../lib/api";
-import { languageName, useAccount, useLanguages } from "../lib/app";
+import {
+  languageName,
+  loadSession,
+  useAccount,
+  useLanguages,
+} from "../lib/app";
 import { link } from "../lib/router";
 import { plural, when } from "../lib/text";
 import type { AccountRow } from "../lib/types";
@@ -88,7 +93,7 @@ export default function AccountsPage() {
 
   return (
     <Frame>
-      <main className="page broad">
+      <main className="page wide">
         <div className="row">
           <h1 className="grow">Accounts</h1>
           <button
@@ -119,6 +124,7 @@ export default function AccountsPage() {
                 <a {...link(`/changes?account=${a.id}`)}>
                   {plural(a.changes, "change")}
                 </a>
+                {a.settings.shortcuts && " · uses shortcuts"}
               </div>
               <div className="row">
                 {a.role !== "admin" && (
@@ -136,7 +142,7 @@ export default function AccountsPage() {
                     className="btn small"
                     onClick={() => setEditing(a)}
                   >
-                    Name and languages
+                    Edit
                   </button>
                 )}
                 {a.role !== "admin" && (
@@ -167,18 +173,23 @@ export default function AccountsPage() {
         <AccountForm
           account={editing === "new" ? null : editing}
           onClose={() => setEditing(null)}
-          onSave={async (name, locales) => {
+          onSave={async (name, locales, shortcuts) => {
             if (editing === "new") {
-              const made = await post<{ link: string }>("/api/accounts", {
-                name,
-                locales,
-              });
+              const made = await post<{ id: string; link: string }>(
+                "/api/accounts",
+                { name, locales },
+              );
+              if (shortcuts)
+                await api("PATCH", `/api/accounts/${made.id}`, { shortcuts });
               setMessage({ name, link: made.link });
-            } else
+            } else {
               await api("PATCH", `/api/accounts/${editing.id}`, {
                 name,
                 locales,
+                shortcuts,
               });
+              if (editing.id === me.id) await loadSession();
+            }
             setEditing(null);
             await load();
           }}
@@ -228,12 +239,19 @@ function AccountForm({
   onClose,
 }: {
   account: AccountRow | null;
-  onSave: (name: string, locales: string[]) => Promise<void>;
+  onSave: (
+    name: string,
+    locales: string[],
+    shortcuts: boolean,
+  ) => Promise<void>;
   onClose: () => void;
 }) {
   const languages = useLanguages();
   const [name, setName] = useState(account?.name ?? "");
   const [locales, setLocales] = useState(account?.locales ?? []);
+  const [shortcuts, setShortcuts] = useState(
+    account?.settings.shortcuts ?? false,
+  );
   const [problem, setProblem] = useState("");
   return (
     <Dialog
@@ -247,7 +265,9 @@ function AccountForm({
           e.preventDefault();
           if (!locales.length && account?.role !== "admin")
             return setProblem("Select at least one language.");
-          onSave(name, locales).catch((error) => setProblem(messageOf(error)));
+          onSave(name, locales, shortcuts).catch((error) =>
+            setProblem(messageOf(error)),
+          );
         }}
       >
         <label>
@@ -282,6 +302,14 @@ function AccountForm({
             ))}
           </div>
         </fieldset>
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={shortcuts}
+            onChange={(e) => setShortcuts(e.target.checked)}
+          />
+          Keyboard shortcuts. This person can also switch them on and off.
+        </label>
         {problem && <p role="alert">{problem}</p>}
         <div className="row">
           <button className="btn primary">

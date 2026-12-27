@@ -20,6 +20,8 @@ import { pair, plural } from "../lib/text";
 import type { IssueKind, Op, Review, ReviewWord } from "../lib/types";
 import { Icon, IconButton, type IconName } from "../ui/Icon";
 import { IpaKeys } from "../ui/IpaKeys";
+import { HelpTip } from "../ui/HelpTip";
+import { Key } from "../ui/Shortcuts";
 import { useKeys } from "../ui/keys";
 import { toast } from "../ui/toast";
 import { knownText } from "./Listen";
@@ -188,13 +190,15 @@ function RepairWord({
   return (
     <main className="page">
       <div className="head">
-        <IconButton
-          icon="play"
-          label="Play (P)"
-          className="big"
-          onClick={say}
-          disabled={!word.audio}
-        />
+        {word.audio && (
+          <IconButton
+            icon="play"
+            label="Play"
+            shortcut="P"
+            className="big"
+            onClick={say}
+          />
+        )}
         <div>
           <div className="word" {...textIn(locale)}>
             {word.text}
@@ -213,12 +217,26 @@ function RepairWord({
 
       {panel === "choices" && (
         <div className="choices">
-          <h2>What is wrong?</h2>
+          <h2 className="row">
+            What is wrong?
+            <HelpTip about="what is wrong">
+              <p>
+                <b>The sound:</b> record the word, or leave it to the admin.
+              </p>
+              <p>
+                <b>The text:</b> a typing error, or another word is better.
+              </p>
+              <p>
+                <b>The meaning:</b> the word is right, but not for this
+                translation.
+              </p>
+            </HelpTip>
+          </h2>
           {choices.map(([key, icon, label, action]) => (
             <button key={key} type="button" className="choice" onClick={action}>
               <Icon name={icon} />
               <b>{label}</b>
-              <kbd>{key.toUpperCase()}</kbd>
+              <Key>{key.toUpperCase()}</Key>
             </button>
           ))}
           <button

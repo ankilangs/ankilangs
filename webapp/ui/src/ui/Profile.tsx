@@ -14,6 +14,7 @@ import type { Session } from "../lib/types";
 import { unlockSound } from "../review/player";
 import { ask } from "./Dialog";
 import { Frame } from "./Frame";
+import { ShortcutSwitch } from "./Shortcuts";
 import { toast } from "./toast";
 
 const LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/";
@@ -225,6 +226,14 @@ export function ProfilePage() {
             </label>
           </form>
         </section>
+        <section className="panel onlykeyboard">
+          <h2>Keyboard shortcuts</h2>
+          <p className="muted">
+            One key instead of a click: a lot faster if you check many words.{" "}
+            <a {...link("/help#shortcuts")}>Which keys?</a>
+          </p>
+          <ShortcutSwitch />
+        </section>
         {logins?.email && account.role !== "admin" && (
           <section className="panel">
             <h2>Come back later or on another device</h2>
@@ -301,7 +310,7 @@ export function ProfilePage() {
           )}
         </div>
         <p className="muted">
-          <a {...link("/privacy")}>Privacy</a>
+          <a {...link("/help")}>Help</a> · <a {...link("/privacy")}>Privacy</a>
         </p>
       </main>
     </Frame>

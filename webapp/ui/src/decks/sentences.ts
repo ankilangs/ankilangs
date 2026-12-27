@@ -1,4 +1,4 @@
-import type { Op, SentenceKind, SentenceNote } from "../lib/types";
+import type { Deck, Op, SentenceNote } from "../lib/types";
 
 export interface FieldInfo {
   label: string;
@@ -48,7 +48,7 @@ export const isSentence = (name: string): boolean =>
 
 /** The same rules as the server, so that the form can say it at once. "" if all is right. */
 export function whyWrong(
-  kind: SentenceKind,
+  kind: Deck["kind"],
   required: string[],
   values: Record<string, string>,
 ): string {

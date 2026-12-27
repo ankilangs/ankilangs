@@ -8,6 +8,7 @@ interface Person {
 export interface Info {
   url: string;
   admin: Person;
+  admins: Person[];
   reviewers: Person[];
   persian: Person;
 }
@@ -16,11 +17,19 @@ export const info = (): Info =>
   JSON.parse(readFileSync(process.env.E2E_INFO ?? "", "utf8")) as Info;
 
 /** Without the welcome page and without the queue of the app. */
-export async function signIn(page: Page, person: Person): Promise<void> {
+export async function signIn(
+  page: Page,
+  person: Person,
+  shortcuts = false,
+): Promise<void> {
   const token = person.link.split("#")[1];
   await page.request.post("/api/login/link", { data: { token } });
   await page.request.patch("/api/session", {
-    data: { accept_license: true, known_locales: ["en_us"] },
+    data: {
+      accept_license: true,
+      known_locales: ["en_us"],
+      settings: { shortcuts },
+    },
   });
 }
 

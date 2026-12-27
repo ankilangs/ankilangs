@@ -21,6 +21,7 @@ import { useStore } from "../lib/store";
 import type { ConceptDetails, ConceptWord, Op, Role } from "../lib/types";
 import { ask, Dialog } from "../ui/Dialog";
 import { Icon, IconButton } from "../ui/Icon";
+import { Key } from "../ui/Shortcuts";
 import { edit, rows } from "./store";
 import { PRIORITIES } from "./table";
 import { addWord, correctText, say, splitText, WordDialog } from "./words";
@@ -88,7 +89,7 @@ export function ConceptPanel({
     >
       <div className="tools">
         <button type="button" className="btn small" onClick={onClose}>
-          <Icon name="left" /> Back <kbd>Esc</kbd>
+          <Icon name="left" /> Back <Key>Esc</Key>
         </button>
         <span className="grow" />
         {details && (
@@ -485,13 +486,16 @@ function WordRow({
       <span className="loc">
         <Dot word={w} /> {name}
       </span>
-      <IconButton
-        icon="play"
-        label={`Play ${w.text}`}
-        className="plain small"
-        disabled={!w.audio}
-        onClick={() => say(w)}
-      />
+      {w.audio ? (
+        <IconButton
+          icon="play"
+          label={`Play ${w.text}`}
+          className="plain small"
+          onClick={() => say(w)}
+        />
+      ) : (
+        <span />
+      )}
       <Field
         label={`Text, ${languageName(w.locale)}`}
         value={w.text}

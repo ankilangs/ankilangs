@@ -1,3 +1,5 @@
+import { useShortcuts } from "./keys";
+
 const PATHS = {
   back: "M19 5v14L9 12zM5 5v14",
   play: "M7 4l13 8-13 8z",
@@ -15,6 +17,7 @@ const PATHS = {
   left: "M15 5l-7 7 7 7",
   plus: "M12 5v14M5 12h14",
   search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l5 5",
+  keyboard: "M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M18 10h.01M7 14h10",
   comment: "M4 5h16v11H9l-5 4z",
 } as const;
 export type IconName = keyof typeof PATHS;
@@ -28,12 +31,14 @@ export const Icon = ({ name }: { name: IconName }) => (
 export const IconButton = ({
   icon,
   label,
+  shortcut,
   onClick,
   className = "",
   disabled,
 }: {
   icon: IconName;
   label: string;
+  shortcut?: string;
   onClick: () => void;
   className?: string;
   disabled?: boolean;
@@ -42,7 +47,7 @@ export const IconButton = ({
     type="button"
     className={`iconbtn ${className}`}
     aria-label={label}
-    title={label}
+    title={useShortcuts() && shortcut ? `${label} (${shortcut})` : label}
     onClick={onClick}
     disabled={disabled}
   >
