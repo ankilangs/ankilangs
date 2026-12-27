@@ -6,6 +6,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import urlparse
 
+from webapp.server.outside import SMTP_PORTS, Smtp
+
 
 @dataclass(frozen=True)
 class Config:
@@ -15,9 +17,8 @@ class Config:
     admins: frozenset[str] = frozenset()  # GitHub logins, lower case
     github_client_id: str = ""
     github_client_secret: str = field(default="", repr=False)
-    smtp_url: str = field(default="", repr=False)
-    mail_from: str = ""
-    notify: tuple[str, ...] = ()  # who gets an e-mail about changes
+    smtp: Smtp | None = None
+    mail_to: tuple[str, ...] = ()  # who gets an e-mail about changes
     operator: str = ""
     contact: str = ""
     version: str = "dev"
@@ -48,9 +49,8 @@ class Config:
             admins=frozenset(a.lower() for a in admins),
             github_client_id=env.get("AL_GITHUB_CLIENT_ID", ""),
             github_client_secret=secret("AL_GITHUB_CLIENT_SECRET"),
-            smtp_url=secret("AL_SMTP_URL"),
-            mail_from=env.get("AL_MAIL_FROM", ""),
-            notify=tuple(env.get("AL_NOTIFY", "").replace(",", " ").split()),
+            smtp=_smtp(env, secret("AL_SMTP_PASSWORD")),
+            mail_to=tuple(env.get("AL_MAIL_TO", "").replace(",", " ").split()),
             operator=env.get("AL_OPERATOR", ""),
             contact=env.get("AL_CONTACT", ""),
             version=env.get("AL_VERSION", "dev"),
@@ -61,8 +61,23 @@ class Config:
             raise ValueError(
                 "A public server needs a privacy notice: set AL_OPERATOR and AL_CONTACT"
             )
-        if config.smtp_url and not config.mail_from:
-            raise ValueError("AL_SMTP_URL needs AL_MAIL_FROM")
-        if config.notify and not config.smtp_url:
-            raise ValueError("AL_NOTIFY needs AL_SMTP_URL")
+        if config.mail_to and not config.smtp:
+            raise ValueError("AL_MAIL_TO needs AL_SMTP_HOST")
         return config
+
+
+def _smtp(env: Mapping[str, str], password: str) -> Smtp | None:
+    """An empty variable is the same as none."""
+    host, sender = env.get("AL_SMTP_HOST", ""), env.get("AL_MAIL_FROM", "")
+    if not host:
+        return None
+    if not sender:
+        raise ValueError("AL_SMTP_HOST needs AL_MAIL_FROM")
+    security = env.get("AL_SMTP_SECURITY") or "starttls"
+    if security not in SMTP_PORTS:
+        raise ValueError(f"AL_SMTP_SECURITY must be one of: {', '.join(SMTP_PORTS)}")
+    port = env.get("AL_SMTP_PORT") or SMTP_PORTS[security]
+    user = env.get("AL_SMTP_USER", "")
+    if bool(user) != bool(password):
+        raise ValueError("AL_SMTP_USER and AL_SMTP_PASSWORD belong together")
+    return Smtp(host, int(port), security, user, password, sender)

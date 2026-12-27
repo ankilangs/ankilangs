@@ -71,7 +71,7 @@ and "Undo all changes". **Confirmed by the maintainer**, with one more step befo
 
 ### 10. E-mail address and password need a mail server
 
-An address counts only after a click in an e-mail. Otherwise a typo could give somebody else access. Without `AL_SMTP_URL`
+An address counts only after a click in an e-mail. Otherwise a typo could give somebody else access. Without `AL_SMTP_HOST`
 the app does not show these fields, and reviewers use login links only.
 
 ### 11. Admins are in the settings of the server, not in the app
@@ -448,7 +448,7 @@ so they look for it there. The server asks for a word in one of their languages.
 
 ### 57. E-mail to the admins: one per session of work
 
-`AL_NOTIFY` has the addresses. It is optional and needs `AL_SMTP_URL`. The server sends one e-mail when no reviewer changed anything for 30
+`AL_MAIL_TO` has the addresses. It is optional and needs `AL_SMTP_HOST`. The server sends one e-mail when no reviewer changed anything for 30
 minutes, or after 24 hours if somebody works all day. An e-mail per change would be a hundred on a good day.
 
 - **It has the changes and the text of comments,** for each person, with a link to undo. Checks are only counted.

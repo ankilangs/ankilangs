@@ -1,4 +1,4 @@
-"""Tells the admins by e-mail what reviewers changed or wrote. Optional: `AL_NOTIFY`.
+"""Tells the admins by e-mail what reviewers changed or wrote. Optional: `AL_MAIL_TO`.
 
 One e-mail when the reviewers stopped to work, not one per change. Only checks are no reason for one.
 """
@@ -93,7 +93,9 @@ class Notifier:
                     ]
                 )
             )
-        end = "To stop these e-mails, remove AL_NOTIFY from the settings of the server."
+        end = (
+            "To stop these e-mails, remove AL_MAIL_TO from the settings of the server."
+        )
         subject = f"AnkiLangs: {_count(total, 'change')} by reviewers"
         return subject, "\n\n".join([*parts, end]) + "\n"
 

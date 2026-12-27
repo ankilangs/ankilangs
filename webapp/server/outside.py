@@ -4,10 +4,10 @@ import json
 import smtplib
 import ssl
 import urllib.request
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from email.message import EmailMessage
 from typing import Any, Protocol
-from urllib.parse import unquote, urlencode, urlparse
+from urllib.parse import urlencode
 
 TIMEOUT_SECONDS = 10
 
@@ -28,11 +28,19 @@ class GithubLogin(Protocol):
         ...
 
 
-@dataclass(frozen=True)
-class SmtpMailer:
-    """`smtps://user:password@host:465` or `smtp://user:password@host:587` (STARTTLS)."""
+# "none" is for a server on the same machine.
+SMTP_PORTS = {"starttls": 587, "tls": 465, "none": 25}
 
-    url: str
+
+@dataclass(frozen=True)
+class Smtp:
+    """The settings, and a `Mailer`."""
+
+    host: str
+    port: int
+    security: str
+    user: str
+    password: str = field(repr=False)
     sender: str
 
     def send(self, to: str, subject: str, text: str) -> None:
@@ -40,20 +48,18 @@ class SmtpMailer:
         message["From"], message["To"] = self.sender, to
         message["Subject"] = subject
         message.set_content(text)
-        url = urlparse(self.url)
-        host, context = url.hostname or "", ssl.create_default_context()
+        context = ssl.create_default_context()
+        address, timeout = (self.host, self.port), TIMEOUT_SECONDS
         server: smtplib.SMTP
-        if url.scheme == "smtps":
-            server = smtplib.SMTP_SSL(
-                host, url.port or 465, timeout=TIMEOUT_SECONDS, context=context
-            )
+        if self.security == "tls":
+            server = smtplib.SMTP_SSL(*address, timeout=timeout, context=context)
         else:
-            server = smtplib.SMTP(host, url.port or 587, timeout=TIMEOUT_SECONDS)
+            server = smtplib.SMTP(*address, timeout=timeout)
         with server:
-            if url.scheme != "smtps":
+            if self.security == "starttls":
                 server.starttls(context=context)
-            if url.username:
-                server.login(unquote(url.username), unquote(url.password or ""))
+            if self.user:
+                server.login(self.user, self.password)
             server.send_message(message)
 
 

@@ -22,7 +22,7 @@ from webapp.server.db import Row
 from webapp.server.middleware import SecurityMiddleware, error_body
 from webapp.server.notify import Notifier
 from webapp.server.ops import AnyOp, Locale
-from webapp.server.outside import Github, GithubLogin, LoginError, Mailer, SmtpMailer
+from webapp.server.outside import Github, GithubLogin, LoginError, Mailer
 from webapp.server.store import ChangeError, Store, utc_now
 
 MAX_JSON_BYTES = 2_000_000
@@ -110,8 +110,8 @@ def create_app(
 ) -> FastAPI:
     media = MediaStore(config.data_dir / "media")
     store = Store(config.data_dir / "ankilangs.sqlite", media, clock, config.source_dir)
-    if mailer is None and config.smtp_url:
-        mailer = SmtpMailer(config.smtp_url, config.mail_from)
+    if mailer is None:
+        mailer = config.smtp
     if github is None and config.github_client_id:
         github = Github(
             config.github_client_id,
@@ -122,8 +122,8 @@ def create_app(
     cookie = "__Host-session" if config.https else "session"
 
     notifier = None
-    if mailer and config.notify:
-        notifier = Notifier(store, mailer, config.notify, config.public_url)
+    if mailer and config.mail_to:
+        notifier = Notifier(store, mailer, config.mail_to, config.public_url)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
