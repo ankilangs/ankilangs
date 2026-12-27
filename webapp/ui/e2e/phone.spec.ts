@@ -131,6 +131,25 @@ test("only listen, and choose the words", async ({ page }) => {
   await expect(lines.first()).toContainText(first);
 });
 
+test("a long name of a deck does not move the buttons out", async ({
+  page,
+}) => {
+  await signIn(page, info().admins[1]!);
+  for (const deck of ["de_to_en_word_partners", "en_to_es_grammar"]) {
+    await page.goto(`/decks/${deck}`);
+    await expect(page.getByRole("button", { name: "List" })).toBeInViewport({
+      ratio: 1,
+    });
+    await expect(page.locator(".decktitle span").last()).toBeInViewport({
+      ratio: 1,
+    });
+    const width = await page.evaluate(
+      () => document.documentElement.scrollWidth - innerWidth,
+    );
+    expect(width).toBeLessThanOrEqual(0);
+  }
+});
+
 test("a second tap closes a help text", async ({ page }) => {
   await page.goto("/decks/en_to_es_625");
   const button = page.getByRole("button", { name: "Help: Reading" });

@@ -835,6 +835,21 @@ dialog input[type="range"] {
   background: var(--surface);
   flex: none;
 }
+.tools > :not(.decktitle, .grow) {
+  flex-shrink: 0;
+}
+.tools.table > * {
+  flex-shrink: 1;
+}
+.decktitle {
+  display: flex;
+  min-width: 0;
+  white-space: pre;
+}
+.decktitle span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .split {
   flex: 1;
   min-height: 0;

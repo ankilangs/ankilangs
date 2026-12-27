@@ -25,7 +25,14 @@ import { useKeys } from "../ui/keys";
 import { toast } from "../ui/toast";
 import { AddWord } from "./AddWord";
 import { CardPreview } from "./CardPreview";
-import { AnswerSwitch, CardTitle, useAnswers, useCurrentInView } from "./parts";
+import {
+  AddLabel,
+  AnswerSwitch,
+  CardTitle,
+  DeckTitle,
+  useAnswers,
+  useCurrentInView,
+} from "./parts";
 
 type Filter = "unclear" | "problems" | "unchecked" | "all";
 const FILTERS: Record<Filter, [string, (note: DeckNote) => boolean]> = {
@@ -194,7 +201,7 @@ export default function DeckReview({ deckId }: { deckId: string }) {
         >
           <Icon name="left" />
         </a>
-        <b>{deckName(cards.deck)}</b>
+        <DeckTitle deck={cards.deck} />
         <HelpTip about={t("how to check cards")}>
           <p>
             {t(
@@ -218,9 +225,10 @@ export default function DeckReview({ deckId }: { deckId: string }) {
           <button
             type="button"
             className="btn small"
+            aria-label={t("Add a word")}
             onClick={() => setAdding(true)}
           >
-            {t("Add a word")} <Key>N</Key>
+            <AddLabel>{t("Add a word")}</AddLabel> <Key>N</Key>
           </button>
         )}
         <button

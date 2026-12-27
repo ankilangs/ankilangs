@@ -1,7 +1,8 @@
 import { tx } from "../i18n/known";
 import { msg, t } from "../lib/i18n";
 import { useEffect, useRef, type ReactNode, type RefObject } from "react";
-import { saveSettings, useSettings } from "../lib/app";
+import { deckName, saveSettings, useSettings } from "../lib/app";
+import type { Deck } from "../lib/types";
 import { HelpTip } from "../ui/HelpTip";
 import { useKeys } from "../ui/keys";
 import { Key } from "../ui/Shortcuts";
@@ -22,6 +23,26 @@ export const AnswerSwitch = ({ answers }: { answers: boolean }) => (
     />
     {t("Show the answers")} <Key>{t("Space")}</Key>
   </label>
+);
+
+const END = 12;
+/** On one line. If there is no room, the middle is missing: the end says which deck it is. */
+export function DeckTitle({ deck }: { deck: Deck }) {
+  const name = deckName(deck);
+  return (
+    <b className="decktitle" title={name}>
+      <span>{name.slice(0, -END)}</span>
+      <span>{name.slice(-END)}</span>
+    </b>
+  );
+}
+
+/** "Add" on a phone, and the long text on a computer */
+export const AddLabel = ({ children }: { children: string }) => (
+  <>
+    <span className="onlyphone">{t("Add")}</span>
+    <span className="notphone">{children}</span>
+  </>
 );
 
 export const useIpa = (): boolean => useSettings().show_ipa ?? true;

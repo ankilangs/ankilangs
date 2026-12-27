@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useCurrentInView } from "../decks/parts";
+import { DeckTitle, useCurrentInView } from "../decks/parts";
 import { get, messageOf } from "../lib/api";
-import { deckName, textIn } from "../lib/app";
+import { textIn } from "../lib/app";
 import { t } from "../lib/i18n";
 import { go, link, usePath } from "../lib/router";
 import { plain } from "../lib/text";
@@ -79,7 +79,8 @@ export default function PublicDeck({ deckId }: { deckId: string }) {
         >
           <Icon name="left" />
         </a>
-        <b className="grow">{deckName(deck)}</b>
+        <DeckTitle deck={deck} />
+        <span className="grow" />
         <button
           type="button"
           className="btn small onlyphone"

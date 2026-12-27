@@ -12,7 +12,6 @@ import {
 import { get, messageOf } from "../lib/api";
 import {
   change,
-  deckName,
   languageName,
   queue,
   textIn,
@@ -40,7 +39,14 @@ import { Key } from "../ui/Shortcuts";
 import { useKeys } from "../ui/keys";
 import { toast } from "../ui/toast";
 import { CardPreview } from "./CardPreview";
-import { AnswerSwitch, CardTitle, useAnswers, useCurrentInView } from "./parts";
+import {
+  AddLabel,
+  AnswerSwitch,
+  CardTitle,
+  DeckTitle,
+  useAnswers,
+  useCurrentInView,
+} from "./parts";
 import { editOps, fieldInfo, whyWrong } from "./sentences";
 
 type Filter = "unchecked" | "problems" | "comments" | "all";
@@ -212,7 +218,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
         >
           <Icon name="left" />
         </a>
-        <b>{deckName(deck)}</b>
+        <DeckTitle deck={deck} />
         <HelpTip about={t("how to check notes")}>
           <p>
             {t(
@@ -234,12 +240,13 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
           <button
             type="button"
             className="btn small"
+            aria-label={t(ADD[deck.kind])}
             onClick={() => {
               setAdding(true);
               setShowList(false);
             }}
           >
-            {t(ADD[deck.kind])}
+            <AddLabel>{t(ADD[deck.kind])}</AddLabel>
           </button>
         )}
         <button
