@@ -18,6 +18,8 @@ export default defineConfig({
     cwd: "../..",
     url: `http://localhost:${port}/api/health`,
     timeout: 60_000,
+    // So that the server can stop its Docker container.
+    gracefulShutdown: { signal: "SIGTERM", timeout: 10_000 },
     env: { E2E_INFO: process.env.E2E_INFO, E2E_PORT: port },
   },
   use: {

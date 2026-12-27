@@ -7,10 +7,14 @@ interface Person {
 }
 export interface Info {
   url: string;
+  /** Mailpit has all e-mails of the server. */
+  mail: string;
+  admin_mail: string;
   admin: Person;
   admins: Person[];
   reviewers: Person[];
   persian: Person;
+  german: Person;
 }
 
 export const info = (): Info =>
@@ -65,4 +69,28 @@ export async function send(
   });
   if (!answer.ok()) throw new Error(await answer.text());
   return ((await answer.json()) as { results: { word?: string }[] }).results;
+}
+
+/** The newest e-mail to this address with this text. Waits until it is there. */
+export async function mailTo(
+  page: Page,
+  address: string,
+  text: string,
+): Promise<{ Subject: string; Text: string }> {
+  const query = encodeURIComponent(`to:${address} "${text}"`);
+  let id = "";
+  await expect
+    .poll(async () => {
+      const found = await page.request.get(
+        `${info().mail}/api/v1/search?query=${query}`,
+      );
+      const { messages } = (await found.json()) as {
+        messages: { ID: string }[];
+      };
+      id = messages[0]?.ID ?? "";
+      return id;
+    })
+    .not.toBe("");
+  const mail = await page.request.get(`${info().mail}/api/v1/message/${id}`);
+  return (await mail.json()) as { Subject: string; Text: string };
 }

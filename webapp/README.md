@@ -45,3 +45,6 @@ make test          # includes the server
 make webapp-check  # format, lint, types and unit tests of the UI
 make webapp-e2e    # browser tests: phone and desktop
 ```
+
+The browser tests need Docker: the e-mails of the server go to a [Mailpit](https://mailpit.axllent.org) container, which the tests start and
+remove.
