@@ -30,15 +30,23 @@ class AppError(Exception):
 
 
 def http(url: str, api_key: str = "") -> Send:
+    parts = urllib.parse.urlsplit(url)
+    is_local = parts.hostname in ("localhost", "127.0.0.1", "::1")
+    if api_key and parts.scheme != "https" and not is_local:
+        raise AppError(
+            "AL_APP_URL must start with https://, or others can read the key"
+        )
+
     def send(
         method: str, path: str, body: bytes | None, content_type: str
     ) -> tuple[int, bytes]:
         headers = {"User-Agent": "al-tools"}
-        if api_key:
-            headers["Authorization"] = f"Bearer {api_key}"
         if body is not None:
             headers["Content-Type"] = content_type
         request = urllib.request.Request(url + path, body, headers, method=method)
+        if api_key:
+            # Not to another server after a redirect.
+            request.add_unredirected_header("Authorization", f"Bearer {api_key}")
         try:
             with urllib.request.urlopen(request, timeout=TIMEOUT_S) as answer:
                 return answer.status, answer.read()
@@ -124,6 +132,8 @@ def _audio_files(files: data_files.Files) -> dict[str, str]:
             }
         else:
             continue
+        if not re.fullmatch(r"[a-z]{2,3}_[a-z]{2,4}", locale):  # it is a folder
+            raise AppError(f"This is not a language: {locale!r}")
         for word in words.values():
             if name := word.get("audio"):
                 if not re.fullmatch(r"[\w-][\w. -]*", name):

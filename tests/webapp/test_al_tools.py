@@ -1,5 +1,8 @@
 """`al-tools pull` and `al-tools audio` with the real server."""
 
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
 import pytest
 
 from al_tools import data_files
@@ -8,6 +11,7 @@ from al_tools.app_client import (
     AppError,
     create_deck,
     format_problems,
+    http,
     make_audio,
     pull,
 )
@@ -114,3 +118,28 @@ def test_new_deck_gets_its_notes(server, admin):
     assert len(set(deck.guids.values())) == len(deck.guids) >= 3
     with pytest.raises(AppError, match="there is a deck"):
         create_deck(client(admin), "es_to_de_625", "es_es", "de_de", "words")
+
+
+def test_the_key_goes_only_to_the_app():
+    """Not without encryption, and not to another server after a redirect."""
+    with pytest.raises(AppError, match="https"):
+        http("http://app.example.org", "secret")
+    keys = []
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            keys.append(self.headers.get("Authorization"))
+            self.send_response(302 if self.path == "/start" else 200)
+            port = self.server.server_port
+            self.send_header("Location", f"http://127.0.0.1:{port}/other")
+            self.end_headers()
+
+        def log_message(self, *args):
+            pass
+
+    with HTTPServer(("127.0.0.1", 0), Handler) as app:
+        threading.Thread(target=app.serve_forever, daemon=True).start()
+        send = http(f"http://localhost:{app.server_port}", "secret")
+        assert send("GET", "/start", None, "")[0] == 200
+        app.shutdown()
+    assert keys == ["Bearer secret", None]
