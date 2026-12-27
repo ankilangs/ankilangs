@@ -26,6 +26,7 @@ export interface Settings {
   pause?: number;
   speed?: number;
   late?: number;
+  /** Yes, until somebody switches it off */
   show_ipa?: boolean;
   table_locales?: string;
   shortcuts?: boolean;
@@ -85,12 +86,15 @@ export interface ReviewConcept {
   text: string;
   locale?: string;
   hint?: string;
+  priority?: Priority;
 }
 
 export interface Review {
   locale: string;
   words: ReviewWord[];
   concepts: Record<string, ReviewConcept>;
+  /** The words on the cards of each deck */
+  decks: Record<string, string[]>;
 }
 
 export type Role = "main" | "extra" | "rare";

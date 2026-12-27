@@ -1562,6 +1562,20 @@ button.helptip[aria-expanded="true"] {
   cursor: pointer;
   font-weight: 600;
 }
+details.choose {
+  display: block;
+}
+.choose summary {
+  cursor: pointer;
+  min-height: 32px;
+  font-weight: 550;
+}
+.choose .badge {
+  margin-inline-start: 0.5rem;
+}
+.choose > .stack {
+  margin-top: 0.8rem;
+}
 .keylist {
   margin: 0.4rem 0;
   display: grid;

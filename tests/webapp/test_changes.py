@@ -415,6 +415,16 @@ def test_review_shows_the_concept_in_a_known_language(server, ana):
     assert page["concepts"][CAT] == {"text": "die Katze", "locale": "de_de"}
 
 
+def test_review_has_what_its_filters_need(server, admin, ana):
+    op = {"op": "update_concept", "concept": CAT, "field": "priority", "old": ""}
+    admin.send(op | {"value": "1"})
+    page = ana.get("review/es_es")
+    assert page["concepts"][CAT]["priority"] == "1"
+    assert page["decks"]["de_es"] == sorted(w["id"] for w in page["words"])
+    assert "en_de" not in page["decks"]
+    assert {"de_es", "en_de"} <= ana.get("review/de_de")["decks"].keys()
+
+
 def test_history_of_a_word_shows_old_and_new_values(server, admin, ana):
     gato = server.word("es_es", "el gato")
     admin.send(_set_word(CAT, gato, "la gata"))

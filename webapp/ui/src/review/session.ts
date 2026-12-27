@@ -1,6 +1,6 @@
 import { Store } from "../lib/store";
-import { pair } from "../lib/text";
-import type { Op, Review, ReviewWord } from "../lib/types";
+import { pair, plain } from "../lib/text";
+import type { Op, Priority, Review, ReviewWord } from "../lib/types";
 
 /** The logic of the listening screen, without sound and without pages. */
 
@@ -64,6 +64,8 @@ export class ReviewSession {
   private cancelGap: () => void = () => undefined;
   private startedAt = 0;
   private automatic = false;
+  /** The first word that the reviewer did not want to confirm. The next visit starts there. */
+  private dismissed = "";
   private lastMark: { index: number; at: number } | null = null;
 
   constructor(
@@ -110,6 +112,7 @@ export class ReviewSession {
     const { words, turn } = this.state.get();
     const word = words[index];
     if (!word) return;
+    this.dismissed = "";
     this.cancelGap();
     this.player.stop();
     const mine = turn + 1;
@@ -220,6 +223,16 @@ export class ReviewSession {
     });
   };
 
+  /** The person only wanted to listen. The words stay open, as if they did not play. */
+  dismiss = (ids: Iterable<string>): void => {
+    const gone = new Set(ids);
+    const first = this.state
+      .get()
+      .words.find((w) => gone.has(w.id) || w.id === this.dismissed);
+    this.dismissed = first?.id ?? "";
+    this.done(gone);
+  };
+
   /** Shows a correction at once, before the server answers. */
   update = (id: string, change: Partial<ReviewWord>): void => {
     this.patch({
@@ -238,7 +251,7 @@ export class ReviewSession {
   get progress(): Progress {
     const { heard, marks } = this.state.get();
     return {
-      current: this.word?.id ?? "",
+      current: this.dismissed || (this.word?.id ?? ""),
       heard: [...heard],
       marks: [...marks],
     };
@@ -287,6 +300,61 @@ export function selectWords(
       last.has(w.id) ||
       (!isChecked(w) && !w.issues?.some((i) => i.state === "open")),
   );
+}
+
+/** Fewer words, if somebody wants only some of them. Empty: all. */
+export interface Filter {
+  deck: string;
+  priority: Priority;
+  query: string;
+}
+export const NO_FILTER: Filter = { deck: "", priority: "", query: "" };
+export const isFiltered = ({ deck, priority, query }: Filter): boolean =>
+  !!(deck || priority || query.trim());
+
+export function filterWords(
+  words: ReviewWord[],
+  review: Review,
+  { deck, priority, query }: Filter,
+): ReviewWord[] {
+  const inDeck = deck && new Set(review.decks[deck]);
+  const q = plain(query.trim());
+  return words.filter((w) => {
+    const concepts = w.concepts.map((id) => review.concepts[id]);
+    return (
+      (!inDeck || inDeck.has(w.id)) &&
+      (!priority || concepts.some((c) => c?.priority === priority)) &&
+      (!q ||
+        [w.text, ...concepts.map((c) => c?.text ?? "")].some((x) =>
+          plain(x).includes(q),
+        ))
+    );
+  });
+}
+
+/** With a filter, the review starts at the first word that did not play yet. */
+export const startOf = (
+  words: ReviewWord[],
+  saved: Progress | undefined,
+): Progress | undefined =>
+  saved && {
+    ...saved,
+    current: words.find((w) => !saved.heard.includes(w.id))?.id ?? "",
+  };
+
+/** A review with a filter must not lose the place and the other words of the last visit. */
+export function mergeProgress(
+  before: Progress | undefined,
+  words: ReviewWord[],
+  now: Progress,
+): Progress {
+  const ids = new Set(words.map((w) => w.id));
+  const others = (list: string[] = []) => list.filter((id) => !ids.has(id));
+  return {
+    current: before?.current ?? "",
+    heard: [...others(before?.heard), ...now.heard],
+    marks: [...others(before?.marks), ...now.marks],
+  };
 }
 
 /** The operations for "yes, this word is right". */

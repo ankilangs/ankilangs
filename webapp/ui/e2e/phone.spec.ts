@@ -1,5 +1,9 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
 import { info, saved, signIn } from "./helpers";
+
+/** The word of a line, without its IPA */
+const wordOf = (line: Locator): Promise<string> =>
+  line.locator(".text").evaluate((e) => e.firstChild?.textContent ?? "");
 
 test("login link → listen → mark → record → confirm", async ({ page }) => {
   const reviewer = info().reviewers[0]!;
@@ -14,7 +18,7 @@ test("login link → listen → mark → record → confirm", async ({ page }) =
   await expect(page.getByRole("button", { name: "Pause" })).toBeVisible();
   await expect(lines.nth(2)).toHaveClass(/now/, { timeout: 15_000 });
   const second = lines.nth(1);
-  const text = await second.locator(".text").innerText();
+  const text = await wordOf(second);
   await second.locator(".line").tap();
   await expect(second).toHaveClass(/marked/);
   await expect(lines.nth(3)).toHaveClass(/now/, { timeout: 15_000 });
@@ -53,7 +57,7 @@ test("corrections survive a lost connection and a reload", async ({
   await page.getByRole("button", { name: /^Start/ }).click();
   const line = page.locator(".stream li").nth(3);
   await line.locator(".line").tap();
-  const old = await line.locator(".text").innerText();
+  const old = await wordOf(line);
   await page.getByRole("button", { name: "Stop", exact: true }).click();
   await context.setOffline(true);
   await page.getByRole("button", { name: "It does not fit" }).click();
@@ -93,6 +97,37 @@ test("a corrected text asks for which meaning", async ({ page }) => {
     "heaven",
     "the sky",
   ]);
+});
+
+test("only listen, and choose the words", async ({ page }) => {
+  await signIn(page, info().reviewers[6]!);
+  await page.goto("/review/es_es");
+  await page.getByRole("button", { name: /^Start/ }).click();
+  const lines = page.locator(".stream li");
+  const first = await wordOf(lines.first());
+  await expect(lines.first().locator(".ipa")).toBeVisible();
+  await expect(lines.nth(2)).toHaveClass(/now/, { timeout: 15_000 });
+  await page.getByRole("button", { name: "Stop", exact: true }).click();
+  await page.getByRole("button", { name: "No, I only listened" }).click();
+  await expect(page.getByText("Nothing to confirm.")).toBeVisible();
+  await page.getByRole("button", { name: "Finish" }).click();
+
+  await expect(page.getByText("From your last visit")).toBeHidden();
+  await expect(page.getByLabel(/^Deck/)).toBeHidden();
+  await page.getByText("Choose the words").click();
+  await page
+    .getByLabel(/^Deck/)
+    .selectOption({ label: "English → Spanish · 625 words" });
+  await page.getByLabel("How important").selectOption("2");
+  await page.getByLabel("Search").fill("cielo");
+  await page.getByRole("button", { name: /^Start \(\s*1 word,/ }).click();
+  await expect(lines).toHaveCount(1);
+  await expect(lines).toContainText("el cielo");
+
+  await page.reload();
+  await page.getByRole("button", { name: /^(Start|Go on)/ }).click();
+  await expect(lines.first()).toHaveClass(/now/);
+  await expect(lines.first()).toContainText(first);
 });
 
 test("Persian is from right to left", async ({ page }) => {

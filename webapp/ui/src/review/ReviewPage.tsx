@@ -9,15 +9,22 @@ import { minutes } from "../lib/text";
 import type { Review, Settings } from "../lib/types";
 import { Frame, Loading } from "../ui/Frame";
 import { toast } from "../ui/toast";
+import { Choose } from "./Choose";
 import { Confirm } from "./Confirm";
 import { Listen } from "./Listen";
 import { player, stopSound, unlockSound } from "./player";
 import { Repair } from "./Repair";
 import {
   DEFAULTS,
+  filterWords,
+  isFiltered,
+  mergeProgress,
+  NO_FILTER,
   ReviewSession,
   secondsLeft,
   selectWords,
+  startOf,
+  type Filter,
   type Notice,
   type Options,
   type Progress,
@@ -46,6 +53,8 @@ export function ReviewPage({
   const [problem, setProblem] = useState("");
   const [saved, setSaved] = useState<Progress>();
   const [round, setRound] = useState(0);
+  // Stays for the next round of this visit.
+  const [filter, setFilter] = useState(NO_FILTER);
   const key = `${account.id} ${locale}`;
   const known = account.known_locales.filter((l) => l !== locale).join(",");
 
@@ -97,6 +106,8 @@ export function ReviewPage({
       progressKey={key}
       wanted={wanted}
       startNow={startNow}
+      filter={filter}
+      onFilter={setFilter}
       onReload={reload}
     />
   );
@@ -104,10 +115,12 @@ export function ReviewPage({
 
 function LoadedReview({
   review,
-  saved,
+  saved: loaded,
   progressKey,
   wanted,
   startNow,
+  filter,
+  onFilter,
   onReload,
 }: {
   review: Review;
@@ -115,31 +128,45 @@ function LoadedReview({
   progressKey: string;
   wanted: Selection;
   startNow: boolean;
+  filter: Filter;
+  onFilter: (filter: Filter) => void;
   onReload: () => void;
 }) {
   const account = useAccount();
   const [stage, setStage] = useState<Stage>("start");
   const [selection, setSelection] = useState<Selection>(wanted);
   const [options, setOptions] = useState(() => optionsOf(account.settings));
-  const showIpa = account.settings.show_ipa ?? account.can_read_ipa;
+  const showIpa = account.settings.show_ipa ?? true;
 
+  const [saved, setSaved] = useState(loaded);
   const [session, setLocalSession] = useState(() =>
-    makeSession(review, selection, options, saved),
+    makeSession(review, selection, filter, options, saved),
   );
-  const choose = (next: Selection) => {
+  /** What stays on the device. "Hear again" is short: it must not replace the position. */
+  const progressNow = useCallback(
+    () =>
+      selection === "again"
+        ? saved
+        : isFiltered(filter)
+          ? mergeProgress(saved, session.state.get().words, session.progress)
+          : session.progress,
+    [selection, saved, filter, session],
+  );
+  const choose = (next: Selection, nextFilter = filter) => {
+    const progress = progressNow();
+    setSaved(progress);
     setSelection(next);
-    setLocalSession(makeSession(review, next, options, saved));
+    onFilter(nextFilter);
+    setLocalSession(makeSession(review, next, nextFilter, options, progress));
   };
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const save = () => {
       timer = undefined;
-      // "Hear again" is short. It must not replace the position of the review.
-      if (selection === "again") return;
-      void write("progress", progressKey, session.progress).catch(
-        () => undefined,
-      );
+      const progress = progressNow();
+      if (progress)
+        void write("progress", progressKey, progress).catch(() => undefined);
     };
     const stop = session.state.subscribe(() => {
       timer ??= setTimeout(save, 300);
@@ -149,7 +176,7 @@ function LoadedReview({
       clearTimeout(timer);
       save();
     };
-  }, [session, progressKey, selection]);
+  }, [session, progressKey, progressNow]);
   useEffect(() => stopSound, []);
 
   const changeOptions = (change: Partial<Options> & Settings) => {
@@ -226,6 +253,7 @@ function LoadedReview({
       session={session}
       selection={selection}
       saved={saved}
+      filter={filter}
       onChoose={choose}
       onStart={() => {
         unlockSound();
@@ -240,14 +268,22 @@ function LoadedReview({
 function makeSession(
   review: Review,
   selection: Selection,
+  filter: Filter,
   options: Options,
   saved: Progress | undefined,
 ): ReviewSession {
+  const filtered = selection !== "again" && isFiltered(filter);
+  const all = selectWords(review, selection, saved);
+  const words = filtered ? filterWords(all, review, filter) : all;
   const made: ReviewSession = new ReviewSession(
-    selectWords(review, selection, saved),
+    words,
     player,
     options,
-    selection === "again" ? undefined : saved,
+    selection === "again"
+      ? undefined
+      : filtered
+        ? startOf(words, saved)
+        : saved,
     (notice) => announce(made, notice),
   );
   return made;
@@ -281,6 +317,7 @@ function Start({
   session,
   selection,
   saved,
+  filter,
   onChoose,
   onStart,
   onRepair,
@@ -290,7 +327,8 @@ function Start({
   session: ReviewSession;
   selection: Selection;
   saved: Progress | undefined;
-  onChoose: (selection: Selection) => void;
+  filter: Filter;
+  onChoose: (selection: Selection, filter?: Filter) => void;
   onStart: () => void;
   onRepair: () => void;
   onConfirm: () => void;
@@ -356,7 +394,9 @@ function Start({
           <p className="huge">
             {selection === "again"
               ? t("No words to hear again.")
-              : t("All words are checked. Thank you!")}
+              : isFiltered(filter)
+                ? t("No open words here. Change your choice below.")
+                : t("All words are checked. Thank you!")}
           </p>
         )}
         {selection !== "again" && (state.marks.size > 0 || waiting > 0) && (
@@ -377,17 +417,30 @@ function Start({
                   })}
                 </button>
               )}
+              {waiting > 0 && (
+                <button
+                  type="button"
+                  className="btn quiet"
+                  onClick={() => {
+                    session.dismiss(
+                      [...state.heard].filter((id) => !state.marks.has(id)),
+                    );
+                    onChoose(selection); // starts at these words again
+                  }}
+                >
+                  {t("Do not confirm")}
+                </button>
+              )}
             </div>
           </section>
         )}
-        <label className="check">
-          <input
-            type="checkbox"
-            checked={selection === "all"}
-            onChange={(e) => onChoose(e.target.checked ? "all" : "open")}
-          />
-          {t("All words, also the checked ones")}
-        </label>
+        <Choose
+          review={review}
+          selection={selection}
+          filter={filter}
+          count={state.words.length}
+          onChoose={onChoose}
+        />
         <p>
           <a {...link("/decks")}>{t("Or check the cards of a deck")}</a>
         </p>

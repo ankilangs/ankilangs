@@ -453,8 +453,6 @@ const messages: Messages = {
     one: "{n} palabra escuchada",
     other: "{n} palabras escuchadas",
   },
-  "All words, also the checked ones":
-    "Todas las palabras, también las revisadas",
   "Or check the cards of a deck": "O revisar las tarjetas de un mazo",
   "This browser cannot record. Upload a file.":
     "Este navegador no puede grabar. Sube un archivo.",
@@ -703,5 +701,20 @@ const messages: Messages = {
   "What we save if you have an account": "Qué guardamos si tienes una cuenta",
   "We have too many messages now. Try again in some days.":
     "Ahora tenemos demasiados mensajes. Inténtalo de nuevo en unos días.",
+  "Choose the words": "Elegir las palabras",
+  Deck: "Mazo",
+  "How important for beginners": "Importancia para principiantes",
+  "All words": "Todas las palabras",
+  "Essential words": "Palabras esenciales",
+  "Useful words": "Palabras útiles",
+  "Words for later": "Palabras para más tarde",
+  "Also the words that are checked already":
+    "También las palabras ya revisadas",
+  Reset: "Restablecer",
+  "No, I only listened": "No, solo escuché",
+  "Remove the marks": "Quitar las marcas",
+  "No open words here. Change your choice below.":
+    "No hay palabras pendientes aquí. Cambia tu selección abajo.",
+  "Do not confirm": "No confirmar",
 };
 export default messages;

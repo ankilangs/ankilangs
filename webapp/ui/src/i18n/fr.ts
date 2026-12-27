@@ -449,7 +449,6 @@ const messages: Messages = {
   "Repair {count}": "Corriger : {count}",
   "Confirm {count}": "Confirmer : {count}",
   "{n} heard word": { one: "{n} mot écouté", other: "{n} mots écoutés" },
-  "All words, also the checked ones": "Tous les mots, aussi ceux déjà vérifiés",
   "Or check the cards of a deck": "Ou vérifier les cartes d’un paquet",
   "This browser cannot record. Upload a file.":
     "Ce navigateur ne peut pas enregistrer. Envoyez un fichier.",
@@ -700,5 +699,19 @@ const messages: Messages = {
     "Ce que nous enregistrons si vous avez un compte",
   "We have too many messages now. Try again in some days.":
     "Nous avons trop de messages en ce moment. Réessayez dans quelques jours.",
+  "Choose the words": "Choisir les mots",
+  Deck: "Paquet",
+  "How important for beginners": "Importance pour les débutants",
+  "All words": "Tous les mots",
+  "Essential words": "Mots essentiels",
+  "Useful words": "Mots utiles",
+  "Words for later": "Mots pour plus tard",
+  "Also the words that are checked already": "Aussi les mots déjà vérifiés",
+  Reset: "Réinitialiser",
+  "No, I only listened": "Non, j’ai seulement écouté",
+  "Remove the marks": "Enlever les marques",
+  "No open words here. Change your choice below.":
+    "Aucun mot à vérifier ici. Changez votre choix ci-dessous.",
+  "Do not confirm": "Ne pas confirmer",
 };
 export default messages;

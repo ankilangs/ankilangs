@@ -58,6 +58,8 @@ export function Confirm({
     session.done(marked.map((w) => w.id));
   };
 
+  const dismiss = () => session.dismiss(open.map((w) => w.id));
+
   return (
     <main className="page">
       {open.length > 0 ? (
@@ -88,6 +90,9 @@ export function Confirm({
               ? t("Yes, confirm the other {n}", { n: open.length })
               : t("Yes, confirm the {n}", { n: open.length })}
           </button>
+          <button type="button" className="btn" onClick={dismiss}>
+            {t("No, I only listened")}
+          </button>
         </>
       ) : (
         <p className="huge" role="status">
@@ -114,6 +119,13 @@ export function Confirm({
             </button>
             <button type="button" className="btn" onClick={leave}>
               {t("Leave them to the admin")}
+            </button>
+            <button
+              type="button"
+              className="btn quiet"
+              onClick={() => session.dismiss(marked.map((w) => w.id))}
+            >
+              {t("Remove the marks")}
             </button>
           </div>
         </section>

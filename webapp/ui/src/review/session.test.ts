@@ -2,9 +2,13 @@ import { beforeEach, describe, expect, it } from "vitest";
 import type { Review, ReviewWord } from "../lib/types";
 import {
   confirmOps,
+  filterWords,
   groups,
+  mergeProgress,
+  NO_FILTER,
   ReviewSession,
   selectWords,
+  startOf,
   type Notice,
 } from "./session";
 
@@ -188,7 +192,11 @@ describe("marks", () => {
 describe("selection", () => {
   const review: Review = {
     locale: "es_es",
-    concepts: {},
+    concepts: {
+      c1: { text: "the first", priority: "1" },
+      c2: { text: "Café" },
+    },
+    decks: { en_es: ["w1", "w3"] },
     words: [
       word(1, { checked: ["word", "audio"] }),
       word(2, { checked: ["word"] }),
@@ -213,6 +221,43 @@ describe("selection", () => {
     const progress = { current: "", heard: ["w1"], marks: [] };
     expect(ids(selectWords(review, "open", progress))).toContain("w1");
   });
+
+  it("filters by deck, importance and text", () => {
+    const found = (change: object) =>
+      ids(filterWords(review.words, review, { ...NO_FILTER, ...change }));
+    expect(found({})).toHaveLength(5);
+    expect(found({ deck: "en_es" })).toEqual(["w1", "w3"]);
+    expect(found({ deck: "gone" })).toEqual([]);
+    expect(found({ priority: "1" })).toEqual(["w1"]);
+    expect(found({ query: " cafe " })).toEqual(["w2"]);
+    expect(found({ query: "WORD 4" })).toEqual(["w4"]);
+    expect(found({ query: "first", deck: "en_es" })).toEqual(["w1"]);
+  });
+
+  it("keeps the place and the other words while a filter is on", () => {
+    const before = { current: "w4", heard: ["w1", "w4"], marks: ["w5"] };
+    const words = [word(1), word(2)];
+    expect(startOf(words, before)?.current).toBe("w2");
+    const now = { current: "w2", heard: ["w2"], marks: ["w1"] };
+    expect(mergeProgress(before, words, now)).toEqual({
+      current: "w4",
+      heard: ["w4", "w2"],
+      marks: ["w5", "w1"],
+    });
+  });
+});
+
+it("starts again at the words that the reviewer did not confirm", async () => {
+  session.play();
+  await player.end();
+  time.wait(1500);
+  await player.end();
+  session.pause();
+  expect(heard()).toEqual(["w1", "w2"]);
+  session.dismiss(["w2", "w1"]);
+  expect(session.progress).toEqual({ current: "w1", heard: [], marks: [] });
+  session.play(2);
+  expect(session.progress.current).toBe("w3");
 });
 
 it("confirms the word for all concepts, the audio, and the IPA only on request", () => {

@@ -443,7 +443,7 @@ At most 23rem. A sentence breaks into lines as it does for most learners. The fo
 
 ### 56. Reviewers add words in a deck
 
-"Add a word" in a deck makes a new concept with a word in both languages of the deck, and in English. Reviewers see decks and not the table,
+"Add a word" in a deck makes a new concept with a word in both languages of the deck, and in English. Reviewers see decks and cannot edit the table,
 so they look for it there. The server asks for a word in one of their languages. Only that word counts as checked.
 
 - **The concept is in the list, so all decks with this list get it.** Until the other languages have a word, their decks show the
@@ -469,7 +469,7 @@ select another one on the login page, at the first visit and in the profile.
   loads only its own language. If a text is missing, the app shows it in English. A test finds missing and unused texts.
 - **Titles of changes, messages of the server and problems stay in English** where they are made. The history has one language for all, and the
   app translates them with the templates in `known.ts`. A test compares the templates with the code of the server.
-- **Pages only for admins** (table, concept, accounts) are in English.
+- **Pages only for admins** (concept, accounts) are in English, and also the parts of the table that only admins see.
 - **A machine translated the texts.** Each file says so. Native speakers should read them.
 - **A new language:** a new file in `src/i18n/`, two lines in `lib/i18n.ts`, and the e-mails in `webapp/server/texts.py`. The first
   language from right to left also needs `dir` on the page and a check of the layout.
@@ -521,3 +521,11 @@ From Ultimate History, with other limits.
 - **Only proxies in private networks can give the address of a client.** Otherwise a client can send any address and avoid the limits.
 - **A new password signs out all other devices.** Login links that are still valid continue to work: "Cancel access" stops them.
 - **Only admins (`al-tools`) can give the source of a recording.** For reviewers, it is always their name.
+
+### 63. The review asks, and does not force
+
+- **"No, I only listened"** at the end: the words stay open, and the next visit starts at the first of them. Marks can be removed too.
+  Without this, people confirm words that they did not check, only to leave the page.
+- **Filters** (deck, importance, search) are in a closed box, because most people take all words that nobody checked. A review with a filter
+  keeps the place and the other words of the last visit.
+- **The IPA is visible until somebody switches it off.** "I can read IPA" only decides who is asked to confirm it.

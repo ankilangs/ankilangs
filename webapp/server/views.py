@@ -138,7 +138,28 @@ def review(store: Store, account: Row, locale: str, known: list[str]) -> Row:
             if id_ not in concepts:
                 concepts[id_] = _concept_for(data, data.concepts[id_], known)
     words.sort(key=lambda w: w["concepts"][0])
-    return {"locale": locale, "words": words, "concepts": concepts}
+    return {
+        "locale": locale,
+        "words": words,
+        "concepts": concepts,
+        "decks": _words_of_decks(store, locale),
+    }
+
+
+def _words_of_decks(store: Store, locale: str) -> dict[str, list[str]]:
+    """The words of this language on the cards of each deck, for the filter."""
+    data, out = store.data, {}
+    for deck in data.decks.values():
+        if deck.target_locale == locale:
+            ids = {n.word for n in store.notes(deck.id)}
+        elif deck.source_locale == locale:
+            concepts = {c for n in store.notes(deck.id) for c in n.concepts}
+            ids = {w.id for c in concepts if (w := data.main_word(c, locale))}
+        else:
+            continue
+        if ids:
+            out[deck.id] = sorted(ids)
+    return out
 
 
 def _concept_for(data: Data, concept: Concept, known: Iterable[str]) -> Row:
@@ -153,6 +174,8 @@ def _concept_for(data: Data, concept: Concept, known: Iterable[str]) -> Row:
         row, hint = {"text": concept.label}, concept.explanations.get("en_us")
     if hint := hint or concept.clarification:
         row["hint"] = hint
+    if concept.priority:
+        row["priority"] = concept.priority
     return row
 
 
