@@ -1,11 +1,12 @@
+import { plural, t } from "../lib/i18n";
 import { useState } from "react";
 import { change, textIn, useAccount } from "../lib/app";
 import { useStore } from "../lib/store";
-import { plural } from "../lib/text";
 import type { Op, Review } from "../lib/types";
 import { confirmOps, groups, type ReviewSession } from "./session";
 
 const WORDS_PER_CHANGE = 40;
+// The titles of changes are in English, see `KNOWN`.
 
 /** One click at the end: all heard words without a mark are right. */
 export function Confirm({
@@ -34,7 +35,11 @@ export function Confirm({
   const confirm = () => {
     for (const group of groups(open, WORDS_PER_CHANGE)) {
       const ops = group.flatMap((w) => confirmOps(w, asksIpa && ipa));
-      change(`${plural(group.length, "word")} checked`, ops, { partial: true });
+      change(
+        group.length === 1 ? "1 word checked" : `${group.length} words checked`,
+        ops,
+        { partial: true },
+      );
     }
     session.done(open.map((w) => w.id));
     setConfirmed((n) => n + open.length);
@@ -45,7 +50,11 @@ export function Confirm({
       kind: "unclear",
       word: w.id,
     }));
-    change(`${plural(marked.length, "word")} marked`, ops, { partial: true });
+    change(
+      marked.length === 1 ? "1 word marked" : `${marked.length} words marked`,
+      ops,
+      { partial: true },
+    );
     session.done(marked.map((w) => w.id));
   };
 
@@ -54,12 +63,15 @@ export function Confirm({
       {open.length > 0 ? (
         <>
           <p className="huge">
-            {plural(open.length + marked.length, "word")} heard, {marked.length}{" "}
-            marked.
+            {t("{count} heard, {n} marked.", {
+              count: plural(open.length + marked.length, "word"),
+              n: marked.length,
+            })}
           </p>
           <p>
-            You did not mark the other words. Are they right: the text, the
-            sound and the meaning?
+            {t(
+              "You did not mark the other words. Are they right: the text, the sound and the meaning?",
+            )}
           </p>
           {asksIpa && (
             <label className="check">
@@ -68,19 +80,22 @@ export function Confirm({
                 checked={ipa}
                 onChange={(e) => setIpa(e.target.checked)}
               />
-              I also read the IPA, and it is right
+              {t("I also read the IPA, and it is right")}
             </label>
           )}
           <button type="button" className="btn primary rec" onClick={confirm}>
-            Yes, confirm the {marked.length > 0 && "other "}
-            {open.length}
+            {marked.length
+              ? t("Yes, confirm the other {n}", { n: open.length })
+              : t("Yes, confirm the {n}", { n: open.length })}
           </button>
         </>
       ) : (
         <p className="huge" role="status">
           {confirmed
-            ? `Thank you! ${plural(confirmed, "word")} confirmed.`
-            : "Nothing to confirm."}
+            ? t("Thank you! {count} confirmed.", {
+                count: plural(confirmed, "word"),
+              })
+            : t("Nothing to confirm.")}
         </p>
       )}
       {marked.length > 0 && (
@@ -95,20 +110,20 @@ export function Confirm({
           </ul>
           <div className="row">
             <button type="button" className="btn primary" onClick={onRepair}>
-              Say what is wrong
+              {t("Say what is wrong")}
             </button>
             <button type="button" className="btn" onClick={leave}>
-              Leave them to the admin
+              {t("Leave them to the admin")}
             </button>
           </div>
         </section>
       )}
       <button type="button" className="btn" onClick={onMore}>
-        Listen to more words
+        {t("Listen to more words")}
       </button>
       {open.length === 0 && marked.length === 0 && (
         <button type="button" className="btn" onClick={onEnd}>
-          Finish
+          {t("Finish")}
         </button>
       )}
     </main>

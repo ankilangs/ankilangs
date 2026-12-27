@@ -1,3 +1,4 @@
+import { t } from "../lib/i18n";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Store, useStore } from "../lib/store";
 
@@ -132,7 +133,7 @@ function QuestionDialog({ question: q }: { question: Question }) {
           className="btn quiet"
           onClick={() => answer(null)}
         >
-          Cancel
+          {t("Cancel")}
         </button>
       </form>
     </Dialog>

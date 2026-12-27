@@ -1,3 +1,5 @@
+import { tx } from "../i18n/known";
+import { msg, plural, t } from "../lib/i18n";
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, get, messageOf, post } from "../lib/api";
 import {
@@ -9,7 +11,7 @@ import {
 } from "../lib/app";
 import { newId } from "../lib/queue";
 import { link, usePath } from "../lib/router";
-import { plural, when } from "../lib/text";
+import { when } from "../lib/text";
 import type { Change, ChangeDetail } from "../lib/types";
 import { ask } from "../ui/Dialog";
 import { Frame } from "../ui/Frame";
@@ -17,24 +19,27 @@ import { toast } from "../ui/toast";
 
 const PAGE = 200;
 const NAMES: Record<string, string> = {
-  text: "text",
-  ipa: "IPA",
-  audio: "audio",
-  tts_text: "text for the voice",
-  label: "name",
-  explanation: "hint for all decks",
-  no_own_word: "no own word",
-  role: "role",
-  excluded_reason: "left out",
-  keep_separate: "separate notes",
-  notes: "note",
-  addition: "hint, added",
-  replacement: "hint",
-  part_of_speech: "part of speech",
-  say_it: "help for the pronunciation",
-  also_correct: "also correct",
-  value: "text",
+  text: msg("text"),
+  ipa: msg("IPA"),
+  audio: msg("audio"),
+  tts_text: msg("text for the voice"),
+  label: msg("name"),
+  explanation: msg("hint for all decks"),
+  no_own_word: msg("no own word"),
+  role: msg("role"),
+  excluded_reason: msg("left out"),
+  keep_separate: msg("separate notes"),
+  notes: msg("note"),
+  addition: msg("hint, added"),
+  replacement: msg("hint"),
+  part_of_speech: msg("part of speech"),
+  say_it: msg("help for the pronunciation"),
+  also_correct: msg("also correct"),
+  value: msg("text"),
 };
+
+const nameOf = (field: string): string =>
+  t(NAMES[field] ?? field.replace("_", " "));
 
 export default function ChangesPage() {
   const account = useAccount();
@@ -70,19 +75,21 @@ export default function ChangesPage() {
   const undo = async (change: Change) => {
     try {
       await post(`/api/changes/${change.id}/undo`, { id: newId() });
-      toast(`Undone: ${change.title}`);
+      toast(t("Undone: {title}", { title: tx(change.title) }));
       await load();
     } catch (error) {
       if (error instanceof ApiError && error.code === "conflict") {
         const values = error.errors
-          .map((e) => `${NAMES[e.field] ?? e.field}: ${String(e.current)}`)
+          .map((e) => `${nameOf(e.field)}: ${String(e.current)}`)
           .join("; ");
         await ask(
-          "Somebody changed it later",
-          [{ value: "ok", label: "Close" }],
+          t("Somebody changed it later"),
+          [{ value: "ok", label: t("Close") }],
           <p>
-            Undo would remove a newer change. Now it is: {values}. Undo the
-            newer change first, or correct the value in the table.
+            {t(
+              "Undo would remove a newer change. Now it is: {values}. Undo the newer change first, or correct the value in the table.",
+              { values },
+            )}
           </p>,
         );
       } else toast(messageOf(error));
@@ -91,9 +98,9 @@ export default function ChangesPage() {
   const name = list?.[0]?.name ?? "";
   const undoAll = async () => {
     const answer = await ask(
-      `Undo all changes of ${name}?`,
-      [{ value: "yes", label: "Undo all", bad: true }],
-      <p>Values that somebody else changed later stay as they are.</p>,
+      t("Undo all changes of {name}?", { name }),
+      [{ value: "yes", label: t("Undo all"), bad: true }],
+      <p>{t("Values that somebody else changed later stay as they are.")}</p>,
     );
     if (!answer) return;
     try {
@@ -104,20 +111,21 @@ export default function ChangesPage() {
       await load();
       if (skipped.length)
         await ask(
-          `${plural(undone.length, "change")} undone`,
-          [{ value: "ok", label: "Close" }],
+          t("{count} undone", { count: plural(undone.length, "change") }),
+          [{ value: "ok", label: t("Close") }],
           <>
-            <p>These values changed later, so they stay:</p>
+            <p>{t("These values changed later, so they stay:")}</p>
             <ul>
               {skipped.map((s, i) => (
                 <li key={i}>
-                  {s.title}: {NAMES[s.field] ?? s.field}
+                  {tx(s.title)}: {nameOf(s.field)}
                 </li>
               ))}
             </ul>
           </>,
         );
-      else toast(`${plural(undone.length, "change")} undone`);
+      else
+        toast(t("{count} undone", { count: plural(undone.length, "change") }));
     } catch (error) {
       toast(messageOf(error));
     }
@@ -130,12 +138,12 @@ export default function ChangesPage() {
         <div className="row">
           <h1 className="grow">
             {about
-              ? "History"
+              ? t("History")
               : !isAdmin
-                ? "Your changes"
+                ? t("Your changes")
                 : person
-                  ? `Changes of ${name}`
-                  : "Changes"}
+                  ? t("Changes of {name}", { name })
+                  : t("Changes")}
           </h1>
           {isAdmin && person && !!list?.length && (
             <button
@@ -143,24 +151,24 @@ export default function ChangesPage() {
               className="btn"
               onClick={() => void undoAll()}
             >
-              Undo all
+              {t("Undo all")}
             </button>
           )}
           {isAdmin && (person || about) && (
             <a className="btn" {...link("/changes")}>
-              All changes
+              {t("All changes")}
             </a>
           )}
         </div>
         {problem && <p role="alert">{problem}</p>}
-        {list?.length === 0 && <p>No changes yet.</p>}
+        {list?.length === 0 && <p>{t("No changes yet.")}</p>}
         <ol className="changes">
           {list?.map((c) => (
             <li key={c.id} className={c.undone_by ? "undone" : ""}>
               <div className="row">
-                <b className="grow">{c.title}</b>
+                <b className="grow">{tx(c.title)}</b>
                 {c.undone_by ? (
-                  <span className="badge">undone</span>
+                  <span className="badge">{t("undone")}</span>
                 ) : (
                   (isAdmin || c.account_id === account.id) && (
                     <button
@@ -168,7 +176,7 @@ export default function ChangesPage() {
                       className="btn small"
                       onClick={() => void undo(c)}
                     >
-                      Undo
+                      {t("Undo")}
                     </button>
                   )
                 )}
@@ -179,7 +187,7 @@ export default function ChangesPage() {
                 ) : (
                   c.name
                 )}
-                {c.by_agent && " (agent)"} · {when(c.at)}
+                {c.by_agent && ` (${t("agent")})`} · {when(c.at)}
               </div>
               <Details details={c.details} />
             </li>
@@ -191,7 +199,7 @@ export default function ChangesPage() {
             className="btn"
             onClick={() => void load(list.at(-1)?.number)}
           >
-            Older changes
+            {t("Older changes")}
           </button>
         )}
       </main>
@@ -208,8 +216,8 @@ function Details({ details }: { details: ChangeDetail[] }) {
       d.label || d.word,
       d.locale && languageName(d.locale),
       deck && deckName(deck),
-      d.card,
-      NAMES[d.field] ?? d.field.replace("_", " "),
+      tx(d.card),
+      nameOf(d.field),
     ];
     return (
       <li key={i}>

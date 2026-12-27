@@ -1,3 +1,5 @@
+import { tx } from "../i18n/known";
+import { plural, msg, t } from "../lib/i18n";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { get, messageOf } from "../lib/api";
 import {
@@ -12,7 +14,7 @@ import {
 } from "../lib/app";
 import { editText } from "../lib/edit";
 import { link } from "../lib/router";
-import { plain, plural } from "../lib/text";
+import { plain } from "../lib/text";
 import type { Card, DeckCards, DeckNote, Op } from "../lib/types";
 import { TextForm } from "../review/Repair";
 import { Frame, Loading } from "../ui/Frame";
@@ -27,10 +29,13 @@ import { AnswerSwitch, CardTitle, useAnswers, useCurrentInView } from "./parts";
 
 type Filter = "unclear" | "problems" | "unchecked" | "all";
 const FILTERS: Record<Filter, [string, (note: DeckNote) => boolean]> = {
-  unclear: ["More than one meaning", (n) => n.several && !n.checked],
-  problems: ["Problems", (n) => n.problems.some((p) => p.level === "serious")],
-  unchecked: ["Not checked", (n) => !n.checked],
-  all: ["All", () => true],
+  unclear: [msg("More than one meaning"), (n) => n.several && !n.checked],
+  problems: [
+    msg("Problems"),
+    (n) => n.problems.some((p) => p.level === "serious"),
+  ],
+  unchecked: [msg("Not checked"), (n) => !n.checked],
+  all: [msg("All"), () => true],
 };
 
 const keyOf = (note: DeckNote) => `${note.concept} ${note.word}`;
@@ -101,8 +106,8 @@ export default function DeckReview({ deckId }: { deckId: string }) {
   };
   const send = (title: string, ops: Op[]) => {
     const id = change(title, ops);
-    toast(title, [
-      "Undo",
+    toast(tx(title), [
+      t("Undo"),
       () => {
         undoChange(id)
           .then(load)
@@ -167,7 +172,7 @@ export default function DeckReview({ deckId }: { deckId: string }) {
       <Frame>
         <main className="page">
           <p role="alert">{problem}</p>
-          <a {...link("/decks")}>All decks</a>
+          <a {...link("/decks")}>{t("All decks")}</a>
         </main>
       </Frame>
     );
@@ -176,24 +181,31 @@ export default function DeckReview({ deckId }: { deckId: string }) {
   return (
     <Frame full keys="cards">
       <div className="tools">
-        <a {...link("/decks")} className="iconbtn plain" aria-label="All decks">
+        <a
+          {...link("/decks")}
+          className="iconbtn plain"
+          aria-label={t("All decks")}
+        >
           <Icon name="left" />
         </a>
         <b>{deckName(cards.deck)}</b>
-        <HelpTip about="how to check cards">
+        <HelpTip about={t("how to check cards")}>
           <p>
-            Is the question clear, so that a learner can only mean this answer?
-            Then say “It is clear”.
+            {t(
+              "Is the question clear, so that a learner can only mean this answer? Then say “It is clear”.",
+            )}
           </p>
           <p>
-            If not, add a hint: a short text that says which meaning you want,
-            without the answer.
+            {t(
+              "If not, add a hint: a short text that says which meaning you want, without the answer.",
+            )}
           </p>
           <p>
-            “More than one meaning” has the cards that need this most. Start
-            there.
+            {t(
+              "“More than one meaning” has the cards that need this most. Start there.",
+            )}
           </p>
-          <a {...link("/help#decks")}>More in the help</a>
+          <a {...link("/help#decks")}>{t("More in the help")}</a>
         </HelpTip>
         <span className="grow" />
         {mayAdd && (
@@ -202,7 +214,7 @@ export default function DeckReview({ deckId }: { deckId: string }) {
             className="btn small"
             onClick={() => setAdding(true)}
           >
-            Add a word <Key>N</Key>
+            {t("Add a word")} <Key>N</Key>
           </button>
         )}
         <button
@@ -211,14 +223,14 @@ export default function DeckReview({ deckId }: { deckId: string }) {
           aria-expanded={showList}
           onClick={() => setShowList(!showList)}
         >
-          List
+          {t("List")}
         </button>
       </div>
       <div className={`split ${showList ? "showlist" : ""}`}>
-        <aside aria-label="Cards">
+        <aside aria-label={t("Cards")}>
           <div className="asidetools">
             <select
-              aria-label="Filter"
+              aria-label={t("Filter")}
               value={filter}
               onChange={(e) => {
                 setFilter(e.target.value as Filter);
@@ -227,15 +239,15 @@ export default function DeckReview({ deckId }: { deckId: string }) {
             >
               {Object.entries(FILTERS).map(([key, [label, test]]) => (
                 <option key={key} value={key}>
-                  {label} ({cards.notes.filter(test).length})
+                  {t(label)} ({cards.notes.filter(test).length})
                 </option>
               ))}
             </select>
             <input
               ref={search}
               type="search"
-              placeholder="Search"
-              aria-label="Search"
+              placeholder={t("Search")}
+              aria-label={t("Search")}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
@@ -270,8 +282,10 @@ export default function DeckReview({ deckId }: { deckId: string }) {
           ) : (
             <p className="empty huge">
               {filter === "unclear" && !query
-                ? "All cards with more than one meaning are checked. Thank you!"
-                : "No cards here."}
+                ? t(
+                    "All cards with more than one meaning are checked. Thank you!",
+                  )
+                : t("No cards here.")}
             </p>
           )}
         </main>
@@ -287,11 +301,13 @@ export default function DeckReview({ deckId }: { deckId: string }) {
             disabled={index === 0}
             onClick={() => select(index - 1)}
           >
-            Back <Key>←</Key>
+            {t("Back")} <Key>←</Key>
           </button>
-          <span className="muted">{plural(open, "card")} left</span>
+          <span className="muted">
+            {t("{count} left", { count: plural(open, "card") })}
+          </span>
           <button type="button" className="btn primary" onClick={confirm}>
-            {note.checked ? "Next" : "It is clear"}{" "}
+            {note.checked ? t("Next") : t("It is clear")}{" "}
             <Key>{note.checked ? "→" : "C"}</Key>
           </button>
         </footer>
@@ -355,14 +371,18 @@ function NoteReview({
   if (mayEdit(deck.target))
     wrong.push([
       "target",
-      `Correct the ${languageName(deck.target)} word`,
+      t("Correct the word: {language}", {
+        language: languageName(deck.target),
+      }),
       note.target_text,
       deck.target,
     ]);
   if (mayEdit(deck.source) && !note.source_text.includes(" / "))
     wrong.push([
       "source",
-      `Correct the ${languageName(deck.source)} word`,
+      t("Correct the word: {language}", {
+        language: languageName(deck.source),
+      }),
       note.source_text,
       deck.source,
     ]);
@@ -375,20 +395,22 @@ function NoteReview({
           {" ↔ "}
           <span {...textIn(deck.target)}>{note.target_text}</span>
         </h1>
-        {note.checked && <span className="badge">checked</span>}
-        {note.small && <span className="badge">extra word: 2 cards</span>}
+        {note.checked && <span className="badge">{t("checked")}</span>}
+        {note.small && (
+          <span className="badge">{t("extra word: 2 cards")}</span>
+        )}
         <AnswerSwitch answers={answer} />
       </div>
       {note.problems
         .filter((p) => p.level === "serious")
         .map((p) => (
           <p key={p.text} className="problem">
-            {p.text}
+            {tx(p.text)}
           </p>
         ))}
       <div className="cards">
         {note.cards.map((card) => (
-          <section key={card} className="cardbox" aria-label={card}>
+          <section key={card} className="cardbox" aria-label={tx(card)}>
             <CardTitle card={card}>
               {mayHint && (
                 <button
@@ -396,7 +418,7 @@ function NoteReview({
                   className="btn small quiet"
                   onClick={() => setEditing(card)}
                 >
-                  {note.hints[card] ? "Edit hint" : "Add hint"}
+                  {note.hints[card] ? t("Edit hint") : t("Add hint")}
                 </button>
               )}
             </CardTitle>
@@ -408,10 +430,11 @@ function NoteReview({
             />
             {note.same[card] && (
               <p className="muted same">
-                Same question:{" "}
-                {note.same[card]
-                  .map((o) => `${o.source} ↔ ${o.target}`)
-                  .join(", ")}
+                {t("Same question: {cards}", {
+                  cards: note.same[card]
+                    .map((o) => `${o.source} ↔ ${o.target}`)
+                    .join(", "),
+                })}
               </p>
             )}
             {editing === card && (
@@ -433,10 +456,12 @@ function NoteReview({
         <NotesForm cards={cards} note={note} send={send} onClose={close} />
       ) : editing === "comment" ? (
         <TextForm
-          label="Your comment for the admin"
+          label={t("Your comment for the admin")}
           value=""
           long
-          placeholder="For example: “the sky” and “heaven” should be one card."
+          placeholder={t(
+            "For example: “the sky” and “heaven” should be one card.",
+          )}
           onSave={(text) => {
             const { concept } = note;
             const op = "open_issue";
@@ -480,7 +505,7 @@ function NoteReview({
               className="btn"
               onClick={() => setEditing("notes")}
             >
-              Edit the note under the answer
+              {t("Edit the note under the answer")}
             </button>
           )}
           <button
@@ -488,7 +513,7 @@ function NoteReview({
             className="btn"
             onClick={() => setEditing("comment")}
           >
-            <Icon name="comment" /> Comment, or propose to split or merge
+            <Icon name="comment" /> {t("Comment, or propose to split or merge")}
           </button>
         </div>
       )}
@@ -501,7 +526,10 @@ function Affected({ locale }: { locale: string }) {
   const decks = useDecksWith(locale);
   return (
     <p className="muted">
-      This changes {plural(decks.length, "deck")}: {decks.join(", ")}
+      {t("This changes {count}: {decks}", {
+        count: plural(decks.length, "deck"),
+        decks: decks.join(", "),
+      })}
     </p>
   );
 }
@@ -569,7 +597,10 @@ function HintForm({
       }}
     >
       <label>
-        Hint for {card.toLowerCase()}, in {from}
+        {t("Hint for the card “{card}”, in this language: {language}", {
+          card: tx(card),
+          language: from,
+        })}
         <input
           ref={input}
           type="text"
@@ -582,8 +613,9 @@ function HintForm({
         />
       </label>
       <p className="muted">
-        Short, and without the answer. It only helps to choose between the
-        meanings.
+        {t(
+          "Short, and without the answer. It only helps to choose between the meanings.",
+        )}
       </p>
       {canShare && (
         <fieldset>
@@ -593,7 +625,9 @@ function HintForm({
               checked={shared}
               onChange={() => setShared(true)}
             />
-            For all decks from {from}
+            {t("For all decks from this language: {language}", {
+              language: from,
+            })}
           </label>
           <label className="check">
             <input
@@ -601,14 +635,14 @@ function HintForm({
               checked={!shared}
               onChange={() => setShared(false)}
             />
-            Only for this card in this deck
+            {t("Only for this card in this deck")}
           </label>
         </fieldset>
       )}
       <div className="row">
-        <button className="btn primary">Save</button>
+        <button className="btn primary">{t("Save")}</button>
         <button type="button" className="btn quiet" onClick={onCancel}>
-          Cancel
+          {t("Cancel")}
         </button>
       </div>
     </form>
@@ -642,7 +676,7 @@ function NotesForm({
       }}
     >
       <label>
-        Note under the answer, only in this deck
+        {t("Note under the answer, only in this deck")}
         <textarea
           rows={3}
           autoFocus
@@ -652,9 +686,9 @@ function NotesForm({
         />
       </label>
       <div className="row">
-        <button className="btn primary">Save</button>
+        <button className="btn primary">{t("Save")}</button>
         <button type="button" className="btn quiet" onClick={onClose}>
-          Cancel
+          {t("Cancel")}
         </button>
       </div>
     </form>

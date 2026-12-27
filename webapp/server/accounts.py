@@ -14,6 +14,7 @@ from argon2.exceptions import Argon2Error, InvalidHashError
 from webapp.server.db import Row
 from webapp.server.outside import Mailer
 from webapp.server.store import Store
+from webapp.server.texts import CONFIRM, IN_USE, SIGN_IN, pick_language
 
 LINK_DAYS = 14
 EMAIL_LINK_HOURS = 2
@@ -302,7 +303,7 @@ class Accounts:
             raise AccountError("no_email", "This server cannot send e-mails.", 404)
         return self.mailer
 
-    def change_email(self, account: Row, value: str) -> None:
+    def change_email(self, account: Row, value: str, accept: str = "") -> None:
         """The address counts only after a click in the e-mail."""
         mailer = self._mailer()
         if not value.strip():
@@ -314,23 +315,17 @@ class Accounts:
         taken = self.store.row(
             "SELECT 1 FROM account WHERE email = ? AND id <> ?", email, account["id"]
         )
+        language = pick_language(account["settings"].get("language"), accept)
         if taken:
-            text = (
-                "Somebody wants to use this address for an AnkiLangs account, but it "
-                "belongs to another account already. If this was you: sign in with it "
-                f"at {self.public_url}/login\n"
-            )
-            mailer.send(email, "AnkiLangs: this address is in use", text)
+            subject, text = IN_USE[language]
+            mailer.send(email, subject, text.format(link=f"{self.public_url}/login"))
             return
         token = self._token(account["id"], "email_link", email, hours=EMAIL_LINK_HOURS)
-        text = (
-            "Open this link to use this address for your AnkiLangs account:\n\n"
-            f"{self.public_url}/login#{token}\n\n"
-            f"It works for {EMAIL_LINK_HOURS} hours. If this was not you, do nothing.\n"
-        )
-        mailer.send(email, "AnkiLangs: confirm your e-mail address", text)
+        subject, text = CONFIRM[language]
+        link = f"{self.public_url}/login#{token}"
+        mailer.send(email, subject, text.format(link=link, hours=EMAIL_LINK_HOURS))
 
-    def send_link(self, value: str, address: str) -> None:
+    def send_link(self, value: str, address: str, accept: str = "") -> None:
         """No sign to the outside if the address is known."""
         mailer = self._mailer()
         email = clean_email(value)
@@ -342,14 +337,13 @@ class Accounts:
         if account is None:
             return
         token = self._token(account["id"], "email_link", hours=EMAIL_LINK_HOURS)
-        text = (
-            "Open this link to sign in to AnkiLangs:\n\n"
-            f"{self.public_url}/login#{token}\n\n"
-            f"It works once, for {EMAIL_LINK_HOURS} hours.\n"
-        )
+        settings = self.get(account["id"])["settings"]
+        subject, text = SIGN_IN[pick_language(settings.get("language"), accept)]
+        link = f"{self.public_url}/login#{token}"
+        text = text.format(link=link, hours=EMAIL_LINK_HOURS)
         # In the background: the time of the answer must not show that there is an account.
         threading.Thread(
-            target=mailer.send, args=(email, "AnkiLangs: sign in", text), daemon=True
+            target=mailer.send, args=(email, subject, text), daemon=True
         ).start()
 
     def set_password(self, account: Row, password: str) -> None:

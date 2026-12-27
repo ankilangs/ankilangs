@@ -1,8 +1,9 @@
+import { plural, t } from "../lib/i18n";
 import { useState } from "react";
 import { ApiError, messageOf, post } from "../lib/api";
 import { languageName, textIn, useConceptDecks } from "../lib/app";
 import { newId } from "../lib/queue";
-import { plain, plural } from "../lib/text";
+import { plain } from "../lib/text";
 import type { DeckCards, Op } from "../lib/types";
 import { ConceptTip } from "../ui/ConceptHelp";
 import { Dialog } from "../ui/Dialog";
@@ -36,7 +37,7 @@ export function AddWord({
         same(n.source_text, textOf(deck.source)) &&
         same(n.target_text, textOf(deck.target)),
     );
-    if (known) return setProblem("This deck has a card with these words.");
+    if (known) return setProblem(t("This deck has a card with these words."));
     const more = meaning.trim();
     const name = textOf(ENGLISH);
     const label = more ? `${name} (${more})` : name;
@@ -62,7 +63,10 @@ export function AddWord({
       setChecking(false);
       return setProblem(
         error instanceof ApiError && error.code === "exists"
-          ? `There is a concept “${label}” already. If you mean another meaning, write it below.`
+          ? t(
+              "There is a concept “{label}” already. If you mean another meaning, write it below.",
+              { label },
+            )
           : messageOf(error),
       );
     }
@@ -70,7 +74,7 @@ export function AddWord({
   };
 
   return (
-    <Dialog title="Add a word" onClose={onClose}>
+    <Dialog title={t("Add a word")} onClose={onClose}>
       <form
         className="stack"
         onSubmit={(e) => {
@@ -80,7 +84,9 @@ export function AddWord({
       >
         <p className="row nowrap">
           <span>
-            One meaning (a concept), with its word or phrase in each language.
+            {t(
+              "One meaning (a concept), with its word or phrase in each language.",
+            )}
           </span>
           <ConceptTip />
         </p>
@@ -99,15 +105,16 @@ export function AddWord({
           </label>
         ))}
         <p className="muted">
-          A noun with its article, for example “the bank”, “el banco”.
+          {t("A noun with its article, for example “the bank”, “el banco”.")}
         </p>
         <label>
-          Which meaning? In {languageName(deck.source)}, only if there are
-          several
+          {t("Which meaning? In {language}, only if there are several", {
+            language: languageName(deck.source),
+          })}
           <input
             type="text"
             maxLength={100}
-            placeholder="for money"
+            placeholder={t("for money")}
             value={meaning}
             {...textIn(deck.source)}
             onChange={(e) => setMeaning(e.target.value)}
@@ -119,15 +126,17 @@ export function AddWord({
           </p>
         )}
         <p className="muted">
-          {plural(decks, "deck")} share this list. The word appears in each one
-          when its languages have a word too.
+          {t(
+            "{count} share this list. The word appears in each one when its languages have a word too.",
+            { count: plural(decks, "deck") },
+          )}
         </p>
         <div className="row">
           <button className="btn primary" disabled={checking}>
-            Add
+            {t("Add")}
           </button>
           <button type="button" className="btn quiet" onClick={onClose}>
-            Cancel
+            {t("Cancel")}
           </button>
         </div>
       </form>

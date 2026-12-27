@@ -233,6 +233,10 @@ def create_app(
     AdminInBrowser = Annotated[Caller, Depends(admin_in_browser)]
     Person = Annotated[Caller, Depends(person)]
 
+    def _accept(request: Request) -> str:
+        """The languages of the browser"""
+        return request.headers.get("accept-language", "")
+
     def _address(request: Request) -> str:
         return request.client.host if request.client else ""
 
@@ -268,7 +272,7 @@ def create_app(
         return session_body(caller)
 
     @app.patch("/api/session")
-    def change_profile(body: ProfileBody, caller: Person) -> Row:
+    def change_profile(body: ProfileBody, caller: Person, request: Request) -> Row:
         account = caller.account
         values = body.model_dump(
             exclude_none=True, include={"credit_name", "known_locales", "can_read_ipa"}
@@ -286,7 +290,7 @@ def create_app(
         if body.password is not None:
             accounts.set_password(account, body.password)
         if body.email is not None:
-            accounts.change_email(account, body.email)
+            accounts.change_email(account, body.email, _accept(request))
         return session_body(Caller(accounts.get(account["id"]), False))
 
     @app.post("/api/login/look")
@@ -308,7 +312,7 @@ def create_app(
 
     @app.post("/api/login/email", status_code=204)
     def send_login_email(body: EmailBody, request: Request) -> None:
-        accounts.send_link(body.email, _address(request))
+        accounts.send_link(body.email, _address(request), _accept(request))
 
     @app.post("/api/logout", status_code=204)
     def logout(request: Request, response: Response) -> None:

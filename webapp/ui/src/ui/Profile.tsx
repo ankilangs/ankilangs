@@ -1,3 +1,5 @@
+import { LanguageSelect } from "./LanguageSelect";
+import { listOf, rich, t } from "../lib/i18n";
 import { useState, type FormEvent } from "react";
 import { api, messageOf, post } from "../lib/api";
 import {
@@ -33,12 +35,14 @@ function KnownLanguages({
   const languages = useLanguages().filter((l) => !locales.includes(l.locale));
   return (
     <fieldset>
-      <legend>Which languages do you also know?</legend>
+      <legend>{t("Which languages do you also know?")}</legend>
       <p className="muted">
-        The app shows the meaning of the words in the first one that you select.
+        {t(
+          "The app shows the meaning of the words in the first one that you select.",
+        )}
       </p>
       <div className="chips">
-        {languages.map(({ locale, name }) => {
+        {languages.map(({ locale }) => {
           const place = value.indexOf(locale);
           return (
             <label key={locale} className="chip">
@@ -53,8 +57,8 @@ function KnownLanguages({
                   )
                 }
               />
-              {name}
-              {value.length > 1 && place === 0 && " (first)"}
+              {languageName(locale)}
+              {value.length > 1 && place === 0 && ` (${t("first")})`}
             </label>
           );
         })}
@@ -94,13 +98,16 @@ export function Welcome() {
   };
   return (
     <main className="page setup">
-      <h1>Hello {account.name}!</h1>
+      <h1>{t("Hello {name}!", { name: account.name })}</h1>
       {account.locales.length > 0 && (
         <p>
-          You check {account.locales.map(languageName).join(" and ")}. The words
-          play one after the other. Tap a word when something is wrong.
+          {t(
+            "You check: {languages}. The words play one after the other. Tap a word when something is wrong.",
+            { languages: listOf(account.locales.map(languageName)) },
+          )}
         </p>
       )}
+      <LanguageSelect />
       <form className="stack" onSubmit={(e) => void submit(e)}>
         <KnownLanguages value={known} onChange={setKnown} />
         <label className="check">
@@ -110,12 +117,13 @@ export function Welcome() {
             onChange={(e) => setIpa(e.target.checked)}
           />
           <span>
-            I can read IPA, the phonetic alphabet, for example{" "}
-            <span className="ipa">/ˈwɔtɚ/</span>
+            {rich("I can read IPA, the phonetic alphabet, for example {x}", {
+              x: <span className="ipa">/ˈwɔtɚ/</span>,
+            })}
           </span>
         </label>
         <label>
-          Name for the credits (optional, public)
+          {t("Name for the credits (optional, public)")}
           <input
             type="text"
             maxLength={100}
@@ -124,14 +132,19 @@ export function Welcome() {
           />
         </label>
         {problem && <p role="alert">{problem}</p>}
-        <button className="btn primary large">Accept and start</button>
+        <button className="btn primary large">{t("Accept and start")}</button>
         <p className="muted">
-          With this, you accept that your corrections and recordings are public
-          with the license{" "}
-          <a href={LICENSE} target="_blank" rel="noreferrer">
-            CC BY-SA 4.0
-          </a>
-          , as all of AnkiLangs. <a {...link("/privacy")}>Privacy</a>
+          {rich(
+            "With this, you accept that your corrections and recordings are public with the license <a>CC BY-SA 4.0</a>, as all of AnkiLangs. <a2>Privacy</a2>",
+            {
+              a: (x) => (
+                <a href={LICENSE} target="_blank" rel="noreferrer">
+                  {x}
+                </a>
+              ),
+              a2: (x) => <a {...link("/privacy")}>{x}</a>,
+            },
+          )}
         </p>
       </form>
     </main>
@@ -155,20 +168,21 @@ export function ProfilePage() {
   const signOut = async () => {
     await queue.flush();
     if (queue.state.get().waiting.length)
-      return toast("Some changes are not sent yet. Connect first.");
+      return toast(t("Some changes are not sent yet. Connect first."));
     await post("/api/logout").catch(() => undefined);
     location.assign("/login");
   };
   const remove = async () => {
     const answer = await ask(
-      "Delete your account?",
+      t("Delete your account?"),
       [
-        { value: "keep", label: "Delete it, my name stays in the credits" },
-        { value: "remove", label: "Delete it, and remove my name" },
+        { value: "keep", label: t("Delete it, my name stays in the credits") },
+        { value: "remove", label: t("Delete it, and remove my name") },
       ],
       <p>
-        Your e-mail address and logins are deleted. Your corrections and
-        recordings stay in AnkiLangs.
+        {t(
+          "Your e-mail address and logins are deleted. Your corrections and recordings stay in AnkiLangs.",
+        )}
       </p>,
     );
     if (!answer) return;
@@ -187,13 +201,18 @@ export function ProfilePage() {
       <main className="page">
         <h1>{account.name}</h1>
         {account.locales.length > 0 && (
-          <p>Your languages: {account.locales.map(languageName).join(", ")}</p>
+          <p>
+            {t("Your languages: {languages}", {
+              languages: account.locales.map(languageName).join(", "),
+            })}
+          </p>
         )}
         <section className="panel">
+          <LanguageSelect />
           <KnownLanguages
             value={account.known_locales}
             onChange={(known_locales) =>
-              void attempt(save({ known_locales }), "Saved")
+              void attempt(save({ known_locales }), t("Saved"))
             }
           />
           <label className="check">
@@ -201,19 +220,22 @@ export function ProfilePage() {
               type="checkbox"
               checked={account.can_read_ipa}
               onChange={(e) =>
-                void attempt(save({ can_read_ipa: e.target.checked }), "Saved")
+                void attempt(
+                  save({ can_read_ipa: e.target.checked }),
+                  t("Saved"),
+                )
               }
             />
-            I can read IPA
+            {t("I can read IPA")}
           </label>
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              void attempt(save({ credit_name: credit }), "Saved");
+              void attempt(save({ credit_name: credit }), t("Saved"));
             }}
           >
             <label>
-              Name for the credits (public)
+              {t("Name for the credits (public)")}
               <span className="row nowrap">
                 <input
                   type="text"
@@ -221,38 +243,42 @@ export function ProfilePage() {
                   value={credit}
                   onChange={(e) => setCredit(e.target.value)}
                 />
-                <button className="btn">Save</button>
+                <button className="btn">{t("Save")}</button>
               </span>
             </label>
           </form>
         </section>
         <section className="panel onlykeyboard">
-          <h2>Keyboard shortcuts</h2>
+          <h2>{t("Keyboard shortcuts")}</h2>
           <p className="muted">
-            One key instead of a click: a lot faster if you check many words.{" "}
-            <a {...link("/help#shortcuts")}>Which keys?</a>
+            {rich(
+              "One key instead of a click: a lot faster if you check many words. <a>Which keys?</a>",
+              { a: (x) => <a {...link("/help#shortcuts")}>{x}</a> },
+            )}
           </p>
           <ShortcutSwitch />
         </section>
         {logins?.email && account.role !== "admin" && (
           <section className="panel">
-            <h2>Come back later or on another device</h2>
+            <h2>{t("Come back later or on another device")}</h2>
             <p className="muted">
               {account.email
-                ? `Your address: ${account.email}`
-                : "Optional. With an e-mail address, you can always get a new login link."}
+                ? t("Your address: {email}", { email: account.email })
+                : t(
+                    "Optional. With an e-mail address, you can always get a new login link.",
+                  )}
             </p>
             <form
               onSubmit={(e) => {
                 e.preventDefault();
                 void attempt(
                   save({ email }),
-                  "Open the link in the e-mail that we sent you",
+                  t("Open the link in the e-mail that we sent you"),
                 );
               }}
             >
               <label>
-                {account.email ? "New e-mail address" : "E-mail address"}
+                {account.email ? t("New e-mail address") : t("E-mail address")}
                 <span className="row nowrap">
                   <input
                     type="email"
@@ -260,7 +286,7 @@ export function ProfilePage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                   />
-                  <button className="btn">Save</button>
+                  <button className="btn">{t("Save")}</button>
                 </span>
               </label>
             </form>
@@ -268,14 +294,15 @@ export function ProfilePage() {
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  void attempt(save({ password }), "Password saved").then(() =>
-                    setPassword(""),
+                  void attempt(save({ password }), t("Password saved")).then(
+                    () => setPassword(""),
                   );
                 }}
               >
                 <label>
-                  {account.has_password ? "New password" : "Password"} (at least
-                  10 characters)
+                  {account.has_password
+                    ? t("New password (at least 10 characters)")
+                    : t("Password (at least 10 characters)")}
                   <span className="row nowrap">
                     <input
                       type="password"
@@ -285,7 +312,7 @@ export function ProfilePage() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                     />
-                    <button className="btn">Save</button>
+                    <button className="btn">{t("Save")}</button>
                   </span>
                 </label>
               </form>
@@ -294,10 +321,10 @@ export function ProfilePage() {
         )}
         <div className="row">
           <a className="btn" {...link("/changes")}>
-            Your changes
+            {t("Your changes")}
           </a>
           <button type="button" className="btn" onClick={() => void signOut()}>
-            Sign out
+            {t("Sign out")}
           </button>
           {account.role !== "admin" && (
             <button
@@ -305,12 +332,13 @@ export function ProfilePage() {
               className="btn quiet"
               onClick={() => void remove()}
             >
-              Delete account
+              {t("Delete account")}
             </button>
           )}
         </div>
         <p className="muted">
-          <a {...link("/help")}>Help</a> · <a {...link("/privacy")}>Privacy</a>
+          <a {...link("/help")}>{t("Help")}</a> ·{" "}
+          <a {...link("/privacy")}>{t("Privacy")}</a>
         </p>
       </main>
     </Frame>

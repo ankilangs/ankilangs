@@ -1,3 +1,4 @@
+import { t } from "../lib/i18n";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { messageOf, post } from "../lib/api";
 import { Icon } from "../ui/Icon";
@@ -79,12 +80,12 @@ export function SoundPanel({
     // Without HTTPS, the browser has no `mediaDevices`.
     const devices = navigator.mediaDevices as MediaDevices | undefined;
     if (!devices || !("MediaRecorder" in window))
-      return toast("This browser cannot record. Upload a file.");
+      return toast(t("This browser cannot record. Upload a file."));
     let stream: MediaStream;
     try {
       stream = await devices.getUserMedia({ audio: true });
     } catch {
-      return toast("No access to the microphone. Allow it in the browser.");
+      return toast(t("No access to the microphone. Allow it in the browser."));
     }
     const parts: Blob[] = [];
     const media = new MediaRecorder(stream);
@@ -144,7 +145,7 @@ export function SoundPanel({
     return (
       <div className="panel">
         <button type="button" className="btn rec live" onClick={stop}>
-          Recording. Say the word, then tap here
+          {t("Recording. Say the word, then tap here")}
         </button>
         <div className="level">
           <i ref={level} />
@@ -160,14 +161,14 @@ export function SoundPanel({
           </p>
         ) : (
           <>
-            <p>Listen to it. Is it right?</p>
+            <p>{t("Listen to it. Is it right?")}</p>
             <button
               type="button"
               className="btn primary rec"
               onClick={use}
               disabled={recording.checking}
             >
-              {recording.checking ? "Checking …" : "Use it"}
+              {recording.checking ? t("Checking …") : t("Use it")}
             </button>
           </>
         )}
@@ -177,17 +178,17 @@ export function SoundPanel({
             className="btn"
             onClick={() => listen(recording.url)}
           >
-            Play again <Key>P</Key>
+            {t("Play again")} <Key>P</Key>
           </button>
           <button type="button" className="btn" onClick={() => void record()}>
-            Record again <Key>R</Key>
+            {t("Record again")} <Key>R</Key>
           </button>
           <button
             type="button"
             className="btn quiet"
             onClick={() => setRecording(null)}
           >
-            Cancel
+            {t("Cancel")}
           </button>
         </div>
       </div>
@@ -201,7 +202,7 @@ export function SoundPanel({
         onClick={() => void record()}
       >
         <span className="row middle">
-          <Icon name="mic" /> Record it <Key>R</Key>
+          <Icon name="mic" /> {t("Record it")} <Key>R</Key>
         </span>
       </button>
       <div className="row">
@@ -210,11 +211,11 @@ export function SoundPanel({
           className="btn"
           onClick={() => file.current?.click()}
         >
-          Upload a file <Key>U</Key>
+          {t("Upload a file")} <Key>U</Key>
         </button>
         {children}
         <button type="button" className="btn quiet" onClick={onCancel}>
-          Cancel
+          {t("Cancel")}
         </button>
       </div>
       <input
@@ -222,7 +223,7 @@ export function SoundPanel({
         type="file"
         accept="audio/*"
         hidden
-        aria-label="Audio file"
+        aria-label={t("Audio file")}
         onChange={(e) => {
           const chosen = e.target.files?.[0];
           e.target.value = "";

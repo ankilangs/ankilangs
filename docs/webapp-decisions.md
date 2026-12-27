@@ -455,3 +455,17 @@ minutes, or after 24 hours if somebody works all day. An e-mail per change would
   Only checks, the work of admins, and changes that were undone in the meantime are no reason for an e-mail.
 - **The addresses are in the settings of the server,** as the list of admins. Admins sign in with GitHub and have no address in the app.
 - **If the mail server does not answer,** the next e-mail has these changes too. The table `state` has the last change that was sent.
+
+### 58. The app speaks several languages, and the English text is the key
+
+Not all reviewers speak English. The app has English, German, Spanish and French. It takes the language of the browser, and each person can
+select another one on the login page, at the first visit and in the profile.
+
+- **`t("Go on")`**, with one file for each language in `webapp/ui/src/i18n/`. The code stays readable, no library is necessary, and a browser
+  loads only its own language. If a text is missing, the app shows it in English. A test finds missing and unused texts.
+- **Titles of changes, messages of the server and problems stay in English** where they are made. The history has one language for all, and the
+  app translates them with the templates in `known.ts`. A test compares the templates with the code of the server.
+- **Pages only for admins** (table, concept, accounts) are in English.
+- **A machine translated the texts.** Each file says so. Native speakers should read them.
+- **A new language:** a new file in `src/i18n/`, two lines in `lib/i18n.ts`, and the e-mails in `webapp/server/texts.py`. The first
+  language from right to left also needs `dir` on the page and a check of the layout.

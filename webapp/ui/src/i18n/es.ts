@@ -1,0 +1,682 @@
+import type { Messages } from "../lib/i18n";
+
+// Translated by a machine. TODO: a native speaker should read this file.
+const messages: Messages = {
+  "Try again": "Intentar de nuevo",
+  "Not found": "No encontrado",
+  "To the start": "Ir al inicio",
+  "{n} check": { one: "{n} revisión", other: "{n} revisiones" },
+  "{n} change": { one: "{n} cambio", other: "{n} cambios" },
+  text: "texto",
+  IPA: "AFI",
+  audio: "audio",
+  "text for the voice": "texto para la voz",
+  name: "nombre",
+  "hint for all decks": "pista para todos los mazos",
+  "no own word": "sin palabra propia",
+  role: "función",
+  "left out": "omitido",
+  "separate notes": "notas separadas",
+  note: "nota",
+  "hint, added": "pista, añadida",
+  hint: "pista",
+  "part of speech": "categoría gramatical",
+  "help for the pronunciation": "ayuda para la pronunciación",
+  "also correct": "también correcto",
+  "Undone: {title}": "Deshecho: {title}",
+  "Somebody changed it later": "Alguien lo cambió después",
+  Close: "Cerrar",
+  "Undo would remove a newer change. Now it is: {values}. Undo the newer change first, or correct the value in the table.":
+    "Deshacer quitaría un cambio más nuevo. Ahora dice: {values}. Deshaz primero el cambio más nuevo, o corrige el valor en la tabla.",
+  "Undo all changes of {name}?": "¿Deshacer todos los cambios de {name}?",
+  "Undo all": "Deshacer todo",
+  "Values that somebody else changed later stay as they are.":
+    "Los valores que otra persona cambió después se quedan como están.",
+  "{count} undone": "{count}: deshecho",
+  "These values changed later, so they stay:":
+    "Estos valores cambiaron después, así que se quedan:",
+  History: "Historial",
+  "Your changes": "Tus cambios",
+  "Changes of {name}": "Cambios de {name}",
+  Changes: "Cambios",
+  "All changes": "Todos los cambios",
+  "No changes yet.": "Todavía no hay cambios.",
+  undone: "deshecho",
+  Undo: "Deshacer",
+  agent: "agente",
+  "Older changes": "Cambios anteriores",
+  "{n} value": { one: "{n} valor", other: "{n} valores" },
+  "{n} deck": { one: "{n} mazo", other: "{n} mazos" },
+  "This deck has a card with these words.":
+    "Este mazo ya tiene una tarjeta con estas palabras.",
+  "There is a concept “{label}” already. If you mean another meaning, write it below.":
+    "Ya existe un concepto «{label}». Si quieres decir otro significado, escríbelo abajo.",
+  "Add a word": "Añadir una palabra",
+  "One meaning (a concept), with its word or phrase in each language.":
+    "Un significado (un concepto), con su palabra o expresión en cada idioma.",
+  "A noun with its article, for example “the bank”, “el banco”.":
+    "Un sustantivo con su artículo, por ejemplo «the bank», «el banco».",
+  "Which meaning? In {language}, only if there are several":
+    "¿Qué significado? En {language}, solo si hay varios",
+  "for money": "para el dinero",
+  "{count} share this list. The word appears in each one when its languages have a word too.":
+    "{count} usan esta lista. La palabra aparece en cada uno cuando sus idiomas también tienen una palabra.",
+  Add: "Añadir",
+  Cancel: "Cancelar",
+  Decks: "Mazos",
+  decks: "mazos",
+  "Here you see the cards as learners see them in Anki. Open a deck and say for each card if it is clear, or correct it.":
+    "Aquí ves las tarjetas como las ven los estudiantes en Anki. Abre un mazo y di de cada tarjeta si está clara, o corrígela.",
+  "<b>Problems</b> must be solved before a release, for example two cards with the same question.":
+    "Los <b>problemas</b> se deben resolver antes de publicar, por ejemplo dos tarjetas con la misma pregunta.",
+  "More in the help": "Más en la ayuda",
+  "Find a deck": "Buscar un mazo",
+  "Loading …": "Cargando …",
+  "No deck has this name.": "Ningún mazo se llama así.",
+  "No decks for your languages.": "No hay mazos para tus idiomas.",
+  "{n} problem": { one: "{n} problema", other: "{n} problemas" },
+  "{count} with comments": "{count} con comentarios",
+  "{n} card": { one: "{n} tarjeta", other: "{n} tarjetas" },
+  "{n} of {all} checked": "Revisado: {n} de {all}",
+  "More than one meaning": "Más de un significado",
+  Problems: "Problemas",
+  "Not checked": "Sin revisar",
+  All: "Todo",
+  "All decks": "Todos los mazos",
+  "how to check cards": "cómo revisar tarjetas",
+  "Is the question clear, so that a learner can only mean this answer? Then say “It is clear”.":
+    "¿La pregunta es tan clara que solo se puede pensar en esta respuesta? Entonces di «Está clara».",
+  "If not, add a hint: a short text that says which meaning you want, without the answer.":
+    "Si no, añade una pista: un texto corto que dice qué significado quieres, sin la respuesta.",
+  "“More than one meaning” has the cards that need this most. Start there.":
+    "«Más de un significado» tiene las tarjetas que más lo necesitan. Empieza por ahí.",
+  List: "Lista",
+  Cards: "Tarjetas",
+  Filter: "Filtro",
+  Search: "Buscar",
+  "All cards with more than one meaning are checked. Thank you!":
+    "Todas las tarjetas con más de un significado están revisadas. ¡Gracias!",
+  "No cards here.": "Aquí no hay tarjetas.",
+  Back: "Atrás",
+  "{count} left": "Quedan: {count}",
+  Next: "Siguiente",
+  "It is clear": "Está clara",
+  "Correct the word: {language}": "Corregir la palabra: {language}",
+  checked: "revisada",
+  "extra word: 2 cards": "palabra extra: 2 tarjetas",
+  "Edit hint": "Editar pista",
+  "Add hint": "Añadir pista",
+  "Same question: {cards}": "La misma pregunta: {cards}",
+  "Your comment for the admin": "Tu comentario para el administrador",
+  "For example: “the sky” and “heaven” should be one card.":
+    "Por ejemplo: «the sky» y «heaven» deberían ser una sola tarjeta.",
+  "Edit the note under the answer": "Editar la nota bajo la respuesta",
+  "Comment, or propose to split or merge":
+    "Comentar, o proponer separar o unir",
+  "This changes {count}: {decks}": "Esto cambia {count}: {decks}",
+  "Hint for the card “{card}”, in this language: {language}":
+    "Pista para la tarjeta «{card}», en este idioma: {language}",
+  "Short, and without the answer. It only helps to choose between the meanings.":
+    "Corta y sin la respuesta. Solo ayuda a elegir entre los significados.",
+  "For all decks from this language: {language}":
+    "Para todos los mazos desde este idioma: {language}",
+  "Only for this card in this deck": "Solo para esta tarjeta en este mazo",
+  Save: "Guardar",
+  "Note under the answer, only in this deck":
+    "Nota bajo la respuesta, solo en este mazo",
+  "With comments": "Con comentarios",
+  "Add a sentence": "Añadir una frase",
+  "Add a letter": "Añadir una letra",
+  "Add a sound": "Añadir un sonido",
+  "Add a pair": "Añadir un par",
+  "how to check notes": "cómo revisar notas",
+  "Read the cards of a note, with the answers. Is everything right and natural? Then say “It is right”.":
+    "Lee las tarjetas de una nota, con las respuestas. ¿Todo es correcto y natural? Entonces di «Está bien».",
+  "If not, correct it, or write a comment for the admin.":
+    "Si no, corrígela, o escribe un comentario para el administrador.",
+  "The example words come from the words of the app. If you correct a word there, it changes here too.":
+    "Las palabras de ejemplo vienen de las palabras de la aplicación. Si corriges una palabra allí, también cambia aquí.",
+  Notes: "Notas",
+  "All notes are checked. Thank you!":
+    "Todas las notas están revisadas. ¡Gracias!",
+  "No notes here.": "Aquí no hay notas.",
+  "{n} note": { one: "{n} nota", other: "{n} notas" },
+  "It is right": "Está bien",
+  "Delete this note?": "¿Borrar esta nota?",
+  Delete: "Borrar",
+  "Anki shows another shape from day to day. Show day":
+    "Anki muestra otra forma cada día. Mostrar el día",
+  "Anki shows another sentence from day to day. Show day":
+    "Anki muestra otra frase cada día. Mostrar el día",
+  "Close comment": "Cerrar comentario",
+  "For example: the tip is wrong.": "Por ejemplo: el consejo es incorrecto.",
+  "For example: nobody says this in Mexico.":
+    "Por ejemplo: nadie dice esto en México.",
+  "It says: {text}": "Dice: {text}",
+  "Remove the audio": "Quitar el audio",
+  Edit: "Editar",
+  Play: "Reproducir",
+  "Change audio": "Cambiar audio",
+  "Add audio": "Añadir audio",
+  Comment: "Comentar",
+  Move: "Mover",
+  "Learners get {title} directly after":
+    "Los estudiantes reciben {title} justo después de",
+  "nothing: it is the first one": "nada: es la primera",
+  Note: "Nota",
+  "In a sentence, put the words that the card asks for in braces: {like this}.":
+    "En la frase, pon entre llaves las palabras que pide la tarjeta: {like this}.",
+  "Example words: write or select the name of a concept, for example “{label}”.":
+    "Palabras de ejemplo: escribe o elige el nombre de un concepto, por ejemplo «{label}».",
+  "Or, if no word has the letter: word|/IPA/|meaning":
+    "O, si ninguna palabra tiene la letra: palabra|/AFI/|significado",
+  "Show the answers": "Mostrar las respuestas",
+  Space: "Espacio",
+  "The learner sees the word in their own language, and says it in the new language.":
+    "La persona ve la palabra en su idioma y la dice en el idioma nuevo.",
+  "The learner sees the word in their own language, hears it in the new language, and writes it.":
+    "La persona ve la palabra en su idioma, la oye en el idioma nuevo y la escribe.",
+  "The learner hears it, and says what it is.":
+    "La persona la oye y dice qué es.",
+  "The learner reads it in the new language, and says what it means.":
+    "La persona la lee en el idioma nuevo y dice qué significa.",
+  "The learner reads a sentence, and says what the marked word means in it.":
+    "La persona lee una frase y dice qué significa en ella la palabra marcada.",
+  "The learner says which word is missing in the sentence.":
+    "La persona dice qué palabra falta en la frase.",
+  "The learner says what is missing in the sentence.":
+    "La persona dice qué falta en la frase.",
+  "The learner sees a letter, and says its sound.":
+    "La persona ve una letra y dice su sonido.",
+  "The learner reads the sound, and writes the letter.":
+    "La persona lee el sonido y escribe la letra.",
+  "The learner sees a letter as it looks inside of a word, and says which letter it is.":
+    "La persona ve una letra como aparece dentro de una palabra y dice cuál es.",
+  "The learner sees a phonetic symbol, and says the sound.":
+    "La persona ve un símbolo fonético y dice el sonido.",
+  "The learner hears two similar words, and says which one is shown.":
+    "La persona oye dos palabras parecidas y dice cuál se muestra.",
+  "Word or expression": "Palabra o expresión",
+  "Part of speech": "Categoría gramatical",
+  Explanation: "Explicación",
+  Usage: "Uso",
+  "Help for the pronunciation": "Ayuda para la pronunciación",
+  "Only for a surprise. With a text here, the note has one more card.":
+    "Solo para una sorpresa. Con un texto aquí, la nota tiene una tarjeta más.",
+  Sentence: "Frase",
+  "Cue under the sentence": "Indicación bajo la frase",
+  "What to choose from, or the meaning of the gap.":
+    "Entre qué elegir, o el significado del hueco.",
+  Translation: "Traducción",
+  "Why it is right": "Por qué es correcto",
+  "Also correct": "También correcto",
+  "Tags in Anki": "Etiquetas en Anki",
+  "Separated by spaces": "Separadas por espacios",
+  Priority: "Prioridad",
+  "1 essential, 2 useful, 3 later": "1 esencial, 2 útil, 3 más tarde",
+  Letter: "Letra",
+  "In Latin letters": "En letras latinas",
+  Group: "Grupo",
+  "For example: consonant": "Por ejemplo: consonante",
+  "How it sounds": "Cómo suena",
+  Tip: "Consejo",
+  "Hint on the question": "Pista en la pregunta",
+  "Only if two letters have the same sound.":
+    "Solo si dos letras tienen el mismo sonido.",
+  "What the recording says": "Lo que dice la grabación",
+  "The letter alone, or its name.": "La letra sola, o su nombre.",
+  "Which letter do you hear? The two letters":
+    "¿Qué letra oyes? Las dos letras",
+  "Optional: one more card. With a space between them.":
+    "Opcional: una tarjeta más. Con un espacio entre ellas.",
+  "The word with one of these two letters":
+    "La palabra con una de estas dos letras",
+  "IPA symbol": "Símbolo AFI",
+  "Usual spellings": "Escrituras habituales",
+  "The listening card uses this one.": "La tarjeta de escucha usa esta.",
+  "First word": "Primera palabra",
+  "IPA of the first word": "AFI de la primera palabra",
+  "Meaning of the first word": "Significado de la primera palabra",
+  "Second word": "Segunda palabra",
+  "IPA of the second word": "AFI de la segunda palabra",
+  "Meaning of the second word": "Significado de la segunda palabra",
+  "– for no sound": "– si no tiene sonido",
+  "A card asks the learner to read it. So it has only letters that came before.":
+    "Una tarjeta pide leerla. Por eso solo tiene letras que aparecieron antes.",
+  "{field}: the text is empty.": "{field}: el texto está vacío.",
+  "{field}: there is no concept “{text}”.":
+    "{field}: no existe el concepto «{text}».",
+  "{field}: put the words that the card asks for in braces, {like this}.":
+    "{field}: pon entre llaves las palabras que pide la tarjeta, {like this}.",
+  "{field}: a brace has no partner.": "{field}: una llave no tiene pareja.",
+  "A word needs at least one sentence.":
+    "Una palabra necesita al menos una frase.",
+  "Undo: {change}": "Deshacer: {change}",
+  "New word: {word}": "Palabra nueva: {word}",
+  "New note": "Nota nueva",
+  "Checked: {word}": "Revisado: {word}",
+  "Corrected: {word}": "Corregido: {word}",
+  "Moved: {word}": "Movido: {word}",
+  "Deleted: {word}": "Borrado: {word}",
+  "New recording: {word}": "Grabación nueva: {word}",
+  "Audio removed: {word}": "Audio quitado: {word}",
+  "Audio of {word} is right": "El audio de {word} está bien",
+  "IPA of {word}": "AFI de {word}",
+  "Hint of {word}": "Pista de {word}",
+  "Note of {word}": "Nota de {word}",
+  "Card is clear: {word}": "La tarjeta está clara: {word}",
+  "Comment sent. Thank you!": "Comentario enviado. ¡Gracias!",
+  "Comment closed": "Comentario cerrado",
+  "Left to the admin": "Queda para el administrador",
+  "The admin will make new audio": "El administrador hará un audio nuevo",
+  "{n} words checked": "{n} palabras revisadas",
+  "1 word checked": "1 palabra revisada",
+  "{n} words marked": "{n} palabras marcadas",
+  "1 word marked": "1 palabra marcada",
+  "Sentence {n}": "Frase {n}",
+  "Example word {n}": "Palabra de ejemplo {n}",
+  "No connection to the server.": "Sin conexión con el servidor.",
+  "This file cannot be played.": "Este archivo no se puede reproducir.",
+  "This file takes too long to read.":
+    "Este archivo tarda demasiado en leerse.",
+  "The recording is empty.": "La grabación está vacía.",
+  "This is not an audio file that we can read.":
+    "No podemos leer este archivo de audio.",
+  "There is only silence. Is the microphone on?":
+    "Solo hay silencio. ¿Está encendido el micrófono?",
+  "The recording is too short. Speak after the tap.":
+    "La grabación es demasiado corta. Habla después de tocar.",
+  "Longer than {n} seconds.": "Más de {n} segundos.",
+  "This link is too old. Ask for a new one.":
+    "Este enlace es demasiado viejo. Pide uno nuevo.",
+  "Too many tries. Wait a little.": "Demasiados intentos. Espera un poco.",
+  "This is not an e-mail address.": "Esto no es una dirección de correo.",
+  "The e-mail address or the password is wrong.":
+    "La dirección de correo o la contraseña es incorrecta.",
+  "Use at least {n} characters.": "Usa al menos {n} caracteres.",
+  "Confirm an e-mail address first.":
+    "Confirma primero una dirección de correo.",
+  "the text is empty": "El texto está vacío",
+  "the text must be one line": "El texto debe ser una sola línea",
+  "changed in the meantime": "Alguien lo cambió mientras tanto",
+  "this is not one of your languages": "Este no es uno de tus idiomas",
+  "the recording is gone, send it again":
+    "La grabación ya no está, envíala otra vez",
+  "the comment is empty": "El comentario está vacío",
+  "there is no concept “{word}”": "No existe el concepto «{word}»",
+  "the concept has this word already": "El concepto ya tiene esta palabra",
+  "{card} of {word}: no hint": "{card} de {word}: sin pista",
+  "{card} of {word}: another card has the same hint {hint}":
+    "{card} de {word}: otra tarjeta tiene la misma pista {hint}",
+  "{word}: no word in {locale}": "{word}: sin palabra en {locale}",
+  "{word}: the audio says {other}": "{word}: el audio dice {other}",
+  "{word}: is in the deck twice": "{word}: está dos veces en el mazo",
+  "{word}: {problem}": "{word}: {problem}",
+  "{letter} is not in {word}": "{letter} no está en {word}",
+  "{word} is not a word with IPA and audio":
+    "{word} no es una palabra con AFI y audio",
+  "{word} is not a word with IPA": "{word} no es una palabra con AFI",
+  "{word} has {letters}, too early": "{word} tiene {letters}, demasiado pronto",
+  "{word} is word 1 of two letters": "{word} es la palabra 1 de dos letras",
+  "{word} needs audio and one of {letters}":
+    "{word} necesita audio y una de {letters}",
+  "{sound} must be once in {ipa}": "{sound} debe estar una vez en {ipa}",
+  Pronunciation: "Pronunciación",
+  Spelling: "Ortografía",
+  Listening: "Escucha",
+  Reading: "Lectura",
+  Meaning: "Significado",
+  Word: "Palabra",
+  Gap: "Hueco",
+  Writing: "Escritura",
+  Shapes: "Formas",
+  Symbol: "Símbolo",
+  "{n} word": { one: "{n} palabra", other: "{n} palabras" },
+  "“{text}” has {count}": "«{text}» tiene {count}",
+  "{n} meaning": { one: "{n} significado", other: "{n} significados" },
+  "Correct it for all: {meanings}": "Corregir para todos: {meanings}",
+  "Only for “{meaning}”": "Solo para «{meaning}»",
+  "“{text}” exists already in {language}":
+    "«{text}» ya existe en este idioma: {language}",
+  "The same word as “{word}” {ipa}": "La misma palabra que «{word}» {ipa}",
+  "Another word with another sound": "Otra palabra con otro sonido",
+  "less than 1 min": "menos de 1 min",
+  "{n} min": "{n} min",
+  never: "nunca",
+  "{count} heard, {n} marked.": "Escuchado: {count}. Marcado: {n}.",
+  "You did not mark the other words. Are they right: the text, the sound and the meaning?":
+    "No marcaste las otras palabras. ¿Están bien el texto, el sonido y el significado?",
+  "I also read the IPA, and it is right": "También leí el AFI, y está bien",
+  "Yes, confirm the other {n}": "Sí, confirmar las otras {n}",
+  "Yes, confirm the {n}": "Sí, confirmar las {n}",
+  "Thank you! {count} confirmed.": "¡Gracias! Confirmado: {count}.",
+  "Nothing to confirm.": "Nada que confirmar.",
+  "{n} marked word": {
+    one: "{n} palabra marcada",
+    other: "{n} palabras marcadas",
+  },
+  "Say what is wrong": "Decir qué está mal",
+  "Leave them to the admin": "Dejarlas al administrador",
+  "Listen to more words": "Escuchar más palabras",
+  Finish: "Terminar",
+  "Speed: {n} ×": "Velocidad: {n} ×",
+  Stop: "Parar",
+  "{n} of {all} · {time} left": "{n} de {all} · quedan {time}",
+  Progress: "Progreso",
+  "how to listen": "cómo escuchar",
+  "Tap a word when the text, the sound or the meaning is wrong. You say later what is wrong. If the next word plays already, the app marks the word before. Words without a mark count as right only when you confirm them at the end.":
+    "Toca una palabra cuando el texto, el sonido o el significado está mal. Después dices qué está mal. Si ya suena la palabra siguiente, la aplicación marca la anterior. Las palabras sin marca solo cuentan como correctas cuando las confirmas al final.",
+  Settings: "Ajustes",
+  "To the current word": "Ir a la palabra actual",
+  Pause: "Pausa",
+  Repeat: "Repetir",
+  Wrong: "Mal",
+  "{key} wrong": "{key} mal",
+  "{key} back, or move the mark": "{key} atrás, o mover la marca",
+  "{key} pause": "{key} pausa",
+  "{key} repeat": "{key} repetir",
+  "{key} {key2} speed": "{key} {key2} velocidad",
+  "{key} marks any word": "{key} marca cualquier palabra",
+  click: "clic",
+  "Marked as wrong": "Marcada como incorrecta",
+  "Mark as wrong": "Marcar como incorrecta",
+  "Play from here: {text}": "Reproducir desde aquí: {text}",
+  "Pause after a word": "Pausa después de una palabra",
+  Speed: "Velocidad",
+  "A late tap on ✗ counts for the word before":
+    "Un toque tardío en ✗ cuenta para la palabra anterior",
+  "in the first {n} s": "en los primeros {n} s",
+  "Show the IPA": "Mostrar el AFI",
+  "With these settings: {time} left.": "Con estos ajustes: quedan {time}.",
+  Done: "Listo",
+  Listen: "Escuchar",
+  "Marked word {n} of {all}": "Palabra marcada {n} de {all}",
+  Later: "Más tarde",
+  "Corrected. “{text}” has audio already.":
+    "Corregido. «{text}» ya tiene audio.",
+  "Recording saved. Thank you!": "Grabación guardada. ¡Gracias!",
+  "The sound": "El sonido",
+  "The text": "El texto",
+  "It does not fit the meaning": "No corresponde al significado",
+  "The IPA": "El AFI",
+  "Nothing, it is right": "Nada, está bien",
+  "Your comment: {text}": "Tu comentario: {text}",
+  "What is wrong?": "¿Qué está mal?",
+  "what is wrong": "qué está mal",
+  "<b>The sound:</b> record the word, or leave it to the admin.":
+    "<b>El sonido:</b> graba la palabra, o déjala al administrador.",
+  "<b>The text:</b> a typing error, or another word is better.":
+    "<b>El texto:</b> un error de escritura, u otra palabra es mejor.",
+  "<b>The meaning:</b> the word is right, but not for this translation.":
+    "<b>El significado:</b> la palabra es correcta, pero no para esta traducción.",
+  "I do not know, leave it to the admin": "No lo sé, dejarlo al administrador",
+  "Correct text": "Texto correcto",
+  "{count} with this language: {language}. The correction is for all of them.":
+    "{count} con este idioma: {language}. La corrección vale para todos.",
+  "Correct IPA": "AFI correcto",
+  "IPA saved. Thank you!": "AFI guardado. ¡Gracias!",
+  "Why does it not fit “{known}”?": "¿Por qué no corresponde a «{known}»?",
+  "For example: this word is only for animals.":
+    "Por ejemplo: esta palabra es solo para animales.",
+  "Text corrected.": "Texto corregido.",
+  "Saved: {text}. The audio belongs to the old text.":
+    "Guardado: {text}. El audio es del texto anterior.",
+  "Saved: {text}. It has no audio yet.":
+    "Guardado: {text}. Todavía no tiene audio.",
+  "The audio is right for the new text":
+    "El audio también vale para el texto nuevo",
+  "Text corrected. The admin will make new audio.":
+    "Texto corregido. El administrador hará un audio nuevo.",
+  "Leave it to the admin": "Dejarlo al administrador",
+  Send: "Enviar",
+  "No connection. The review waits here.":
+    "Sin conexión. La revisión espera aquí.",
+  "Not marked any more: {text}": "Ya no está marcada: {text}",
+  "Marked the word before: {text}": "Marcada la palabra anterior: {text}",
+  "No, this one": "No, esta",
+  "Marked: {text}": "Marcada: {text}",
+  "No, the one before": "No, la anterior",
+  "Checked words": "Palabras revisadas",
+  "Hear {count} again that you marked":
+    "Escuchar otra vez lo que marcaste: {count}",
+  "This language has no audio. Read the words, and tap a word when something is wrong.":
+    "Este idioma no tiene audio. Lee las palabras y toca una cuando algo está mal.",
+  "The words play one after the other. Tap a word when something is wrong. You can stop at any time.":
+    "Las palabras suenan una tras otra. Toca una palabra cuando algo está mal. Puedes parar en cualquier momento.",
+  "Go on": "Continuar",
+  Start: "Empezar",
+  "No words to hear again.": "No hay palabras para escuchar otra vez.",
+  "All words are checked. Thank you!":
+    "Todas las palabras están revisadas. ¡Gracias!",
+  "From your last visit": "De tu última visita",
+  "Repair {count}": "Corregir: {count}",
+  "Confirm {count}": "Confirmar: {count}",
+  "{n} heard word": {
+    one: "{n} palabra escuchada",
+    other: "{n} palabras escuchadas",
+  },
+  "All words, also the checked ones":
+    "Todas las palabras, también las revisadas",
+  "Or check the cards of a deck": "O revisar las tarjetas de un mazo",
+  "This browser cannot record. Upload a file.":
+    "Este navegador no puede grabar. Sube un archivo.",
+  "No access to the microphone. Allow it in the browser.":
+    "Sin acceso al micrófono. Permítelo en el navegador.",
+  "Recording. Say the word, then tap here":
+    "Grabando. Di la palabra y luego toca aquí",
+  "Listen to it. Is it right?": "Escúchala. ¿Está bien?",
+  "Checking …": "Comprobando …",
+  "Use it": "Usarla",
+  "Play again": "Reproducir otra vez",
+  "Record again": "Grabar otra vez",
+  "Record it": "Grabar",
+  "Upload a file": "Subir un archivo",
+  "Audio file": "Archivo de audio",
+  "words and concepts": "palabras y conceptos",
+  "A <b>concept</b> is one meaning, the same in all languages. A <b>word</b> is how one language says it, and can also be a phrase.":
+    "Un <b>concepto</b> es un significado, el mismo en todos los idiomas. Una <b>palabra</b> es cómo lo dice un idioma, y también puede ser una expresión.",
+  "“The bank” is one English word with two concepts: the bank for money, and the bank of a river. Spanish has two words for them: “el banco” and “la orilla”.":
+    "«The bank» es una palabra inglesa con dos conceptos: el banco para el dinero y la orilla de un río. El español tiene dos palabras para ellos: «el banco» y «la orilla».",
+  "A <b>concept</b> is one meaning. It belongs to no language. A <b>word</b> belongs to one language: a text with its sound and its IPA. A phrase like “good morning” is a word here too.":
+    "Un <b>concepto</b> es un significado. No pertenece a ningún idioma. Una <b>palabra</b> pertenece a un idioma: un texto con su sonido y su AFI. Una expresión como «good morning» también es aquí una palabra.",
+  Concept: "Concepto",
+  "English word": "Palabra inglesa",
+  "Spanish word": "Palabra española",
+  "the bank (for money)": "el banco (para el dinero)",
+  "the bank": "the bank",
+  "the bank (of a river)": "la orilla (de un río)",
+  "the bench": "the bench",
+  "A card asks for one concept: from its word in one language to its word in the other one. That is why it matters what you change:":
+    "Una tarjeta pregunta por un concepto: de su palabra en un idioma a su palabra en el otro. Por eso importa qué cambias:",
+  "<b>Correct a word:</b> it changes in all decks with this language. If the word has more than one concept, the app asks for which ones.":
+    "<b>Corregir una palabra:</b> cambia en todos los mazos con este idioma. Si la palabra tiene más de un concepto, la aplicación pregunta para cuáles.",
+  "<b>Add a word to a deck:</b> you make a new concept with its words in the two languages of the deck. Other languages can add their word later.":
+    "<b>Añadir una palabra a un mazo:</b> creas un concepto nuevo con sus palabras en los dos idiomas del mazo. Otros idiomas pueden añadir su palabra después.",
+  "<b>One word, two meanings:</b> these are two concepts, and each one needs its own card with a hint. Two words for the same meaning are one concept.":
+    "<b>Una palabra, dos significados:</b> son dos conceptos, y cada uno necesita su propia tarjeta con una pista. Dos palabras con el mismo significado son un concepto.",
+  Review: "Revisar",
+  Table: "Tabla",
+  Accounts: "Cuentas",
+  Pages: "Páginas",
+  Help: "Ayuda",
+  "Your profile": "Tu perfil",
+  "{n} not saved": "{n} sin guardar",
+  "They stay on this device and are sent later. Click to try now.":
+    "Se quedan en este dispositivo y se envían más tarde. Haz clic para intentarlo ahora.",
+  "{count} waiting": "En espera: {count}",
+  "Not saved": "Sin guardar",
+  "Somebody changed it in the meantime. Now it is: {value}":
+    "Alguien lo cambió mientras tanto. Ahora dice: {value}",
+  "Use my text": "Usar mi texto",
+  "Keep the new value": "Dejar el valor nuevo",
+  "Discard my change": "Descartar mi cambio",
+  "Everything is saved.": "Todo está guardado.",
+  "empty or deleted": "vacío o borrado",
+  "What you do here": "Qué haces aquí",
+  "AnkiLangs makes free decks for Anki, an app to learn with cards. A computer made many of the texts and recordings. You know the language, so you find what is wrong or not natural.":
+    "AnkiLangs hace mazos gratuitos para Anki, una aplicación para aprender con tarjetas. Un ordenador hizo muchos de los textos y grabaciones. Tú conoces el idioma, así que encuentras lo que está mal o no es natural.",
+  "There are two ways to help:": "Hay dos maneras de ayudar:",
+  "<a>Review</a>: listen to the words of a language, and mark the wrong ones. Easy to do on a phone.":
+    "<a>Revisar</a>: escucha las palabras de un idioma y marca las incorrectas. Es fácil en un teléfono.",
+  "<a>Decks</a>: look at the cards as learners see them, and say if they are clear.":
+    "<a>Mazos</a>: mira las tarjetas como las ven los estudiantes y di si están claras.",
+  "You cannot break anything. Every change can be undone, and you can stop at any time.":
+    "No puedes romper nada. Cada cambio se puede deshacer, y puedes parar en cualquier momento.",
+  "Listen to words": "Escuchar palabras",
+  "The words play one after the other.": "Las palabras suenan una tras otra.",
+  "Tap a word if the text, the sound or the meaning is wrong. You do not have to be fast: the app can move the mark to the word before.":
+    "Toca una palabra si el texto, el sonido o el significado está mal. No hace falta ser rápido: la aplicación puede mover la marca a la palabra anterior.",
+  "Tap “Stop” when you want. Then say what is wrong with each marked word. You can correct the text, record the word, or leave it to the admin.":
+    "Toca «Parar» cuando quieras. Luego di qué está mal en cada palabra marcada. Puedes corregir el texto, grabar la palabra o dejarla al administrador.",
+  "At the end, confirm the other words that you heard. Only then they count as checked.":
+    "Al final, confirma las otras palabras que escuchaste. Solo entonces cuentan como revisadas.",
+  "Words and concepts": "Palabras y conceptos",
+  "Check the cards of a deck": "Revisar las tarjetas de un mazo",
+  "A learner must be able to know which answer the card wants. Many words have more than one meaning: “the bank” is for money, or next to a river. A <b>hint</b> on the card says which one.":
+    "Un estudiante debe poder saber qué respuesta quiere la tarjeta. Muchas palabras tienen más de un significado: «the bank» es para el dinero, o está junto a un río. Una <b>pista</b> en la tarjeta dice cuál.",
+  "<b>It is clear, It is right:</b> you checked the card. If somebody changes it later, it must be checked again.":
+    "<b>Está clara, Está bien:</b> revisaste la tarjeta. Si alguien la cambia después, hay que revisarla otra vez.",
+  "<b>A good hint</b> is short, and does not give the answer away: “for money”, not “where you keep your savings”.":
+    "<b>Una buena pista</b> es corta y no revela la respuesta: «para el dinero», no «donde guardas tus ahorros».",
+  "<b>Comment:</b> for everything that you cannot correct yourself. The admin reads it.":
+    "<b>Comentario:</b> para todo lo que no puedes corregir tú. El administrador lo lee.",
+  "<b>Problems</b> are found by the app, for example two cards with the same question.":
+    "Los <b>problemas</b> los encuentra la aplicación, por ejemplo dos tarjetas con la misma pregunta.",
+  "Is a word missing? “Add a word” at the top of a deck adds it, with its card.":
+    "¿Falta una palabra? «Añadir una palabra», arriba en un mazo, la añade con su tarjeta.",
+  "Decks with sentences, letters, sounds or pairs of words have their own notes. You can edit, record and add them on the page of the deck. In a deck with letters, the order matters: a word can have only letters that the learner knows already.":
+    "Los mazos con frases, letras, sonidos o pares de palabras tienen sus propias notas. Puedes editarlas, grabarlas y añadirlas en la página del mazo. En un mazo con letras, el orden importa: una palabra solo puede tener letras que el estudiante ya conoce.",
+  "Saving, undo and connection": "Guardar, deshacer y conexión",
+  "The app saves each change at once. Without a connection, the changes wait on your device and are sent later. You see “waiting” at the top until then.":
+    "La aplicación guarda cada cambio al momento. Sin conexión, los cambios esperan en tu dispositivo y se envían más tarde. Hasta entonces ves «En espera» arriba.",
+  "The <a>history</a> has all of them. There you can undo a change later too.":
+    "El <a>historial</a> los tiene todos. Allí también puedes deshacer un cambio más tarde.",
+  "For admins": "Para administradores",
+  "<a>Table</a>: all words of all languages. The filter has the to-do lists, for example comments and missing audio.":
+    "<a>Tabla</a>: todas las palabras de todos los idiomas. El filtro tiene las listas de tareas, por ejemplo comentarios y audio que falta.",
+  "<a>Changes</a>: who changed what. You can undo one change, or all changes of a person.":
+    "<a>Cambios</a>: quién cambió qué. Puedes deshacer un cambio, o todos los cambios de una persona.",
+  "<a>Accounts</a>: invite reviewers, make a new login link, and switch shortcuts on for a person.":
+    "<a>Cuentas</a>: invita a revisores, crea un enlace de acceso nuevo y activa los atajos para una persona.",
+  "A {x} in a page explains what is next to it.":
+    "Un {x} en una página explica lo que está al lado.",
+  "You use shortcuts": "Usas atajos",
+  "Work faster with the keyboard": "Trabaja más rápido con el teclado",
+  "Do you check more than a few cards or words on a computer? Try the keyboard shortcuts: {key} shows the answer, {key2} confirms and goes to the next card. Your hand does not have to move, and you learn the keys in some minutes: the buttons show them.":
+    "¿Revisas más de unas pocas tarjetas o palabras en un ordenador? Prueba los atajos de teclado: {key} muestra la respuesta, {key2} confirma y pasa a la tarjeta siguiente. No tienes que mover la mano, y aprendes las teclas en unos minutos: los botones las muestran.",
+  "More questions? Ask the person who invited you. <a>Privacy</a>":
+    "¿Más preguntas? Pregunta a la persona que te invitó. <a>Privacidad</a>",
+  "Help: {about}": "Ayuda: {about}",
+  "Which language do you want to check?": "¿Qué idioma quieres revisar?",
+  "IPA characters": "Caracteres AFI",
+  "Language of the app": "Idioma de la aplicación",
+  "The login did not start in this browser. Try again.":
+    "El inicio de sesión no empezó en este navegador. Inténtalo de nuevo.",
+  "GitHub did not answer. Try again.":
+    "GitHub no respondió. Inténtalo de nuevo.",
+  "This GitHub account is not an admin here.":
+    "Esta cuenta de GitHub no es de un administrador de aquí.",
+  Privacy: "Privacidad",
+  "Hello {name}!": "¡Hola, {name}!",
+  "Use {email} for your account?": "¿Usar {email} para tu cuenta?",
+  "You help to check the words, the sound and the cards of AnkiLangs. Thank you!":
+    "Ayudas a revisar las palabras, el sonido y las tarjetas de AnkiLangs. ¡Gracias!",
+  "Yes, go on": "Sí, continuar",
+  "If we know this address, you get an e-mail with a link.":
+    "Si conocemos esta dirección, recibirás un correo con un enlace.",
+  "Do you have a login link? Open it again. If it is too old, ask the person who sent it for a new one.":
+    "¿Tienes un enlace de acceso? Ábrelo otra vez. Si es demasiado viejo, pide uno nuevo a la persona que te lo envió.",
+  "E-mail address": "Dirección de correo",
+  "Password (without one, you get a link by e-mail)":
+    "Contraseña (sin ella, recibes un enlace por correo)",
+  "Sign in": "Entrar",
+  "Send me a link": "Enviarme un enlace",
+  "Admins: sign in with GitHub": "Administradores: entrar con GitHub",
+  "Who is responsible:": "Quién es responsable:",
+  "the person who runs this server": "la persona que administra este servidor",
+  "What we save": "Qué guardamos",
+  "The name that the admin or you entered, your languages, your settings, and the day of your last visit.":
+    "El nombre que escribió el administrador o tú, tus idiomas, tus ajustes y el día de tu última visita.",
+  "Your e-mail address and password, only if you enter them.":
+    "Tu dirección de correo y tu contraseña, solo si las escribes.",
+  "Your corrections, recordings, comments, and which words you checked, with your name and the time. Admins and other reviewers can see them.":
+    "Tus correcciones, grabaciones, comentarios y qué palabras revisaste, con tu nombre y la hora. Los administradores y otros revisores pueden verlos.",
+  "One cookie that keeps you signed in. Your browser also saves changes that are not sent yet.":
+    "Una cookie que mantiene tu sesión abierta. Tu navegador también guarda los cambios que todavía no se han enviado.",
+  "What is public": "Qué es público",
+  "Corrections and recordings become a part of AnkiLangs, with the license CC BY-SA 4.0. If you enter a name for the credits, it is public too: with your recordings and in the list of people who helped. Nothing else about you is public.":
+    "Las correcciones y grabaciones pasan a ser parte de AnkiLangs, con la licencia CC BY-SA 4.0. Si escribes un nombre para los créditos, también es público: con tus grabaciones y en la lista de personas que ayudaron. Nada más sobre ti es público.",
+  "For how long": "Durante cuánto tiempo",
+  "Until you delete your account in your profile. Then your e-mail address and logins go at once, and your name too if you want. Backups keep them for up to 14 more days. Copies of AnkiLangs that other people downloaded before do not change.":
+    "Hasta que borres tu cuenta en tu perfil. Entonces tu dirección de correo y tus accesos desaparecen al momento, y también tu nombre si quieres. Las copias de seguridad los guardan hasta 14 días más. Las copias de AnkiLangs que otras personas descargaron antes no cambian.",
+  "Why, and your rights": "Por qué, y tus derechos",
+  "We need the data to work with you on the language decks, because you asked for that (GDPR, article 6.1.b), and to undo abuse (article 6.1.f). We give it to nobody, and there is no tracking. You can ask what we know about you, and have it corrected, deleted or exported. You can also complain to a data protection authority.":
+    "Necesitamos los datos para trabajar contigo en los mazos de idiomas, porque tú lo pediste (RGPD, artículo 6.1.b), y para deshacer abusos (artículo 6.1.f). No se los damos a nadie, y no hay rastreo. Puedes preguntar qué sabemos de ti y pedir que se corrija, se borre o se exporte. También puedes reclamar ante una autoridad de protección de datos.",
+  "Which languages do you also know?": "¿Qué otros idiomas sabes?",
+  "The app shows the meaning of the words in the first one that you select.":
+    "La aplicación muestra el significado de las palabras en el primero que eliges.",
+  first: "primero",
+  "You check: {languages}. The words play one after the other. Tap a word when something is wrong.":
+    "Revisas: {languages}. Las palabras suenan una tras otra. Toca una palabra cuando algo está mal.",
+  "I can read IPA, the phonetic alphabet, for example {x}":
+    "Sé leer el AFI, el alfabeto fonético, por ejemplo {x}",
+  "Name for the credits (optional, public)":
+    "Nombre para los créditos (opcional, público)",
+  "Accept and start": "Aceptar y empezar",
+  "With this, you accept that your corrections and recordings are public with the license <a>CC BY-SA 4.0</a>, as all of AnkiLangs. <a2>Privacy</a2>":
+    "Con esto aceptas que tus correcciones y grabaciones son públicas con la licencia <a>CC BY-SA 4.0</a>, como todo AnkiLangs. <a2>Privacidad</a2>",
+  "Some changes are not sent yet. Connect first.":
+    "Algunos cambios todavía no se han enviado. Conéctate primero.",
+  "Delete your account?": "¿Borrar tu cuenta?",
+  "Delete it, my name stays in the credits":
+    "Borrarla, mi nombre se queda en los créditos",
+  "Delete it, and remove my name": "Borrarla y quitar mi nombre",
+  "Your e-mail address and logins are deleted. Your corrections and recordings stay in AnkiLangs.":
+    "Se borran tu dirección de correo y tus accesos. Tus correcciones y grabaciones se quedan en AnkiLangs.",
+  "Your languages: {languages}": "Tus idiomas: {languages}",
+  Saved: "Guardado",
+  "I can read IPA": "Sé leer el AFI",
+  "Name for the credits (public)": "Nombre para los créditos (público)",
+  "Keyboard shortcuts": "Atajos de teclado",
+  "One key instead of a click: a lot faster if you check many words. <a>Which keys?</a>":
+    "Una tecla en vez de un clic: mucho más rápido si revisas muchas palabras. <a>¿Qué teclas?</a>",
+  "Come back later or on another device":
+    "Volver más tarde o en otro dispositivo",
+  "Your address: {email}": "Tu dirección: {email}",
+  "Optional. With an e-mail address, you can always get a new login link.":
+    "Opcional. Con una dirección de correo, siempre puedes recibir un nuevo enlace de acceso.",
+  "Open the link in the e-mail that we sent you":
+    "Abre el enlace del correo que te enviamos",
+  "New e-mail address": "Nueva dirección de correo",
+  "Password saved": "Contraseña guardada",
+  "New password (at least 10 characters)":
+    "Nueva contraseña (al menos 10 caracteres)",
+  "Password (at least 10 characters)": "Contraseña (al menos 10 caracteres)",
+  "Sign out": "Cerrar sesión",
+  "Delete account": "Borrar la cuenta",
+  "Cards of a deck": "Tarjetas de un mazo",
+  "Show or hide the answers": "Mostrar u ocultar las respuestas",
+  "It is right. Go to the next card": "Está bien. Pasar a la tarjeta siguiente",
+  "Next card, without a check": "Tarjeta siguiente, sin revisar",
+  "Card before": "Tarjeta anterior",
+  "Edit, in a deck with its own notes":
+    "Editar, en un mazo con sus propias notas",
+  "This word is wrong": "Esta palabra está mal",
+  "Pause, go on": "Pausa, continuar",
+  "Back, or move the mark to the word before":
+    "Atrás, o mover la marca a la palabra anterior",
+  "Next word": "Palabra siguiente",
+  "Faster, slower": "Más rápido, más lento",
+  "Always, also without shortcuts:": "Siempre, también sin atajos:",
+  "Use keyboard shortcuts": "Usar atajos de teclado",
+  "Shortcuts: on": "Atajos: sí",
+  "Shortcuts: off": "Atajos: no",
+  "One key instead of a click. With many cards or words, this is a lot faster.":
+    "Una tecla en vez de un clic. Con muchas tarjetas o palabras, es mucho más rápido.",
+  "On every page: {key} shows this list.":
+    "En cada página: {key} muestra esta lista.",
+  "{key} goes to a page, deck or concept.":
+    "{key} va a una página, un mazo o un concepto.",
+  "All shortcuts": "Todos los atajos",
+};
+export default messages;

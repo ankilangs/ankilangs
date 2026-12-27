@@ -1,3 +1,4 @@
+import { plural } from "../lib/i18n";
 import {
   memo,
   useCallback,
@@ -18,7 +19,6 @@ import {
 } from "../lib/app";
 import { go, usePath } from "../lib/router";
 import { useStore } from "../lib/store";
-import { plural } from "../lib/text";
 import type { TableConcept, TableWord } from "../lib/types";
 import { Dialog } from "../ui/Dialog";
 import { Frame } from "../ui/Frame";

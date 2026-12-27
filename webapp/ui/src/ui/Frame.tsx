@@ -1,8 +1,9 @@
+import { tx } from "../i18n/known";
+import { plural, t } from "../lib/i18n";
 import { useState, type ReactNode } from "react";
 import { queue, useAccount } from "../lib/app";
 import { link, usePath } from "../lib/router";
 import { useStore } from "../lib/store";
-import { plural } from "../lib/text";
 import type { Failed } from "../lib/queue";
 import { Dialog } from "./Dialog";
 import { Icon } from "./Icon";
@@ -23,14 +24,14 @@ export function Frame({
   const account = useAccount();
   const path = usePath();
   const items: [string, string][] = [
-    ["/", "Review"],
-    ["/decks", "Decks"],
+    ["/", t("Review")],
+    ["/decks", t("Decks")],
   ];
   if (account.role === "admin")
     items.push(
-      ["/table", "Table"],
-      ["/changes", "Changes"],
-      ["/accounts", "Accounts"],
+      ["/table", t("Table")],
+      ["/changes", t("Changes")],
+      ["/accounts", t("Accounts")],
     );
   const isHere = (to: string) =>
     to === "/"
@@ -39,7 +40,7 @@ export function Frame({
   return (
     <div className={full ? "full" : ""}>
       <header className="nav">
-        <nav aria-label="Pages">
+        <nav aria-label={t("Pages")}>
           {items.map(([to, label]) => (
             <a
               key={to}
@@ -55,8 +56,8 @@ export function Frame({
         <a
           {...link("/help")}
           className="iconbtn plain"
-          aria-label="Help"
-          title="Help"
+          aria-label={t("Help")}
+          title={t("Help")}
           aria-current={path.startsWith("/help") ? "page" : undefined}
         >
           <Icon name="question" />
@@ -64,7 +65,7 @@ export function Frame({
         <a
           {...link("/profile")}
           className="iconbtn plain"
-          aria-label="Your profile"
+          aria-label={t("Your profile")}
           title={account.name}
         >
           <Icon name="user" />
@@ -77,7 +78,7 @@ export function Frame({
 
 export const Loading = () => (
   <div className="loading" role="status">
-    Loading …
+    {t("Loading …")}
   </div>
 );
 
@@ -93,7 +94,7 @@ export function SyncState() {
           className="btn small bad"
           onClick={() => setOpen(true)}
         >
-          {failed.length} not saved
+          {t("{n} not saved", { n: failed.length })}
         </button>
         {open && (
           <FailedDialog failed={failed} onClose={() => setOpen(false)} />
@@ -105,10 +106,12 @@ export function SyncState() {
       <button
         type="button"
         className="btn small"
-        title="They stay on this device and are sent later. Click to try now."
+        title={t(
+          "They stay on this device and are sent later. Click to try now.",
+        )}
         onClick={() => void queue.flush()}
       >
-        {plural(waiting.length, "change")} waiting
+        {t("{count} waiting", { count: plural(waiting.length, "change") })}
       </button>
     );
   return null;
@@ -122,7 +125,7 @@ function FailedDialog({
   onClose: () => void;
 }) {
   return (
-    <Dialog title="Not saved" onClose={onClose} wide>
+    <Dialog title={t("Not saved")} onClose={onClose} wide>
       <div className="stack">
         {failed.map(({ change, errors }) => {
           const conflicts = errors.filter((e) => e.code === "conflict");
@@ -131,12 +134,15 @@ function FailedDialog({
             errors.every((e) => e.op !== null && e.field === "text");
           return (
             <section key={change.id} className="panel">
-              <h3>{change.title}</h3>
+              <h3>{tx(change.title)}</h3>
               {errors.map((e, i) => (
                 <p key={i}>
                   {e.code === "conflict"
-                    ? `Somebody changed it in the meantime. Now it is: ${show(e.current)}`
-                    : e.message}
+                    ? t(
+                        "Somebody changed it in the meantime. Now it is: {value}",
+                        { value: show(e.current) },
+                      )
+                    : tx(e.message)}
                 </p>
               ))}
               <div className="row">
@@ -154,7 +160,7 @@ function FailedDialog({
                       )
                     }
                   >
-                    Use my text
+                    {t("Use my text")}
                   </button>
                 )}
                 <button
@@ -162,15 +168,15 @@ function FailedDialog({
                   className="btn"
                   onClick={() => queue.discard(change.id)}
                 >
-                  {canForce ? "Keep the new value" : "Discard my change"}
+                  {canForce ? t("Keep the new value") : t("Discard my change")}
                 </button>
               </div>
             </section>
           );
         })}
-        {failed.length === 0 && <p>Everything is saved.</p>}
+        {failed.length === 0 && <p>{t("Everything is saved.")}</p>}
         <button type="button" className="btn primary" onClick={onClose}>
-          Close
+          {t("Close")}
         </button>
       </div>
     </Dialog>
@@ -178,4 +184,4 @@ function FailedDialog({
 }
 
 const show = (value: unknown): string =>
-  typeof value === "string" && value ? `“${value}”` : "empty or deleted";
+  typeof value === "string" && value ? `“${value}”` : t("empty or deleted");

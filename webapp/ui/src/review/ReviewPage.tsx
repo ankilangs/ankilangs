@@ -1,10 +1,11 @@
+import { number, plural, t } from "../lib/i18n";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { get, messageOf } from "../lib/api";
 import { languageName, queue, saveSettings, useAccount } from "../lib/app";
 import { read, write } from "../lib/idb";
 import { go, link } from "../lib/router";
 import { useStore } from "../lib/store";
-import { minutes, plural } from "../lib/text";
+import { minutes } from "../lib/text";
 import type { Review, Settings } from "../lib/types";
 import { Frame, Loading } from "../ui/Frame";
 import { toast } from "../ui/toast";
@@ -82,7 +83,7 @@ export function ReviewPage({
         <main className="page">
           <p role="alert">{problem}</p>
           <button type="button" className="btn primary" onClick={reload}>
-            Try again
+            {t("Try again")}
           </button>
         </main>
       </Frame>
@@ -254,22 +255,24 @@ function makeSession(
 
 function announce(session: ReviewSession, notice: Notice): void {
   if (notice.kind === "offline")
-    return toast("No connection. The review waits here.", [
-      "Try again",
+    return toast(t("No connection. The review waits here."), [
+      t("Try again"),
       () => session.play(),
     ]);
   if (notice.kind === "unmarked")
-    return toast(`Not marked any more: ${notice.word.text}`);
+    return toast(t("Not marked any more: {text}", { text: notice.word.text }));
   const { word, before, canMove } = notice;
   if (before)
-    toast(`Marked the word before: ${word.text}`, [
-      "No, this one",
+    toast(t("Marked the word before: {text}", { text: word.text }), [
+      t("No, this one"),
       () => session.moveMark(1),
     ]);
   else
     toast(
-      `Marked: ${word.text}`,
-      canMove ? ["No, the one before", () => session.moveMark(-1)] : undefined,
+      t("Marked: {text}", { text: word.text }),
+      canMove
+        ? [t("No, the one before"), () => session.moveMark(-1)]
+        : undefined,
     );
 }
 
@@ -306,9 +309,16 @@ function Start({
       <main className="page setup">
         <h1>{name}</h1>
         <div>
-          <progress max={all} value={all - open} aria-label="Checked words" />
+          <progress
+            max={all}
+            value={all - open}
+            aria-label={t("Checked words")}
+          />
           <p className="muted">
-            {(all - open).toLocaleString("en")} of {plural(all, "word")} checked
+            {t("{n} of {all} checked", {
+              n: number(all - open),
+              all: plural(all, "word"),
+            })}
           </p>
         </div>
         {again > 0 && selection !== "again" && (
@@ -317,44 +327,54 @@ function Start({
             className="btn"
             onClick={() => onChoose("again")}
           >
-            Hear {plural(again, "word")} again that you marked
+            {t("Hear {count} again that you marked", {
+              count: plural(again, "word"),
+            })}
           </button>
         )}
         {state.words.length > 0 ? (
           <>
             <p>
               {withoutAudio
-                ? "This language has no audio. Read the words, and tap a word when something is wrong."
-                : "The words play one after the other. Tap a word when something is wrong. You can stop at any time."}
+                ? t(
+                    "This language has no audio. Read the words, and tap a word when something is wrong.",
+                  )
+                : t(
+                    "The words play one after the other. Tap a word when something is wrong. You can stop at any time.",
+                  )}
             </p>
             <button
               type="button"
               className="btn primary large"
               onClick={onStart}
             >
-              {goesOn ? "Go on" : "Start"} (
+              {goesOn ? t("Go on") : t("Start")} (
               {plural(state.words.length - state.index, "word")}, {time})
             </button>
           </>
         ) : (
           <p className="huge">
             {selection === "again"
-              ? "No words to hear again."
-              : "All words are checked. Thank you!"}
+              ? t("No words to hear again.")
+              : t("All words are checked. Thank you!")}
           </p>
         )}
         {selection !== "again" && (state.marks.size > 0 || waiting > 0) && (
           <section className="panel">
-            <h2>From your last visit</h2>
+            <h2>{t("From your last visit")}</h2>
             <div className="row">
               {state.marks.size > 0 && (
                 <button type="button" className="btn" onClick={onRepair}>
-                  Repair {plural(state.marks.size, "marked word")}
+                  {t("Repair {count}", {
+                    count: plural(state.marks.size, "marked word"),
+                  })}
                 </button>
               )}
               {waiting > 0 && (
                 <button type="button" className="btn" onClick={onConfirm}>
-                  Confirm {plural(waiting, "heard word")}
+                  {t("Confirm {count}", {
+                    count: plural(waiting, "heard word"),
+                  })}
                 </button>
               )}
             </div>
@@ -366,10 +386,10 @@ function Start({
             checked={selection === "all"}
             onChange={(e) => onChoose(e.target.checked ? "all" : "open")}
           />
-          All words, also the checked ones
+          {t("All words, also the checked ones")}
         </label>
         <p>
-          <a {...link("/decks")}>Or check the cards of a deck</a>
+          <a {...link("/decks")}>{t("Or check the cards of a deck")}</a>
         </p>
       </main>
     </Frame>

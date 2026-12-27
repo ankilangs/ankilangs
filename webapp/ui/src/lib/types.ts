@@ -21,6 +21,8 @@ export interface Deck {
 }
 
 export interface Settings {
+  /** The language of the app. Empty: the one of the browser. */
+  language?: string;
   pause?: number;
   speed?: number;
   late?: number;

@@ -1,3 +1,5 @@
+import { tx } from "../i18n/known";
+import { msg, t } from "../lib/i18n";
 import { useEffect, useRef, type ReactNode, type RefObject } from "react";
 import { saveSettings, useAccount } from "../lib/app";
 import { HelpTip } from "../ui/HelpTip";
@@ -18,7 +20,7 @@ export const AnswerSwitch = ({ answers }: { answers: boolean }) => (
       checked={answers}
       onChange={(e) => saveSettings({ show_answers: e.target.checked })}
     />
-    Show the answers <Key>Space</Key>
+    {t("Show the answers")} <Key>{t("Space")}</Key>
   </label>
 );
 
@@ -37,22 +39,30 @@ export function useCurrentInView(
 
 /** What a learner does with a card. The names are the ones in Anki. */
 const CARD_HELP: Record<string, string> = {
-  Pronunciation:
+  Pronunciation: msg(
     "The learner sees the word in their own language, and says it in the new language.",
-  Spelling:
+  ),
+  Spelling: msg(
     "The learner sees the word in their own language, hears it in the new language, and writes it.",
-  Listening: "The learner hears it, and says what it is.",
-  Reading: "The learner reads it in the new language, and says what it means.",
-  Meaning:
+  ),
+  Listening: msg("The learner hears it, and says what it is."),
+  Reading: msg(
+    "The learner reads it in the new language, and says what it means.",
+  ),
+  Meaning: msg(
     "The learner reads a sentence, and says what the marked word means in it.",
-  Word: "The learner says which word is missing in the sentence.",
-  Gap: "The learner says what is missing in the sentence.",
-  Letter: "The learner sees a letter, and says its sound.",
-  Writing: "The learner reads the sound, and writes the letter.",
-  Shapes:
+  ),
+  Word: msg("The learner says which word is missing in the sentence."),
+  Gap: msg("The learner says what is missing in the sentence."),
+  Letter: msg("The learner sees a letter, and says its sound."),
+  Writing: msg("The learner reads the sound, and writes the letter."),
+  Shapes: msg(
     "The learner sees a letter as it looks inside of a word, and says which letter it is.",
-  Symbol: "The learner sees a phonetic symbol, and says the sound.",
-  Test1: "The learner hears two similar words, and says which one is shown.",
+  ),
+  Symbol: msg("The learner sees a phonetic symbol, and says the sound."),
+  Test1: msg(
+    "The learner hears two similar words, and says which one is shown.",
+  ),
 };
 
 export const CardTitle = ({
@@ -66,8 +76,8 @@ export const CardTitle = ({
   return (
     <h2>
       <span className="row">
-        {card}
-        {help && <HelpTip about={card}>{help}</HelpTip>}
+        {tx(card)}
+        {help && <HelpTip about={tx(card)}>{t(help)}</HelpTip>}
       </span>
       {children}
     </h2>

@@ -1,3 +1,4 @@
+import { msg, rich, t } from "../lib/i18n";
 import { useState, type ReactNode } from "react";
 import { saveSettings, useAccount } from "../lib/app";
 import { link } from "../lib/router";
@@ -14,27 +15,27 @@ export type KeyGroup = "cards" | "listen" | "table";
 
 export const KEY_GROUPS: Record<KeyGroup, [title: string, rows: Row[]]> = {
   cards: [
-    "Cards of a deck",
+    msg("Cards of a deck"),
     [
-      [["Space"], "Show or hide the answers"],
-      [["C"], "It is right. Go to the next card"],
-      [["→", "J"], "Next card, without a check"],
-      [["←", "K"], "Card before"],
-      [["E"], "Edit, in a deck with its own notes"],
-      [["N"], "Add a word"],
-      [["/"], "Search"],
+      [[msg("Space")], msg("Show or hide the answers")],
+      [["C"], msg("It is right. Go to the next card")],
+      [["→", "J"], msg("Next card, without a check")],
+      [["←", "K"], msg("Card before")],
+      [["E"], msg("Edit, in a deck with its own notes")],
+      [["N"], msg("Add a word")],
+      [["/"], msg("Search")],
     ],
   ],
   listen: [
-    "Listen to words",
+    msg("Listen to words"),
     [
-      [["X"], "This word is wrong"],
-      [["Space"], "Pause, go on"],
-      [["R"], "Repeat"],
-      [["←"], "Back, or move the mark to the word before"],
-      [["→"], "Next word"],
-      [["+", "−"], "Faster, slower"],
-      [["S"], "Settings"],
+      [["X"], msg("This word is wrong")],
+      [[msg("Space")], msg("Pause, go on")],
+      [["R"], msg("Repeat")],
+      [["←"], msg("Back, or move the mark to the word before")],
+      [["→"], msg("Next word")],
+      [["+", "−"], msg("Faster, slower")],
+      [["S"], msg("Settings")],
     ],
   ],
   table: [
@@ -66,10 +67,10 @@ export const KeyTable = ({ rows }: { rows: Row[] }) => (
       <div key={text}>
         <dt>
           {keys.map((k) => (
-            <kbd key={k}>{k}</kbd>
+            <kbd key={k}>{t(k)}</kbd>
           ))}
         </dt>
-        <dd>{text}</dd>
+        <dd>{t(text)}</dd>
       </div>
     ))}
   </dl>
@@ -80,7 +81,7 @@ export const KeyGroupTable = ({ group }: { group: KeyGroup }) => (
     <KeyTable rows={KEY_GROUPS[group][1]} />
     {group === "table" && (
       <>
-        <p className="muted">Always, also without shortcuts:</p>
+        <p className="muted">{t("Always, also without shortcuts:")}</p>
         <KeyTable rows={TABLE_KEYS} />
       </>
     )}
@@ -95,7 +96,7 @@ export const ShortcutSwitch = () => (
       checked={useShortcuts()}
       onChange={(e) => saveSettings({ shortcuts: e.target.checked })}
     />
-    Use keyboard shortcuts
+    {t("Use keyboard shortcuts")}
   </label>
 );
 
@@ -112,30 +113,31 @@ export function ShortcutsButton({ group }: { group: KeyGroup }) {
         className="btn small quiet shortcuts"
         onClick={() => setOpen(true)}
       >
-        <Icon name="keyboard" /> Shortcuts: {on ? "on" : "off"}
+        <Icon name="keyboard" /> {on ? t("Shortcuts: on") : t("Shortcuts: off")}
       </button>
       {open && (
-        <Dialog title="Keyboard shortcuts" onClose={() => setOpen(false)}>
+        <Dialog title={t("Keyboard shortcuts")} onClose={() => setOpen(false)}>
           <p>
-            One key instead of a click. With many cards or words, this is a lot
-            faster.
+            {t(
+              "One key instead of a click. With many cards or words, this is a lot faster.",
+            )}
           </p>
           <ShortcutSwitch />
-          <h3>{KEY_GROUPS[group][0]}</h3>
+          <h3>{t(KEY_GROUPS[group][0])}</h3>
           <KeyGroupTable group={group} />
           <p className="muted">
-            On every page: <kbd>?</kbd> shows this list
-            {isAdmin && (
-              <>
-                , <kbd>Ctrl K</kbd> goes to a page, deck or concept
-              </>
-            )}
-            .{" "}
+            {rich("On every page: {key} shows this list.", {
+              key: <kbd>?</kbd>,
+            })}{" "}
+            {isAdmin &&
+              rich("{key} goes to a page, deck or concept.", {
+                key: <kbd>Ctrl K</kbd>,
+              })}{" "}
             <a
               {...link("/help#shortcuts")}
               onClickCapture={() => setOpen(false)}
             >
-              All shortcuts
+              {t("All shortcuts")}
             </a>
           </p>
           <button
@@ -143,7 +145,7 @@ export function ShortcutsButton({ group }: { group: KeyGroup }) {
             className="btn primary"
             onClick={() => setOpen(false)}
           >
-            Done
+            {t("Done")}
           </button>
         </Dialog>
       )}

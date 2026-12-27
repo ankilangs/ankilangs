@@ -1,3 +1,4 @@
+import { t } from "../lib/i18n";
 import type { RefObject } from "react";
 
 const COMMON = "ˈˌːəɛɔɪʊæɑʌɒœøyɯɨʃʒŋɲʎɾʁχçðθβɣʔ".match(/./gu) ?? [];
@@ -45,7 +46,7 @@ export function IpaKeys({
     });
   };
   return (
-    <div className="ipakeys" role="group" aria-label="IPA characters">
+    <div className="ipakeys" role="group" aria-label={t("IPA characters")}>
       {[...COMMON, ...MARKS].map((c) => (
         <button
           key={c}

@@ -1,3 +1,4 @@
+import { plural, setLanguage, uiLanguage, wantedLanguage } from "./i18n";
 import { api, get, post } from "./api";
 import { queueStorage } from "./idb";
 import { newId, Queue, type Change } from "./queue";
@@ -10,6 +11,9 @@ export const queue = new Queue(queueStorage);
 
 export async function loadSession(): Promise<Session> {
   const loaded = await get<Session>("/api/session");
+  await setLanguage(wantedLanguage(loaded.account?.settings.language)).catch(
+    () => undefined,
+  );
   setSession(loaded);
   return loaded;
 }
@@ -42,15 +46,30 @@ export const languageOf = (locale: string): Language =>
     rtl: false,
     tag: locale.split("_")[0] ?? "",
   };
-export const languageName = (locale: string): string => languageOf(locale).name;
+/** In the language of the app. English has the names of the server. */
+export function languageName(locale: string): string {
+  const { name, tag } = languageOf(locale);
+  const ui = uiLanguage();
+  if (ui === "en") return name;
+  const code = tag.split("-")[0] ?? "";
+  // "Norwegian", without the kind
+  const names = new Intl.DisplayNames([ui], { type: "language" });
+  const found = names.of(code === "nb" ? "no" : code || "und") ?? name;
+  return found.charAt(0).toLocaleUpperCase(ui) + found.slice(1);
+}
 /** Attributes for a text in this language: font, direction, voice of a screen reader. */
 export const textIn = (locale: string) => {
   const { tag, rtl } = languageOf(locale);
   return { lang: tag, dir: rtl ? ("rtl" as const) : ("ltr" as const) };
 };
+/** "625 words" is a name that somebody entered, but all people should understand it. */
+const listName = (name: string): string => {
+  const n = /^(\d+) words$/.exec(name)?.[1];
+  return n ? plural(Number(n), "word") : name;
+};
 export const deckName = (deck: Deck): string =>
   deck.kind === "concepts"
-    ? `${languageName(deck.source)} → ${languageName(deck.target)} · ${deck.list_name}`
+    ? `${languageName(deck.source)} → ${languageName(deck.target)} · ${listName(deck.list_name)}`
     : deck.list_name.replace(/ \| AnkiLangs\.org$/, "");
 
 /** Puts a change in the queue. Returns its ID for the undo. */

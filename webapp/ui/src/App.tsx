@@ -1,3 +1,4 @@
+import { t, ui } from "./lib/i18n";
 import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { messageOf } from "./lib/api";
 import { loadSession, queue, session, useDecks } from "./lib/app";
@@ -25,6 +26,8 @@ const TablePage = lazy(() => import("./admin/Table"));
 
 export function App() {
   const current = useStore(session);
+  // All texts are new after a change of the language.
+  const { language } = useStore(ui);
   const [problem, setProblem] = useState("");
   useEffect(() => {
     const load = () =>
@@ -51,7 +54,7 @@ export function App() {
     <>
       {current ? (
         <Suspense fallback={<Loading />}>
-          <Page />
+          <Page key={language} />
         </Suspense>
       ) : problem ? (
         <main className="page">
@@ -61,7 +64,7 @@ export function App() {
             className="btn primary"
             onClick={() => location.reload()}
           >
-            Try again
+            {t("Try again")}
           </button>
         </main>
       ) : (
@@ -144,7 +147,7 @@ function DeckPage({ id }: { id: string }) {
 
 const NotFound = () => (
   <main className="page">
-    <h1>Not found</h1>
-    <a href="/">To the start</a>
+    <h1>{t("Not found")}</h1>
+    <a href="/">{t("To the start")}</a>
   </main>
 );

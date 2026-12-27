@@ -1,3 +1,4 @@
+import { rich, t } from "../lib/i18n";
 import { useEffect, type ReactNode } from "react";
 import { useAccount } from "../lib/app";
 import { link } from "../lib/router";
@@ -23,102 +24,115 @@ export default function HelpPage() {
   const sections: [id: string, title: string, content: ReactNode][] = [
     [
       "start",
-      "What you do here",
+      t("What you do here"),
       <>
         <p>
-          AnkiLangs makes free decks for Anki, an app to learn with cards. A
-          computer made many of the texts and recordings. You know the language,
-          so you find what is wrong or not natural.
+          {t(
+            "AnkiLangs makes free decks for Anki, an app to learn with cards. A computer made many of the texts and recordings. You know the language, so you find what is wrong or not natural.",
+          )}
         </p>
-        <p>There are two ways to help:</p>
+        <p>{t("There are two ways to help:")}</p>
         <ul>
           <li>
-            <a {...link("/")}>Review</a>: listen to the words of a language, and
-            mark the wrong ones. Easy to do on a phone.
+            {rich(
+              "<a>Review</a>: listen to the words of a language, and mark the wrong ones. Easy to do on a phone.",
+              { a: (x) => <a {...link("/")}>{x}</a> },
+            )}
           </li>
           <li>
-            <a {...link("/decks")}>Decks</a>: look at the cards as learners see
-            them, and say if they are clear.
+            {rich(
+              "<a>Decks</a>: look at the cards as learners see them, and say if they are clear.",
+              { a: (x) => <a {...link("/decks")}>{x}</a> },
+            )}
           </li>
         </ul>
         <p>
-          You cannot break anything. Every change can be undone, and you can
-          stop at any time.
+          {t(
+            "You cannot break anything. Every change can be undone, and you can stop at any time.",
+          )}
         </p>
       </>,
     ],
     [
       "words",
-      "Listen to words",
+      t("Listen to words"),
       <ol key="words">
-        <li>The words play one after the other.</li>
+        <li>{t("The words play one after the other.")}</li>
         <li>
-          Tap a word if the text, the sound or the meaning is wrong. You do not
-          have to be fast: the app can move the mark to the word before.
+          {t(
+            "Tap a word if the text, the sound or the meaning is wrong. You do not have to be fast: the app can move the mark to the word before.",
+          )}
         </li>
         <li>
-          Tap “Stop” when you want. Then say what is wrong with each marked
-          word. You can correct the text, record the word, or leave it to the
-          admin.
+          {t(
+            "Tap “Stop” when you want. Then say what is wrong with each marked word. You can correct the text, record the word, or leave it to the admin.",
+          )}
         </li>
         <li>
-          At the end, confirm the other words that you heard. Only then they
-          count as checked.
+          {t(
+            "At the end, confirm the other words that you heard. Only then they count as checked.",
+          )}
         </li>
       </ol>,
     ],
-    ["concepts", "Words and concepts", <ConceptSection key="concepts" />],
+    ["concepts", t("Words and concepts"), <ConceptSection key="concepts" />],
     [
       "decks",
-      "Check the cards of a deck",
+      t("Check the cards of a deck"),
       <>
         <p>
-          A learner must be able to know which answer the card wants. Many words
-          have more than one meaning: “the bank” is for money, or next to a
-          river. A <b>hint</b> on the card says which one.
+          {rich(
+            "A learner must be able to know which answer the card wants. Many words have more than one meaning: “the bank” is for money, or next to a river. A <b>hint</b> on the card says which one.",
+          )}
         </p>
         <ul>
           <li>
-            <b>It is clear, It is right:</b> you checked the card. If somebody
-            changes it later, it must be checked again.
+            {rich(
+              "<b>It is clear, It is right:</b> you checked the card. If somebody changes it later, it must be checked again.",
+            )}
           </li>
           <li>
-            <b>A good hint</b> is short, and does not give the answer away: “for
-            money”, not “where you keep your savings”.
+            {rich(
+              "<b>A good hint</b> is short, and does not give the answer away: “for money”, not “where you keep your savings”.",
+            )}
           </li>
           <li>
-            <b>Comment:</b> for everything that you cannot correct yourself. The
-            admin reads it.
+            {rich(
+              "<b>Comment:</b> for everything that you cannot correct yourself. The admin reads it.",
+            )}
           </li>
           <li>
-            <b>Problems</b> are found by the app, for example two cards with the
-            same question.
+            {rich(
+              "<b>Problems</b> are found by the app, for example two cards with the same question.",
+            )}
           </li>
         </ul>
         <p>
-          Is a word missing? “Add a word” at the top of a deck adds it, with its
-          card.
+          {t(
+            "Is a word missing? “Add a word” at the top of a deck adds it, with its card.",
+          )}
         </p>
         <p>
-          Decks with sentences, letters, sounds or pairs of words have their own
-          notes. You can edit, record and add them on the page of the deck. In a
-          deck with letters, the order matters: a word can have only letters
-          that the learner knows already.
+          {t(
+            "Decks with sentences, letters, sounds or pairs of words have their own notes. You can edit, record and add them on the page of the deck. In a deck with letters, the order matters: a word can have only letters that the learner knows already.",
+          )}
         </p>
       </>,
     ],
     [
       "saving",
-      "Saving, undo and connection",
+      t("Saving, undo and connection"),
       <>
         <p>
-          The app saves each change at once. Without a connection, the changes
-          wait on your device and are sent later. You see “waiting” at the top
-          until then.
+          {t(
+            "The app saves each change at once. Without a connection, the changes wait on your device and are sent later. You see “waiting” at the top until then.",
+          )}
         </p>
         <p>
-          <a {...link("/changes")}>{isAdmin ? "Changes" : "Your changes"}</a>{" "}
-          has the history. There you can undo a change later too.
+          {rich(
+            "The <a>history</a> has all of them. There you can undo a change later too.",
+            { a: (x) => <a {...link("/changes")}>{x}</a> },
+          )}
         </p>
       </>,
     ],
@@ -126,44 +140,53 @@ export default function HelpPage() {
   if (isAdmin)
     sections.push([
       "admin",
-      "For admins",
+      t("For admins"),
       <ul key="admin">
         <li>
-          <a {...link("/table")}>Table</a>: all words of all languages. The
-          filter has the to-do lists, for example comments and missing audio.
+          {rich(
+            "<a>Table</a>: all words of all languages. The filter has the to-do lists, for example comments and missing audio.",
+            { a: (x) => <a {...link("/table")}>{x}</a> },
+          )}
         </li>
         <li>
-          <a {...link("/changes")}>Changes</a>: who changed what. You can undo
-          one change, or all changes of a person.
+          {rich(
+            "<a>Changes</a>: who changed what. You can undo one change, or all changes of a person.",
+            { a: (x) => <a {...link("/changes")}>{x}</a> },
+          )}
         </li>
         <li>
-          <a {...link("/accounts")}>Accounts</a>: invite reviewers, make a new
-          login link, and switch shortcuts on for a person.
+          {rich(
+            "<a>Accounts</a>: invite reviewers, make a new login link, and switch shortcuts on for a person.",
+            { a: (x) => <a {...link("/accounts")}>{x}</a> },
+          )}
         </li>
       </ul>,
     ]);
   return (
     <Frame>
       <main className="page help">
-        <h1>Help</h1>
+        <h1>{t("Help")}</h1>
         <p className="muted">
-          A <span className="helptip">?</span> in a page explains what is next
-          to it.
+          {rich("A {x} in a page explains what is next to it.", {
+            x: <span className="helptip">?</span>,
+          })}
         </p>
         <section className="panel callout onlykeyboard" id="shortcuts">
-          <h2>{on ? "You use shortcuts" : "Work faster with the keyboard"}</h2>
+          <h2>
+            {on ? t("You use shortcuts") : t("Work faster with the keyboard")}
+          </h2>
           <p>
-            Do you check more than a few cards or words on a computer? Try the
-            keyboard shortcuts: <kbd>Space</kbd> shows the answer, <kbd>C</kbd>{" "}
-            confirms and goes to the next card. Your hand does not have to move,
-            and you learn the keys in some minutes: the buttons show them.
+            {rich(
+              "Do you check more than a few cards or words on a computer? Try the keyboard shortcuts: {key} shows the answer, {key2} confirms and goes to the next card. Your hand does not have to move, and you learn the keys in some minutes: the buttons show them.",
+              { key: <kbd>{t("Space")}</kbd>, key2: <kbd>C</kbd> },
+            )}
           </p>
           <ShortcutSwitch />
           {(Object.keys(KEY_GROUPS) as KeyGroup[])
             .filter((group) => group !== "table" || isAdmin)
             .map((group) => (
               <details key={group} open={on}>
-                <summary>{KEY_GROUPS[group][0]}</summary>
+                <summary>{t(KEY_GROUPS[group][0])}</summary>
                 <KeyGroupTable group={group} />
               </details>
             ))}
@@ -175,8 +198,10 @@ export default function HelpPage() {
           </section>
         ))}
         <p>
-          More questions? Ask the person who invited you.{" "}
-          <a {...link("/privacy")}>Privacy</a>
+          {rich(
+            "More questions? Ask the person who invited you. <a>Privacy</a>",
+            { a: (x) => <a {...link("/privacy")}>{x}</a> },
+          )}
         </p>
       </main>
     </Frame>

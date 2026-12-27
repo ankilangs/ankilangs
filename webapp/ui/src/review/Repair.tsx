@@ -1,3 +1,5 @@
+import { tx } from "../i18n/known";
+import { plural, rich, t } from "../lib/i18n";
 import {
   useEffect,
   useRef,
@@ -16,7 +18,7 @@ import {
 import { messageOf } from "../lib/api";
 import { editText } from "../lib/edit";
 import { useStore } from "../lib/store";
-import { pair, plural } from "../lib/text";
+import { pair } from "../lib/text";
 import type { IssueKind, Op, Review, ReviewWord } from "../lib/types";
 import { Icon, IconButton, type IconName } from "../ui/Icon";
 import { IpaKeys } from "../ui/IpaKeys";
@@ -54,14 +56,17 @@ export function Repair({
     <div className="full">
       <header className="top">
         <button type="button" className="btn small" onClick={onBack}>
-          Listen
+          {t("Listen")}
         </button>
         <div className="info">
-          Marked word {Math.min(done + 1, total)} of {total}
-          <progress max={total} value={done} aria-label="Progress" />
+          {t("Marked word {n} of {all}", {
+            n: Math.min(done + 1, total),
+            all: total,
+          })}
+          <progress max={total} value={done} aria-label={t("Progress")} />
         </div>
         <button type="button" className="btn small" onClick={onFinish}>
-          Later
+          {t("Later")}
         </button>
       </header>
       <RepairWord key={word.id} word={word} review={review} session={session} />
@@ -110,7 +115,7 @@ function RepairWord({
     const ids = [...changes.current].reverse();
     session.done([word.id]);
     toast(text, [
-      "Undo",
+      t("Undo"),
       () => {
         void (async () => {
           try {
@@ -126,7 +131,7 @@ function RepairWord({
   const report = (kind: IssueKind, title: string, text = "") => {
     const concept = word.concepts.length === 1 ? word.concepts[0] : "";
     send(title, [{ op: "open_issue", kind, word: word.id, concept, text }]);
-    finish(title);
+    finish(tx(title));
   };
 
   const saveText = async (text: string) => {
@@ -145,7 +150,9 @@ function RepairWord({
     if (edit.inPlace) session.update(word.id, next);
     if (edit.existing?.audio) {
       playSound(audioPath(edit.existing.audio)).catch(() => undefined);
-      return finish(`Corrected. “${next.text}” has audio already.`);
+      return finish(
+        t("Corrected. “{text}” has audio already.", { text: next.text }),
+      );
     }
     setInPlace(edit.inPlace);
     setWord(next);
@@ -160,20 +167,25 @@ function RepairWord({
       old: inPlace ? (word.audio ?? "") : "",
     };
     send(`New recording: ${word.text}`, [op], upload ? undefined : { 0: blob });
-    finish("Recording saved. Thank you!");
+    finish(t("Recording saved. Thank you!"));
   };
 
   const choices: [string, IconName, string, () => void][] = [
-    ["s", "sound", "The sound", () => setPanel("sound")],
-    ["t", "text", "The text", () => setPanel("text")],
-    ["m", "notEqual", "It does not fit the meaning", () => setPanel("meaning")],
+    ["s", "sound", t("The sound"), () => setPanel("sound")],
+    ["t", "text", t("The text"), () => setPanel("text")],
+    [
+      "m",
+      "notEqual",
+      t("It does not fit the meaning"),
+      () => setPanel("meaning"),
+    ],
   ];
   if (account.can_read_ipa)
-    choices.push(["i", "text", "The IPA", () => setPanel("ipa")]);
+    choices.push(["i", "text", t("The IPA"), () => setPanel("ipa")]);
   choices.push([
     "n",
     "check",
-    "Nothing, it is right",
+    t("Nothing, it is right"),
     () => session.unmark(word.id),
   ]);
   const count = decks.filter(
@@ -193,7 +205,7 @@ function RepairWord({
         {word.audio && (
           <IconButton
             icon="play"
-            label="Play"
+            label={t("Play")}
             shortcut="P"
             className="big"
             onClick={say}
@@ -211,24 +223,31 @@ function RepairWord({
       </div>
       {original.issues?.some((i) => i.text) && (
         <p className="muted">
-          Your comment: {original.issues.map((i) => i.text).join("; ")}
+          {t("Your comment: {text}", {
+            text: original.issues.map((i) => i.text).join("; "),
+          })}
         </p>
       )}
 
       {panel === "choices" && (
         <div className="choices">
           <h2 className="row">
-            What is wrong?
-            <HelpTip about="what is wrong">
+            {t("What is wrong?")}
+            <HelpTip about={t("what is wrong")}>
               <p>
-                <b>The sound:</b> record the word, or leave it to the admin.
+                {rich(
+                  "<b>The sound:</b> record the word, or leave it to the admin.",
+                )}
               </p>
               <p>
-                <b>The text:</b> a typing error, or another word is better.
+                {rich(
+                  "<b>The text:</b> a typing error, or another word is better.",
+                )}
               </p>
               <p>
-                <b>The meaning:</b> the word is right, but not for this
-                translation.
+                {rich(
+                  "<b>The meaning:</b> the word is right, but not for this translation.",
+                )}
               </p>
             </HelpTip>
           </h2>
@@ -244,27 +263,32 @@ function RepairWord({
             className="btn quiet"
             onClick={() => report("unclear", "Left to the admin")}
           >
-            I do not know, leave it to the admin
+            {t("I do not know, leave it to the admin")}
           </button>
         </div>
       )}
       {panel === "text" && (
         <TextForm
-          label="Correct text"
+          label={t("Correct text")}
           value={word.text}
           attributes={textIn(locale)}
           onSave={(text) => void saveText(text)}
           onCancel={() => setPanel("choices")}
         >
           <p className="muted">
-            {languageName(locale)} is in {plural(count, "deck")}. The correction
-            is for all of them.
+            {t(
+              "{count} with this language: {language}. The correction is for all of them.",
+              {
+                language: languageName(locale),
+                count: plural(count, "deck"),
+              },
+            )}
           </p>
         </TextForm>
       )}
       {panel === "ipa" && (
         <TextForm
-          label="Correct IPA"
+          label={t("Correct IPA")}
           value={word.ipa ?? ""}
           ipa
           onSave={(value) => {
@@ -273,17 +297,17 @@ function RepairWord({
               { op: "update_word", word: word.id, field: "ipa", value, old },
             ]);
             session.update(word.id, { ipa: value, ipa_old: false });
-            finish("IPA saved. Thank you!");
+            finish(t("IPA saved. Thank you!"));
           }}
           onCancel={() => setPanel("choices")}
         />
       )}
       {panel === "meaning" && (
         <TextForm
-          label={`Why does it not fit “${known}”?`}
+          label={t("Why does it not fit “{known}”?", { known })}
           value=""
           long
-          placeholder="For example: this word is only for animals."
+          placeholder={t("For example: this word is only for animals.")}
           onSave={(text) => report("concept", "Comment sent. Thank you!", text)}
           onCancel={() => setPanel("choices")}
         />
@@ -292,13 +316,17 @@ function RepairWord({
         <SoundPanel
           onUse={saveSound}
           onCancel={() =>
-            panel === "sound" ? setPanel("choices") : finish("Text corrected.")
+            panel === "sound"
+              ? setPanel("choices")
+              : finish(t("Text corrected."))
           }
           note={
             panel === "new sound" &&
             (inPlace && word.audio
-              ? `Saved: ${word.text}. The audio belongs to the old text.`
-              : `Saved: ${word.text}. It has no audio yet.`)
+              ? t("Saved: {text}. The audio belongs to the old text.", {
+                  text: word.text,
+                })
+              : t("Saved: {text}. It has no audio yet.", { text: word.text }))
           }
         >
           {panel === "new sound" && inPlace && word.audio && (
@@ -316,10 +344,10 @@ function RepairWord({
                     still_right: true,
                   },
                 ]);
-                finish("Text corrected.");
+                finish(t("Text corrected."));
               }}
             >
-              The audio is right for the new text
+              {t("The audio is right for the new text")}
             </button>
           )}
           <button
@@ -328,10 +356,10 @@ function RepairWord({
             onClick={() =>
               panel === "sound"
                 ? report("audio", "The admin will make new audio")
-                : finish("Text corrected. The admin will make new audio.")
+                : finish(t("Text corrected. The admin will make new audio."))
             }
           >
-            Leave it to the admin
+            {t("Leave it to the admin")}
           </button>
         </SoundPanel>
       )}
@@ -406,9 +434,9 @@ export function TextForm({
       {ipa && <IpaKeys input={input} onChange={setText} />}
       {children}
       <div className="row">
-        <button className="btn primary">{long ? "Send" : "Save"}</button>
+        <button className="btn primary">{long ? t("Send") : t("Save")}</button>
         <button type="button" className="btn quiet" onClick={onCancel}>
-          Cancel
+          {t("Cancel")}
         </button>
       </div>
     </form>

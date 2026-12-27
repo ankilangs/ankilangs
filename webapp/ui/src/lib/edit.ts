@@ -1,7 +1,7 @@
+import { plural, t } from "./i18n";
 import { ask } from "../ui/Dialog";
 import { get } from "./api";
 import { languageName } from "./app";
-import { plural } from "./text";
 import type { Op, WordChoice } from "./types";
 
 interface EditedWord {
@@ -35,10 +35,21 @@ export async function editText(
   const here = word.concepts.find((c) => c.id === concept);
   if (others.length) {
     const answer = await ask(
-      `“${word.text}” has ${plural(word.concepts.length, "meaning")}`,
+      t("“{text}” has {count}", {
+        text: word.text,
+        count: plural(word.concepts.length, "meaning"),
+      }),
       [
-        { value: "all", label: `Correct it for all: ${labels(word.concepts)}` },
-        { value: "concept", label: `Only for “${here?.label ?? concept}”` },
+        {
+          value: "all",
+          label: t("Correct it for all: {meanings}", {
+            meanings: labels(word.concepts),
+          }),
+        },
+        {
+          value: "concept",
+          label: t("Only for “{meaning}”", { meaning: here?.label ?? concept }),
+        },
       ],
     );
     if (!answer) return null;
@@ -76,13 +87,19 @@ export async function findWord(
   const same = found.filter((w) => w.id !== besides);
   if (same.length < 2) return { existing: same[0] ?? null, choice: "" };
   const choice = await ask(
-    `“${text}” exists already in ${languageName(locale)}`,
+    t("“{text}” exists already in {language}", {
+      text,
+      language: languageName(locale),
+    }),
     [
       ...same.map((w) => ({
         value: w.id,
-        label: `The same word as “${w.labels?.join(", ")}” ${w.ipa ?? ""}`,
+        label: t("The same word as “{word}” {ipa}", {
+          word: w.labels?.join(", ") ?? "",
+          ipa: w.ipa ?? "",
+        }),
       })),
-      { value: "new", label: "Another word with another sound" },
+      { value: "new", label: t("Another word with another sound") },
     ],
   );
   if (!choice) return null;

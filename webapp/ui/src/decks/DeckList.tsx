@@ -1,8 +1,8 @@
+import { number, plural, rich, t } from "../lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import { get, messageOf } from "../lib/api";
 import { deckName, useAccount } from "../lib/app";
 import { go, link } from "../lib/router";
-import { plural } from "../lib/text";
 import type { DeckSummary } from "../lib/types";
 import { Frame } from "../ui/Frame";
 import { HelpTip } from "../ui/HelpTip";
@@ -35,17 +35,19 @@ export default function DeckList() {
       <main className="page wide">
         <div className="row">
           <h1 className="grow">
-            Decks{" "}
-            <HelpTip about="decks">
+            {t("Decks")}{" "}
+            <HelpTip about={t("decks")}>
               <p>
-                Here you see the cards as learners see them in Anki. Open a deck
-                and say for each card if it is clear, or correct it.
+                {t(
+                  "Here you see the cards as learners see them in Anki. Open a deck and say for each card if it is clear, or correct it.",
+                )}
               </p>
               <p>
-                <b>Problems</b> must be solved before a release, for example two
-                cards with the same question.
+                {rich(
+                  "<b>Problems</b> must be solved before a release, for example two cards with the same question.",
+                )}
               </p>
-              <a {...link("/help#decks")}>More in the help</a>
+              <a {...link("/help#decks")}>{t("More in the help")}</a>
             </HelpTip>
           </h1>
           <form
@@ -59,18 +61,22 @@ export default function DeckList() {
             <input
               ref={search}
               type="search"
-              placeholder={shortcuts ? "Find a deck ( / )" : "Find a deck"}
-              aria-label="Find a deck"
+              placeholder={
+                shortcuts ? `${t("Find a deck")} ( / )` : t("Find a deck")
+              }
+              aria-label={t("Find a deck")}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
           </form>
         </div>
         {problem && <p role="alert">{problem}</p>}
-        {!decks && !problem && <p role="status">Loading …</p>}
+        {!decks && !problem && <p role="status">{t("Loading …")}</p>}
         {decks && !first && (
           <p className="empty" role="status">
-            {query ? "No deck has this name." : "No decks for your languages."}
+            {query
+              ? t("No deck has this name.")
+              : t("No decks for your languages.")}
           </p>
         )}
         {groups.map(([language, list]) => (
@@ -98,14 +104,16 @@ const DeckLine = ({ deck }: { deck: DeckSummary }) => (
       )}
       {!!deck.comments && (
         <span className="badge">
-          {plural(deck.comments, "card")} with comments
+          {t("{count} with comments", { count: plural(deck.comments, "card") })}
         </span>
       )}
     </span>
     <progress max={deck.notes || 1} value={deck.checked} aria-hidden />
     <span className="muted">
-      {deck.checked.toLocaleString("en")} of {deck.notes.toLocaleString("en")}{" "}
-      checked
+      {t("{n} of {all} checked", {
+        n: number(deck.checked),
+        all: number(deck.notes),
+      })}
     </span>
   </a>
 );

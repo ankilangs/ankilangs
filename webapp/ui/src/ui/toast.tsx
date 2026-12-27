@@ -14,12 +14,17 @@ export const toast = (text: string, action?: Message["action"]): void =>
 export const closeToast = (): void => current.set(null);
 
 const SHOWN_MS = 5000;
+// Time to read, decide and click
+const SHOWN_WITH_ACTION_MS = 10_000;
 
 export function Toast() {
   const message = useStore(current);
   useEffect(() => {
     if (!message) return;
-    const timer = setTimeout(closeToast, SHOWN_MS);
+    const timer = setTimeout(
+      closeToast,
+      message.action ? SHOWN_WITH_ACTION_MS : SHOWN_MS,
+    );
     return () => clearTimeout(timer);
   }, [message]);
   return (

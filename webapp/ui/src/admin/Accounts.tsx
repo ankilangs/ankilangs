@@ -1,3 +1,4 @@
+import { plural } from "../lib/i18n";
 import { useCallback, useEffect, useState } from "react";
 import { api, get, messageOf, post } from "../lib/api";
 import {
@@ -7,7 +8,7 @@ import {
   useLanguages,
 } from "../lib/app";
 import { link } from "../lib/router";
-import { plural, when } from "../lib/text";
+import { when } from "../lib/text";
 import type { AccountRow } from "../lib/types";
 import { ask, Dialog } from "../ui/Dialog";
 import { Frame } from "../ui/Frame";

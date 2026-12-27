@@ -5,7 +5,7 @@ test("login link → listen → mark → record → confirm", async ({ page }) =
   const reviewer = info().reviewers[0]!;
   await page.goto(reviewer.link);
   await page.getByRole("button", { name: "Start" }).click();
-  await expect(page.getByLabel("English")).toBeChecked();
+  await expect(page.getByLabel("English", { exact: true })).toBeChecked();
   await page.getByLabel("Name for the credits").fill("Ana M.");
   await page.getByRole("button", { name: "Accept and start" }).click();
 

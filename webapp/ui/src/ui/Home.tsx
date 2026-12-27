@@ -1,3 +1,4 @@
+import { t } from "../lib/i18n";
 import { languageName, useAccount, useLanguages } from "../lib/app";
 import { link } from "../lib/router";
 import { ReviewPage } from "../review/ReviewPage";
@@ -14,7 +15,7 @@ export function Home() {
   return (
     <Frame>
       <main className="page wide">
-        <h1>Which language do you want to check?</h1>
+        <h1>{t("Which language do you want to check?")}</h1>
         <div className="choices many">
           {locales.map((locale) => (
             <a key={locale} className="choice" {...link(`/review/${locale}`)}>

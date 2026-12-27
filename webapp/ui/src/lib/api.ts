@@ -1,3 +1,4 @@
+import { tx } from "../i18n/known";
 import type { ServerError } from "./types";
 
 /** The server answered, but said no. */
@@ -59,4 +60,4 @@ export const post = <T>(path: string, body: unknown = {}) =>
   api<T>("POST", path, body);
 
 export const messageOf = (error: unknown): string =>
-  error instanceof Error ? error.message : String(error);
+  tx(error instanceof Error ? error.message : String(error));

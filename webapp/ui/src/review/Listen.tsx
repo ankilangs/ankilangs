@@ -1,3 +1,4 @@
+import { rich, t } from "../lib/i18n";
 import {
   memo,
   useCallback,
@@ -84,7 +85,7 @@ export function Listen({
       Math.max(0.6, +(session.options.speed + step).toFixed(1)),
     );
     onOptions({ speed });
-    toast(`Speed: ${speed.toFixed(1)} ×`);
+    toast(t("Speed: {n} ×", { n: speed.toFixed(1) }));
   };
   useKeys({
     x: session.markCurrent,
@@ -109,28 +110,31 @@ export function Listen({
     <div className="full">
       <header className="top">
         <button type="button" className="btn small" onClick={onFinish}>
-          Stop
+          {t("Stop")}
         </button>
         <div className="info">
           <span>
-            {index + 1} of {words.length} · {minutes(left)} left
+            {t("{n} of {all} · {time} left", {
+              n: index + 1,
+              all: words.length,
+              time: minutes(left),
+            })}
           </span>
           <progress
             max={words.length}
             value={index + 1}
-            aria-label="Progress"
+            aria-label={t("Progress")}
           />
         </div>
-        <HelpTip about="how to listen">
-          Tap a word when the text, the sound or the meaning is wrong. You say
-          later what is wrong. If the next word plays already, the app marks the
-          word before. Words without a mark count as right only when you confirm
-          them at the end.
+        <HelpTip about={t("how to listen")}>
+          {t(
+            "Tap a word when the text, the sound or the meaning is wrong. You say later what is wrong. If the next word plays already, the app marks the word before. Words without a mark count as right only when you confirm them at the end.",
+          )}
         </HelpTip>
         <ShortcutsButton group="listen" />
         <IconButton
           icon="gear"
-          label="Settings"
+          label={t("Settings")}
           shortcut="S"
           className="plain"
           onClick={openSettings}
@@ -165,7 +169,7 @@ export function Listen({
             className="btn primary follow"
             onClick={() => setFollow(true)}
           >
-            To the current word
+            {t("To the current word")}
           </button>
         )}
         <div className="foot">
@@ -178,26 +182,26 @@ export function Listen({
           <div className="transport">
             <IconButton
               icon="back"
-              label="Back"
+              label={t("Back")}
               shortcut="←"
               onClick={session.back}
             />
             <IconButton
               icon={running ? "pause" : "play"}
-              label={running ? "Pause" : "Play"}
-              shortcut="Space"
+              label={running ? t("Pause") : t("Play")}
+              shortcut={t("Space")}
               className="big"
               onClick={session.toggle}
             />
             <IconButton
               icon="repeat"
-              label="Repeat"
+              label={t("Repeat")}
               shortcut="R"
               onClick={session.repeat}
             />
             <IconButton
               icon="x"
-              label="Wrong"
+              label={t("Wrong")}
               shortcut="X"
               className="wrong"
               onClick={session.markCurrent}
@@ -207,23 +211,20 @@ export function Listen({
       </div>
       {shortcuts && (
         <div className="keys">
+          <span>{rich("{key} wrong", { key: <kbd>X</kbd> })}</span>
           <span>
-            <kbd>X</kbd> wrong
+            {rich("{key} back, or move the mark", { key: <kbd>←</kbd> })}
+          </span>
+          <span>{rich("{key} pause", { key: <kbd>{t("Space")}</kbd> })}</span>
+          <span>{rich("{key} repeat", { key: <kbd>R</kbd> })}</span>
+          <span>
+            {rich("{key} {key2} speed", {
+              key: <kbd>+</kbd>,
+              key2: <kbd>−</kbd>,
+            })}
           </span>
           <span>
-            <kbd>←</kbd> back, or move the mark
-          </span>
-          <span>
-            <kbd>Space</kbd> pause
-          </span>
-          <span>
-            <kbd>R</kbd> repeat
-          </span>
-          <span>
-            <kbd>+</kbd> <kbd>−</kbd> speed
-          </span>
-          <span>
-            <kbd>click</kbd> marks any word
+            {rich("{key} marks any word", { key: <kbd>{t("click")}</kbd> })}
           </span>
         </div>
       )}
@@ -270,7 +271,7 @@ const Line = memo(function Line(props: {
         type="button"
         className="line"
         aria-pressed={marked}
-        title={marked ? "Marked as wrong" : "Mark as wrong"}
+        title={marked ? t("Marked as wrong") : t("Mark as wrong")}
         onClick={() => {
           props.onMark(index);
           navigator.vibrate?.(20);
@@ -295,7 +296,7 @@ const Line = memo(function Line(props: {
       {word.audio && (
         <IconButton
           icon="play"
-          label={`Play from here: ${word.text}`}
+          label={t("Play from here: {text}", { text: word.text })}
           className="plain from"
           onClick={() => props.onPlay(index)}
         />
@@ -366,17 +367,17 @@ function ListenSettings({
     </label>
   );
   return (
-    <Dialog title="Settings" onClose={onClose}>
+    <Dialog title={t("Settings")} onClose={onClose}>
       <div className="stack">
-        {slider("Pause after a word", "pause", 0, 3, 0.25, (v) => `${v} s`)}
-        {slider("Speed", "speed", 0.6, 1.8, 0.1, (v) => `${v.toFixed(1)} ×`)}
+        {slider(t("Pause after a word"), "pause", 0, 3, 0.25, (v) => `${v} s`)}
+        {slider(t("Speed"), "speed", 0.6, 1.8, 0.1, (v) => `${v.toFixed(1)} ×`)}
         {slider(
-          "A late tap on ✗ counts for the word before",
+          t("A late tap on ✗ counts for the word before"),
           "late",
           0,
           1,
           0.1,
-          (v) => (v ? `in the first ${v} s` : "never"),
+          (v) => (v ? t("in the first {n} s", { n: v }) : t("never")),
         )}
         <label className="check">
           <input
@@ -384,13 +385,15 @@ function ListenSettings({
             checked={showIpa}
             onChange={(e) => onChange({ show_ipa: e.target.checked })}
           />
-          Show the IPA
+          {t("Show the IPA")}
         </label>
         <p className="muted">
-          With these settings: {minutes(left(options))} left.
+          {t("With these settings: {time} left.", {
+            time: minutes(left(options)),
+          })}
         </p>
         <button type="button" className="btn primary" onClick={onClose}>
-          Done
+          {t("Done")}
         </button>
       </div>
     </Dialog>

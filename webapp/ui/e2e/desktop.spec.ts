@@ -17,7 +17,9 @@ test("deck review: a hint for all decks, then the next card", async ({
   await expect(reading.getByText("el cielo", { exact: true })).toBeVisible();
   await reading.getByRole("button", { name: "Edit hint" }).click();
   await reading.getByRole("textbox").fill("where gods live");
-  await expect(reading.getByLabel("For all decks from English")).toBeChecked();
+  await expect(
+    reading.getByLabel("For all decks from this language: English"),
+  ).toBeChecked();
   await reading.getByRole("button", { name: "Save" }).click();
   await expect(reading.getByText("where gods live")).toBeVisible();
   await page.keyboard.press("c");
@@ -374,4 +376,38 @@ test("a pair has two recordings", async ({ page }) => {
   await meaning.fill("of a lot of");
   await page.getByRole("button", { name: "Save" }).click();
   await expect(page.locator(".cardbox").first()).toContainText("of a lot of");
+});
+
+test("the app in German: help, cards, history", async ({ page }) => {
+  await signIn(page, info().admins[1]!);
+  await page.goto("/profile");
+  await page.getByLabel(/^Language of the app/).selectOption("de");
+  await expect(page.getByText("Tastenkürzel benutzen")).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "de");
+
+  await page.goto("/decks/en_to_de_minimal_pairs");
+  await page.getByRole("button", { name: "Stimmt" }).click();
+  await expect(page.locator("#toast")).toContainText("Geprüft:");
+  await saved(page);
+  await page.goto("/changes");
+  // The history has English titles, and shows them in the language of the person.
+  await expect(
+    page.locator(".changes li", { hasText: "Geprüft:" }).first(),
+  ).toBeVisible();
+
+  await page.goto("/profile");
+  await page.getByLabel(/ · Language/).selectOption("en");
+  await expect(page.getByText("Use keyboard shortcuts")).toBeVisible();
+});
+
+test.describe("a browser in Spanish", () => {
+  test.use({ locale: "es-MX" });
+  test("login page in Spanish, and another choice stays", async ({ page }) => {
+    await page.goto("/login");
+    await expect(page.getByText(/enlace de acceso/).first()).toBeVisible();
+    await page.getByLabel(/ · Language/).selectOption("fr");
+    await expect(page.getByText(/lien de connexion/).first()).toBeVisible();
+    await page.reload();
+    await expect(page.getByText(/lien de connexion/).first()).toBeVisible();
+  });
 });

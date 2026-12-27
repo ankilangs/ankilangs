@@ -1,3 +1,4 @@
+import { t } from "../lib/i18n";
 import { useId, useRef, useState, type ReactNode } from "react";
 
 const WIDTH = 320;
@@ -52,7 +53,7 @@ export function HelpTip({
         ref={button}
         type="button"
         className="helptip"
-        aria-label={`Help: ${about}`}
+        aria-label={t("Help: {about}", { about })}
         aria-expanded={open}
         popoverTarget={id}
         popoverTargetAction="show"

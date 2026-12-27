@@ -1,8 +1,9 @@
-export const plural = (n: number, noun: string): string =>
-  `${n.toLocaleString("en")} ${noun}${n === 1 ? "" : "s"}`;
+import { t, uiLanguage } from "./i18n";
 
 export const minutes = (seconds: number): string =>
-  seconds < 60 ? "less than 1 min" : `${Math.round(seconds / 60)} min`;
+  seconds < 60
+    ? t("less than 1 min")
+    : t("{n} min", { n: Math.round(seconds / 60) });
 
 /** For the search: no accents, no upper case. */
 export const plain = (text: string): string =>
@@ -14,11 +15,14 @@ export const pair = (text: string, value: string): string =>
 
 export const when = (at: string | null): string =>
   at
-    ? new Date(at).toLocaleString(undefined, {
-        dateStyle: "medium",
-        timeStyle: "short",
-      })
-    : "never";
+    ? new Date(at).toLocaleString(
+        uiLanguage() === "en" ? undefined : uiLanguage(),
+        {
+          dateStyle: "medium",
+          timeStyle: "short",
+        },
+      )
+    : t("never");
 
 /** `el barco; el buque` → two words. Gender forms (`el actor / la actriz`) are also split. */
 export const parts = (text: string): string[] =>

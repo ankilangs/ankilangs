@@ -1,3 +1,5 @@
+import { tx } from "../i18n/known";
+import { plural, msg, t } from "../lib/i18n";
 import {
   useCallback,
   useEffect,
@@ -18,7 +20,7 @@ import {
   useAccount,
 } from "../lib/app";
 import { link } from "../lib/router";
-import { plain, plural, when } from "../lib/text";
+import { plain, when } from "../lib/text";
 import type {
   Deck,
   NoteRecording,
@@ -43,18 +45,21 @@ import { editOps, fieldInfo, whyWrong } from "./sentences";
 
 type Filter = "unchecked" | "problems" | "comments" | "all";
 const FILTERS: Record<Filter, [string, (note: SentenceNote) => boolean]> = {
-  unchecked: ["Not checked", (n) => !n.checked],
-  problems: ["Problems", (n) => n.problems.some((p) => p.level === "serious")],
-  comments: ["With comments", (n) => n.issues.length > 0],
-  all: ["All", () => true],
+  unchecked: [msg("Not checked"), (n) => !n.checked],
+  problems: [
+    msg("Problems"),
+    (n) => n.problems.some((p) => p.level === "serious"),
+  ],
+  comments: [msg("With comments"), (n) => n.issues.length > 0],
+  all: [msg("All"), () => true],
 };
 
 const ADD = {
-  word: "Add a word",
-  gap: "Add a sentence",
-  letter: "Add a letter",
-  sound: "Add a sound",
-  pair: "Add a pair",
+  word: msg("Add a word"),
+  gap: msg("Add a sentence"),
+  letter: msg("Add a letter"),
+  sound: msg("Add a sound"),
+  pair: msg("Add a pair"),
 };
 
 type Send = (title: string, ops: Op[], files?: Record<number, Blob>) => string;
@@ -125,8 +130,8 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
   };
   const send: Send = (title, ops, files) => {
     const id = change(title, ops, { files });
-    toast(title, [
-      "Undo",
+    toast(tx(title), [
+      t("Undo"),
       () => {
         undoChange(id)
           .then(() => {
@@ -173,7 +178,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
       <Frame>
         <main className="page">
           <p role="alert">{problem}</p>
-          <a {...link("/decks")}>All decks</a>
+          <a {...link("/decks")}>{t("All decks")}</a>
         </main>
       </Frame>
     );
@@ -200,23 +205,29 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
   return (
     <Frame full keys="cards">
       <div className="tools">
-        <a {...link("/decks")} className="iconbtn plain" aria-label="All decks">
+        <a
+          {...link("/decks")}
+          className="iconbtn plain"
+          aria-label={t("All decks")}
+        >
           <Icon name="left" />
         </a>
         <b>{deckName(deck)}</b>
-        <HelpTip about="how to check notes">
+        <HelpTip about={t("how to check notes")}>
           <p>
-            Read the cards of a note, with the answers. Is everything right and
-            natural? Then say “It is right”.
+            {t(
+              "Read the cards of a note, with the answers. Is everything right and natural? Then say “It is right”.",
+            )}
           </p>
-          <p>If not, correct it, or write a comment for the admin.</p>
+          <p>{t("If not, correct it, or write a comment for the admin.")}</p>
           {cards.examples.length > 0 && (
             <p>
-              The example words come from the words of the app. If you correct a
-              word there, it changes here too.
+              {t(
+                "The example words come from the words of the app. If you correct a word there, it changes here too.",
+              )}
             </p>
           )}
-          <a {...link("/help#decks")}>More in the help</a>
+          <a {...link("/help#decks")}>{t("More in the help")}</a>
         </HelpTip>
         <span className="grow" />
         {mayCheck && (
@@ -228,7 +239,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
               setShowList(false);
             }}
           >
-            {ADD[deck.kind]}
+            {t(ADD[deck.kind])}
           </button>
         )}
         <button
@@ -237,14 +248,14 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
           aria-expanded={showList}
           onClick={() => setShowList(!showList)}
         >
-          List
+          {t("List")}
         </button>
       </div>
       <div className={`split ${showList ? "showlist" : ""}`}>
-        <aside aria-label="Notes">
+        <aside aria-label={t("Notes")}>
           <div className="asidetools">
             <select
-              aria-label="Filter"
+              aria-label={t("Filter")}
               value={filter}
               onChange={(e) => {
                 setFilter(e.target.value as Filter);
@@ -253,15 +264,15 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
             >
               {Object.entries(FILTERS).map(([key, [label, test]]) => (
                 <option key={key} value={key}>
-                  {label} ({cards.notes.filter(test).length})
+                  {t(label)} ({cards.notes.filter(test).length})
                 </option>
               ))}
             </select>
             <input
               ref={search}
               type="search"
-              placeholder="Search"
-              aria-label="Search"
+              placeholder={t("Search")}
+              aria-label={t("Search")}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
@@ -288,7 +299,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
         <main className="cardpage">
           {adding ? (
             <>
-              <h1>{ADD[deck.kind]}</h1>
+              <h1>{t(ADD[deck.kind])}</h1>
               <NoteForm
                 cards={cards}
                 values={{}}
@@ -308,8 +319,8 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
           ) : (
             <p className="empty huge">
               {filter === "unchecked" && !query
-                ? "All notes are checked. Thank you!"
-                : "No notes here."}
+                ? t("All notes are checked. Thank you!")
+                : t("No notes here.")}
             </p>
           )}
         </main>
@@ -322,12 +333,14 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
             disabled={index === 0}
             onClick={() => select(index - 1)}
           >
-            Back <Key>←</Key>
+            {t("Back")} <Key>←</Key>
           </button>
-          <span className="muted">{plural(open, "note")} left</span>
+          <span className="muted">
+            {t("{count} left", { count: plural(open, "note") })}
+          </span>
           {mayCheck ? (
             <button type="button" className="btn primary" onClick={confirm}>
-              {note.checked ? "Next" : "It is right"}{" "}
+              {note.checked ? t("Next") : t("It is right")}{" "}
               <Key>{note.checked ? "→" : "C"}</Key>
             </button>
           ) : (
@@ -336,7 +349,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
               className="btn primary"
               onClick={() => select(index + 1)}
             >
-              Next <Key>→</Key>
+              {t("Next")} <Key>→</Key>
             </button>
           )}
         </footer>
@@ -389,8 +402,8 @@ function NoteReview({
   };
   const remove = async () => {
     const yes = await ask(
-      "Delete this note?",
-      [{ value: "yes", label: "Delete", bad: true }],
+      t("Delete this note?"),
+      [{ value: "yes", label: t("Delete"), bad: true }],
       <p>{note.title}</p>,
     );
     if (!yes) return;
@@ -405,14 +418,15 @@ function NoteReview({
     <div className="stack">
       <div className="row">
         <h1 {...textIn(deck.target)}>{note.title}</h1>
-        {note.checked && <span className="badge">checked</span>}
+        {note.checked && <span className="badge">{t("checked")}</span>}
         {note.values.tags && <span className="badge">{note.values.tags}</span>}
         <AnswerSwitch answers={answer} />
       </div>
       {note.sentences > 1 && (
         <label className="row">
-          Anki shows another {deck.kind === "letter" ? "shape" : "sentence"}{" "}
-          from day to day. Show day
+          {deck.kind === "letter"
+            ? t("Anki shows another shape from day to day. Show day")
+            : t("Anki shows another sentence from day to day. Show day")}
           <select
             value={shown}
             onChange={(e) => setShown(Number(e.target.value))}
@@ -429,7 +443,7 @@ function NoteReview({
         .filter((p) => p.level === "serious")
         .map((p) => (
           <p key={p.kind + p.text} className="problem">
-            {p.text}
+            {tx(p.text)}
           </p>
         ))}
       {note.issues.map((issue) => (
@@ -447,13 +461,13 @@ function NoteReview({
               send("Comment closed", [{ op: "close_issue", issue: issue.id }])
             }
           >
-            Close comment
+            {t("Close comment")}
           </button>
         </div>
       ))}
       <div className="cards">
         {note.cards.map((card) => (
-          <section key={card} className="cardbox" aria-label={card}>
+          <section key={card} className="cardbox" aria-label={tx(card)}>
             <CardTitle card={card} />
             <CardPreview
               model={model}
@@ -478,13 +492,13 @@ function NoteReview({
         />
       ) : panel === "comment" ? (
         <TextForm
-          label="Your comment for the admin"
+          label={t("Your comment for the admin")}
           value=""
           long
           placeholder={
             cards.examples.length
-              ? "For example: the tip is wrong."
-              : "For example: nobody says this in Mexico."
+              ? t("For example: the tip is wrong.")
+              : t("For example: nobody says this in Mexico.")
           }
           onSave={(text) => {
             send("Comment sent. Thank you!", [
@@ -514,7 +528,7 @@ function NoteReview({
         />
       ) : recording ? (
         <SoundPanel
-          note={`It says: ${recording.text}`}
+          note={t("It says: {text}", { text: recording.text })}
           onUse={(sound) => saveSound(recording, sound)}
           onCancel={close}
         >
@@ -529,7 +543,7 @@ function NoteReview({
                 close();
               }}
             >
-              Remove the audio
+              {t("Remove the audio")}
             </button>
           )}
         </SoundPanel>
@@ -541,7 +555,7 @@ function NoteReview({
               className="btn"
               onClick={() => setPanel("edit")}
             >
-              Edit <Key>E</Key>
+              {t("Edit")} <Key>E</Key>
             </button>
           )}
           {note.recordings.map((r) => (
@@ -556,7 +570,8 @@ function NoteReview({
                     );
                   }}
                 >
-                  <Icon name="play" /> Play{several && ` “${r.text}”`}
+                  <Icon name="play" /> {t("Play")}
+                  {several && ` “${r.text}”`}
                 </button>
               )}
               {mayRecord && (
@@ -565,7 +580,8 @@ function NoteReview({
                   className="btn"
                   onClick={() => setRecording(r)}
                 >
-                  <Icon name="mic" /> {r.audio ? "Change audio" : "Add audio"}
+                  <Icon name="mic" />{" "}
+                  {r.audio ? t("Change audio") : t("Add audio")}
                   {several && ` “${r.text}”`}
                 </button>
               )}
@@ -576,7 +592,7 @@ function NoteReview({
             className="btn"
             onClick={() => setPanel("comment")}
           >
-            <Icon name="comment" /> Comment
+            <Icon name="comment" /> {t("Comment")}
           </button>
           {isAdmin && (
             <>
@@ -585,17 +601,17 @@ function NoteReview({
                 className="btn"
                 onClick={() => setPanel("move")}
               >
-                Move
+                {t("Move")}
               </button>
               <a className="btn" {...link(`/changes?about=${note.id}`)}>
-                History
+                {t("History")}
               </a>
               <button
                 type="button"
                 className="btn quiet"
                 onClick={() => void remove()}
               >
-                Delete
+                {t("Delete")}
               </button>
             </>
           )}
@@ -622,7 +638,7 @@ function MoveForm({
   return (
     <form
       className="panel"
-      aria-label="Move"
+      aria-label={t("Move")}
       onSubmit={(e) => {
         e.preventDefault();
         if (after === before) onCancel();
@@ -630,9 +646,9 @@ function MoveForm({
       }}
     >
       <label>
-        Learners get {note.title} directly after
+        {t("Learners get {title} directly after", { title: note.title })}
         <select value={after} onChange={(e) => setAfter(e.target.value)}>
-          <option value="">nothing: it is the first one</option>
+          <option value="">{t("nothing: it is the first one")}</option>
           {notes
             .filter((n) => n.id !== note.id)
             .map((n) => (
@@ -643,9 +659,9 @@ function MoveForm({
         </select>
       </label>
       <div className="row">
-        <button className="btn primary">Move</button>
+        <button className="btn primary">{t("Move")}</button>
         <button type="button" className="btn quiet" onClick={onCancel}>
-          Cancel
+          {t("Cancel")}
         </button>
       </div>
     </form>
@@ -672,7 +688,7 @@ function NoteForm({
   return (
     <form
       className="panel"
-      aria-label="Note"
+      aria-label={t("Note")}
       onKeyDown={(e) => {
         if (e.key === "Escape") onCancel();
         if (e.key === "Enter" && (e.ctrlKey || e.metaKey))
@@ -688,17 +704,20 @@ function NoteForm({
     >
       {(deck.kind === "word" || deck.kind === "gap") && (
         <p className="muted">
-          In a sentence, put the words that the card asks for in braces:{" "}
-          {"{like this}"}.
+          {t(
+            "In a sentence, put the words that the card asks for in braces: {like this}.",
+          )}
         </p>
       )}
       {examples.length > 0 && (
         <>
           <p className="muted">
-            Example words: write or select the name of a concept, for example “
-            {examples[0]?.label}”.
+            {t(
+              "Example words: write or select the name of a concept, for example “{label}”.",
+              { label: examples[0]?.label ?? "" },
+            )}
             {deck.kind === "letter" &&
-              " Or, if no word has the letter: word|/IPA/|meaning"}
+              ` ${t("Or, if no word has the letter: word|/IPA/|meaning")}`}
           </p>
           <datalist id="examples">
             {examples.map((x) => (
@@ -726,9 +745,9 @@ function NoteForm({
         </p>
       )}
       <div className="row">
-        <button className="btn primary">Save</button>
+        <button className="btn primary">{t("Save")}</button>
         <button type="button" className="btn quiet" onClick={onCancel}>
-          Cancel
+          {t("Cancel")}
         </button>
       </div>
     </form>
