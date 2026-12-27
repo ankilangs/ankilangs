@@ -16,6 +16,7 @@ PUBLIC = {
     "GET /auth/callback",
     "GET /media/audio/{name}",
     "GET /media/images/{name}",
+    "GET /media/fonts/{name}",
     "GET /{path:path}",
     "POST /api/login/look",
     "POST /api/login/link",

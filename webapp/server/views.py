@@ -28,6 +28,7 @@ from al_tools.model import (
     SentenceNote,
     Word,
 )
+from al_tools.registry import Deck as RegisteredDeck
 from webapp.server.db import Row
 from webapp.server.store import Store
 
@@ -46,7 +47,17 @@ def language(locale: str) -> Row:
 
 
 def _deck(data: Data, deck: Any) -> Row:
-    """`kind` is "concepts", or the kind of a deck made of sentences."""
+    """`kind` is "concepts", the kind of a deck made of sentences, or "file"."""
+    if isinstance(deck, RegisteredDeck):
+        return {
+            "id": deck.deck_id,
+            "kind": "file",
+            "list": "",
+            "list_name": deck.name,
+            "source": deck.source_locale,
+            "target": deck.target_locale,
+            "builds_on": "",
+        }
     if isinstance(deck, SentenceDeck):
         return {
             "id": deck.id,
@@ -75,7 +86,11 @@ def overview(store: Store) -> Row:
         "languages": [language(x) for x in data.locales],
         "decks": [
             _deck(data, d)
-            for d in (*data.decks.values(), *data.sentence_decks.values())
+            for d in (
+                *data.decks.values(),
+                *data.sentence_decks.values(),
+                *(store.file_deck(d).deck for d in store.file_decks),
+            )
         ],
         "lists": [
             {"id": x.id, "name": x.name, "count": len(x.concepts)}
@@ -307,13 +322,13 @@ def todo(store: Store, locales: list[str]) -> Row:
         )
     }
     concepts_of = data.concepts_by_word()
-    sentence_notes = _sentence_notes(data)  # their page has its own list
+    own_notes = _own_notes(store)  # their page has its own list
 
     def add(name: str, concept: str, **more: str) -> None:
         out[name].append({"concept": concept, **more})
 
     for issue in issues(store):
-        if issue["concept_id"] in sentence_notes:
+        if issue["concept_id"] in own_notes:
             continue
         names = {"audio": "audio_marked"}
         names |= {"text": "text_marked", "unclear": "text_marked"}
@@ -400,23 +415,69 @@ def _sentence_notes(data: Data) -> dict[str, tuple[SentenceDeck, SentenceNote]]:
     }
 
 
-def sentence_cards(store: Store, source_dir: Path, deck_id: str, account: Row) -> Row:
-    """All notes of a deck made of sentences, with the real templates.
+def _own_notes(store: Store) -> dict[str, tuple[str, str, str]]:
+    """The notes that are no concepts: deck, language and title."""
+    out = {
+        id_: (deck.id, deck.target_locale, sentences.title(deck.kind, n.fields))
+        for id_, (deck, n) in _sentence_notes(store.data).items()
+    }
+    for id_ in store.file_decks:
+        found = store.file_deck(id_)
+        for note in found.notes.values():
+            out[note.id] = (id_, found.deck.target_locale, note.title)
+    return out
 
-    Reviewers see only their own comments.
-    """
+
+def _issues_of_notes(store: Store, account: Row) -> dict[str, list[Row]]:
+    """Reviewers see only their own comments."""
+    out: dict[str, list[Row]] = defaultdict(list)
+    for issue in issues(store):
+        if account["role"] == "admin" or issue["account_id"] == account["id"]:
+            out[issue["concept_id"]].append(
+                {k: issue[k] for k in ("id", "kind", "text", "name", "at")}
+            )
+    return out
+
+
+def file_cards(store: Store, deck_id: str, account: Row) -> Row:
+    """The same shape as `sentence_cards`. `error`: why there are no notes."""
+    found = store.file_deck(deck_id)
+    issues_of = _issues_of_notes(store, account)
+    return {
+        "deck": _deck(store.data, found.deck),
+        "model": found.model,
+        "names": [],
+        "required": [],
+        "error": found.error,
+        "notes": [
+            {
+                "id": n.id,
+                "title": n.title,
+                "subtitle": n.subtitle,
+                "values": {k: v for k, v in zip(found.model["fields"], n.fields) if v},
+                "fields": n.fields,
+                "sentences": n.texts,
+                "cards": n.cards,
+                "audio": "",
+                "audio_old": False,
+                "content": n.content,
+                "checked": Check("card", n.id, deck=deck_id) in store.data.checked,
+                "problems": [],
+                "issues": issues_of[n.id],
+            }
+            for n in found.notes.values()
+        ],
+    }
+
+
+def sentence_cards(store: Store, source_dir: Path, deck_id: str, account: Row) -> Row:
+    """All notes of a deck made of sentences, with the real templates."""
     data = store.data
     deck = data.sentence_decks[deck_id]
     problems: dict[str, list[Row]] = defaultdict(list)
     for p in store.problems(deck_id):
         problems[p.concept].append({"level": p.level, "kind": p.kind, "text": p.text})
-    issues_of: dict[str, list[Row]] = defaultdict(list)
-    for issue in issues(store):
-        if account["role"] != "admin" and issue["account_id"] != account["id"]:
-            continue
-        issues_of[issue["concept_id"]].append(
-            {k: issue[k] for k in ("id", "kind", "text", "name", "at")}
-        )
+    issues_of = _issues_of_notes(store, account)
     model = _sentence_model(source_dir, deck)
     notes = []
     for note in deck.notes.values():
@@ -563,6 +624,22 @@ def deck_list(store: Store) -> list[Row]:
                 "comments": sum(p.kind == "open_comments" for p in found),
             }
         )
+    with_comments = {i["concept_id"] for i in issues(store)}
+    for id_ in store.file_decks:
+        file_deck = store.file_deck(id_)
+        out.append(
+            _deck(store.data, file_deck.deck)
+            | {
+                "notes": len(file_deck.notes),
+                "checked": sum(
+                    Check("card", n, deck=id_) in store.data.checked
+                    for n in file_deck.notes
+                ),
+                "serious": int(bool(file_deck.error)),
+                "excluded": 0,
+                "comments": len(with_comments & file_deck.notes.keys()),
+            }
+        )
     return out
 
 
@@ -583,13 +660,11 @@ def issues(
             for r in rows
             if r["concept_id"] == concept or r["word_id"] in (words or [])
         ]
-    sentence_notes = _sentence_notes(data)
+    own_notes = _own_notes(store)
     for row in rows:
-        if about := sentence_notes.get(row["concept_id"]):
-            deck, note = about
-            row["deck_id"] = deck.id
-            row["locale"], row["word_text"] = deck.target_locale, ""
-            row["label"] = sentences.title(deck.kind, note.fields)
+        if about := own_notes.get(row["concept_id"]):
+            row["deck_id"], row["locale"], row["label"] = about
+            row["word_text"] = ""
             continue
         word = data.words.get(row["word_id"])
         label = data.concepts.get(row["concept_id"])

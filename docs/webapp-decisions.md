@@ -406,3 +406,13 @@ The note type has room for four other shapes per letter, each with a name. `shap
 | Japanese, Korean | the sign | none. Hiragana and katakana are two lists, Hangul needs cards for blocks |
 
 A vowel letter and its sign in Hindi (ई, ी) are not shapes of one letter, but two notes, because you use them in different places.
+
+### 53. Decks of letters, sounds and minimal pairs are in the app, but only to check
+
+Their data stays in small CSV files in Git. The app reads the files, shows the real cards, and people can check them and write
+comments. To edit them in the app, they would need own tables and forms for each kind, for a few files that rarely change.
+
+- **The example words come from the app.** If a corrected word does not fit any more (a letter that comes too early), the deck
+  shows the reason. The build would stop for the same reason.
+- **A check is valid until the content of the note changes**, as for all cards.
+- **`al-tools pull` does not save these checks in Git**, because they are not in the files. They are in the backup of the database.

@@ -24,6 +24,7 @@ from webapp.server.db import (
     ipa_value,
     word_value,
 )
+from webapp.server.file_decks import FileDeck
 
 
 def _clean(text: str) -> str:
@@ -49,6 +50,7 @@ class Context:
     tx: Transaction
     data: Data  # as it was before this set of changes
     notes_of: Callable[[str], list[Note]]  # same
+    file_decks: dict[str, FileDeck]  # by ID
     account: Row
     by_agent: bool
     now: str
@@ -154,6 +156,8 @@ def _word_locale(ctx: Context, word: str) -> set[str]:
 
 
 def _deck_locales(ctx: Context, deck: str) -> set[str]:
+    if found := ctx.file_decks.get(deck):
+        return {found.deck.source_locale, found.deck.target_locale}
     row = ctx.tx.get("sentence_deck", id=deck) or ctx.deck(deck)
     return {row["source_locale"], row["target_locale"]}
 
@@ -1068,6 +1072,11 @@ class Confirm(Op):
         if ctx.tx.get("sentence_deck", id=self.deck):
             self._sentence(ctx)
             return
+        if found := ctx.file_decks.get(self.deck):
+            note = found.notes.get(self.concept)
+            expect(self, "card", note.content if note else None, self.value)
+            ctx.check("card", self.value, concept_id=self.concept, deck_id=self.deck)
+            return
         ctx.deck(self.deck)
         ctx.concept(self.concept)
         notes = {n.key: n.content for n in ctx.notes_of(self.deck)}
@@ -1095,7 +1104,7 @@ class Confirm(Op):
 class OpenIssue(Op):
     """A mark or a comment. Everybody can comment on everything they see.
 
-    `concept` can also be a note of a sentence deck.
+    `concept` can also be a note of a deck made of sentences or from files.
     """
 
     op: Literal["open_issue"]
@@ -1110,11 +1119,22 @@ class OpenIssue(Op):
         return set(ctx.account["locales"])
 
     def apply(self, ctx: Context) -> Row:
-        if self.concept and not ctx.tx.get("sentence_note", id=self.concept):
+        file_deck = ctx.file_decks.get(self.deck)
+        if file_deck and self.concept not in file_deck.notes:
+            raise OpError("not_found", "this note does not exist", "concept")
+        if (
+            self.concept
+            and not file_deck
+            and not ctx.tx.get("sentence_note", id=self.concept)
+        ):
             ctx.concept(self.concept)
         if self.word:
             ctx.word(self.word)
-        if self.deck and not ctx.tx.get("sentence_deck", id=self.deck):
+        if (
+            self.deck
+            and not file_deck
+            and not ctx.tx.get("sentence_deck", id=self.deck)
+        ):
             ctx.deck(self.deck)
         if not (self.concept or self.word or self.deck):
             raise OpError("invalid", "say what the comment is about", "concept")

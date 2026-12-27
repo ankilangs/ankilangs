@@ -322,8 +322,8 @@ def _word(cell: str, locale: str, words: Examples, meanings: Examples) -> Word:
     return Word(word.text, word.ipa, word.audio, word.source, meanings[cell].text)
 
 
-def _sound(name: str, folder: Path) -> str:
-    return f"[sound:{name}]" if name and (folder / name).is_file() else ""
+def _sound(name: str, has_audio: Callable[[str], bool]) -> str:
+    return f"[sound:{name}]" if name and has_audio(name) else ""
 
 
 def _listening(row: dict[str, str], word: Word, audio: str) -> list[str]:
@@ -343,7 +343,7 @@ def alphabet_notes(
     deck: Deck,
     words: Examples,
     meanings: Examples,
-    audio_folder: Path,
+    has_audio: Callable[[str], bool],
     tags: list[str],
 ) -> tuple[list[CrowdAnkiNote], set[str]]:
     """The notes, in the order of the file, and the names of their audio files."""
@@ -358,7 +358,7 @@ def alphabet_notes(
             for n in "123"
             if row[f"word {n}"]
         ]
-        letter_audio = _sound(audio_name(locale, "letter", row["say"]), audio_folder)
+        letter_audio = _sound(audio_name(locale, "letter", row["say"]), has_audio)
         write = "" if row["romanization"] == "–" else row["romanization"]
         fields = [show(letter), letter_audio, row["romanization"], row["ipa"]]
         fields += [row["group"], row["sound"], row["tip"], row["hint"]]
@@ -379,13 +379,13 @@ def alphabet_notes(
         for word in found:
             fields += [mark(word.text, letter)]
             fields += [romanize(word.ipa, locale, word.text), word.ipa]
-            fields += [_sound(word.audio, audio_folder), word.meaning]
+            fields += [_sound(word.audio, has_audio), word.meaning]
         fields += [""] * (5 * (3 - len(found)))
 
         if row["listen for"]:
             word = _word(row["listen to"], locale, words, meanings)
             found.append(word)
-            fields += _listening(row, word, _sound(word.audio, audio_folder))
+            fields += _listening(row, word, _sound(word.audio, has_audio))
             fields += [f"{romanize(word.ipa, locale, word.text)}: {word.meaning}"]
         else:
             fields += [""] * 5

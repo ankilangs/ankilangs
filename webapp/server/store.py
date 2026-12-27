@@ -16,6 +16,7 @@ from al_tools.model import Data
 from webapp.server import db
 from webapp.server.audio import MediaStore
 from webapp.server.db import Conflict, Row, Transaction
+from webapp.server.file_decks import FileDeck, FileDecks
 from webapp.server.ops import Context, Op, OpError, check_rights
 
 
@@ -45,11 +46,14 @@ class Store:
         path: Path,
         media: MediaStore,
         clock: Callable[[], datetime] = utc_now,
+        files: FileDecks | None = None,
     ) -> None:
         self.path = path
         self.conn = db.connect(path)
         self.media = media
         self.clock = clock
+        self.files = files
+        self._file_decks: dict[str, FileDeck] = {}  # like `_notes`
         self.lock = threading.RLock()
         self._data: Data | None = None
         self._notes: dict[str, list[Note]] = {}  # they do not depend on `checked`
@@ -69,12 +73,15 @@ class Store:
         with self.lock:
             if self._data is None:
                 self._data, self._notes = db.load(self.conn), {}
+                self._file_decks = {}
                 self._checked_is_old = True
             if self._checked_is_old:
                 self._checked_is_old = False
                 self._data = replace(
                     self._data,
-                    checked=db.load_checked(self.conn, self._data, self._notes_of),
+                    checked=db.load_checked(
+                        self.conn, self._data, self._notes_of, self._file_contents
+                    ),
                 )
             return self._data
 
@@ -88,6 +95,31 @@ class Store:
         if deck_id not in self._notes:
             self._notes[deck_id] = deck_notes(self._data, deck_id)
         return self._notes[deck_id]
+
+    @property
+    def file_decks(self) -> list[str]:
+        """Not the decks with a language that the app does not have."""
+        locales = set(self.data.locales)
+        decks = self.files.decks.values() if self.files else ()
+        return [
+            d.deck_id for d in decks if {d.source_locale, d.target_locale} <= locales
+        ]
+
+    def file_deck(self, deck_id: str) -> FileDeck:
+        with self.lock:
+            _ = self.data
+            return self._file_deck(deck_id)
+
+    def _file_deck(self, deck_id: str) -> FileDeck:
+        assert self._data is not None and self.files is not None
+        if deck_id not in self._file_decks:
+            self._file_decks[deck_id] = self.files.load(deck_id, self._data)
+        return self._file_decks[deck_id]
+
+    def _file_contents(self, deck_id: str) -> dict[str, str]:
+        if self.files is None or deck_id not in self.files.decks:
+            return {}
+        return {n.id: n.content for n in self._file_deck(deck_id).notes.values()}
 
     def problems(self, deck_id: str) -> list[Problem]:
         with self.lock:
@@ -158,12 +190,14 @@ class Store:
                     )
                 return json.loads(known["result"])
             data = self.data
+            file_decks = {d: self.file_deck(d) for d in self.file_decks}
 
             def run(tx: Transaction) -> Row:
                 context = Context(
                     tx,
                     data,
                     self._notes_of,
+                    file_decks,
                     account,
                     by_agent,
                     self.now,

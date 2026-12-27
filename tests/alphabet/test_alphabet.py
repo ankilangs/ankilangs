@@ -82,7 +82,8 @@ def copy(tmp_path):
 def _notes(data_dir: Path):
     words, meanings = (_examples(locale) for locale in ("hi_in", "en_us"))
     audio = REPO / "src/media/audio/hi_IN"
-    return alphabet_notes(data_dir, DECK, words, meanings, audio, [])
+    has_audio = lambda name: (audio / name).is_file()  # noqa: E731
+    return alphabet_notes(data_dir, DECK, words, meanings, has_audio, [])
 
 
 def test_a_letter_with_its_words(notes):

@@ -98,6 +98,7 @@ def token_of(text: str) -> str:
 class Server:
     def __init__(self, folder: Path, **config) -> None:
         self.clock, self.mailer = FakeClock(), FakeMailer()
+        config.setdefault("decks_file", folder / "none.yaml")
         self.config = Config(folder, URL, **config)
         self.app = create_app(
             self.config, mailer=self.mailer, github=FakeGithub(), clock=self.clock

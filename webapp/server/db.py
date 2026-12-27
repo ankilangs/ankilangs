@@ -351,7 +351,10 @@ def load(conn: sqlite3.Connection) -> Data:
 
 
 def load_checked(
-    conn: sqlite3.Connection, data: Data, notes_of: Callable[[str], list[Note]]
+    conn: sqlite3.Connection,
+    data: Data,
+    notes_of: Callable[[str], list[Note]],
+    file_contents: Callable[[str], dict[str, str]],
 ) -> set[Check]:
     """Only what is still valid: the checked value is equal to the current one."""
     out: set[Check] = set()
@@ -364,7 +367,9 @@ def load_checked(
         if aspect == "card" and deck in data.sentence_decks:
             note = data.sentence_decks[deck].notes.get(concept)
             current = sentence_content(note) if note else None
-        elif aspect == "card" and deck in data.decks:
+        elif aspect == "card" and deck not in data.decks:
+            current = file_contents(deck).get(concept)
+        elif aspect == "card":
             if deck not in contents:
                 contents[deck] = {n.key: n.content for n in notes_of(deck)}
             current = contents[deck].get((concept, word_id))

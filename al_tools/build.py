@@ -1,5 +1,6 @@
 """Builds the decks from the data (`al-tools build`)."""
 
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +21,7 @@ from al_tools.i18n import get_card_type_name, get_language_name
 from al_tools.model import PRIORITIES, RTL_LOCALES, Data
 from al_tools.registry import Deck, DeckRegistry
 
+FILE_DECK_TYPES = ("minimal_pairs", "ipa", "alphabet")  # not made from the app
 CARD_TYPES = ("Pronunciation", "Spelling", "Listening", "Reading")
 
 
@@ -113,8 +115,6 @@ def _minimal_pairs(deck: Deck, data_dir: Path, source_dir: Path) -> Content:
 def _ipa(
     deck: Deck, data_dir: Path, source_dir: Path, examples: ipa.Examples
 ) -> Content:
-    if created := ipa.ensure_guids(data_dir, deck):
-        print(f"Created {created} GUIDs for {deck.deck_id}")
     model = load_note_model(
         source_dir / "note_models/ipa",
         deck.note_model_uuid,
@@ -134,9 +134,8 @@ def _alphabet(
     source_dir: Path,
     words: ipa.Examples,
     meanings: ipa.Examples,
+    has_audio: Callable[[str], bool],
 ) -> Content:
-    if created := alphabet.ensure_guids(data_dir, deck):
-        print(f"Created {created} GUIDs for {deck.deck_id}")
     folder = source_dir / "note_models/alphabet"
     model = load_note_model(
         folder,
@@ -146,7 +145,7 @@ def _alphabet(
     )
     audio = source_dir / "media/audio" / locale_folder(deck.target_locale)
     notes, files = alphabet.alphabet_notes(
-        data_dir, deck, words, meanings, audio, _tags(deck, "")
+        data_dir, deck, words, meanings, has_audio, _tags(deck, "")
     )
     font = alphabet.FONTS[deck.target_locale]
     direction = "rtl" if deck.target_locale in RTL_LOCALES else "ltr"
@@ -168,6 +167,23 @@ def _minimal_pairs_notes(data_dir: Path, deck: Deck) -> list[CrowdAnkiNote]:
         )
         for row in csv_rows(data_dir / name)
     ]
+
+
+def file_content(
+    deck: Deck,
+    data: Data,
+    data_dir: Path,
+    source_dir: Path,
+    has_audio: Callable[[str], bool],
+) -> Content:
+    """A deck of FILE_DECK_TYPES. Raises `ValueError` if a file and the words do not fit."""
+    if deck.deck_type == "minimal_pairs":
+        return _minimal_pairs(deck, data_dir, source_dir)
+    words = ipa.examples_from_data(data, deck.target_locale)
+    if deck.deck_type == "ipa":
+        return _ipa(deck, data_dir, source_dir, words)
+    meanings = ipa.examples_from_data(data, deck.source_locale)
+    return _alphabet(deck, data_dir, source_dir, words, meanings, has_audio)
 
 
 def _sentences(data: Data, deck: Deck, source_dir: Path) -> Content:
@@ -202,6 +218,13 @@ def _sentences(data: Data, deck: Deck, source_dir: Path) -> Content:
     return [model], notes, media | _ipa_font(source_dir)
 
 
+def _ensure_guids(deck: Deck, data_dir: Path) -> None:
+    modules = {"ipa": ipa, "alphabet": alphabet}
+    if module := modules.get(deck.deck_type):
+        if created := module.ensure_guids(data_dir, deck):
+            print(f"Created {created} GUIDs for {deck.deck_id}")
+
+
 def build_decks(
     data_dir: Path = Path("src/data"),
     source_dir: Path = Path("src"),
@@ -218,17 +241,12 @@ def build_decks(
     data = data_files.read(data_dir)
     settings = yaml.safe_load((source_dir / "headers/default.yaml").read_text())
     for deck in decks:
-        if deck.deck_type == "minimal_pairs":
-            content = _minimal_pairs(deck, data_dir, source_dir)
-        elif deck.deck_type == "ipa":
-            examples = ipa.examples_from_data(data, deck.target_locale)
-            content = _ipa(deck, data_dir, source_dir, examples)
-        elif deck.deck_type == "alphabet":
-            words, meanings = (
-                ipa.examples_from_data(data, locale)
-                for locale in (deck.target_locale, deck.source_locale)
+        if deck.deck_type in FILE_DECK_TYPES:
+            _ensure_guids(deck, data_dir)
+            audio = source_dir / "media/audio" / locale_folder(deck.target_locale)
+            content = file_content(
+                deck, data, data_dir, source_dir, lambda n: (audio / n).is_file()
             )
-            content = _alphabet(deck, data_dir, source_dir, words, meanings)
         elif deck.deck_type == "sentences":
             content = _sentences(data, deck, source_dir)
         else:
