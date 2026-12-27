@@ -63,7 +63,7 @@ test("the admin gets an e-mail about a comment", async ({ page }) => {
   await page
     .getByLabel("Your comment for the admin")
     .fill("This sounds like a robot");
-  await page.getByRole("button", { name: "Send" }).click();
+  await page.getByRole("button", { name: "Send", exact: true }).click();
   await saved(page);
   const mail = await mailTo(page, info().admin_mail, "sounds like a robot");
   expect(mail.Text).toContain("Ana 5");
