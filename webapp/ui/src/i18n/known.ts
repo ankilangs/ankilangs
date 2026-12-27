@@ -32,6 +32,7 @@ export const KNOWN = [
   // Fields and lists
   msg("Sentence {n}"),
   msg("Example word {n}"),
+  msg("Shape {n}"),
   // Messages of the app and the server
   msg("No connection to the server."),
   msg("This file cannot be played."),
@@ -100,6 +101,5 @@ const CARDS = new Set([
   msg("Gap"),
   msg("Letter"),
   msg("Writing"),
-  msg("Shapes"),
   msg("Symbol"),
 ]);

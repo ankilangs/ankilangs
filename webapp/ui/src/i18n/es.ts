@@ -144,8 +144,6 @@ const messages: Messages = {
   "It is right": "Está bien",
   "Delete this note?": "¿Borrar esta nota?",
   Delete: "Borrar",
-  "Anki shows another shape from day to day. Show day":
-    "Anki muestra otra forma cada día. Mostrar el día",
   "Anki shows another sentence from day to day. Show day":
     "Anki muestra otra frase cada día. Mostrar el día",
   "Close comment": "Cerrar comentario",
@@ -329,7 +327,7 @@ const messages: Messages = {
   Word: "Palabra",
   Gap: "Hueco",
   Writing: "Escritura",
-  Shapes: "Formas",
+  "Shape {n}": "Forma {n}",
   Symbol: "Símbolo",
   "{n} word": { one: "{n} palabra", other: "{n} palabras" },
   "“{text}” has {count}": "«{text}» tiene {count}",

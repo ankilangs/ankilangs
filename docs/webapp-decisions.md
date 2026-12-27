@@ -362,8 +362,8 @@ deck, as on the cards.
 
 Same card types as Hindi (decision 45), with these additions:
 
-- **Shapes are asked in both directions.** "Which letter is this?" shows a shape from the start, middle or end of a word, mostly another
-  one from day to day, like the sentences in decision 48. "Write this letter" asks for all shapes together: they follow one pattern, and
+- **Shapes are asked in both directions.** "Which letter is this?" shows a shape from the start, middle or end of a word. Each shape is
+  a card of its own (decision 59). "Write this letter" asks for all shapes together: they follow one pattern, and
   writing them takes some seconds. The 22 letters and signs with one other shape or none have no card for reading shapes: ـد is د with a line.
 - **Writing comes second**, not last. Anki shows the cards of a letter on different days, so the last kind came only after some days.
 - **لا is a card of its own**, because its shape does not show the two letters.
@@ -393,7 +393,8 @@ The prototype "First Sentences" is gone. The deck *Basic Phrases* is what learne
 
 ### 49. Shapes of letters in other scripts
 
-The note type has room for four other shapes per letter, each with a name. `shapes()` in `al_tools/alphabet.py` knows them. What it means:
+The note type has room for four other shapes per letter, each with a name and a card. `shapes()` in `al_tools/alphabet.py` has the rule of each
+script, and says for each letter how many shapes it has and which ones are worth a card. What it means:
 
 | Script | Main shape | Other shapes |
 |---|---|---|
@@ -469,3 +470,13 @@ select another one on the login page, at the first visit and in the profile.
 - **A machine translated the texts.** Each file says so. Native speakers should read them.
 - **A new language:** a new file in `src/i18n/`, two lines in `lib/i18n.ts`, and the e-mails in `webapp/server/texts.py`. The first
   language from right to left also needs `dir` on the page and a check of the layout.
+
+### 59. Each shape of a letter is a card of its own
+
+At first, one card showed another shape from day to day. But a card has one interval: who knows عـ but not ـعـ sees the difficult shape too
+late. A sentence can change, because the word to learn is the same. A shape is what you learn.
+
+- **46 more cards in Arabic**, for 23 letters with three shapes. Easy ones soon have long intervals.
+- **Any number of shapes per letter, up to four.** A new script needs only its rule in `shapes()` and the names of the places in
+  `ui_strings.csv`. After the first release of a deck, the number of card templates is fixed (ADR-007).
+- **Reading a word comes before the shapes.** Anki shows one new card of a letter per day, and words should not wait for three shapes.

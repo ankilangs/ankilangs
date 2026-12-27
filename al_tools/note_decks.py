@@ -117,9 +117,6 @@ def render(data: Data, deck: SentenceDeck, model: Model) -> dict[str, Rendered]:
             continue
         values = dict(zip(names, fields, strict=True))
         done.cards = _cards(model, fields)
-        if values.get("Ask Shapes"):
-            shapes = [v for k, v in values.items() if k.startswith("Shape ") and v]
-            done.texts = len(shapes)
         done.content = _hash(
             {k: v for k, v in values.items() if v and k != SOURCE_FIELD}
         )

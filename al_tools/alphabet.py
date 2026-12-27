@@ -15,8 +15,8 @@ from al_tools.i18n import get_card_type_name, get_language_name, get_ui_string
 from al_tools.ipa import Examples
 from al_tools.model import Recording, SentenceDeck, SentenceNote
 
-TEMPLATES = ("Letter", "Writing", "Shapes", "Reading", "Listening")
-MAX_SHAPES = 4
+MAX_SHAPES = 4  # each has a card template
+TEMPLATES = ("Letter", "Writing", "Reading", "Listening")
 CIRCLE = "\u25cc"  # shows where the letter is, for signs that cannot stand alone
 VIRAMA, NUKTA = "\u094d", "\u093c"
 NO_READING = {"hi_in": 2, "ar_xa": 3}  # the first letters are not enough for a word
@@ -100,6 +100,15 @@ SYLLABLE = re.compile(
 
 
 @dataclass(frozen=True)
+class Shape:
+    """Another shape of a letter, for example inside of a word."""
+
+    text: str
+    place: str  # the text `shape_…` in ui_strings.csv
+    ask: bool = True  # if it has its own card
+
+
+@dataclass(frozen=True)
 class Word:
     text: str
     ipa: str
@@ -110,9 +119,11 @@ class Word:
 
 def labels(source_locale: str, target_locale: str) -> dict[str, str]:
     language = get_language_name(source_locale, target_locale)
+    names = {t: t for t in TEMPLATES}
+    names |= {f"Shape {n + 1}": "Shape" for n in range(MAX_SHAPES)}
     return {
-        t: f"{language} | {get_card_type_name(source_locale, f'alphabet_{t.lower()}')}"
-        for t in TEMPLATES
+        t: f"{language} | {get_card_type_name(source_locale, f'alphabet_{n.lower()}')}"
+        for t, n in names.items()
     }
 
 
@@ -137,30 +148,35 @@ def _joined(text: str, start: int, end: int) -> tuple[bool, bool]:
     return before, after
 
 
-def shapes(letter: str) -> list[tuple[str, str]]:
-    """The other shapes of a letter in a word, with their place. Now only Arabic has some."""
+def shapes(letter: str) -> list[Shape]:
+    """The other shapes of a letter, up to `MAX_SHAPES`. Each script has its own rule here.
+
+    The number can differ from letter to letter. Now only Arabic has some.
+    """
     if letter in JOINED_ON_BOTH_SIDES:
         return [
-            (letter + LINE, "start"),
-            (LINE + letter + LINE, "middle"),
-            (LINE + letter, "end"),
+            Shape(letter + LINE, "start"),
+            Shape(LINE + letter + LINE, "middle"),
+            Shape(LINE + letter, "end"),
         ]
     if letter == "لا" or letter in JOINED_TO_THE_LETTER_BEFORE:
-        return [(LINE + letter, "joined")]
+        # Only a short line more: too easy for a card
+        return [Shape(LINE + letter, "joined", ask=False)]
     return []
 
 
 def _shape_fields(letter: str, source_locale: str) -> list[str]:
-    """Up to four shapes with their places, if a card asks for them, and what to write."""
+    """The shapes with their places, which of them have a card, and what to write."""
     found = shapes(letter)
+    empty = [""] * (MAX_SHAPES - len(found))
+    places = [get_ui_string(source_locale, f"shape_{s.place}") for s in found]
     fields = []
-    for shape, place in found:
-        fields += [shape, get_ui_string(source_locale, f"shape_{place}")]
-    places = [get_ui_string(source_locale, "shape_alone"), *fields[1::2]]
-    fields += [""] * (2 * (MAX_SHAPES - len(found)))
-    # A single other shape has only a short line more: too easy for a card
-    ask = "1" if len(found) > 1 else ""
-    return [*fields, ask, " · ".join(places) if found else ""]
+    for shape, place in zip(found, places, strict=True):
+        fields += [shape.text, place]
+    fields += [*empty, *empty]
+    fields += [*("1" if s.ask else "" for s in found), *empty]
+    alone = get_ui_string(source_locale, "shape_alone")
+    return [*fields, " · ".join([alone, *places]) if found else ""]
 
 
 def _has(text: str, letter: str) -> bool:

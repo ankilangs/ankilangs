@@ -59,13 +59,12 @@ def test_letters_have_the_real_cards(boss):
     page = boss.get(f"decks/{LETTERS}/cards")
     beh = {n["title"]: n for n in page["notes"]}["ب"]
     assert beh["subtitle"] == "b"
-    assert beh["cards"][:3] == ["Letter", "Writing", "Shapes"]
-    assert beh["sentences"] == 3
+    shapes = ["Shape 1", "Shape 2", "Shape 3"]
+    assert beh["cards"][:6] == ["Letter", "Writing", "Reading", *shapes]
+    assert beh["sentences"] == 1
     assert {"label": "the door", "text": "الْبَاب", "ipa": "/albaːb/"}.keys() == (
         page["examples"][0].keys()
     )
-    shapes = page["model"]["templates"]["Shapes"]["front"]
-    assert "changing" in shapes and "<script" not in shapes
     assert boss.http.get("/media/fonts/_al_arabic_regular.woff2").status_code == 200
     assert boss.http.get("/media/fonts/decks.yaml").status_code == 404
 

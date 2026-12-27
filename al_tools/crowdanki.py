@@ -15,6 +15,7 @@ from typing import Any, Iterable
 import yaml
 
 LABEL = "%LABEL%"
+NUMBER = "%NUMBER%"  # for card templates that differ only in the number of a field
 ROTATE, ROTATE_FILE = "%ROTATE%", "rotate.js"
 LATEX_PRE = (
     "\\documentclass[12pt]{article}\n\\special{papersize=3in,5in}\n"
@@ -69,6 +70,7 @@ def load_note_model(
         html = (folder / template["file"]).read_text(encoding="utf-8")
         if labels:
             html = html.replace(LABEL, labels[template["name"]])
+        html = html.replace(NUMBER, str(template.get("number", "")))
         if ROTATE in html:
             code = script.read_text(encoding="utf-8")
             html = html.replace(ROTATE, f"<script>\n{code}</script>")

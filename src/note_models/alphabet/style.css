@@ -109,11 +109,6 @@ table.words .ipa {
   color: #bbb;
 }
 
-/* Without JavaScript: always the first shape. */
-.changing > div + div {
-  display: none;
-}
-
 table.words .script {
   font-size: 150%;
 }

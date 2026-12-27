@@ -161,13 +161,13 @@ def test_arabic_letter_with_its_shapes(arabic):
     note = arabic["ب"]
     assert [note[f"Shape {n}"] for n in (1, 2, 3, 4)] == ["بـ", "ـبـ", "ـب", ""]
     assert note["Place 2"] == "in the middle"
-    assert note["Ask Shapes"]
+    assert [note[f"Ask {n}"] for n in (1, 2, 3, 4)] == ["1", "1", "1", ""]
     assert note["Write Shapes"] == "alone · at the start · in the middle · at the end"
     assert (note["Read"], note["Romanization 1"]) == ("بَاب", "bāb")
 
 
 def test_no_shape_card_for_a_letter_with_only_one_other_shape(arabic, notes):
-    assert arabic["د"]["Shape 1"] == "ـد" and not arabic["د"]["Ask Shapes"]
+    assert arabic["د"]["Shape 1"] == "ـد" and not arabic["د"]["Ask 1"]
     assert arabic["د"]["Write Shapes"] == "alone · joined to the letter before"
     for note in (arabic["◌َ"], arabic["ء"], notes["क"]):
         assert not note["Shape 1"] and not note["Write Shapes"]
@@ -178,17 +178,34 @@ def test_no_shape_card_for_a_letter_with_only_one_other_shape(arabic, notes):
     [("ئ", "start middle end"), ("لا", "joined"), ("ة", "joined"), ("َ", ""), ("न", "")],
 )
 def test_shapes(letter, places):
-    assert " ".join(place for _, place in shapes(letter)) == places
+    assert " ".join(s.place for s in shapes(letter)) == places
 
 
 def test_writing_comes_directly_after_the_letter(arabic_deck):
     """Anki shows the cards of a note on different days, in this order."""
     model = arabic_deck["note_models"][0]
     names = [t["name"] for t in model["tmpls"]]
-    assert names == ["Letter", "Writing", "Shapes", "Reading", "Listening"]
+    shape_cards = ["Shape 1", "Shape 2", "Shape 3", "Shape 4"]
+    assert names == ["Letter", "Writing", "Reading", *shape_cards, "Listening"]
     html = "".join(t["qfmt"] + t["afmt"] for t in model["tmpls"])
-    assert "%LABEL%" not in html and "%ROTATE%" not in html and "<script>" in html
+    assert "%" not in html and "<script>" not in html
     assert "direction: rtl" in model["css"]
+
+
+def test_each_shape_has_its_own_card(arabic_deck):
+    """One card for all shapes would have one interval for easy and difficult ones."""
+    model = arabic_deck["note_models"][0]
+    fields = [f["name"] for f in model["flds"]]
+    second = next(t for t in model["tmpls"] if t["name"] == "Shape 2")
+    assert "{{Shape 2}}" in second["qfmt"] and "{{Shape 1}}" not in second["qfmt"]
+    needs = {model["tmpls"][o]["name"]: fields[f] for o, _, (f,) in model["req"]}
+    assert needs == {
+        "Letter": "Letter",
+        "Writing": "Write",
+        "Reading": "Read",
+        **{f"Shape {n}": f"Ask {n}" for n in (1, 2, 3, 4)},
+        "Listening": "Listening Audio",
+    }
 
 
 def test_joined_lam_and_alef_are_found_in_spite_of_vowel_marks():

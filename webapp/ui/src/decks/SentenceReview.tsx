@@ -424,9 +424,7 @@ function NoteReview({
       </div>
       {note.sentences > 1 && (
         <label className="row">
-          {deck.kind === "letter"
-            ? t("Anki shows another shape from day to day. Show day")
-            : t("Anki shows another sentence from day to day. Show day")}
+          {t("Anki shows another sentence from day to day. Show day")}
           <select
             value={shown}
             onChange={(e) => setShown(Number(e.target.value))}

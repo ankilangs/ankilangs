@@ -1,6 +1,7 @@
 # Never change the fields or the card templates: Anki then ignores updates (ADR-007).
 # Drawing is for a picture of the strokes. No deck has it yet, but a field cannot be added later.
 # Shape 1 to 4: Arabic needs three. Russian would need lowercase and handwriting, Greek ς.
+# Each shape has its own card, if its field Ask is filled. So a letter has as many cards as it needs.
 fields:
 - {name: Letter}
 - {name: Letter Audio}
@@ -18,7 +19,10 @@ fields:
 - {name: Place 3}
 - {name: Shape 4}
 - {name: Place 4}
-- {name: Ask Shapes}
+- {name: Ask 1}
+- {name: Ask 2}
+- {name: Ask 3}
+- {name: Ask 4}
 - {name: Write Shapes}
 - {name: Drawing}
 - {name: Write}
@@ -47,12 +51,18 @@ fields:
 templates:
 - {name: Letter, file: letter.html}
 - {name: Writing, file: writing.html}
-- {name: Shapes, file: shapes.html}
 - {name: Reading, file: reading.html}
+- {name: Shape 1, file: shape.html, number: 1}
+- {name: Shape 2, file: shape.html, number: 2}
+- {name: Shape 3, file: shape.html, number: 3}
+- {name: Shape 4, file: shape.html, number: 4}
 - {name: Listening, file: listening.html}
 req:
 - [0, any, [0]]
-- [1, any, [19]]
-- [2, any, [16]]
-- [3, any, [20]]
-- [4, any, [36]]
+- [1, any, [22]]
+- [2, any, [23]]
+- [3, any, [16]]
+- [4, any, [17]]
+- [5, any, [18]]
+- [6, any, [19]]
+- [7, any, [39]]

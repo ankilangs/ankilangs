@@ -56,11 +56,11 @@ const CARD_HELP: Record<string, string> = {
   Gap: msg("The learner says what is missing in the sentence."),
   Letter: msg("The learner sees a letter, and says its sound."),
   Writing: msg("The learner reads the sound, and writes the letter."),
-  Shapes: msg(
+  Shape: msg(
     "The learner sees a letter as it looks inside of a word, and says which letter it is.",
   ),
   Symbol: msg("The learner sees a phonetic symbol, and says the sound."),
-  Test1: msg(
+  Test: msg(
     "The learner hears two similar words, and says which one is shown.",
   ),
 };
@@ -72,7 +72,7 @@ export const CardTitle = ({
   card: string;
   children?: ReactNode;
 }) => {
-  const help = CARD_HELP[card.replace(/^Test\d$/, "Test1")];
+  const help = CARD_HELP[card.replace(/ ?\d$/, "")];
   return (
     <h2>
       <span className="row">
