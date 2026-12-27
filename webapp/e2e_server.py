@@ -79,8 +79,8 @@ def main() -> None:
             "mail": f"http://127.0.0.1:{mail_port}",
             "admin_mail": ADMIN_MAIL,
             "admin": link("Ada", role="admin"),
-            # Their settings change during a test.
-            "admins": [link(f"Ben {i}", role="admin") for i in range(2)],
+            # Who is for which test: see `Info` in webapp/ui/e2e/helpers.ts.
+            "admins": [link(f"Ben {i}", role="admin") for i in range(3)],
             "reviewers": [link(f"Ana {i}", "es_es") for i in range(6)],
             "persian": link("Pari", "fa_ir"),
             "german": link("Dieter", "de_de"),

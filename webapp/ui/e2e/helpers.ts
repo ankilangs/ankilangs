@@ -10,7 +10,9 @@ export interface Info {
   /** Mailpit has all e-mails of the server. */
   mail: string;
   admin_mail: string;
+  /** Tests run at the same time, and `signIn` changes the settings. This one has shortcuts. */
   admin: Person;
+  /** 0: switches shortcuts on. 1: no shortcuts, in English. 2: changes the language. */
   admins: Person[];
   reviewers: Person[];
   persian: Person;

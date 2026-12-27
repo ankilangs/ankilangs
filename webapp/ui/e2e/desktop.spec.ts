@@ -99,7 +99,7 @@ test("invite a reviewer, and undo all their changes", async ({
   page,
   browser,
 }) => {
-  await signIn(page, info().admin);
+  await signIn(page, info().admins[1]!);
   await page.goto("/accounts");
   await page.getByRole("button", { name: "Invite a reviewer" }).click();
   await page.getByLabel("Name", { exact: true }).fill("Bea");
@@ -190,7 +190,7 @@ test("sentence deck: edit, undo, comment, confirm, record", async ({
 });
 
 test("sentence deck: the admin adds and deletes a note", async ({ page }) => {
-  await signIn(page, info().admin);
+  await signIn(page, info().admins[1]!);
   await page.goto("/decks/en_to_en_natural_english");
   await page.getByRole("button", { name: "Add a word" }).click();
   const form = page.getByRole("form", { name: "Note" });
@@ -379,7 +379,7 @@ test("a pair has two recordings", async ({ page }) => {
 });
 
 test("the app in German: help, cards, history", async ({ page }) => {
-  await signIn(page, info().admins[1]!);
+  await signIn(page, info().admins[2]!);
   await page.goto("/profile");
   await page.getByLabel(/^Language of the app/).selectOption("de");
   await expect(page.getByText("Tastenkürzel benutzen")).toBeVisible();
