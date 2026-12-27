@@ -21,6 +21,7 @@ export const KEY_GROUPS: Record<KeyGroup, [title: string, rows: Row[]]> = {
       [["→", "J"], "Next card, without a check"],
       [["←", "K"], "Card before"],
       [["E"], "Edit, in a deck made of sentences"],
+      [["N"], "Add a word"],
       [["/"], "Search"],
     ],
   ],

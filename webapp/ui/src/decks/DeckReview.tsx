@@ -21,6 +21,7 @@ import { Icon } from "../ui/Icon";
 import { Key } from "../ui/Shortcuts";
 import { useKeys } from "../ui/keys";
 import { toast } from "../ui/toast";
+import { AddWord } from "./AddWord";
 import { CardPreview } from "./CardPreview";
 import { AnswerSwitch, CardTitle, useAnswers, useCurrentInView } from "./parts";
 
@@ -53,6 +54,8 @@ export default function DeckReview({ deckId }: { deckId: string }) {
   const [query, setQuery] = useState("");
   const [current, setCurrent] = useState("");
   const [showList, setShowList] = useState(false);
+  const [adding, setAdding] = useState(false);
+  const account = useAccount();
 
   const load = useCallback(async () => {
     try {
@@ -107,6 +110,7 @@ export default function DeckReview({ deckId }: { deckId: string }) {
       },
     ]);
     void load();
+    return id;
   };
   const confirm = () => {
     if (!cards || !note) return;
@@ -130,6 +134,24 @@ export default function DeckReview({ deckId }: { deckId: string }) {
     if (next) select(notes.indexOf(next));
     else if (filter !== "all") setCurrent("");
   };
+  const mayAdd =
+    !!cards &&
+    (account.role === "admin" ||
+      [cards.deck.source, cards.deck.target].some((l) =>
+        account.locales.includes(l),
+      ));
+  const add = (title: string, op: Op) => {
+    const id = send(title, [op]);
+    const stop = queue.onSent((sent, result) => {
+      if (sent.id !== id) return;
+      stop();
+      const concept = result.results[0]?.concept;
+      if (concept) setCurrent(`${concept} `);
+    });
+    setAdding(false);
+    setQuery("");
+    setFilter("all");
+  };
   useKeys({
     c: confirm,
     ArrowRight: () => select(index + 1),
@@ -137,6 +159,7 @@ export default function DeckReview({ deckId }: { deckId: string }) {
     j: () => select(index + 1),
     k: () => select(index - 1),
     "/": () => search.current?.select(),
+    n: () => mayAdd && setAdding(true),
   });
 
   if (problem && !cards)
@@ -173,6 +196,15 @@ export default function DeckReview({ deckId }: { deckId: string }) {
           <a {...link("/help#decks")}>More in the help</a>
         </HelpTip>
         <span className="grow" />
+        {mayAdd && (
+          <button
+            type="button"
+            className="btn small"
+            onClick={() => setAdding(true)}
+          >
+            Add a word <Key>N</Key>
+          </button>
+        )}
         <button
           type="button"
           className="btn small onlyphone"
@@ -244,6 +276,9 @@ export default function DeckReview({ deckId }: { deckId: string }) {
           )}
         </main>
       </div>
+      {adding && (
+        <AddWord cards={cards} onAdd={add} onClose={() => setAdding(false)} />
+      )}
       {note && (
         <footer className="bottom">
           <button

@@ -73,7 +73,7 @@ OPS = {
     "add_word": {"concept": CAT, "locale": "es_es", "text": "x"},
     "set_role": {"concept": CAT, "word": "w00010", "role": "main", "old": "main"},
     "delete_word": {"word": "w00010"},
-    "create_concept": {"label": "x"},
+    "create_concept": {"label": "x", "words": {"es_es": "x"}},
     "update_concept": {
         "concept": CAT,
         "field": "clarification",
@@ -110,6 +110,7 @@ OPS = {
     "delete_sentence_note": {"note": "s0001"},
 }
 FOR_REVIEWERS = {
+    "create_concept",
     "set_word",
     "update_word",
     "set_audio",

@@ -429,3 +429,12 @@ in the dialog "Shortcuts", in the help or in the profile. The admin can do it fo
 ### 55. The preview of a card is as wide as a phone
 
 At most 23rem. A sentence breaks into lines as it does for most learners. The fonts are the ones of the deck.
+
+### 56. Reviewers add words in a deck
+
+"Add a word" in a deck makes a new concept with a word in both languages of the deck, and in English. Reviewers see decks and not the table,
+so they look for it there. The server asks for a word in one of their languages. Only that word counts as checked.
+
+- **The concept is in the list, so all decks with this list get it.** Until the other languages have a word, their decks show the
+  problem "no word". Only an admin adds these words, with the to-do list "word missing".
+- **A meaning is asked only if the word has several.** It becomes the hint and a part of the name.

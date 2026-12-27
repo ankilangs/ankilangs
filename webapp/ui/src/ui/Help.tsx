@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from "react";
 import { useAccount } from "../lib/app";
 import { link } from "../lib/router";
+import { ConceptSection } from "./ConceptHelp";
 import { Frame } from "./Frame";
 import { useShortcuts } from "./keys";
 import {
@@ -66,6 +67,7 @@ export default function HelpPage() {
         </li>
       </ol>,
     ],
+    ["concepts", "Words and concepts", <ConceptSection key="concepts" />],
     [
       "decks",
       "Check the cards of a deck",
@@ -93,6 +95,10 @@ export default function HelpPage() {
             same question.
           </li>
         </ul>
+        <p>
+          Is a word missing? “Add a word” at the top of a deck adds it, with its
+          card.
+        </p>
         <p>
           Decks with letters, sounds and minimal pairs cannot be edited here.
           You can check them and write comments.

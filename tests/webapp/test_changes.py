@@ -210,6 +210,21 @@ def test_an_id_of_a_deleted_concept_is_not_used_again(server, admin):
     assert admin.fails(op)["code"] == "exists"
 
 
+def test_a_reviewer_adds_a_concept_to_a_deck(server, ana):
+    op = {"op": "create_concept", "label": "the bench", "lists": ["words"]}
+    words = {"en_us": "the bench", "es_es": "el banco"}
+    result = ana.send(op | {"words": words})["results"][0]
+    note = {n.concept: n for n in server.store.notes("deck")}[result["concept"]]
+    assert (note.source_text, note.target_text) == ("the bench", "el banco")
+    # Only the word in their own language counts as checked.
+    checked = {c.word for c in server.data.checked}
+    assert result["words"]["es_es"] in checked
+    assert result["words"]["en_us"] not in checked
+    other = op | {"label": "the desk", "words": {"de_de": "der Tisch"}}
+    assert ana.fails(other, status=403)["code"] == "forbidden"
+    assert ana.fails(op, status=403)["code"] == "forbidden"
+
+
 def test_a_new_deck_that_builds_on_another_one(server, admin):
     admin.send(
         {"op": "create_list", "id": "more", "name": "More words"},

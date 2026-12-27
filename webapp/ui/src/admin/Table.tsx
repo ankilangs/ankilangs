@@ -177,8 +177,9 @@ export default function TablePage() {
         </button>
         <HelpTip about="the signs in the table">
           <p>
-            One line per concept, one column per language. Double-click a word
-            to edit it. Click a concept to see all its languages.
+            One line per concept (a meaning), one column per language with its
+            word. Double-click a word to edit it. Click a concept to see all its
+            languages.
           </p>
           <p>
             <b>Green dot:</b> text and audio are checked. <b>Ring:</b> only one

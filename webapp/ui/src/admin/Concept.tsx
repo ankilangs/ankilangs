@@ -20,6 +20,7 @@ import { go, link } from "../lib/router";
 import { useStore } from "../lib/store";
 import type { ConceptDetails, ConceptWord, Op, Role } from "../lib/types";
 import { ask, Dialog } from "../ui/Dialog";
+import { ConceptTip } from "../ui/ConceptHelp";
 import { Icon, IconButton } from "../ui/Icon";
 import { Key } from "../ui/Shortcuts";
 import { edit, rows } from "./store";
@@ -213,7 +214,7 @@ function Meaning({
   return (
     <section className="box" aria-label="Meaning">
       <h2>
-        Meaning
+        Meaning <ConceptTip />
         {d.picture && (
           <img
             src={`/media/images/${encodeURIComponent(d.picture)}`}
@@ -966,6 +967,10 @@ export function NewConcept({
   const [words, setWords] = useState<Record<string, string>>({});
   return (
     <Dialog title="New concept" onClose={onClose} wide>
+      <p className="row nowrap">
+        <span>One meaning, with its word in each language.</span>
+        <ConceptTip />
+      </p>
       <form
         className="stack"
         onSubmit={(e) => {

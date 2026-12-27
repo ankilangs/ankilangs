@@ -1685,3 +1685,17 @@ button.helptip[aria-expanded="true"] {
 .cardbox h2 .row {
   flex-wrap: nowrap;
 }
+
+table.example {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.95rem;
+}
+table.example :is(th, td) {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--line);
+  text-align: start;
+}
+table.example th {
+  background: var(--surface-2);
+}

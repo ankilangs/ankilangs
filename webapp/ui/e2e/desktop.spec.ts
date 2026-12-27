@@ -304,3 +304,29 @@ test("the admin switches shortcuts for a person; no play button without audio", 
   );
   await expect(spanish.getByRole("button", { name: /^Play/ })).toHaveCount(0);
 });
+
+test("a reviewer adds a word to a deck", async ({ page }) => {
+  await signIn(page, info().reviewers[5]!);
+  await page.goto("/decks/en_to_es_625");
+  await page.getByRole("button", { name: "Add a word" }).click();
+  const dialog = page.getByRole("dialog", { name: "Add a word" });
+  await dialog.getByRole("button", { name: /^Help/ }).click();
+  await expect(dialog.getByText("la orilla")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeVisible();
+
+  await dialog.getByLabel("English", { exact: true }).fill("the dog");
+  await dialog.getByLabel("Spanish").fill("el can");
+  await dialog.getByRole("button", { name: "Add" }).click();
+  await expect(dialog.getByRole("alert")).toContainText("“the dog” already");
+  await dialog.getByLabel("English", { exact: true }).fill("the hedgehog");
+  await dialog.getByLabel("Spanish").fill("el erizo");
+  await dialog.getByRole("button", { name: "Add" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "the hedgehog ↔ el erizo",
+  );
+  await expect(page.locator(".list [aria-current]")).toBeInViewport();
+  await page.getByRole("button", { name: "Undo", exact: true }).click();
+  await page.getByLabel("Search").fill("hedgehog");
+  await expect(page.getByText("No cards here.")).toBeVisible();
+});

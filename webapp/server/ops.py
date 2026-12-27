@@ -475,6 +475,8 @@ class DeleteWord(Op):
 
 
 class CreateConcept(Op):
+    """Reviewers need a word in one of their languages. The other words are not checked."""
+
     op: Literal["create_concept"]
     label: ShortText
     clarification: Text = ""
@@ -482,6 +484,10 @@ class CreateConcept(Op):
     lists: list[Id] = []
     words: dict[Locale, ShortText] = {}
     explanations: dict[Locale, ShortText] = {}
+    reviewer = True
+
+    def locales(self, ctx: Context) -> set[str]:
+        return set(self.words)
 
     def apply(self, ctx: Context) -> Row:
         id_ = ctx.new_id("concept")
@@ -501,6 +507,9 @@ class CreateConcept(Op):
             text = _clean_text(value, "words")
             words[locale] = _find_or_create(ctx, locale, text, "")
             _link(ctx, id_, words[locale], MAIN)
+            if ctx.knows(locale):
+                about = {"concept_id": id_, "word_id": words[locale]}
+                ctx.check("word", word_value(text), **about)
         for locale, value in self.explanations.items():
             key = {"concept_id": id_, "locale": locale}
             ctx.tx.set("concept_locale", key, explanation=_clean(value))
