@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from datetime import datetime
 from typing import Annotated, Any, Literal
 
-from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Request, Response
+from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from pydantic import BaseModel, ConfigDict, Field
@@ -83,6 +83,10 @@ class ApiKeyBody(Body):
     label: Annotated[str, Field(max_length=100)] = ""
 
 
+class DeleteFeedbackBody(Body):
+    ids: list[int]
+
+
 class FeedbackBody(Body):
     # A note can be gone, and the message is still useful.
     deck: Annotated[str, Field(pattern=r"^[a-z0-9_]{0,60}$")] = ""
@@ -130,7 +134,7 @@ def create_app(
     accounts = Accounts(store, mailer, config.ui_url or config.public_url)
     cookie = "__Host-session" if config.https else "session"
 
-    feedback = Feedback(store, mailer, config.mail_to, config.public_url)
+    feedback = Feedback(store)
     notifier = None
     if mailer and config.mail_to:
         notifier = Notifier(store, mailer, config.mail_to, config.public_url)
@@ -496,29 +500,20 @@ def create_app(
     # ------------------------------------------------------------ Feedback of visitors
 
     @app.post("/api/feedback", status_code=204)
-    def send_feedback(
-        body: FeedbackBody, request: Request, background: BackgroundTasks
-    ) -> None:
+    def send_feedback(body: FeedbackBody, request: Request) -> None:
         text, contact = body.text.strip(), " ".join(body.contact.split())
         if not text:
             message = "the text is empty"
             raise HTTPException(422, error_body("invalid", message, "text"))
         feedback.add(_address(request), body.deck, body.note, text, contact)
-        title = views.note_title(store, config.source_dir, body.deck, body.note)
-        background.add_task(feedback.tell, body.deck, body.note, title, text, contact)
 
     @app.get("/api/feedback")
     def get_feedback(_: AdminInBrowser) -> list[Row]:
-        folder = config.source_dir
-        return [
-            m | {"title": views.note_title(store, folder, m["deck_id"], m["note_id"])}
-            for m in feedback.messages()
-        ]
+        return views.with_titles(store, feedback.messages())
 
-    @app.delete("/api/feedback/{message_id}", status_code=204)
-    def close_feedback(message_id: int, _: AdminInBrowser) -> None:
-        if not feedback.close(message_id):
-            raise HTTPException(404, error_body("not_found", "closed already"))
+    @app.post("/api/feedback/delete", status_code=204)
+    def delete_feedback(body: DeleteFeedbackBody, _: AdminInBrowser) -> None:
+        feedback.delete(body.ids)
 
     # ------------------------------------------------------------ Comments and changes
 

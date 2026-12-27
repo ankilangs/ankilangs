@@ -597,13 +597,22 @@ def one_note(
     return page | {"notes": [note] if note else [], "examples": []}
 
 
-def note_title(store: Store, source_dir: Path, deck_id: str, note_id: str) -> str:
+def with_titles(store: Store, messages: list[Row]) -> list[Row]:
+    """The messages of visitors, with the texts of their notes. Gone notes have no title."""
     data = store.data
-    if not note_id or deck_id not in {*data.decks, *data.sentence_decks}:
-        return ""
-    note = _note_of(cards(store, source_dir, deck_id, None), note_id)
-    if note is None:
-        return ""
+    decks = {m["deck_id"] for m in messages if m["note_id"]}
+    pages = {
+        d: cards(store, store.source_dir, d, None)
+        for d in decks & {*data.decks, *data.sentence_decks}
+    }
+    for m in messages:
+        page = pages.get(m["deck_id"]) if m["note_id"] else None
+        note = _note_of(page, m["note_id"]) if page else None
+        m["title"] = _title(note) if note else ""
+    return messages
+
+
+def _title(note: Row) -> str:
     return note.get("title") or f"{note['source_text']} ↔ {note['target_text']}"
 
 

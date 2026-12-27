@@ -691,11 +691,13 @@ const messages: Messages = {
   "If you have no account": "Si vous n’avez pas de compte",
   "You can read everything here without cookies and without tracking. Your browser sends its IP address, because the server needs it for the answer. The app does not save it.":
     "Vous pouvez tout lire ici sans cookies et sans suivi. Votre navigateur envoie son adresse IP, car le serveur en a besoin pour répondre. L’application ne l’enregistre pas.",
-  "If you send feedback, we save your text, the time, the card that it is about, and your contact if you write one. We use the contact only to answer you. Your IP address stays in memory for about an hour, to limit the number of messages. Only the admins read your message, also as an e-mail. They delete it when they are done, at the latest after 12 months. Backups keep it for up to 14 more days.":
-    "Si vous envoyez un commentaire, nous enregistrons votre texte, l’heure, la carte concernée et votre contact si vous en donnez un. Nous utilisons le contact uniquement pour vous répondre. Votre adresse IP reste en mémoire environ une heure, pour limiter le nombre de messages. Seuls les administrateurs lisent votre message, aussi par e-mail. Ils le suppriment quand ils ont terminé, au plus tard après 12 mois. Les sauvegardes le gardent jusqu’à 14 jours de plus.",
+  "If you send feedback, we save your text, the time, the card that it is about, and your contact if you write one. We use the contact only to answer you. Your IP address stays only in memory, for a short time, to limit the number of messages. Only the admins read your message, also as an e-mail. They delete it when they are done, at the latest after 12 months. Backups keep it for up to 14 more days.":
+    "Si vous envoyez un commentaire, nous enregistrons votre texte, l’heure, la carte concernée et votre contact si vous en donnez un. Nous utilisons le contact uniquement pour vous répondre. Votre adresse IP reste seulement en mémoire, pour une courte durée, pour limiter le nombre de messages. Seuls les administrateurs lisent votre message, aussi par e-mail. Ils le suppriment quand ils ont terminé, au plus tard après 12 mois. Les sauvegardes le gardent jusqu’à 14 jours de plus.",
   "The reason is our interest to correct mistakes (GDPR, article 6.1.f). You can object to this.":
     "La raison est notre intérêt à corriger les erreurs (RGPD, article 6.1.f). Vous pouvez vous y opposer.",
   "What we save if you have an account":
     "Ce que nous enregistrons si vous avez un compte",
+  "We have too many messages now. Try again in some days.":
+    "Nous avons trop de messages en ce moment. Réessayez dans quelques jours.",
 };
 export default messages;

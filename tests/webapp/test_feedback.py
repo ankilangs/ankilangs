@@ -5,6 +5,7 @@ import json
 import pytest
 
 from webapp.server.feedback import client_of
+from webapp.server.notify import Notifier
 
 ADDRESS = "ada@example.org"
 DECK, NOTE = "en_de", "c0004"
@@ -14,6 +15,11 @@ def _send(person, status=204, **body):
     answer = person.http.post("/api/feedback", json=body)
     assert answer.status_code == status, answer.text
     return answer.json() if status != 204 else None
+
+
+def _delete(admin, *ids):
+    answer = admin.http.post("/api/feedback/delete", json={"ids": ids})
+    assert answer.status_code == 204, answer.text
 
 
 def test_a_visitor_reads_decks_but_no_names_or_comments(server, ana):
@@ -49,14 +55,23 @@ def test_an_old_link_works_after_notes_were_joined_or_deleted(server):
     assert visitor.http.get("/api/decks/nothing/notes/c0001").status_code == 404
 
 
-def test_feedback_until_an_admin_closes_it(server, admin):
+def test_feedback_until_an_admin_deletes_it(server, admin):
     _send(server.visitor(), deck=DECK, note=NOTE, text=" Wrong! ", contact="a@b.org")
     (message,) = admin.get("feedback")
     assert (message["text"], message["contact"]) == ("Wrong!", "a@b.org")
     assert message["title"]
-    assert admin.http.delete(f"/api/feedback/{message['id']}").status_code == 204
+    _delete(admin, message["id"])
     assert admin.get("feedback") == []
-    assert admin.http.delete(f"/api/feedback/{message['id']}").status_code == 404
+
+
+def test_delete_many_messages(server, admin):
+    visitor = server.visitor()
+    for text in "abcd":
+        _send(visitor, text=text)
+        server.clock.wait(seconds=11)
+    d, c, b, _ = admin.get("feedback")
+    _delete(admin, d["id"], b["id"], c["id"], 999)
+    assert [m["text"] for m in admin.get("feedback")] == ["a"]
 
 
 def test_feedback_changes_no_data(server, admin):
@@ -85,11 +100,12 @@ def test_wrong_feedback(server, body):
 
 def test_limit_and_time_to_live(server, admin):
     visitor = server.visitor()
-    for _ in range(5):
-        _send(visitor, text="x")
+    _send(visitor, text="x")
+    server.clock.wait(seconds=5)
     assert _send(visitor, status=429, text="x")["errors"][0]["code"] == "too_many"
-    server.clock.wait(minutes=61)
+    server.clock.wait(seconds=6)
     _send(visitor, text="y")
+    assert len(admin.get("feedback")) == 2
     server.clock.wait(days=366)
     assert [m["text"] for m in type(admin)(server, admin.id).get("feedback")] == []
 
@@ -99,19 +115,39 @@ def test_one_household_counts_as_one():
     assert client_of("192.0.2.1") != client_of("192.0.2.2")
 
 
-def test_email_to_the_admins(server, monkeypatch):
-    feedback = server.app.state.feedback
-    monkeypatch.setattr(feedback, "to", (ADDRESS,))
+def test_one_email_for_all_messages(server, admin):
+    notifier = Notifier(server.store, server.mailer, (ADDRESS,), "https://al.example")
+    visitor = server.visitor()
     text = "Wrong!\nSubject: x"
-    _send(server.visitor(), deck=DECK, note=NOTE, text=text, contact="Eve\n x")
+    _send(visitor, deck=DECK, note=NOTE, text=text, contact="Eve\n x")
+    server.clock.wait(minutes=20)
+    _send(visitor, text="Nice")
+    server.clock.wait(minutes=20)
+    assert not notifier.check_feedback()
+
+    server.clock.wait(minutes=20)
+    assert notifier.check_feedback()
     ((to, mail),) = server.mailer.sent
     assert to == ADDRESS
-    assert "Wrong!" in mail and "Contact: Eve x" in mail
-    assert f"/n/{DECK}/{NOTE}" in mail
+    assert f": https://al.example/n/{DECK}/{NOTE}\n    Wrong!\n    Subject: x\n" in mail
+    assert "    Contact: Eve x\n" in mail and "General\n    Nice\n" in mail
+    assert not notifier.check_feedback()
 
-    class Broken:
-        def send(self, *_):
-            raise OSError("no connection")
 
-    monkeypatch.setattr(feedback, "mailer", Broken())
-    _send(server.visitor(), text="y")  # saved anyway
+def test_no_email_about_deleted_messages(server, admin):
+    notifier = Notifier(server.store, server.mailer, (ADDRESS,), "")
+    _send(server.visitor(), text="x")
+    _delete(admin, admin.get("feedback")[0]["id"])
+    server.clock.wait(days=1)
+    assert not notifier.check_feedback()
+
+
+def test_too_many_messages(server, admin, monkeypatch):
+    monkeypatch.setattr("webapp.server.feedback.MAX_STORED", 1)
+    visitor = server.visitor()
+    _send(visitor, text="x")
+    server.clock.wait(seconds=11)
+    _send(visitor, status=429, text="y")
+    server.clock.wait(seconds=11)
+    _delete(admin, admin.get("feedback")[0]["id"])
+    _send(visitor, text="z")

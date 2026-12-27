@@ -692,11 +692,13 @@ const messages: Messages = {
   "If you have no account": "Wenn du kein Konto hast",
   "You can read everything here without cookies and without tracking. Your browser sends its IP address, because the server needs it for the answer. The app does not save it.":
     "Du kannst hier alles ohne Cookies und ohne Tracking lesen. Dein Browser sendet seine IP-Adresse, weil der Server sie für die Antwort braucht. Die App speichert sie nicht.",
-  "If you send feedback, we save your text, the time, the card that it is about, and your contact if you write one. We use the contact only to answer you. Your IP address stays in memory for about an hour, to limit the number of messages. Only the admins read your message, also as an e-mail. They delete it when they are done, at the latest after 12 months. Backups keep it for up to 14 more days.":
-    "Wenn du Feedback sendest, speichern wir deinen Text, die Zeit, die Karte, um die es geht, und deinen Kontakt, wenn du einen angibst. Wir benutzen den Kontakt nur, um dir zu antworten. Deine IP-Adresse bleibt etwa eine Stunde im Arbeitsspeicher, um die Zahl der Nachrichten zu begrenzen. Nur die Admins lesen deine Nachricht, auch als E-Mail. Sie löschen sie, wenn sie fertig sind, spätestens nach 12 Monaten. Backups behalten sie bis zu 14 Tage länger.",
+  "If you send feedback, we save your text, the time, the card that it is about, and your contact if you write one. We use the contact only to answer you. Your IP address stays only in memory, for a short time, to limit the number of messages. Only the admins read your message, also as an e-mail. They delete it when they are done, at the latest after 12 months. Backups keep it for up to 14 more days.":
+    "Wenn du Feedback sendest, speichern wir deinen Text, die Zeit, die Karte, um die es geht, und deinen Kontakt, wenn du einen angibst. Wir benutzen den Kontakt nur, um dir zu antworten. Deine IP-Adresse bleibt nur kurze Zeit und nur im Arbeitsspeicher, um die Zahl der Nachrichten zu begrenzen. Nur die Admins lesen deine Nachricht, auch als E-Mail. Sie löschen sie, wenn sie fertig sind, spätestens nach 12 Monaten. Backups behalten sie bis zu 14 Tage länger.",
   "The reason is our interest to correct mistakes (GDPR, article 6.1.f). You can object to this.":
     "Der Grund ist unser Interesse, Fehler zu korrigieren (DSGVO, Artikel 6.1.f). Du kannst dem widersprechen.",
   "What we save if you have an account":
     "Was wir speichern, wenn du ein Konto hast",
+  "We have too many messages now. Try again in some days.":
+    "Wir haben gerade zu viele Nachrichten. Versuch es in einigen Tagen noch einmal.",
 };
 export default messages;

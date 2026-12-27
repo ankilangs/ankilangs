@@ -1,6 +1,6 @@
-"""Tells the admins by e-mail what reviewers changed or wrote. Optional: `AL_MAIL_TO`.
+"""Tells the admins by e-mail what reviewers changed, and what visitors wrote. Optional: `AL_MAIL_TO`.
 
-One e-mail when the reviewers stopped to work, not one per change. Only checks are no reason for one.
+One e-mail when the people stopped to work, not one per change or message. Only checks are no reason for one.
 """
 
 import json
@@ -10,6 +10,7 @@ import threading
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 
+from webapp.server import views
 from webapp.server.db import Row
 from webapp.server.outside import Mailer
 from webapp.server.store import Store
@@ -19,6 +20,9 @@ LATEST = timedelta(hours=24)  # if somebody works all day
 EVERY_SECONDS = 60
 MAX_LINES = 40  # per person
 LAST = "notified_change"  # the number of the last change that was in an e-mail
+LAST_FEEDBACK = "notified_feedback"  # the same for messages of visitors
+
+END = "To stop these e-mails, remove AL_MAIL_TO from the settings of the server."
 
 log = logging.getLogger(__name__)
 
@@ -33,16 +37,16 @@ class Notifier:
             newest = self.store.row("SELECT coalesce(max(number), 0) AS n FROM change")
             self._save(newest["n"] if newest else 0)
 
-    def _last(self) -> int | None:
-        row = self.store.row("SELECT value FROM state WHERE name = ?", LAST)
+    def _last(self, name: str = LAST) -> int | None:
+        row = self.store.row("SELECT value FROM state WHERE name = ?", name)
         return int(row["value"]) if row else None
 
-    def _save(self, number: int) -> None:
+    def _save(self, number: int, name: str = LAST) -> None:
         with self.store.writing() as conn:
             conn.execute(
                 "INSERT INTO state VALUES (?, ?) "
                 "ON CONFLICT(name) DO UPDATE SET value = excluded.value",
-                (LAST, str(number)),
+                (name, str(number)),
             )
 
     def check(self) -> bool:
@@ -61,14 +65,42 @@ class Notifier:
         news = [c for c in changes if not _only_checks(c)]
         if not news:
             return False
-        now = self.store.clock()
-        if now - _time(news[-1]) < QUIET and now - _time(news[0]) < LATEST:
+        if not self._is_time(news):
             return False
-        subject, text = self._message(changes)
-        for address in self.to:
-            self.mailer.send(address, subject, text)
+        self._send(*self._message(changes))
         self._save(changes[-1]["number"])
         return True
+
+    def check_feedback(self) -> bool:
+        messages = self.store.rows(
+            "SELECT * FROM feedback WHERE id > ? ORDER BY id",
+            self._last(LAST_FEEDBACK) or 0,
+        )
+        if not messages or not self._is_time(messages):
+            return False
+        parts = []
+        for m in views.with_titles(self.store, messages[:MAX_LINES]):
+            note = f"{m['deck_id']}/{m['note_id']}"
+            lines = [f"{m['title'] or note}: {self.url}/n/{note}"]
+            lines = lines if m["note_id"] else [m["deck_id"] or "General"]
+            lines += [f"    {line}" for line in m["text"].splitlines()]
+            lines += [f"    Contact: {m['contact']}"] if m["contact"] else []
+            parts.append("\n".join(lines))
+        if len(messages) > MAX_LINES:
+            parts.append(f"… and {len(messages) - MAX_LINES} more")
+        parts += [f"All messages: {self.url}/feedback", END]
+        subject = f"AnkiLangs: {_count(len(messages), 'message')} from visitors"
+        self._send(subject, "\n\n".join(parts) + "\n")
+        self._save(messages[-1]["id"], LAST_FEEDBACK)
+        return True
+
+    def _is_time(self, news: list[Row]) -> bool:
+        now = self.store.clock()
+        return now - _time(news[-1]) >= QUIET or now - _time(news[0]) >= LATEST
+
+    def _send(self, subject: str, text: str) -> None:
+        for address in self.to:
+            self.mailer.send(address, subject, text)
 
     def _message(self, changes: list[Row]) -> tuple[str, str]:
         by_person: dict[str, list[Row]] = defaultdict(list)
@@ -93,11 +125,8 @@ class Notifier:
                     ]
                 )
             )
-        end = (
-            "To stop these e-mails, remove AL_MAIL_TO from the settings of the server."
-        )
         subject = f"AnkiLangs: {_count(total, 'change')} by reviewers"
-        return subject, "\n\n".join([*parts, end]) + "\n"
+        return subject, "\n\n".join([*parts, END]) + "\n"
 
     # ------------------------------------------------------------ In the background
 
@@ -112,11 +141,12 @@ class Notifier:
         while not self._stop.wait(wait):
             try:
                 self.check()
+                self.check_feedback()
                 wait = EVERY_SECONDS
             except (OSError, smtplib.SMTPException) as e:
-                # Nothing is lost: the next e-mail has these changes too.
+                # Nothing is lost: the next e-mail has the same news.
                 wait = min(wait * 2, 3600)
-                log.warning("No e-mail about changes, next try in %s s: %s", wait, e)
+                log.warning("No e-mail to the admins, next try in %s s: %s", wait, e)
 
 
 def _only_checks(change: Row) -> bool:

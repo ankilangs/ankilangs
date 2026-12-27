@@ -44,6 +44,7 @@ export const KNOWN = [
   msg("Longer than {n} seconds."),
   msg("This link is too old. Ask for a new one."),
   msg("Too many tries. Wait a little."),
+  msg("We have too many messages now. Try again in some days."),
   msg("This is not an e-mail address."),
   msg("The e-mail address or the password is wrong."),
   msg("Use at least {n} characters."),

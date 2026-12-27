@@ -40,6 +40,9 @@ class Limits:
     def use(self, key: str, count: int, minutes: float) -> None:
         now = self.store.clock().timestamp()
         with self.lock:
+            # No address stays longer than necessary. No limit is about more than an hour.
+            for old in [k for k, t in self.times.items() if t[-1] < now - 3600]:
+                del self.times[old]
             if len(self.times) > 10_000:
                 self.times.clear()
             times = self.times[key]

@@ -55,7 +55,7 @@ ADMIN_IN_BROWSER = {
     "POST /api/keys",
     "DELETE /api/keys/{key_id}",
     "GET /api/feedback",
-    "DELETE /api/feedback/{message_id}",
+    "POST /api/feedback/delete",
 }
 
 CAT = "c0004"

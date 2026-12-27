@@ -9,6 +9,9 @@ export interface About {
   title: string;
 }
 
+/** For people who send many messages. Only until they close the page. */
+const last = { contact: "" };
+
 /** A message that only the admins read. It changes nothing. */
 export function FeedbackForm({
   about,
@@ -18,7 +21,7 @@ export function FeedbackForm({
   onClose: () => void;
 }) {
   const [text, setText] = useState("");
-  const [contact, setContact] = useState("");
+  const [contact, setContact] = useState(last.contact);
   const [state, setState] = useState<"open" | "sending" | "sent">("open");
   const [problem, setProblem] = useState("");
   const send = async (e: FormEvent) => {
@@ -29,6 +32,7 @@ export function FeedbackForm({
     try {
       const { deck = "", note = "" } = about ?? {};
       await post("/api/feedback", { deck, note, text, contact });
+      last.contact = contact;
       setState("sent");
     } catch (error) {
       setProblem(messageOf(error));

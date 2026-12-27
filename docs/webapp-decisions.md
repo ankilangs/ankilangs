@@ -497,13 +497,14 @@ Like in Ultimate History 0.5.0. Each answer ends with a link to `https://app.ank
 
 ### 61. Everybody can read the decks and send feedback
 
-From Ultimate History, with its limits.
+From Ultimate History, with other limits.
 
 - **Public:** the decks, their cards and the audio. They are in Git and in `/api/export` anyway. Comments, names, the history and the problems
   of a note stay private.
 - **Feedback is a text that only admins read,** with an optional contact. It is no comment and no change, so it is not in the history and cannot
-  be undone. "Done" deletes it. After 12 months it is deleted automatically.
-- **Limits:** 5 messages per hour and household, 100 per hour in total. IP addresses are only in memory.
-- **Each message is one e-mail at once** to `AL_MAIL_TO`. If that fails, it is still on the page "Feedback".
+  be undone. Admins select and delete many at once. After 12 months it is deleted automatically.
+- **Limits:** one message every 10 seconds per household, because some people review a whole deck. (Ultimate History has 5 per hour.) No more
+  than 2000 stored messages, so that nobody can fill the disk. IP addresses are only in memory.
+- **One e-mail for many messages** to `AL_MAIL_TO`, 30 minutes after the last one, like for the changes of reviewers.
 - **A link on an old card finds the note that its concept was joined with.** If there is none, the page says that the card is gone.
 - **Search engines do not list the app.** The website is the better first page for learners.

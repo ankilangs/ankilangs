@@ -120,7 +120,8 @@ GET    /api/concepts?locales=&filter=         table and to-do lists
 GET    /api/decks/{id}/cards, /api/decks/{id}/problems
 POST   /api/audio                  recording or file → normalized MP3 to listen to, then used in a change
 GET    /api/decks/{id}/notes/{note}  one note, for the links on the cards of learners (/n/<deck>/<note>)
-POST   /api/feedback               public: a message for the admins, GET and DELETE for admins
+POST   /api/feedback               public: a message for the admins, who read it with GET
+POST   /api/feedback/delete        admins: delete many messages
 GET    /api/export                 public: JSON, and names and hashes of the audio files
        /api/session, /api/accounts, /api/issues, /media/{file}
 ```

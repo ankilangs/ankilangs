@@ -1720,3 +1720,50 @@ table.example th {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* Feedback, for admins */
+.box.messages {
+  overflow: visible;
+}
+.messagetools {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+  padding: 0.5rem 1rem;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+  border-radius: 14px 14px 0 0;
+}
+.messagetools select,
+.messagetools input[type="search"] {
+  width: auto;
+  max-width: 100%;
+}
+.messages ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.messages li {
+  display: flex;
+  gap: 0.8rem;
+  padding: 0.4rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.messages li.selected {
+  background: var(--accent-soft);
+}
+.messages li p {
+  margin: 0.3rem 0;
+}
+.messages li .grow {
+  min-width: 0;
+}
+.messages .hint {
+  margin: 0;
+  padding: 0.6rem 1rem;
+}

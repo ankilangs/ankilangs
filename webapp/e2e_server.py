@@ -17,7 +17,7 @@ from pathlib import Path
 
 import uvicorn
 
-from webapp.server import notify
+from webapp.server import feedback, notify
 from webapp.server.__main__ import _import
 from webapp.server.app import create_app
 from webapp.server.config import Config
@@ -54,6 +54,7 @@ def main() -> None:
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     # The news for the admins come at once, not after half an hour.
     notify.QUIET, notify.EVERY_SECONDS = timedelta(seconds=1), 1
+    feedback.SECONDS = 1
     port = int(os.environ.get("E2E_PORT", "8123"))
     with (
         tempfile.TemporaryDirectory() as folder,
