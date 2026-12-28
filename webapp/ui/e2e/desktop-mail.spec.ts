@@ -22,6 +22,8 @@ test.describe("a browser in German", () => {
     await page.goto(linkIn(confirm.Text));
     await expect(page.getByText(`${address} für dein Konto`)).toBeVisible();
     await page.getByRole("button", { name: "Ja, weiter" }).click();
+    // Without this, the next page stops the request.
+    await page.waitForURL((url) => url.pathname === "/");
     await page.goto("/profile");
     await expect(page.getByText(`Deine Adresse: ${address}`)).toBeVisible();
     await page.getByRole("button", { name: "Abmelden" }).click();
