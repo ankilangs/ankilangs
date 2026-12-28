@@ -43,6 +43,7 @@ export interface Account {
   known_locales: string[];
   can_read_ipa: boolean;
   license_accepted_at: string | null;
+  rights_confirmed_at: string | null;
   settings: Settings;
   has_password: boolean;
 }

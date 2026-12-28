@@ -108,7 +108,7 @@ class Server:
 
     def person(self, name: str, *locales: str, role: str = "reviewer") -> Person:
         account = self.accounts.create(name, list(locales), role)
-        self.accounts.update(account["id"], license_accepted_at="2026-01-01")
+        self.accounts.update(account["id"], rights_confirmed_at="2026-01-01")
         return Person(self, account["id"])
 
     def visitor(self) -> Person:

@@ -233,15 +233,21 @@ def test_reviewers_undo_only_their_own_changes(server, admin, ana):
     assert ana.get("changes") == []
 
 
-def test_license_comes_before_the_first_change(server, admin):
+def test_license_and_rights_come_before_the_first_change(server, admin):
     link = admin.http.post(
         "/api/accounts", json={"name": "Eva", "locales": ["es_es"]}
     ).json()
     eva = type(admin)(server, link["id"])
     op = {"op": "set_word"} | OPS["set_word"]
     assert eva.send(op, status=403)["errors"][0]["code"] == "forbidden"
-    eva.http.patch("/api/session", json={"accept_license": True})
+    # They accepted the license before the app asked for the rights.
+    server.accounts.update(link["id"], license_accepted_at="2026-01-01")
+    eva.send(op, status=403)
+    eva.http.patch("/api/session", json={"confirm_rights": True})
     eva.send(op)
+    account = server.accounts.get(link["id"])
+    assert account["license_accepted_at"] == "2026-01-01"
+    assert account["rights_confirmed_at"]
 
 
 def test_other_origins_and_hosts_are_refused(server, ana):

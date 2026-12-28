@@ -12,6 +12,8 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 
 ### Changed
 
+- Reviewers confirm that they have the right to share their corrections and recordings. The app asks everybody once, also
+  those who accepted the license before. Until then, it takes no changes from them. The database gets a new column at the start.
 - Up to three messages show at the same time, so a new message does not hide "Undo" of the one before.
 - The help explains better why a phrase such as "good morning" is one concept.
 - After listening, two buttons have clearer names: "No, don't confirm" and "Continue with review".

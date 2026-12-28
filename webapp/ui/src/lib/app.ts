@@ -19,11 +19,19 @@ export async function loadSession(): Promise<Session> {
 }
 
 export function setSession(next: Session): void {
-  const before = session.get()?.account?.id;
+  const before = ready(session.get());
   session.set(next);
-  if (next.account && next.account.id !== before)
-    void queue.open(next.account.id);
+  const id = ready(next);
+  if (id && id !== before) void queue.open(id);
 }
+
+/** Before that, the server refuses each change. */
+export const mustConfirm = (account: Account): boolean =>
+  account.role !== "admin" && !account.rights_confirmed_at;
+
+/** The account that can send changes */
+const ready = (s: Session | null): string | undefined =>
+  s?.account && !mustConfirm(s.account) ? s.account.id : undefined;
 
 /** Inside of the pages, somebody is always signed in. */
 export function useAccount(): Account {

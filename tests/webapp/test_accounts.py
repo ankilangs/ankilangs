@@ -39,7 +39,7 @@ def test_link_is_for_a_person_with_a_button(server, admin):
     assert "httponly" in cookie and "samesite=lax" in cookie
     session = eva.get("session")
     assert session["account"]["name"] == "Eva"
-    assert session["account"]["license_accepted_at"] is None
+    assert session["account"]["rights_confirmed_at"] is None
     # The second device of the same person
     assert _open(server, token)[1].status_code == 204
 

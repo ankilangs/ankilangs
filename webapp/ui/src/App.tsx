@@ -1,7 +1,7 @@
 import { t, ui } from "./lib/i18n";
 import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { messageOf } from "./lib/api";
-import { loadSession, queue, session, useDecks } from "./lib/app";
+import { loadSession, mustConfirm, queue, session, useDecks } from "./lib/app";
 import { usePath } from "./lib/router";
 import { useStore } from "./lib/store";
 import { ReviewPage } from "./review/ReviewPage";
@@ -10,7 +10,7 @@ import { Loading } from "./ui/Frame";
 import { Home } from "./ui/Home";
 import { LoginPage } from "./ui/Login";
 import { Privacy } from "./ui/Privacy";
-import { ProfilePage, Welcome } from "./ui/Profile";
+import { ConfirmAgain, ProfilePage, Welcome } from "./ui/Profile";
 import { useKeys } from "./ui/keys";
 import { Toasts } from "./ui/toast";
 
@@ -98,9 +98,8 @@ function Page(): ReactNode {
         error={url.searchParams.get("error") ?? ""}
       />
     );
-  if (!account.license_accepted_at) {
-    if (account.role !== "admin") return <Welcome />;
-  }
+  if (mustConfirm(account))
+    return account.license_accepted_at ? <ConfirmAgain /> : <Welcome />;
   return (
     <>
       {account.role === "admin" && <PaletteKey />}

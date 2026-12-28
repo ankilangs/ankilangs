@@ -64,7 +64,7 @@ class ProfileBody(Body):
     credit_name: Annotated[str, Field(max_length=100)] | None = None
     known_locales: Annotated[list[Locale], Field(max_length=100)] | None = None
     can_read_ipa: bool | None = None
-    accept_license: Literal[True] | None = None
+    confirm_rights: Literal[True] | None = None
     settings: dict[str, bool | float | str] | None = None
     email: Annotated[str, Field(max_length=300)] | None = None
     password: Annotated[str, Field(max_length=500)] | None = None
@@ -278,7 +278,7 @@ def create_app(
         if caller:
             keys = (
                 "id name credit_name email role locales known_locales can_read_ipa "
-                "license_accepted_at settings has_password"
+                "license_accepted_at rights_confirmed_at settings has_password"
             ).split()
             body["account"] = {k: caller.account[k] for k in keys}
         return body | views.overview(store)
@@ -295,8 +295,9 @@ def create_app(
         )
         if body.credit_name is not None:
             values["credit_name"] = " ".join(body.credit_name.split())
-        if body.accept_license and not account["license_accepted_at"]:
-            values["license_accepted_at"] = store.now
+        if body.confirm_rights:  # the text of the checkbox has the license too
+            for name in ("license_accepted_at", "rights_confirmed_at"):
+                values[name] = account[name] or store.now
         if body.settings is not None:
             settings = {**account["settings"], **body.settings}
             if len(str(settings)) > 5000:
@@ -548,8 +549,8 @@ def create_app(
     @app.post("/api/changes")
     def change(body: ChangeBody, caller: SignedIn) -> Row:
         accounts.limits.use(f"changes of {caller.id}", 600, 10)
-        if not caller.is_admin and not caller.account["license_accepted_at"]:
-            raise _forbidden("accept the license first")
+        if not caller.is_admin and not caller.account["rights_confirmed_at"]:
+            raise _forbidden("confirm your rights and accept the license first")
         ops: list[Any] = body.ops
         return store.apply(
             caller.account,

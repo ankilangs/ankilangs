@@ -557,3 +557,21 @@ test("a reviewer opens the link on a card and goes on to correct it", async ({
     title.split(" ↔ ")[0]!,
   );
 });
+
+test("a reviewer from before confirms their rights once", async ({ page }) => {
+  await signIn(page, info().reviewers[3]!);
+  await page.route("**/api/session", async (route) => {
+    if (route.request().method() !== "GET") return route.continue();
+    const response = await route.fetch();
+    const json = (await response.json()) as { account: object };
+    json.account = { ...json.account, rights_confirmed_at: null };
+    await route.fulfill({ response, json });
+  });
+  await page.goto("/profile");
+  const accept = page.getByRole("button", { name: "Accept and continue" });
+  await accept.click();
+  await expect(accept).toBeVisible();
+  await page.getByLabel("I have the right to share them").check();
+  await accept.click();
+  await expect(page.getByLabel("Name for the credits")).toBeVisible();
+});

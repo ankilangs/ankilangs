@@ -65,7 +65,7 @@ feedback(id, at, deck_id, note_id, text, contact)      -- messages of visitors, 
 issue(id, account_id, kind TEXT, concept_id, word_id, deck_id, text TEXT, state TEXT)
 
 account(id, name, email UNIQUE NULL, password_hash NULL, role, locales, known_locales, can_read_ipa,
-        license_accepted_at, settings, last_visit)
+        license_accepted_at, rights_confirmed_at, settings, last_visit)
 credential(token_hash PRIMARY KEY, account_id, kind TEXT, expires_at)   -- link, session, api key
 change(id TEXT PRIMARY KEY, account_id, at TEXT, title TEXT, ops JSON, inverse JSON)
 ```

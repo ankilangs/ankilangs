@@ -614,8 +614,12 @@ const messages: Messages = {
     "Sé leer el AFI, el alfabeto fonético, por ejemplo {x}",
   "Name for the credits (optional, public)":
     "Nombre para los créditos (opcional, público)",
-  "With this, you accept that your corrections and recordings are public with the license <a>CC BY-SA 4.0</a>, as all of AnkiLangs. <a2>Privacy</a2>":
-    "Con esto aceptas que tus correcciones y grabaciones son públicas con la licencia <a>CC BY-SA 4.0</a>, como todo AnkiLangs. <a2>Privacidad</a2>",
+  "I made my corrections and recordings myself, or I have the right to share them. I agree that they are public with the license <a>CC BY-SA 4.0</a>, as all of AnkiLangs.":
+    "Mis correcciones y grabaciones son mías, o tengo derecho a compartirlas. Acepto que sean públicas con la licencia <a>CC BY-SA 4.0</a>, como todo AnkiLangs.",
+  "The app now asks everybody to confirm this once. Your earlier work stays.":
+    "La aplicación pide ahora a todos que confirmen esto una vez. Tu trabajo anterior se conserva.",
+  "Only upload audio that you recorded, or that you have the right to share.":
+    "Sube solo audio que hayas grabado tú o que tengas derecho a compartir.",
   "Some changes are not sent yet. Connect first.":
     "Algunos cambios todavía no se han enviado. Conéctate primero.",
   "Delete your account?": "¿Borrar tu cuenta?",

@@ -218,6 +218,11 @@ export function SoundPanel({
           {t("Cancel")}
         </button>
       </div>
+      <p className="muted">
+        {t(
+          "Only upload audio that you recorded, or that you have the right to share.",
+        )}
+      </p>
       <input
         ref={file}
         type="file"

@@ -32,7 +32,7 @@ export async function signIn(
   await page.request.post("/api/login/link", { data: { token } });
   await page.request.patch("/api/session", {
     data: {
-      accept_license: true,
+      confirm_rights: true,
       known_locales: ["en_us"],
       settings: { shortcuts },
     },

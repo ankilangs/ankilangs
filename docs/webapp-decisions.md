@@ -541,3 +541,9 @@ From Ultimate History, with other limits.
   lists stay private: they have comments with names. The limit for visitors (decision 61) is also for the table.
 - **Settings of visitors** (shortcuts, IPA, answers, columns) are in the local storage of the browser. The server does not get them.
 - **"About" is for visitors, the help is for people with an account.**
+
+### 65. Reviewers confirm their rights
+
+- **A checkbox that is not selected at the start,** not only a text below a button: people can upload files that are not theirs.
+- **Everybody confirms it once,** also who accepted the license before: the old text did not say it. The old date stays saved.
+- **Changes on the device wait until then,** because the server would refuse them.

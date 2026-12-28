@@ -66,6 +66,56 @@ function KnownLanguages({
   );
 }
 
+function ConfirmRights() {
+  return (
+    <>
+      <label className="check">
+        <input type="checkbox" required />
+        <span>
+          {rich(
+            "I made my corrections and recordings myself, or I have the right to share them. I agree that they are public with the license <a>CC BY-SA 4.0</a>, as all of AnkiLangs.",
+            {
+              a: (x) => (
+                <a href={LICENSE} target="_blank" rel="noreferrer">
+                  {x}
+                </a>
+              ),
+            },
+          )}
+        </span>
+      </label>
+      <button className="btn primary large">{t("Accept and continue")}</button>
+      <p className="muted">
+        <a {...link("/privacy")}>{t("Privacy")}</a>
+      </p>
+    </>
+  );
+}
+
+/** For people who had an account before the app asked for the rights */
+export function ConfirmAgain() {
+  const account = useAccount();
+  const [problem, setProblem] = useState("");
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    save({ confirm_rights: true }).catch((e) => setProblem(messageOf(e)));
+  };
+  return (
+    <main className="page setup">
+      <h1>{t("Hello {name}!", { name: account.name })}</h1>
+      <p>
+        {t(
+          "The app now asks everybody to confirm this once. Your earlier work stays.",
+        )}
+      </p>
+      <form className="stack" onSubmit={submit}>
+        {problem && <p role="alert">{problem}</p>}
+        <ConfirmRights />
+      </form>
+    </main>
+  );
+}
+
 /** The first visit. Short: only what the app must know. */
 export function Welcome() {
   const account = useAccount();
@@ -86,7 +136,7 @@ export function Welcome() {
         known_locales: known,
         credit_name: credit,
         can_read_ipa: ipa,
-        accept_license: true,
+        confirm_rights: true,
       });
       go("/", true); // the start page explains the review, and nothing plays yet
     } catch (e) {
@@ -129,22 +179,7 @@ export function Welcome() {
           />
         </label>
         {problem && <p role="alert">{problem}</p>}
-        <button className="btn primary large">
-          {t("Accept and continue")}
-        </button>
-        <p className="muted">
-          {rich(
-            "With this, you accept that your corrections and recordings are public with the license <a>CC BY-SA 4.0</a>, as all of AnkiLangs. <a2>Privacy</a2>",
-            {
-              a: (x) => (
-                <a href={LICENSE} target="_blank" rel="noreferrer">
-                  {x}
-                </a>
-              ),
-              a2: (x) => <a {...link("/privacy")}>{x}</a>,
-            },
-          )}
-        </p>
+        <ConfirmRights />
       </form>
     </main>
   );

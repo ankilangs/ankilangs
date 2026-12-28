@@ -61,7 +61,7 @@ CREATE TABLE feedback(
     note_id TEXT NOT NULL, text TEXT NOT NULL, contact TEXT NOT NULL);
 """
 
-SCHEMA_VERSION = 7
+SCHEMA_VERSION = 8
 # From version n to n + 1. A new database gets the whole schema at once.
 MIGRATIONS = {
     1: "ALTER TABLE concept ADD COLUMN priority TEXT NOT NULL DEFAULT ''",
@@ -70,6 +70,7 @@ MIGRATIONS = {
     4: AUDIO_TABLE + POSITION_COLUMN,
     5: FEEDBACK_TABLE,
     6: "ALTER TABLE account ADD COLUMN github_id INTEGER",
+    7: "ALTER TABLE account ADD COLUMN rights_confirmed_at TEXT",
 }
 
 # "" means "nothing" in all text columns, so that it can be in a primary key and in a comparison.
@@ -133,7 +134,7 @@ CREATE TABLE account(
     locales TEXT NOT NULL DEFAULT '[]', known_locales TEXT NOT NULL DEFAULT '[]',
     can_read_ipa INTEGER NOT NULL DEFAULT 0, license_accepted_at TEXT,
     settings TEXT NOT NULL DEFAULT '{}', created_at TEXT NOT NULL,
-    last_visit TEXT, deleted_at TEXT, github_id INTEGER);
+    last_visit TEXT, deleted_at TEXT, github_id INTEGER, rights_confirmed_at TEXT);
 CREATE TABLE credential(
     token_hash TEXT PRIMARY KEY, account_id TEXT NOT NULL REFERENCES account(id),
     kind TEXT NOT NULL CHECK(kind IN ('link', 'email_link', 'session', 'api_key')),

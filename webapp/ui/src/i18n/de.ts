@@ -612,8 +612,12 @@ const messages: Messages = {
     "Ich kann IPA lesen, die Lautschrift, zum Beispiel {x}",
   "Name for the credits (optional, public)":
     "Name für die Danksagung (optional, öffentlich)",
-  "With this, you accept that your corrections and recordings are public with the license <a>CC BY-SA 4.0</a>, as all of AnkiLangs. <a2>Privacy</a2>":
-    "Damit stimmst du zu, dass deine Korrekturen und Aufnahmen öffentlich sind, mit der Lizenz <a>CC BY-SA 4.0</a>, wie alles von AnkiLangs. <a2>Datenschutz</a2>",
+  "I made my corrections and recordings myself, or I have the right to share them. I agree that they are public with the license <a>CC BY-SA 4.0</a>, as all of AnkiLangs.":
+    "Meine Korrekturen und Aufnahmen sind von mir, oder ich darf sie weitergeben. Ich stimme zu, dass sie öffentlich sind, mit der Lizenz <a>CC BY-SA 4.0</a>, wie alles von AnkiLangs.",
+  "The app now asks everybody to confirm this once. Your earlier work stays.":
+    "Die App bittet jetzt alle, das einmal zu bestätigen. Deine bisherige Arbeit bleibt erhalten.",
+  "Only upload audio that you recorded, or that you have the right to share.":
+    "Lade nur Audio hoch, das du selbst aufgenommen hast oder weitergeben darfst.",
   "Some changes are not sent yet. Connect first.":
     "Einige Änderungen sind noch nicht gesendet. Stell zuerst eine Verbindung her.",
   "Delete your account?": "Dein Konto löschen?",

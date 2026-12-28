@@ -11,7 +11,11 @@ test("login link → listen → mark → record → confirm", async ({ page }) =
   await page.getByRole("button", { name: "Start" }).click();
   await expect(page.getByLabel("English", { exact: true })).toBeChecked();
   await page.getByLabel("Name for the credits").fill("Ana M.");
-  await page.getByRole("button", { name: "Accept and continue" }).click();
+  const accept = page.getByRole("button", { name: "Accept and continue" });
+  await accept.click();
+  await expect(accept).toBeVisible(); // not without the checkbox
+  await page.getByLabel("I have the right to share them").check();
+  await accept.click();
 
   // Nothing plays before the reviewer wants it.
   await page.getByRole("button", { name: /^Start \(/ }).click();
