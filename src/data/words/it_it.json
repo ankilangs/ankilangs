@@ -1,6 +1,6 @@
 {
   "w04309": {"text": "vivo", "main": ["c0001"], "ipa": "/ˈvivo/", "audio": "al_it_it_alive.mp3", "audio_source": "Google Cloud TTS\nVoice: it-IT-Journey-O", "sha256": "e2ff585a50adf4bf616ea98e73aa3c95a0daf6637d39f6b04438936c51e49a8b"},
-  "w04310": {"text": "aprile", "main": ["c0002"], "ipa": "/aˈprile/", "audio": "al_it_it_april.mp3", "audio_source": "Google Cloud TTS\nVoice: it-IT-Journey-D", "sha256": "b1437545995a4706eaad8d0154a0a84312bbb66f9ddd77dfbb8edd2f6b4f7e4a"},
+  "w04310": {"text": "aprile", "main": ["c0002"], "ipa": "/aˈprile/", "audio": "al_it_it_april_2.mp3", "audio_source": "Google gemini-3.8-flash-tts\nVoice: Achird", "sha256": "964680ed99f12e24afefed38ef464ab1c1548262190d61331a329001a99732ef"},
   "w04311": {"text": "l'arte", "main": ["c0003"], "ipa": "/ˈlarte/", "audio": "al_it_it_art.mp3", "audio_source": "Google Cloud TTS\nVoice: it-IT-Journey-D", "sha256": "81d1463c21aae9a1df70927acf2199d90744447e34936dff5139d6d1000261ff"},
   "w04312": {"text": "agosto", "main": ["c0004"], "ipa": "/aˈɡosto/", "audio": "al_it_it_august.mp3", "audio_source": "Google Cloud TTS\nVoice: it-IT-Journey-O", "sha256": "339aeee0e0e95571620273255369b951bd3937c6e11ec6b08a84a100ebaf2c4e"},
   "w04313": {"text": "cattivo", "main": ["c0005", "c0102"], "ipa": "/katˈtivo/", "audio": "al_it_it_bad.mp3", "audio_source": "Google Cloud TTS\nVoice: it-IT-Journey-F", "sha256": "472ac95c1cdd0a6e0e265db34be3ff124df7d6b98d92abad0db7eb5b96dcf408"},
