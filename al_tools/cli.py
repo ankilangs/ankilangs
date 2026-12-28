@@ -6,6 +6,7 @@ from al_tools.content import ContentGenerator, generate_deck_overview_page
 from al_tools.deck_creator import create_625_deck
 from al_tools import data_files
 from al_tools.app_client import (
+    SOURCE,
     AppClient,
     AppError,
     create_deck,
@@ -19,7 +20,13 @@ from al_tools.prototypes import build_prototypes
 from al_tools.screenshots import make_screenshots
 from al_tools.i18n import get_apkg_filename, get_language_name
 from al_tools.sentences import missing_audio
-from al_tools.tts import synthesize, voices_of
+from al_tools.tts import (
+    GEMINI,
+    GEMINI_VOICES,
+    synthesize,
+    synthesize_with_gemini,
+    voices_of,
+)
 
 
 def cli():
@@ -31,8 +38,8 @@ def cli():
 
     audio_parser = subparsers.add_parser(
         "audio",
-        description="Make the audio that the web app needs (missing, out of date, or marked by a reviewer) with Google Cloud Text-to-Speech, and send it to the app. Needs AL_API_KEY.",
-        help="Generate audio files via Google Cloud TTS API",
+        description="Make the audio that the web app needs (missing, out of date, or marked by a reviewer) with a voice of Google, and send it to the app. Needs AL_API_KEY.",
+        help="Generate audio files with voices of Google",
     )
     audio_parser.add_argument(
         "-l",
@@ -55,6 +62,19 @@ def cli():
         type=int,
         default=None,
         help="Maximum number of audio files to generate (to limit API costs)",
+    )
+    audio_parser.add_argument(
+        "--word",
+        action="append",
+        default=[],
+        dest="words",
+        metavar="TEXT",
+        help='Only this word, e.g. --word "der Hund". Can be repeated',
+    )
+    audio_parser.add_argument(
+        "--gemini",
+        action="store_true",
+        help=f"Use the model {GEMINI} instead of Cloud Text-to-Speech",
     )
     audio_parser.add_argument(
         "--delay",
@@ -224,7 +244,9 @@ def cli():
 
     if args.command == "audio":
         locale = args.locale.lower()
-        make_audio_for_app(locale, args.limit, args.delay, args.seed)
+        make_audio_for_app(
+            locale, args.limit, args.delay, args.seed, args.words, args.gemini
+        )
     elif args.command == "screenshots":
         registry = DeckRegistry()
         for deck_id in args.deck_ids:
@@ -326,19 +348,35 @@ def cli():
         parser.print_help()
 
 
-def make_audio_for_app(locale: str, limit: int | None, delay: float, seed: str) -> int:
-    from google.cloud import texttospeech
+def make_audio_for_app(
+    locale: str,
+    limit: int | None,
+    delay: float,
+    seed: str,
+    words: list[str],
+    gemini: bool,
+) -> int:
+    if gemini:
+        from google import genai
 
-    client = texttospeech.TextToSpeechClient()
+        client = genai.Client(enterprise=True, location="global")
+        speak, source = synthesize_with_gemini, f"Google {GEMINI}\nVoice: "
+    else:
+        from google.cloud import texttospeech
+
+        client = texttospeech.TextToSpeechClient()
+        speak, source = synthesize, SOURCE
     try:
         count = make_audio(
             AppClient.from_env(),
             locale,
-            voices_of(locale),
-            lambda text, ssml, voice: synthesize(client, locale, text, ssml, voice),
+            GEMINI_VOICES if gemini else voices_of(locale),
+            lambda text, ssml, voice: speak(client, locale, text, ssml, voice),
             limit,
             delay,
             seed if seed == "random" else int(seed),
+            words,
+            source,
         )
     except (AppError, ValueError) as e:
         raise SystemExit(f"❌ {e}") from e

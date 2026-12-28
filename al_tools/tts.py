@@ -1,4 +1,4 @@
-"""Voices and speech from Google Cloud Text-to-Speech."""
+"""Voices and speech from Google: Cloud Text-to-Speech, or Gemini."""
 
 from google.cloud import texttospeech as tts
 
@@ -84,6 +84,11 @@ _VOICE_MAP = {
 }
 
 
+GEMINI = "gemini-3.8-flash-tts"
+# Each voice speaks all languages.
+GEMINI_VOICES = ["Aoede", "Achernar", "Achird"]
+
+
 def voices_of(locale: str) -> list[str]:
     if locale not in _VOICE_MAP:
         raise ValueError(f"There are no voices for {locale}")
@@ -102,3 +107,37 @@ def synthesize(client, locale: str, text: str, is_ssml: bool, voice: str) -> byt
         ),
         audio_config=tts.AudioConfig(audio_encoding=tts.AudioEncoding.MP3),
     ).audio_content
+
+
+def synthesize_with_gemini(
+    client, locale: str, text: str, is_ssml: bool, voice: str
+) -> bytes:
+    """One MP3 file from Gemini 3.8, which Cloud Text-to-Speech does not have."""
+    if is_ssml:
+        raise ValueError(f"Gemini cannot read SSML: {text}")
+    language, region = locale.split("_")
+    answer = client.models.generate_content(
+        model=GEMINI,
+        contents=[{"role": "user", "parts": [{"text": text}]}],
+        config={
+            "response_modalities": ["AUDIO"],
+            "speech_config": {
+                # One word is too short to detect the language: "April".
+                "language_code": f"{language}-{region.upper()}",
+                "voice_config": {"voice": voice},
+            },
+            # The configuration of the SDK has no field for the format.
+            "http_options": {
+                "extra_body": {
+                    "generationConfig": {
+                        "responseFormat": [{"audio": {"mimeType": "AUDIO_MP3"}}]
+                    }
+                }
+            },
+        },
+    )
+    for candidate in answer.candidates or []:
+        for part in (candidate.content and candidate.content.parts) or []:
+            if part.inline_data and part.inline_data.data:
+                return part.inline_data.data
+    raise ValueError(f"Gemini made no audio for: {text}")

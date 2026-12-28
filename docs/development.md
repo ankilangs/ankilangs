@@ -203,6 +203,9 @@ web app ── make pull ──► src/data (JSON), src/media/audio
 - `uv run al-tools audio -l es_es` makes the audio that the app needs (missing, out of date, or marked by a reviewer) and
   sends it to the app. It needs a key in `AL_API_KEY`, from the page "Accounts", and a Google Cloud account with
   [authentication](https://cloud.google.com/docs/authentication/set-up-adc-local-dev-environment).
+  - `--word "der Hund"` makes only this word. It must be missing, out of date or marked in the app.
+  - `--gemini` uses Gemini 3.8. The Google Cloud project needs the Agent Platform API (`aiplatform.googleapis.com`), and your
+    account the role `roles/aiplatform.user`. It cannot read SSML.
 - `make build DECKS=en_to_es_625` builds one deck. `build/` in Git changes only at a release. To test all decks, use
   `uv run al-tools build --output /tmp/build`.
 - `al-tools release` gets the newest data, shows the open problems of the deck and asks if you want to release it. The

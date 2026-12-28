@@ -98,6 +98,22 @@ def test_marked_audio_gets_another_voice(recorded, admin, ana, recording):
     assert voices[-1] != first
 
 
+def test_audio_only_for_some_words(recorded, admin, recording):
+    app, said = client(admin), []
+
+    def speak(text, is_ssml, voice):
+        said.append(text)
+        return recording
+
+    words, source = ["el barco"], "Gemini\nVoice: "
+    make_audio(app, "es_es", ["A"], speak, delay=0, words=words, source=source)
+    assert said == ["el barco"]
+    assert recorded.word("es_es", "el barco").audio_source == "Gemini\nVoice: A"
+    with pytest.raises(AppError, match="el barco"):
+        make_audio(app, "es_es", ["A"], speak, delay=0, words=["el cielo", *words])
+    assert said == ["el barco"]
+
+
 def test_audio_needs_an_admin(ana):
     with pytest.raises(AppError, match="403"):
         make_audio(client(ana), "es_es", ["A"], lambda *_: b"", delay=0)

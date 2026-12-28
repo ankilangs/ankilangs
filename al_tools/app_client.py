@@ -10,7 +10,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -207,10 +207,20 @@ def make_audio(
     limit: int | None = None,
     delay: float = 1.0,
     seed: int | str = 42,
+    words: Sequence[str] = (),
+    source: str = SOURCE,
 ) -> int:
-    """Makes the audio that the app needs in this language. Returns the number of files."""
+    """Makes the audio that the app needs in this language. Returns the number of files.
+
+    `words`: only these texts.
+    """
     rng = random.Random(None if seed == "random" else seed)
-    needed = app.get(f"/api/audio/needed/{locale}")[:limit]
+    needed = app.get(f"/api/audio/needed/{locale}")
+    if others := sorted(set(words) - {w["text"] for w in needed}):
+        raise AppError(
+            f"No new audio needed for: {', '.join(others)}. Mark the audio as wrong in the app first."
+        )
+    needed = [w for w in needed if not words or w["text"] in words][:limit]
     for number, word in enumerate(needed, 1):
         # A reviewer did not like it, so the same voice would not help.
         used = word["audio_source"] if word["reason"] == "marked" else ""
@@ -226,7 +236,7 @@ def make_audio(
             **about,
             "upload": upload,
             "old": word["audio"],
-            "source": SOURCE + voice,
+            "source": source + voice,
         }
         app.change(f"New audio: {word['text']}", op)
         if number < len(needed):
