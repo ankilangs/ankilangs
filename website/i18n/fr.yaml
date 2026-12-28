@@ -1,0 +1,23 @@
+- id: homeTitle
+  translation: "AnkiLangs : paquets Anki gratuits pour apprendre les langues"
+
+- id: ogSmall
+  translation: "Paquets Anki gratuits pour les langues"
+
+- id: ogHomeBig
+  translation: "Apprendre les langues avec Anki"
+
+- id: ogHomeSmall
+  translation: "Paquets gratuits et open source"
+
+- id: ogAlt
+  translation: "{{ .Title }}, avec des cartes en espagnol, arabe et français"
+
+- id: Menu
+  translation: "Menu"
+
+- id: "Table of Contents"
+  translation: "Sommaire"
+
+- id: translated
+  translation: 'Cette page a été traduite par un ordinateur. Quelque chose sonne faux ? Écrivez à [info@ankilangs.org](mailto:info@ankilangs.org).'

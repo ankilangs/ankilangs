@@ -1,0 +1,29 @@
+{{- /* `listen.png` is `listen.de.png` on a German page, if that exists. The files are next to the page,
+       or next to another one: ![](/screenshots/options.png). The title is the text below the image. */ -}}
+{{- $image := "" -}}
+{{- $page := .Page -}}
+{{- $name := .Destination -}}
+{{- $url := urls.Parse .Destination -}}
+{{- if and (not $url.IsAbs) (not (.Page.Resources.Get $name)) (ne (path.Dir $name) ".") -}}
+  {{- $dir := path.Dir $name -}}
+  {{- if not (hasPrefix $dir "/") -}}{{- $dir = path.Join .Page.Path $dir -}}{{- end -}}
+  {{- with .Page.Site.GetPage $dir -}}{{- $page = . -}}{{- $name = path.Base $name -}}{{- end -}}
+{{- end -}}
+{{- $ext := path.Ext $name -}}
+{{- $local := printf "%s.%s%s" (strings.TrimSuffix $ext $name) .Page.Language.Name $ext -}}
+{{- $image = or ($page.Resources.Get $local) ($page.Resources.Get $name) -}}
+{{- /* Hugo gives `a.png` only to a page in English. The page of a deck can be only in German. */ -}}
+{{- if and (not $image) (not $url.IsAbs) .Page.File -}}
+  {{- $image = resources.Get (path.Join .Page.File.Dir $name) -}}
+{{- end -}}
+{{- if $image -}}
+  {{- $phone := lt $image.Width $image.Height -}}
+  {{- if .Title }}<figure>{{ end -}}
+  <a href="{{ $image.RelPermalink }}" class="picture{{ if $phone }} phone{{ end }}"><img src="{{ $image.RelPermalink }}" alt="{{ .Text }}" width="{{ $image.Width }}" height="{{ $image.Height }}" loading="lazy"></a>
+  {{- with .Title }}<figcaption>{{ . | $.Page.RenderString }}</figcaption></figure>{{ end -}}
+{{- else if $url.IsAbs -}}
+  <img src="{{ .Destination | safeURL }}" alt="{{ .Text }}">
+{{- else -}}
+  {{- errorf "%s: no file for the image %q" .Page.File.Path .Destination -}}
+{{- end -}}
+{{- /**/ -}}

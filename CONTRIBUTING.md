@@ -22,9 +22,9 @@ All words, IPA, hints and recordings are in a web app that works on a phone and 
 your language, mark what is wrong and correct it. You can stop at any time, a part of a language helps too.
 
 **Write to [info@ankilangs.org](mailto:info@ankilangs.org)** and say which language you speak. We send you a link to sign in.
+The [guide to the web app](https://ankilangs.org/app/) explains what it is for and how it works, with screenshots.
 
-You found only one mistake? Then an e-mail or an [issue](https://github.com/ankilangs/ankilangs/issues/new/choose) with the deck, the
-word and the correction is enough.
+You found only one mistake? Then [report it in the app](https://ankilangs.org/app/report/), without an account.
 
 Please do not change the files in `src/data/words/` and `src/data/decks/`: they are a copy, and the next update replaces them.
 

@@ -25,16 +25,21 @@ de_de,check_more_decks_html,"Mehr Stapel auf <a href=""https://ankilangs.org"">A
 de_de,decks,Stapel
 de_de,download_deck,Stapel herunterladen
 de_de,installation_instructions,Installationsanleitung
+de_de,latest_release,Neueste Version:
 de_de,learn_other_languages_intro,"Lerne andere Sprachen, wenn du Deutsch sprichst"
 de_de,learning_tips,Lerntipps
 de_de,minimal_pairs,Minimalpaar
 de_de,notes,Hinweise
+de_de,overview_description,"Alle kostenlosen AnkiLangs-Stapel: erste Wörter und Sätze, Alphabete und Laute in vielen Sprachen, mit Audio und IPA."
+de_de,overview_note,"Wir arbeiten noch an allen Stapeln, und einigen fehlen noch Wörter. Mehr dazu steht auf der Seite des Stapels."
 de_de,phrases,Erste Sätze
 de_de,release_date,Veröffentlicht
 de_de,screenshots,Screenshots
 de_de,see_x_and_y,Siehe {} und {}.
 de_de,source_language_decks_header,Deutsche Stapel
+de_de,status_unreleased,**Status:** Noch nicht veröffentlicht
 de_de,to,zu
+de_de,unreleased,noch nicht veröffentlicht
 de_de,unreleased_note,Dieses Deck ist noch nicht veröffentlicht und befindet sich in der Entwicklung.
 de_de,version,Version
 de_de,view_in_app,Diese Karte auf app.ankilangs.org ansehen oder einen Fehler melden
@@ -51,10 +56,13 @@ en_us,decks,Decks
 en_us,download_deck,Download deck
 en_us,installation_instructions,Installation Instructions
 en_us,ipa,Sounds and IPA
+en_us,latest_release,Latest release:
 en_us,learn_other_languages_intro,Learn other languages if you speak English
 en_us,learning_tips,Learning Tips
 en_us,minimal_pairs,Minimal Pairs
 en_us,notes,Notes
+en_us,overview_description,"All free AnkiLangs decks: first words, phrases, alphabets, sounds and sentences in many languages, with audio and IPA."
+en_us,overview_note,"We still work on all decks, and some do not have all words yet. The page of a deck says more."
 en_us,phrases,Basic Phrases
 en_us,release_date,Released
 en_us,screenshots,Screenshots
@@ -65,7 +73,9 @@ en_us,shape_joined,joined to the letter before
 en_us,shape_middle,in the middle
 en_us,shape_start,at the start
 en_us,source_language_decks_header,English Decks
+en_us,status_unreleased,**Status:** Unreleased
 en_us,to,to
+en_us,unreleased,unreleased
 en_us,unreleased_note,This deck is not yet released and is under development.
 en_us,usual_spellings,Usual spellings: {}
 en_us,version,Version
@@ -81,15 +91,20 @@ es_es,check_more_decks_html,"Más mazos en <a href=""https://ankilangs.org"">Ank
 es_es,decks,Mazos
 es_es,download_deck,Descargar mazo
 es_es,installation_instructions,Instrucciones de instalación
+es_es,latest_release,Última versión:
 es_es,learn_other_languages_intro,Aprende otros idiomas si hablas español
 es_es,learning_tips,Consejos de aprendizaje
 es_es,minimal_pairs,pares mínimos
 es_es,notes,Notas
+es_es,overview_description,"Todos los mazos gratuitos de AnkiLangs: primeras palabras y frases, alfabetos y sonidos en muchos idiomas, con audio y AFI."
+es_es,overview_note,"Seguimos trabajando en todos los mazos, y a algunos todavía les faltan palabras. La página de cada mazo dice más."
 es_es,release_date,Publicado
 es_es,screenshots,Capturas de pantalla
 es_es,see_x_and_y,Ver {} y {}.
 es_es,source_language_decks_header,Mazos españoles
+es_es,status_unreleased,**Estado:** Sin publicar
 es_es,to,a
+es_es,unreleased,sin publicar
 es_es,unreleased_note,Este mazo aún no está publicado y está en desarrollo.
 es_es,version,Versión
 es_es,view_in_app,Ver esta tarjeta en app.ankilangs.org o avisar de un error
@@ -104,15 +119,20 @@ fr_fr,check_more_decks_html,"Plus de paquets sur <a href=""https://ankilangs.org
 fr_fr,decks,Paquets
 fr_fr,download_deck,Télécharger le paquet
 fr_fr,installation_instructions,Instructions d'installation
+fr_fr,latest_release,Dernière version :
 fr_fr,learn_other_languages_intro,Apprenez d'autres langues si vous parlez français
 fr_fr,learning_tips,Conseils d'apprentissage
 fr_fr,minimal_pairs,paires minimales
 fr_fr,notes,Notes
+fr_fr,overview_description,"Tous les paquets gratuits d’AnkiLangs : premiers mots et phrases, alphabets et sons dans de nombreuses langues, avec audio et API."
+fr_fr,overview_note,"Nous travaillons encore à tous les paquets, et il manque des mots à certains. La page de chaque paquet en dit plus."
 fr_fr,release_date,Publié
 fr_fr,screenshots,Captures d'écran
 fr_fr,see_x_and_y,Voir {} et {}.
 fr_fr,source_language_decks_header,Paquets français
+fr_fr,status_unreleased,**État :** Pas encore publié
 fr_fr,to,à
+fr_fr,unreleased,pas encore publié
 fr_fr,unreleased_note,Ce paquet n'est pas encore publié et est en cours de développement.
 fr_fr,version,Version
 fr_fr,view_in_app,Voir cette carte sur app.ankilangs.org ou signaler une erreur

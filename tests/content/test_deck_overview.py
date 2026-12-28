@@ -3,7 +3,7 @@
 from pathlib import Path
 from unittest.mock import patch, MagicMock
 
-from al_tools.content import generate_deck_overview_page
+from al_tools.content import generate_deck_overview_page, website_file
 from al_tools.registry import Deck, DeckRegistry
 from tests.utils import compare_or_update_golden
 
@@ -112,3 +112,21 @@ def test_generate_deck_overview_page(golden_dir, pytestconfig, tmp_path):
         result = generate_deck_overview_page(registry)
 
     compare_or_update_golden(pytestconfig, golden_dir / "output.md", result)
+
+
+def test_deck_page_is_in_the_language_of_the_learner():
+    assert website_file("en_us") == "_index.md"
+    assert website_file("de_de") == "_index.de.md"
+
+
+def test_overview_starts_with_the_decks_for_its_readers(tmp_path):
+    registry = MagicMock(spec=DeckRegistry)
+    registry.get_latest_release_version.return_value = None
+    registry.all.return_value = [
+        _make_test_deck(tmp_path, "en_to_es_625", "Spanish", "en_us", "es_es"),
+        _make_test_deck(tmp_path, "de_to_es_625", "Spanisch", "de_de", "es_es"),
+    ]
+    english = generate_deck_overview_page(registry)
+    german = generate_deck_overview_page(registry, "de_de")
+    assert english.index("en-to-es-625") < english.index("de-to-es-625")
+    assert german.index("de-to-es-625") < german.index("en-to-es-625")

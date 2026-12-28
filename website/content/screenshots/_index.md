@@ -4,46 +4,40 @@ description: "See the cards of the AnkiLangs decks: pronunciation, listening, re
 weight: 40
 aliases:
   - /docs/screenshots/
-# bookFlatSection: false
-# bookToc: true
-# bookHidden: false
-# bookCollapseSection: false
-# bookComments: false
-# bookSearchExclude: false
 ---
 
 # Screenshots
 
 ## Pronunciation
 
-![](es_pronunciation_q.png)
+![Pronunciation: question](es_pronunciation_q.png)
 
-![](es_pronunciation_a.png)
+![Pronunciation: answer](es_pronunciation_a.png)
 
 Cards may also contain some additional information displayed on the answer
 side.
 
-![](es_pronunciation_q2.png)
+![Pronunciation: question](es_pronunciation_q2.png)
 
-![](es_pronunciation_a2.png)
+![Pronunciation: answer](es_pronunciation_a2.png)
 
 
 ## Listening
 
-![](es_listening_q.png)
+![Listening: question](es_listening_q.png)
 
-![](es_listening_a.png)
+![Listening: answer](es_listening_a.png)
 
 
 ## Reading
 
-![](es_reading_q.png)
+![Reading: question](es_reading_q.png)
 
-![](es_reading_a.png)
+![Reading: answer](es_reading_a.png)
 
 
 ## Spelling
 
-![](es_spelling_q.png)
+![Spelling: question](es_spelling_q.png)
 
-![](es_spelling_a.png)
+![Spelling: answer](es_spelling_a.png)

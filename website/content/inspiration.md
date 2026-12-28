@@ -4,12 +4,6 @@ description: "Projects, ideas and resources that influenced AnkiLangs, and that 
 weight: 80
 aliases:
   - /docs/inspiration/
-# bookFlatSection: false
-# bookToc: true
-# bookHidden: false
-# bookCollapseSection: false
-# bookComments: false
-# bookSearchExclude: false
 ---
 
 # Inspiration & Resources

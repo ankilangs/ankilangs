@@ -4,12 +4,6 @@ description: "The projects, fonts and people that AnkiLangs builds on: thank you
 weight: 70
 aliases:
   - /docs/credits/
-# bookFlatSection: false
-# bookToc: true
-# bookHidden: false
-# bookCollapseSection: false
-# bookComments: false
-# bookSearchExclude: false
 ---
 
 # Credits

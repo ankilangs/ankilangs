@@ -1,1 +1,1 @@
-{{ if .IsHome }}AnkiLangs: free Anki decks to learn languages{{ else }}{{ partial "docs/title" . }} • {{ .Site.Title }}{{ end -}}
+{{ if .IsHome }}{{ i18n "homeTitle" }}{{ else }}{{ partial "docs/title" . }} • {{ .Site.Title }}{{ end -}}

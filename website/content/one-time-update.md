@@ -30,4 +30,4 @@ After this, a [normal import](../installation#updating-a-deck) is enough again.
 
 ## Why?
 
-Each answer now has a link to its card on [app.ankilangs.org](https://app.ankilangs.org). There you can report a mistake, without an account.
+Each answer now has a link to its card on [app.ankilangs.org](https://app.ankilangs.org). There you can [report a mistake](../app/report), without an account.

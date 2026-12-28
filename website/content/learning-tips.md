@@ -22,14 +22,14 @@ aliases:
 Avoid learning too many new cards per day because it might quickly become overwhelming.
 The default value of **New cards/day** of 20 is a good start.
 
-We strongly encourage you activate **burying** to make your learning most efficient.
+We strongly encourage you to activate **burying** to make your learning most efficient.
 Otherwise you may for example be asked to do _Reading_ for a word that you just
 completed _Pronunciation_ for, which makes it too easy. This would hurt your long term
 progress since a few weeks later you no longer have the _Pronunciation_ context
 and will fail. Also in real-life situations when you need to read a word you lack
 that context.
 
-![](../screenshots/options_burying.png)
+![The options for burying in the deck options of Anki](../screenshots/options_burying.png)
 
 Enabling **FSRS** (Free Spaced Repetition Scheduler) is also a good idea because
 it calculates more optimal review intervals.
@@ -81,7 +81,7 @@ correct Spanish pronunciation.
 Hear the target language word and recall its meaning in the source language.
 Trains your listening comprehension.
 
-Example: If you are an English speaker who is learning Spanish you hear an
+Example: If you are an English speaker who is learning Spanish you hear
 Spanish audio for "el ojo" without any written text and after a few seconds you
 remember that this means "the eye".
 
@@ -96,7 +96,7 @@ eye".
 ### Spelling
 See the source language word, hear the target language pronunciation, and spell
 the target language word. You could write it out on a piece of paper, do it
-compeletely in your head or use the whiteboard/scratchpad features in the Anki
+completely in your head or use the whiteboard/scratchpad features in the Anki
 mobile apps.
 
 Example: If you are an English speaker who is learning Spanish you read the

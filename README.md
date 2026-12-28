@@ -13,7 +13,7 @@ This is a [monorepo](https://en.wikipedia.org/wiki/Monorepo) containing everythi
 
 _Example card to learn Spanish as an English speaker. Question side and answer side._
 
-Find more [screenshots](https://ankilangs.org/docs/screenshots/) on the website.
+Find more [screenshots](https://ankilangs.org/screenshots/) on the website.
 
 
 ## Try it out

@@ -1,0 +1,6 @@
+{{- /* Remove `translated` from i18n/de.yaml when a person has read the German pages */ -}}
+{{- if not (hasPrefix .Path "/decks") -}}
+  {{- with i18n "translated" -}}
+    <p class="translated">{{ . | $.RenderString }}</p>
+  {{- end -}}
+{{- end -}}

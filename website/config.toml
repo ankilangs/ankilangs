@@ -1,15 +1,55 @@
 baseURL = 'https://ankilangs.org/'
-locale = 'en-us'
 title = 'AnkiLangs.org'
 
 enableGitInfo = true
+defaultContentLanguage = 'en'
+
+# The same languages as the web app, see UI_LANGUAGES in webapp/ui/src/lib/i18n.ts, and
+# WEBSITE_LANGUAGES in al_tools/content.py. A page in another language is next to the English one:
+# installation.md, installation.de.md
+[languages.en]
+  label = 'English'
+  locale = 'en-US'
+  weight = 1
+[languages.de]
+  label = 'Deutsch'
+  locale = 'de-DE'
+  weight = 2
+[languages.es]
+  label = 'Español'
+  locale = 'es-ES'
+  weight = 3
+[languages.fr]
+  label = 'Français'
+  locale = 'fr-FR'
+  weight = 4
 
 [module]
 [[module.imports]]
 path = 'github.com/alex-shpak/hugo-book'
+
+[markup.goldmark.parser.attribute]
+  block = true
+
+# For {{< steps >}}
+[markup.goldmark.renderer]
+  unsafe = true
 
 [params]
   BookSection = '*'
   BookLogo = 'logo.png'
   BookLastChangeLink = 'https://github.com/ankilangs/ankilangs/commit/{{ .GitInfo.Hash }}'
   BookEditLink = 'https://github.com/ankilangs/ankilangs/edit/main/website/{{ .Path }}'
+
+[[module.mounts]]
+  source = "content"
+  target = "content"
+
+[[module.mounts]]
+  source = "assets"
+  target = "assets"
+
+# For layouts/_markup/render-image.html
+[[module.mounts]]
+  source = "content/decks"
+  target = "assets/decks"

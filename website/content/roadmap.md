@@ -4,12 +4,6 @@ description: "What could come next for AnkiLangs: more languages, more kinds of 
 weight: 50
 aliases:
   - /docs/roadmap/
-# bookFlatSection: false
-# bookToc: true
-# bookHidden: false
-# bookCollapseSection: false
-# bookComments: false
-# bookSearchExclude: false
 ---
 
 # Roadmap

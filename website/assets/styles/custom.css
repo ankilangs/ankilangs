@@ -1,0 +1,35 @@
+.markdown .picture {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: var(--space-16) 0;
+
+  img {
+    display: block;
+    border: var(--space-1) solid var(--gray-200);
+    border-radius: var(--border-radius);
+  }
+
+  /* A screenshot of a phone is high: it must not fill the whole page. */
+  &.phone img {
+    width: min(100%, 17rem);
+  }
+}
+
+.markdown figure figcaption {
+  margin-top: calc(-1 * var(--space-8));
+  opacity: 0.75;
+  font-size: var(--font-size-smaller);
+}
+
+.translated {
+  margin-top: var(--space-16);
+  opacity: 0.75;
+  font-size: var(--font-size-smaller);
+}
+
+/* A wide table scrolls inside of the page on a phone. */
+.markdown table {
+  display: block;
+  max-width: 100%;
+}

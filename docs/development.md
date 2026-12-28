@@ -200,7 +200,7 @@ web app ── make pull ──► src/data (JSON), src/media/audio
 ```
 
 - `make pull` makes `src/data` (JSON) and `src/media/audio` equal to the app. `AL_APP_URL` is another address of the app.
-- `uv run al-tools audio -l es_es` makes the audio that the app needs (missing, out of date, or marked by a reviewer) and
+- [Step by step](https://ankilangs.org/audio/), with the setup of Google Cloud. `uv run al-tools audio -l es_es` makes the audio that the app needs (missing, out of date, or marked by a reviewer) and
   sends it to the app. It needs a key in `AL_API_KEY`, from the page "Accounts", and a Google Cloud account with
   [authentication](https://cloud.google.com/docs/authentication/set-up-adc-local-dev-environment).
   - `--marked` makes only audio that a reviewer marked as wrong. Without `-l`, it does all languages, each with its own voices.
@@ -315,6 +315,8 @@ a deck with `deck_type: ipa`, `alphabet` or `minimal_pairs` and new IDs to `deck
 - Another source language: translate `ipa`, `usual_spellings` and the `ipa_…` or `alphabet_…` card types in `src/data/i18n/`.
 - Letters: in `al_tools/alphabet.py`, add the language to `ROMANIZATION`, the font to `FONTS` and the number of letters before the first word to
   `NO_READING`. Other scripts than Devanagari and Arabic also need a rule in `SYLLABLE`. Put the font into `src/note_models/alphabet/fonts/`.
+
+For guides, translations and pictures of the app on the website, see [website/README.md](../website/README.md).
 
 To make the screenshots of a deck for the website and AnkiWeb (needs Chromium or Chrome, and fonts for the language):
 

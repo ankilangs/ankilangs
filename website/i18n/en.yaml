@@ -1,0 +1,14 @@
+- id: homeTitle
+  translation: "AnkiLangs: free Anki decks to learn languages"
+
+- id: ogSmall
+  translation: "Free Anki decks to learn languages"
+
+- id: ogHomeBig
+  translation: "Learn languages with Anki"
+
+- id: ogHomeSmall
+  translation: "Free and open source decks"
+
+- id: ogAlt
+  translation: "{{ .Title }}, with cards in Spanish, Arabic and French"

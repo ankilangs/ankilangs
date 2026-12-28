@@ -2,7 +2,12 @@ import argparse
 from pathlib import Path
 
 from al_tools.registry import Deck, DeckRegistry
-from al_tools.content import ContentGenerator, generate_deck_overview_page
+from al_tools.content import (
+    WEBSITE_LANGUAGES,
+    ContentGenerator,
+    generate_deck_overview_page,
+    website_file,
+)
 from al_tools.deck_creator import create_625_deck
 from al_tools import data_files
 from al_tools.app_client import (
@@ -499,7 +504,7 @@ def generate_website_page_for_deck(
     deck_output_dir.mkdir(parents=True, exist_ok=True)
 
     # Write page content
-    output_file = deck_output_dir / "_index.md"
+    output_file = deck_output_dir / website_file(deck.source_locale)
     output_file.write_text(page_content)
 
     # Copy screenshots if they exist
@@ -522,12 +527,16 @@ def generate_website_page_for_deck(
         print(f"✓ Generated {output_file}")
         print(f"⚠ No screenshots found in {screenshot_src}")
 
-    # Update overview page
-    overview_content = generate_deck_overview_page(registry)
+    _write_overview_pages(registry, output_dir)
+
+
+def _write_overview_pages(registry: DeckRegistry, output_dir: Path):
+    """The list of all decks, in each language of the website."""
     output_dir.mkdir(parents=True, exist_ok=True)
-    overview_file = output_dir / "_index.md"
-    overview_file.write_text(overview_content)
-    print(f"✓ Updated overview page: {overview_file}")
+    for locale in WEBSITE_LANGUAGES:
+        overview_file = output_dir / website_file(locale)
+        overview_file.write_text(generate_deck_overview_page(registry, locale))
+        print(f"✓ Generated overview page: {overview_file}")
 
 
 def generate_all_website_pages(registry: DeckRegistry, output_dir: Path):
@@ -538,18 +547,11 @@ def generate_all_website_pages(registry: DeckRegistry, output_dir: Path):
         print("No decks found in registry.")
         return
 
-    # Generate overview page
-    overview_content = generate_deck_overview_page(registry)
-    overview_file = output_dir / "_index.md"
-    output_dir.mkdir(parents=True, exist_ok=True)
-    overview_file.write_text(overview_content)
-    print(f"✓ Generated overview page: {overview_file}")
-
-    # Generate individual deck pages
+    # Each one also updates the overview pages
     for deck in decks:
         generate_website_page_for_deck(registry, deck.deck_id, output_dir)
 
-    print(f"\n✓ Generated {len(decks)} deck pages + overview page")
+    print(f"\n✓ Generated {len(decks)} deck pages + overview pages")
 
 
 def generate_ankiweb_description(

@@ -1,0 +1,23 @@
+- id: homeTitle
+  translation: "AnkiLangs: mazos de Anki gratuitos para aprender idiomas"
+
+- id: ogSmall
+  translation: "Mazos de Anki gratuitos para idiomas"
+
+- id: ogHomeBig
+  translation: "Aprende idiomas con Anki"
+
+- id: ogHomeSmall
+  translation: "Mazos gratuitos y de código abierto"
+
+- id: ogAlt
+  translation: "{{ .Title }}, con tarjetas en español, árabe y francés"
+
+- id: Menu
+  translation: "Menú"
+
+- id: "Table of Contents"
+  translation: "Contenido"
+
+- id: translated
+  translation: 'Esta página la tradujo un ordenador. ¿Algo suena mal? Escribe a [info@ankilangs.org](mailto:info@ankilangs.org).'

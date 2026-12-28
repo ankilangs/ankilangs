@@ -1,72 +1,54 @@
 ---
 weight: 1
 description: "Free, open source Anki decks to learn languages: first words, phrases, alphabets and sounds, with audio and IPA."
-# bookFlatSection: false
-# bookToc: true
-# bookHidden: false
-# bookCollapseSection: false
-# bookComments: false
-# bookSearchExclude: false
 ---
 
 # Welcome to AnkiLangs!
 
-The aim of this project is collaborating in the creation of high quality, free
-and open source [Anki](https://apps.ankiweb.net/) decks for language learning.
+Free, open source decks to learn languages with [Anki](https://apps.ankiweb.net/): first words, phrases, alphabets and sounds, with audio and
+pronunciation.
 
-Anki is open source spaced repetition software meant for creating and
-memorizing _flashcards_.
-
-This project is not affiliated in any way with Anki nor is it necessarily
-endorsed by the Anki team.
+Anki is a free program for flashcards. It shows you a card again shortly before you forget it, so you remember a lot with little time.
 
 ![Spanish pronunciation question](es_pronunciation_q_small.png)
-![Spanish pronunciation answer](es_pronunciation_a_small.png)
+![Spanish pronunciation answer](es_pronunciation_a_small.png "A card to learn Spanish if you speak English: question and answer.")
 
-_Example card to learn Spanish as an English speaker. Question side and answer
-side._
+More [screenshots](/screenshots).
 
-More [screenshots]({{< ref "/screenshots/" >}} "screenshots").
+## You want to learn a language
 
-
-## Try it out
-
-Download one of the [decks](decks) and follow the
-[installation instructions](installation).
+1. Download one of the [decks](/decks).
+2. Follow the [installation instructions](/installation).
+3. Read the [learning tips](/learning-tips), and learn a bit each day.
 
 Some examples:
 
-* If you speak **English** and want to learn [Spanish | 625 Words](decks/en-to-es-625/)
-* Wenn du **Deutsch** sprichst und [Französisch | 625 Wörter](decks/de-to-fr-625/) lernen möchtest.
-* Si hablas **español** y quieres aprender [Inglés | 625 palabras](decks/es-to-en-625/)
-* ... and **many more** ...
+* If you speak **English** and want to learn [Spanish | 625 Words](/decks/en-to-es-625)
+* Wenn du **Deutsch** sprichst und [Französisch | 625 Wörter](/decks/de-to-fr-625) lernen möchtest
+* Si hablas **español** y quieres aprender [Inglés | 625 palabras](/decks/es-to-en-625)
+* ... and [many more](/decks)
 
-See the the full list of [available decks](decks).
+## You know a language well
 
+Then help other people to learn it. In our web app [app.ankilangs.org](https://app.ankilangs.org), you listen to words of your language, and correct what is wrong.
+This is not for learning: it is where the decks are made. [What the web app is for](/app)
 
-## Motivation
+You found a mistake on a card? [Report it](/app/report), without an account.
 
-* Many languages decks are unstructured, incomplete or even contain errors
-* Collaboration (sending in corrections) is frequently not possible or
-  cumbersome (via e-mail)
-* The origin of the content is frequently unclear and may violate copyright
-  laws, making it unsuitable for investing more work.
+## Why AnkiLangs?
 
+* Many language decks are unstructured, incomplete or have mistakes.
+* Often you cannot send a correction, or only by e-mail.
+* Often nobody knows where the content comes from. If it breaks copyright law, more work on it makes no sense.
 
-## Goals
+## Our goals
 
-* Prioritize quality over quantity. Incorrect information or errors are a
-  no-go.
-* Encourage and simplify collaboration to involve many people around the world
-  to create and continously improve these decks
-* Create content with permissive open source licenses for easy use and re-use.
+* Quality is more important than quantity. We do not accept wrong information.
+* Many people around the world can easily help to make these decks and to improve them.
+* All content has an open license, so that everybody can use it and build on it.
 
+## Contact
 
-## Contributing
+Write to [info@ankilangs.org](mailto:info@ankilangs.org), or look at the project on [GitHub](https://github.com/ankilangs/ankilangs).
 
-If you would like to help, please get in touch or [get
-started](https://github.com/ankilangs/ankilangs?tab=readme-ov-file#contribute-changes)!
-
-Contact: info@ankilangs.org
-
-GitHub: https://github.com/ankilangs/ankilangs
+AnkiLangs is not part of Anki, and the Anki team does not necessarily endorse it.

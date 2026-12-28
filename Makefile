@@ -43,6 +43,16 @@ webapp-check: $(UI_PACKAGES) ## Format, lint, type check and unit tests of the U
 webapp-e2e: webapp-build ## Browser tests with a copy of the real data. ARGS="--headed"
 	cd $(UI) && npm run e2e -- $(ARGS)
 
+##@ Website
+
+.PHONY: website
+website: ## Show the website on port 1313. Needs Hugo (extended) and Go
+	hugo server --source website
+
+.PHONY: website-screenshots
+website-screenshots: webapp-build ## New pictures of the app for the guides on the website, in all languages
+	cd $(UI) && npx playwright test --config playwright.website.config.ts $(ARGS)
+
 ##@ Decks
 
 .PHONY: build

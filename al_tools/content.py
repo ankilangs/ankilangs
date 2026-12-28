@@ -14,9 +14,20 @@ from typing import Dict, List, Optional
 from al_tools.registry import Deck, DeckRegistry
 from al_tools.i18n import (
     get_ui_string,
+    get_ui_string_or_english,
     get_apkg_filename,
     get_language_name,
 )
+
+# The languages of the website, as in website/config.toml. A deck page is in the language that
+# the learner knows. Decks for speakers of other languages are on the English website.
+WEBSITE_LANGUAGES = {"en_us": "en", "de_de": "de", "es_es": "es", "fr_fr": "fr"}
+
+
+def website_file(locale: str) -> str:
+    """The name of a section page of Hugo in this language."""
+    language = WEBSITE_LANGUAGES.get(locale, "en")
+    return "_index.md" if language == "en" else f"_index.{language}.md"
 
 
 @dataclass
@@ -115,11 +126,12 @@ class ChangelogParser:
         return entries[0] if entries else None
 
 
-def generate_deck_overview_page(registry: DeckRegistry) -> str:
+def generate_deck_overview_page(registry: DeckRegistry, locale: str = "en_us") -> str:
     """Generate the main deck overview page that lists all decks grouped by source language.
 
     Args:
         registry: Deck registry containing all decks
+        locale: Language of the page. Its decks come first.
 
     Returns:
         Markdown content for the overview page
@@ -131,21 +143,24 @@ def generate_deck_overview_page(registry: DeckRegistry) -> str:
         if deck.deck_type != "minimal_pairs":
             decks_by_source[deck.source_locale].append(deck)
 
+    def text(key: str) -> str:
+        return get_ui_string_or_english(locale, key)
+
     # Build frontmatter and introductory content
     frontmatter = [
         "---",
-        'title: "Decks"',
+        f'title: "{text("decks")}"',
+        f'description: "{text("overview_description")}"',
         "aliases:",
         "  - /docs/decks/",
         "weight: 5",
         "bookCollapseSection: true",
         "---",
         "",
-        "# Decks",
+        f"# {text('decks')}",
         "",
         "> [!NOTE]",
-        "> **Note:** All decks are currently in development and may not yet contain all 625 words.",
-        "> See individual deck pages for current status.",
+        f"> {text('overview_note')}",
         "",
     ]
 
@@ -153,7 +168,8 @@ def generate_deck_overview_page(registry: DeckRegistry) -> str:
 
     # Sort source languages alphabetically (using English names for consistency)
     sorted_source_locales = sorted(
-        decks_by_source.keys(), key=lambda loc: get_language_name("en_us", loc)
+        decks_by_source.keys(),
+        key=lambda loc: (loc != locale, get_language_name("en_us", loc)),
     )
 
     for source_locale in sorted_source_locales:
@@ -200,7 +216,7 @@ def generate_deck_overview_page(registry: DeckRegistry) -> str:
                 except (FileNotFoundError, Exception):
                     version_info = latest_version
             else:
-                version_info = "unreleased"
+                version_info = text("unreleased")
 
             # Create link to deck page (relative path)
             deck_link = deck.website_slug
@@ -243,6 +259,7 @@ class ContentGenerator:
         screenshots_text = get_ui_string(locale, "screenshots")
         changelog_text = get_ui_string(locale, "changelog")
         notes_text = get_ui_string(locale, "notes")
+        release_text = get_ui_string_or_english(locale, "latest_release")
         see_text = get_ui_string(
             locale,
             "see_x_and_y",
@@ -282,13 +299,13 @@ class ContentGenerator:
                 )
                 if entry and entry.date:
                     date_str = entry.date.strftime("%Y-%m-%d")
-                    release_info = f"**Latest release:** {latest_version} ({date_str})"
+                    release_info = f"**{release_text}** {latest_version} ({date_str})"
                 else:
-                    release_info = f"**Latest release:** {latest_version}"
+                    release_info = f"**{release_text}** {latest_version}"
             except (FileNotFoundError, Exception):
-                release_info = f"**Latest release:** {latest_version}"
+                release_info = f"**{release_text}** {latest_version}"
         else:
-            release_info = "**Status:** Unreleased"
+            release_info = get_ui_string_or_english(locale, "status_unreleased")
 
         sections.extend([release_info, ""])
 
@@ -654,12 +671,23 @@ class ContentGenerator:
         }
         weight = source_locale_weights.get(self.deck.source_locale, 99)
 
+        slug = self.deck.website_slug
+        if website_file(self.deck.source_locale) == "_index.md":
+            addresses = ["aliases:", f"  - /docs/decks/{slug}/"]
+        else:
+            # Published decks link to /decks/<slug>/. Hugo would put the language before an
+            # alias, so website/layouts/partials/old-addresses.html makes these pages.
+            addresses = [
+                "old_addresses:",
+                f"  - /decks/{slug}/",
+                f"  - /docs/decks/{slug}/",
+            ]
+
         frontmatter_lines = [
             "---",
             f'title: "{title}"',
             f"description: {json.dumps(self._short_description(), ensure_ascii=False)}",
-            "aliases:",
-            f"  - /docs/decks/{self.deck.website_slug}/",
+            *addresses,
             f"deck_id: {self.deck.deck_id}",
             f'version: "{version_for_url}"',
             f'download_url: "{download_url}"',

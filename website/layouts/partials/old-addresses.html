@@ -1,0 +1,7 @@
+{{- /* `aliases` of Hugo always get the language in front: /de/decks/... The published decks link to
+       /decks/..., so this makes a page there, which also keeps the part after the #. */ -}}
+{{- range .Params.old_addresses -}}
+  {{- $to := $.Permalink -}}
+  {{- $html := printf `<!DOCTYPE html><html><head><meta charset="utf-8"><title>%s</title><link rel="canonical" href="%s"><script>location.replace(%s + location.hash)</script><noscript><meta http-equiv="refresh" content="0; url=%s"></noscript></head><body><a href="%s">%s</a></body></html>` (htmlEscape $.Title) $to (jsonify $to) $to $to (htmlEscape $.Title) -}}
+  {{- (resources.FromString (printf "%sindex.html" (strings.TrimPrefix "/" .)) $html).Publish -}}
+{{- end -}}

@@ -1,0 +1,20 @@
+{{- /* Links between pages have the address without the language: [text](/installation#updating-a-deck).
+       A page that does not exist in this language: the link goes to another language.
+       No page at all: the build stops. HAHA… is the place of a shortcode such as ref. */ -}}
+{{- $url := urls.Parse .Destination -}}
+{{- $to := .Destination -}}
+{{- if and $url.Path (not $url.IsAbs) (not $url.Host) (not (hasPrefix $to "HAHAHUGOSHORTCODE")) -}}
+  {{- $path := $url.Path -}}
+  {{- if not (hasPrefix $path "/") -}}{{- $path = path.Join .Page.Path $path -}}{{- end -}}
+  {{- $path = strings.TrimSuffix "/" $path | default "/" -}}
+  {{- $found := .Page.Site.GetPage $path -}}
+  {{- range hugo.Sites -}}{{- if not $found -}}{{- $found = .GetPage $path -}}{{- end -}}{{- end -}}
+  {{- if $found -}}
+    {{- $to = $found.RelPermalink -}}
+    {{- with $url.Fragment }}{{ $to = printf "%s#%s" $to . }}{{ end -}}
+  {{- else -}}
+    {{- errorf "%s: no page for the link %q" .Page.File.Path .Destination -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $to | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /**/ -}}

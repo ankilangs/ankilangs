@@ -1,5 +1,6 @@
 ---
 title: "Decks"
+description: "All free AnkiLangs decks: first words, phrases, alphabets, sounds and sentences in many languages, with audio and IPA."
 aliases:
   - /docs/decks/
 weight: 5
@@ -9,8 +10,7 @@ bookCollapseSection: true
 # Decks
 
 > [!NOTE]
-> **Note:** All decks are currently in development and may not yet contain all 625 words.
-> See individual deck pages for current status.
+> We still work on all decks, and some do not have all words yet. The page of a deck says more.
 
 ## English Decks
 
