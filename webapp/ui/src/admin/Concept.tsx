@@ -18,6 +18,7 @@ import {
 } from "../lib/app";
 import { go, link } from "../lib/router";
 import { useStore } from "../lib/store";
+import { when } from "../lib/text";
 import type { ConceptDetails, ConceptWord, Op, Role } from "../lib/types";
 import { ask, Dialog } from "../ui/Dialog";
 import { ConceptTip } from "../ui/ConceptHelp";
@@ -303,11 +304,11 @@ function Meaning({
 }
 
 const KINDS: Record<string, string> = {
-  text: "Text",
-  audio: "Audio",
-  concept: "Does not fit",
+  text: "Text is wrong",
+  audio: "Audio is wrong",
+  concept: "Does not fit the meaning",
   comment: "Comment",
-  unclear: "Marked",
+  unclear: "Something is wrong",
 };
 
 function Issues({ details: d }: { details: ConceptDetails }) {
@@ -319,11 +320,25 @@ function Issues({ details: d }: { details: ConceptDetails }) {
       <ul className="issues">
         {open.map((i) => (
           <li key={i.id} className="row">
-            <span className="badge warn">{KINDS[i.kind]}</span>
             <span className="grow">
+              {i.locale && `${languageName(i.locale)}: `}
               {i.word_text && <b {...textIn(i.locale)}>{i.word_text}</b>}{" "}
-              {i.text} <span className="muted">{i.name}</span>
+              <span className="badge warn">{KINDS[i.kind]}</span>
+              {i.text && <q className="plaintext">{i.text}</q>}
+              <br />
+              <span className="muted">
+                from {i.name}, {when(i.at)}
+              </span>
             </span>
+            {d.words.some((w) => w.id === i.word_id && w.audio) && (
+              <button
+                type="button"
+                className="btn small"
+                onClick={() => say(d.words.find((w) => w.id === i.word_id))}
+              >
+                Play
+              </button>
+            )}
             <button
               type="button"
               className="btn small"

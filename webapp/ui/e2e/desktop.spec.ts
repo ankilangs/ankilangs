@@ -601,3 +601,34 @@ test("a reviewer checks and marks words in the table", async ({ page }) => {
   await page.reload();
   await expect(page.getByText("not saved")).toHaveCount(0);
 });
+
+test("an admin marks changes as read", async ({ page }) => {
+  await signIn(page, info().admins[1]!);
+  for (const [n, text] of ["first", "second", "third"].entries())
+    await send(page, {
+      op: "open_issue",
+      kind: "comment",
+      concept: `c000${n + 1}`,
+      text: `Comment ${text}`,
+    });
+  await page.goto("/changes");
+  const line = (text: string) =>
+    page.locator(".changes > li", { hasText: `Comment ${text}` });
+  await line("second").getByRole("button", { name: "Read up to here" }).click();
+  await expect(line("third")).toBeVisible();
+  await expect(line("second")).toHaveCount(0);
+  await expect(line("first")).toHaveCount(0);
+  await page.getByRole("button", { name: "Undo", exact: true }).last().click();
+  await expect(line("first")).toBeVisible();
+
+  await page.getByRole("button", { name: "Mark all as read" }).click();
+  await expect(line("third")).toHaveCount(0);
+  await page.getByRole("button", { name: "Show the changes" }).click();
+  await expect(line("first")).toBeVisible();
+
+  // The mark says which word it is about.
+  await page.goto("/table?concept=c0001");
+  const comments = page.getByRole("region", { name: "Comments of reviewers" });
+  await expect(comments).toContainText("first");
+  await comments.screenshot({});
+});

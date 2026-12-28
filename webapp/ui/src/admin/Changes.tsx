@@ -7,7 +7,9 @@ import {
   languageName,
   queue,
   useAccount,
+  saveSettings,
   useDecks,
+  useSettings,
 } from "../lib/app";
 import { newId } from "../lib/queue";
 import { link, usePath } from "../lib/router";
@@ -133,6 +135,22 @@ export default function ChangesPage() {
   };
 
   const isAdmin = account.role === "admin";
+  // The list of one person or one word is a history: it is always complete.
+  const canRead = isAdmin && !person && !about;
+  const read = useSettings().changes_read ?? 0;
+  const [showsRead, setShowsRead] = useState(false);
+  const hidesRead = canRead && !showsRead;
+  const fresh = list?.filter((c) => c.number > read) ?? [];
+  const shown = hidesRead ? fresh : list;
+  // The older ones on the server are all read.
+  const allFreshLoaded = complete || fresh.length < (list?.length ?? 0);
+  const markRead = (number: number) => {
+    saveSettings({ changes_read: number });
+    toast("Marked as read", [
+      t("Undo"),
+      () => saveSettings({ changes_read: read }),
+    ]);
+  };
   return (
     <Frame>
       <main className="page broad">
@@ -155,6 +173,15 @@ export default function ChangesPage() {
               {t("Undo all")}
             </button>
           )}
+          {canRead && !!fresh.length && (
+            <button
+              type="button"
+              className="btn"
+              onClick={() => markRead(fresh[0]?.number ?? read)}
+            >
+              Mark all as read
+            </button>
+          )}
           {isAdmin && (person || about) && (
             <a className="btn" {...link("/changes")}>
               {t("All changes")}
@@ -163,11 +190,24 @@ export default function ChangesPage() {
         </div>
         {problem && <p role="alert">{problem}</p>}
         {list?.length === 0 && <p>{t("No changes yet.")}</p>}
+        {hidesRead && !!list?.length && !fresh.length && (
+          <p>No new changes. You read all of them.</p>
+        )}
         <ol className="changes">
-          {list?.map((c) => (
+          {shown?.map((c, i) => (
             <li key={c.id} className={c.undone_by ? "undone" : ""}>
               <div className="row">
                 <b className="grow">{tx(c.title)}</b>
+                {canRead && i > 0 && c.number > read && (
+                  <button
+                    type="button"
+                    className="btn small quiet"
+                    title="Marks this change and all older ones as read"
+                    onClick={() => markRead(c.number)}
+                  >
+                    Read up to here
+                  </button>
+                )}
                 {c.undone_by ? (
                   <span className="badge">{t("undone")}</span>
                 ) : (
@@ -195,7 +235,16 @@ export default function ChangesPage() {
             </li>
           ))}
         </ol>
-        {list && !complete && (
+        {hidesRead && allFreshLoaded && fresh.length < (list?.length ?? 0) && (
+          <button
+            type="button"
+            className="btn"
+            onClick={() => setShowsRead(true)}
+          >
+            Show the changes that you read
+          </button>
+        )}
+        {list && !complete && !(hidesRead && allFreshLoaded) && (
           <button
             type="button"
             className="btn"

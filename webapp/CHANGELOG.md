@@ -7,12 +7,14 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 
 ### New
 
+- Admins can mark changes as read on the page "Changes". It then shows only newer changes. Nothing is deleted.
 - In the table, you can mark a word: "Text is right", "Audio is right" or "Something is wrong". You do not need the review for that.
 - The page "Help" shows the version of the app at the bottom.
 - If keyboard shortcuts are off, the key "?" shows for 5 seconds how to switch them on.
 
 ### Changed
 
+- The comments of reviewers on a concept show the language, the date and what is wrong, and have a button to play the audio.
 - Reviewers confirm that they have the right to share their corrections and recordings. The app asks everybody once, also
   those who accepted the license before. Until then, it takes no changes from them. The database gets a new column at the start.
 - Up to three messages show at the same time, so a new message does not hide "Undo" of the one before.

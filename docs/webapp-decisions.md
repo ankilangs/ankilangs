@@ -553,3 +553,9 @@ From Ultimate History, with other limits.
 - **Text and audio have their own button,** because nobody knows if the person played the audio. The text is checked for the concept
   of the row, not for the other concepts of the word.
 - **Marks say what is wrong,** as in the review, so that `al-tools audio --marked` finds wrong audio.
+
+### 67. "Read" on the page "Changes" is only a bookmark
+
+- **Each admin has their own,** in their settings. It hides older changes there, and changes no data: they are still in the
+  history, and undo still works.
+- **It does not follow the pull request.** The app does not know what is on `main`. After the merge, the admin marks the changes as read.
