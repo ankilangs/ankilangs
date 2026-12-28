@@ -2,6 +2,7 @@
 title: "Actualización única"
 description: "Cómo actualizar un mazo antiguo de AnkiLangs a la versión de 2027 sin perder tu progreso."
 weight: 11
+bookHidden: true
 ---
 
 # Actualizar un mazo antiguo, solo esta vez

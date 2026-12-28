@@ -2,12 +2,15 @@
 title: "App web: revisar los mazos"
 description: "Para qué sirve app.ankilangs.org: quien sabe bien un idioma revisa y corrige allí los mazos. Para aprender se usa Anki."
 weight: 45
+bookCollapseSection: true
 ---
 
 # La app web: revisar los mazos
 
 **En [app.ankilangs.org](https://app.ankilangs.org) la gente revisa y corrige el contenido de los mazos de AnkiLangs.** No sirve para aprender un idioma.
 Para aprender se usa [Anki](https://apps.ankiweb.net/).
+
+{{< button href="https://app.ankilangs.org" >}}Abrir la app web{{< /button >}}
 
 ![La lista de todos los mazos en la app web](decks.png "Cualquiera puede leer los mazos en la app web, también sin cuenta.")
 
@@ -30,16 +33,7 @@ Es fácil confundirlas: las dos muestran tarjetas, y en las dos se «revisa» o 
 | **¿Cada cuánto?** | Un poco cada día, durante meses | Cuando tengas tiempo. Cada palabra solo hay que revisarla una vez |
 | **¿Qué cambia?** | Solo tu propio progreso | La próxima versión del mazo es mejor, para todos |
 
-Un ejemplo: la lengua materna de Ana es el español. En la **app web** oye «el banco» y confirma que está bien. Tom aprende español.
-En **Anki** ve «the bank» y tiene que recordar «el banco». Puede fiarse de la tarjeta porque Ana la revisó.
-
-## Cómo llega una corrección a quien aprende
-
-1. Alguien corrige una palabra en la app web.
-2. La corrección entra en la próxima versión de todos los mazos con esa palabra.
-3. Quienes aprenden [actualizan el mazo](/installation#actualizar-un-mazo) en Anki y conservan su progreso.
-
-No es inmediato: una versión nueva de un mazo solo sale de vez en cuando.
+Una corrección llega a quienes aprenden con la próxima versión del mazo, de vez en cuando. Ellos [lo actualizan](/installation#actualizar-un-mazo) en Anki y conservan su progreso.
 
 ## ¿Qué quieres hacer?
 

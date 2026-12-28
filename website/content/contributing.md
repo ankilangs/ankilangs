@@ -8,6 +8,8 @@ aliases:
 
 # Contributing
 
+{{< button href="https://app.ankilangs.org" >}}Open the web app{{< /button >}}
+
 You do not have to be a programmer. These are the ways to help, the easiest ones first:
 
 | You … | What you can do |
@@ -17,7 +19,6 @@ You do not have to be a programmer. These are the ways to help, the easiest ones
 | have a good voice and a microphone | [Record words](/app/listen#record-a-word) in the web app. For many words at once, write to us first |
 | like a deck | Rate it on AnkiWeb. The link is on the [page of the deck](/decks). This helps other learners to find it |
 | translate well | Correct the texts of this website: use the link to edit at the bottom of each page |
-| can use the command line | [Make audio](/audio) for a language, together with an admin |
 | can write code | Read the [documentation for developers](https://github.com/ankilangs/ankilangs/blob/main/docs/development.md) |
 
 You do not know the web app yet? Read [what it is for](/app). It is not for learning.

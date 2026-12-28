@@ -2,6 +2,9 @@
 title: "Für Admins"
 description: "Prüfer einladen, ihre Änderungen und Kommentare lesen und offene Aufgaben auf app.ankilangs.org finden."
 weight: 60
+bookHidden: true
+old_addresses:
+  - /de/audio/
 ---
 
 # Für Admins
@@ -47,7 +50,7 @@ Der Filter in **Table** hat Aufgabenlisten. Die wichtigsten:
 | Liste | Was zu tun ist |
 |---|---|
 | Comments | Ein Prüfer hat etwas geschrieben. Lies es im Fenster des Begriffs und schließe es |
-| Audio marked by a reviewer, Audio out of date, Audio missing | [Neues Audio machen](/audio) oder aufnehmen |
+| Audio marked by a reviewer, Audio out of date, Audio missing | [Neues Audio machen](https://github.com/ankilangs/ankilangs/blob/main/docs/audio.md) oder aufnehmen |
 | Text marked by a reviewer | Den Text korrigieren oder beim Prüfer nachfragen |
 | Hints missing | Zwei Karten haben dieselbe Frage. Schreibe einen Hinweis |
 | Words missing | Eine Sprache hat noch kein Wort für einen Begriff |
@@ -77,4 +80,4 @@ Der nächste Pull Request mit neuen Daten enthält die Dateien des Stapels und s
 
 ## Einen API-Schlüssel machen
 
-`al-tools` braucht einen Schlüssel, um Audio an die App zu senden. Du machst ihn auf der Seite **Accounts**. Siehe [Audio mit al-tools machen](/audio).
+`al-tools` braucht einen Schlüssel, um Audio an die App zu senden. Du machst ihn auf der Seite **Accounts**. Siehe [Audio mit al-tools machen](https://github.com/ankilangs/ankilangs/blob/main/docs/audio.md).

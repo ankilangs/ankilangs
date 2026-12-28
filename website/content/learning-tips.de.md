@@ -60,26 +60,14 @@ Später kannst du dasselbe mit `2*` machen. Wenn du eine Gruppe gar nicht lernen
 
 Die meisten AnkiLangs-Stapel haben vier Arten von Karten, die sich ergänzen:
 
-### Aussprache
-Du siehst das Wort in deiner Sprache und sagst es laut in der neuen Sprache. Achte auf die richtige Aussprache.
+Die Beispiele sind für jemanden, der Deutsch spricht und Spanisch lernt:
 
-Beispiel: Du sprichst Deutsch und lernst Spanisch. Du siehst „das Auge“, denkst ein paar Sekunden nach und sagst laut „el ojo“, mit richtiger spanischer Aussprache.
-
-### Hören
-Du hörst das Wort in der neuen Sprache und erinnerst dich an die Bedeutung. Das trainiert dein Hörverstehen.
-
-Beispiel: Du hörst „el ojo“, ohne einen Text zu sehen, und nach ein paar Sekunden fällt dir ein, dass es „das Auge“ bedeutet.
-
-### Lesen
-Du siehst das Wort in der neuen Sprache und erinnerst dich an die Bedeutung. Das trainiert dein Leseverstehen.
-
-Beispiel: Du liest „el ojo“, und nach ein paar Sekunden fällt dir ein, dass es „das Auge“ bedeutet.
-
-### Schreibung
-Du siehst das Wort in deiner Sprache, hörst es in der neuen Sprache und buchstabierst es. Du kannst es auf Papier schreiben, nur im Kopf buchstabieren oder in den Handy-Apps von Anki die
-Zeichenfläche benutzen.
-
-Beispiel: Du liest „das Auge“ und hörst gleichzeitig „el ojo“. Nach ein paar Sekunden weißt du, wie man es schreibt: e-l-LEERZEICHEN-o-j-o.
+| Karte | Du siehst oder hörst | Du |
+|---|---|---|
+| **Aussprache** | siehst „das Auge“ | sagst laut „el ojo“ |
+| **Hören** | hörst „el ojo“, ohne Text | erinnerst dich an „das Auge“ |
+| **Lesen** | siehst „el ojo“ | erinnerst dich an „das Auge“ |
+| **Schreibung** | siehst „das Auge“ und hörst „el ojo“ | buchstabierst e-l-LEERZEICHEN-o-j-o, auf Papier, im Kopf oder auf der Zeichenfläche der Handy-Apps von Anki |
 
 
 ## Schreibung oder Lesen überspringen
@@ -99,13 +87,3 @@ neuen Sprache noch nicht. Das alles kannst du später noch lernen!
 ![Die Kartenverwaltung von Anki mit ausgewählten Spelling-Karten und dem Menü mit Toggle Suspend](../screenshots/suspend_card_types.png)
 
 **Hinweis**: Du kannst die Karten später jederzeit wieder einschalten. Ausgesetzte Karten ändern nichts an deinem Fortschritt bei den anderen Arten.
-
-
-## Stapel mit Minimalpaaren
-
-Für Stapel mit Minimalpaaren gilt besonders:
-
-- **Hör genau hin**: Achte auf die kleinen Unterschiede zwischen den Lauten
-- **Sprich laut nach**: Sprich nach der Antwort beide Wörter
-- **Spiel das Audio mehrmals ab**: so oft, wie du es brauchst
-- **Übe regelmäßig**: Jeden Tag kurz ist besser als selten und lange

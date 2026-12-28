@@ -28,25 +28,11 @@ Quelques exemples :
 
 ## Vous connaissez bien une langue
 
-Aidez alors les autres à l’apprendre. Dans notre application web, [app.ankilangs.org](https://app.ankilangs.org), vous écoutez des mots de votre langue et vous corrigez ce qui est faux.
-Elle ne sert pas à apprendre : c’est là que les paquets sont faits. [À quoi sert l’application web](/app)
+**Aidez alors les autres à l’apprendre.** Beaucoup de mots et d’enregistrements ont été faits par un ordinateur, et seule une personne peut trouver les erreurs. Dans notre
+application web, vous écoutez des mots de votre langue et vous corrigez ce qui est faux. Tout le monde peut y voir les paquets, même sans compte.
 
-Vous avez trouvé une erreur sur une carte ? [Signalez-la](/app/report), même sans compte.
+{{< button href="https://app.ankilangs.org" >}}Ouvrir app.ankilangs.org{{< /button >}}
 
-## Pourquoi AnkiLangs ?
+[À quoi sert l’application web](/app) · [Signaler une erreur sur une carte](/app/report) · [D’autres façons d’aider](/contributing)
 
-* Beaucoup de paquets de langues n’ont pas de structure, sont incomplets ou ont des erreurs.
-* Souvent, on ne peut pas envoyer de correction, ou seulement par e-mail.
-* Souvent, personne ne sait d’où vient le contenu. S’il viole le droit d’auteur, il ne vaut pas la peine d’y travailler.
-
-## Nos buts
-
-* La qualité compte plus que la quantité. Les informations fausses sont inacceptables.
-* Beaucoup de personnes dans le monde entier peuvent facilement participer et améliorer les paquets.
-* Tout le contenu a une licence ouverte, pour que chacun puisse l’utiliser et le compléter.
-
-## Contact
-
-Écrivez à [info@ankilangs.org](mailto:info@ankilangs.org) ou regardez le projet sur [GitHub](https://github.com/ankilangs/ankilangs).
-
-AnkiLangs ne fait pas partie d’Anki et n’est pas forcément soutenu par l’équipe d’Anki.
+[À propos d’AnkiLangs](/about) : nos buts, nos projets et le contact. AnkiLangs ne fait pas partie d’Anki.

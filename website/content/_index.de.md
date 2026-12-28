@@ -28,25 +28,11 @@ Einige Beispiele:
 
 ## Du kannst eine Sprache gut
 
-Dann hilf anderen, sie zu lernen. In unserer Web-App [app.ankilangs.org](https://app.ankilangs.org) hörst du Wörter deiner Sprache und korrigierst, was falsch ist.
-Sie ist nicht zum Lernen da: Dort entstehen die Stapel. [Wofür die Web-App da ist](/app)
+**Dann hilf anderen, sie zu lernen.** Viele Wörter und Aufnahmen hat ein Computer gemacht, und nur ein Mensch findet die Fehler. In unserer Web-App hörst du
+Wörter deiner Sprache und korrigierst, was falsch ist. Alle können sich dort die Stapel ansehen, auch ohne Konto.
 
-Du hast einen Fehler auf einer Karte gefunden? [Melde ihn](/app/report), auch ohne Konto.
+{{< button href="https://app.ankilangs.org" >}}app.ankilangs.org öffnen{{< /button >}}
 
-## Warum AnkiLangs?
+[Wofür die Web-App da ist](/app) · [Einen Fehler auf einer Karte melden](/app/report) · [Andere Wege zu helfen](/contributing)
 
-* Viele Sprachstapel haben keine Struktur, sind unvollständig oder haben Fehler.
-* Oft kann man keine Korrektur schicken, oder nur per E-Mail.
-* Oft weiß niemand, woher der Inhalt kommt. Wenn er gegen das Urheberrecht verstößt, lohnt sich keine weitere Arbeit daran.
-
-## Unsere Ziele
-
-* Qualität ist wichtiger als Menge. Falsche Informationen sind tabu.
-* Viele Menschen auf der ganzen Welt können leicht mitmachen und die Stapel verbessern.
-* Alle Inhalte haben eine offene Lizenz, damit alle sie benutzen und darauf aufbauen können.
-
-## Kontakt
-
-Schreib an [info@ankilangs.org](mailto:info@ankilangs.org) oder sieh dir das Projekt auf [GitHub](https://github.com/ankilangs/ankilangs) an.
-
-AnkiLangs gehört nicht zu Anki und wird vom Anki-Team nicht unbedingt unterstützt.
+[Über AnkiLangs](/about): unsere Ziele, Pläne und Kontakt. AnkiLangs gehört nicht zu Anki.

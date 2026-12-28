@@ -69,39 +69,14 @@ You can do the same with `2*` later. If you do not want to learn a group at all,
 
 Most AnkiLangs decks use four complementary card types to help you master vocabulary:
 
-### Pronunciation
-See the source language word and speak the target language word aloud. Focus on
-accurate pronunciation.
+The examples are for a person who speaks English and learns Spanish:
 
-Example: If you are an English speaker who is learning Spanish you see English
-text "the eye" and after thinking for a few seconds say out loud "el ojo" in
-correct Spanish pronunciation.
-
-### Listening
-Hear the target language word and recall its meaning in the source language.
-Trains your listening comprehension.
-
-Example: If you are an English speaker who is learning Spanish you hear
-Spanish audio for "el ojo" without any written text and after a few seconds you
-remember that this means "the eye".
-
-### Reading
-See the target language word and recall its meaning in the source language.
-Trains your reading comprehension.
-
-Example: If you are an English speaker who is learning Spanish you read the
-Spanish text "el ojo" and after a few seconds you remember that this means "the
-eye".
-
-### Spelling
-See the source language word, hear the target language pronunciation, and spell
-the target language word. You could write it out on a piece of paper, do it
-completely in your head or use the whiteboard/scratchpad features in the Anki
-mobile apps.
-
-Example: If you are an English speaker who is learning Spanish you read the
-English text "the eye" and hear the Spanish audio for "el ojo" at the same
-time. After a few seconds you remember that it is spelled e-l-SPACE-o-j-o.
+| Card | You see or hear | You |
+|---|---|---|
+| **Pronunciation** | see "the eye" | say "el ojo" aloud |
+| **Listening** | hear "el ojo", without text | remember "the eye" |
+| **Reading** | see "el ojo" | remember "the eye" |
+| **Spelling** | see "the eye" and hear "el ojo" | spell e-l-SPACE-o-j-o, on paper, in your head or on the whiteboard of the Anki mobile apps |
 
 
 ## How to Skip Spelling or Reading
@@ -120,13 +95,3 @@ Not everyone wants to practice all four card types. You can suspend card types y
 ![Anki card browser showing filtered Spelling cards selected with right-click context menu displaying the Toggle Suspend option](../screenshots/suspend_card_types.png)
 
 **Note**: You can always unsuspend cards later if you change your mind. Suspended cards don't affect your progress on other card types.
-
-
-## Minimal Pairs Decks
-
-For minimal pairs decks specifically:
-
-- **Listen carefully**: Focus on the subtle differences between the sounds
-- **Repeat out loud**: After revealing the answer, practice speaking both words
-- **Use the audio repeatedly**: Play each audio multiple times if needed
-- **Practice regularly**: Daily short sessions are more effective than long, infrequent ones

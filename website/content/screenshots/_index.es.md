@@ -2,6 +2,7 @@
 title: "Capturas de pantalla"
 description: "Así son las tarjetas de los mazos de AnkiLangs: pronunciación, escucha, lectura y ortografía."
 weight: 40
+bookHidden: true
 ---
 
 # Capturas de pantalla

@@ -2,6 +2,9 @@
 title: "Para administradores"
 description: "Invitar a revisores, leer sus cambios y comentarios y encontrar tareas pendientes en app.ankilangs.org."
 weight: 60
+bookHidden: true
+old_addresses:
+  - /es/audio/
 ---
 
 # Para administradores
@@ -47,7 +50,7 @@ El filtro de **Table** tiene listas de tareas. Las más importantes:
 | Lista | Qué hay que hacer |
 |---|---|
 | Comments | Un revisor escribió algo. Léelo en la ventana del concepto y ciérralo |
-| Audio marked by a reviewer, Audio out of date, Audio missing | [Crear audio nuevo](/audio) o grabarlo |
+| Audio marked by a reviewer, Audio out of date, Audio missing | [Crear audio nuevo](https://github.com/ankilangs/ankilangs/blob/main/docs/audio.md) o grabarlo |
 | Text marked by a reviewer | Corregir el texto o preguntar al revisor |
 | Hints missing | Dos tarjetas tienen la misma pregunta. Escribe una pista |
 | Words missing | Un idioma todavía no tiene palabra para un concepto |
@@ -77,4 +80,4 @@ El próximo pull request con datos nuevos contiene los archivos del mazo y su p�
 
 ## Crear una clave de API
 
-`al-tools` necesita una clave para enviar audio a la app. Se crea en la página **Accounts**. Mira [Crear audio con al-tools](/audio).
+`al-tools` necesita una clave para enviar audio a la app. Se crea en la página **Accounts**. Mira [Crear audio con al-tools](https://github.com/ankilangs/ankilangs/blob/main/docs/audio.md).

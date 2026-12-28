@@ -2,6 +2,9 @@
 title: "Pour les administrateurs"
 description: "Inviter des relecteurs, lire leurs modifications et leurs commentaires, et trouver les tâches ouvertes sur app.ankilangs.org."
 weight: 60
+bookHidden: true
+old_addresses:
+  - /fr/audio/
 ---
 
 # Pour les administrateurs
@@ -47,7 +50,7 @@ Le filtre de **Table** a des listes de tâches. Les plus importantes :
 | Liste | À faire |
 |---|---|
 | Comments | Un relecteur a écrit quelque chose. Lisez-le dans la fenêtre du concept et fermez-le |
-| Audio marked by a reviewer, Audio out of date, Audio missing | [Créer un nouvel audio](/audio) ou l’enregistrer |
+| Audio marked by a reviewer, Audio out of date, Audio missing | [Créer un nouvel audio](https://github.com/ankilangs/ankilangs/blob/main/docs/audio.md) ou l’enregistrer |
 | Text marked by a reviewer | Corriger le texte ou demander au relecteur |
 | Hints missing | Deux cartes ont la même question. Écrivez un indice |
 | Words missing | Une langue n’a pas encore de mot pour un concept |
@@ -77,4 +80,4 @@ La prochaine pull request avec de nouvelles données contient les fichiers du pa
 
 ## Créer une clé d’API
 
-`al-tools` a besoin d’une clé pour envoyer l’audio à l’application. Vous la créez sur la page **Accounts**. Voyez [Créer l’audio avec al-tools](/audio).
+`al-tools` a besoin d’une clé pour envoyer l’audio à l’application. Vous la créez sur la page **Accounts**. Voyez [Créer l’audio avec al-tools](https://github.com/ankilangs/ankilangs/blob/main/docs/audio.md).

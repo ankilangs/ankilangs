@@ -2,6 +2,7 @@
 title: "Captures d’écran"
 description: "Les cartes des paquets AnkiLangs : prononciation, écoute, lecture et orthographe."
 weight: 40
+bookHidden: true
 ---
 
 # Captures d’écran

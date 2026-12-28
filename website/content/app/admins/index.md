@@ -2,6 +2,9 @@
 title: "For Admins"
 description: "Invite reviewers, read their changes and comments, and find open work on app.ankilangs.org."
 weight: 60
+bookHidden: true
+aliases:
+  - /audio/
 ---
 
 # For Admins
@@ -47,7 +50,7 @@ The filter in the **Table** has to-do lists. The most important ones:
 | List | What to do |
 |---|---|
 | Comments | A reviewer wrote something. Read it in the panel of the concept, and close it |
-| Audio marked by a reviewer, Audio out of date, Audio missing | [Make new audio](/audio), or record it |
+| Audio marked by a reviewer, Audio out of date, Audio missing | [Make new audio](https://github.com/ankilangs/ankilangs/blob/main/docs/audio.md), or record it |
 | Text marked by a reviewer | Correct the text, or ask the reviewer |
 | Hints missing | Two cards have the same question. Write a hint |
 | Words missing | A language has no word for a concept yet |
@@ -77,4 +80,4 @@ The next pull request with new data has the files of the deck and its page on th
 
 ## Make an API key
 
-`al-tools` needs a key to send audio to the app. You make it on the page **Accounts**. See [Make audio with al-tools](/audio).
+`al-tools` needs a key to send audio to the app. You make it on the page **Accounts**. See [Make audio with al-tools](https://github.com/ankilangs/ankilangs/blob/main/docs/audio.md).

@@ -6,6 +6,8 @@ weight: 44
 
 # Participer
 
+{{< button href="https://app.ankilangs.org" >}}Ouvrir l’application web{{< /button >}}
+
 Pas besoin de savoir programmer. Voici comment aider, en commençant par le plus facile :
 
 | Vous… | Ce que vous pouvez faire |
@@ -15,7 +17,6 @@ Pas besoin de savoir programmer. Voici comment aider, en commençant par le plus
 | avez une bonne voix et un micro | [Enregistrez des mots](/app/listen#enregistrer-un-mot) dans l’application web. Pour beaucoup de mots à la fois, écrivez-nous d’abord |
 | aimez un paquet | Notez-le sur AnkiWeb. Le lien est sur la [page du paquet](/decks). Les autres le trouvent ainsi plus facilement |
 | traduisez bien | Améliorez les textes de ce site, avec le lien de modification en bas de chaque page |
-| savez utiliser la ligne de commande | [Créez l’audio](/audio) d’une langue, avec un administrateur |
 | savez programmer | Lisez la [documentation pour les développeurs](https://github.com/ankilangs/ankilangs/blob/main/docs/development.md) (en anglais) |
 
 Vous ne connaissez pas l’application web ? Lisez [à quoi elle sert](/app). Elle n’est pas faite pour apprendre.

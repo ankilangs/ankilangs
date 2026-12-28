@@ -30,25 +30,11 @@ Some examples:
 
 ## You know a language well
 
-Then help other people to learn it. In our web app [app.ankilangs.org](https://app.ankilangs.org), you listen to words of your language, and correct what is wrong.
-This is not for learning: it is where the decks are made. [What the web app is for](/app)
+**Then help other people to learn it.** A computer made many of the words and recordings, and only a person can find the mistakes. In our web app, you
+listen to words of your language and correct what is wrong. Everybody can look at the decks there, without an account.
 
-You found a mistake on a card? [Report it](/app/report), without an account.
+{{< button href="https://app.ankilangs.org" >}}Open app.ankilangs.org{{< /button >}}
 
-## Why AnkiLangs?
+[What the web app is for](/app) · [Report a mistake on a card](/app/report) · [Other ways to help](/contributing)
 
-* Many language decks are unstructured, incomplete or have mistakes.
-* Often you cannot send a correction, or only by e-mail.
-* Often nobody knows where the content comes from. If it breaks copyright law, more work on it makes no sense.
-
-## Our goals
-
-* Quality is more important than quantity. We do not accept wrong information.
-* Many people around the world can easily help to make these decks and to improve them.
-* All content has an open license, so that everybody can use it and build on it.
-
-## Contact
-
-Write to [info@ankilangs.org](mailto:info@ankilangs.org), or look at the project on [GitHub](https://github.com/ankilangs/ankilangs).
-
-AnkiLangs is not part of Anki, and the Anki team does not necessarily endorse it.
+[About AnkiLangs](/about): our goals, plans and contact. AnkiLangs is not part of Anki.

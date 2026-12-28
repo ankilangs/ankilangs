@@ -59,25 +59,14 @@ Plus tard, vous pouvez faire la même chose avec `2*`. Si vous ne voulez pas ét
 
 La plupart des paquets AnkiLangs ont quatre types de cartes qui se complètent :
 
-### Prononciation
-Vous voyez le mot dans votre langue et vous le dites à voix haute dans la nouvelle langue. Soignez la prononciation.
+Les exemples sont pour quelqu’un qui parle français et apprend l’espagnol :
 
-Exemple : vous parlez français et vous apprenez l’espagnol. Vous voyez « l’œil », vous réfléchissez quelques secondes et vous dites à voix haute « el ojo », avec une bonne prononciation espagnole.
-
-### Écoute
-Vous entendez le mot dans la nouvelle langue et vous vous souvenez de son sens. Cela entraîne la compréhension orale.
-
-Exemple : vous entendez « el ojo » sans voir de texte et, quelques secondes plus tard, vous vous souvenez que cela veut dire « l’œil ».
-
-### Lecture
-Vous voyez le mot dans la nouvelle langue et vous vous souvenez de son sens. Cela entraîne la compréhension écrite.
-
-Exemple : vous lisez « el ojo » et, quelques secondes plus tard, vous vous souvenez que cela veut dire « l’œil ».
-
-### Orthographe
-Vous voyez le mot dans votre langue, vous l’entendez dans la nouvelle langue et vous l’épelez. Vous pouvez l’écrire sur du papier, l’épeler dans votre tête ou utiliser le tableau blanc des applications Anki pour téléphone.
-
-Exemple : vous lisez « l’œil » et vous entendez en même temps « el ojo ». Quelques secondes plus tard, vous savez comment cela s’écrit : e-l-ESPACE-o-j-o.
+| Carte | Vous voyez ou entendez | Vous |
+|---|---|---|
+| **Prononciation** | voyez « l’œil » | dites à voix haute « el ojo » |
+| **Écoute** | entendez « el ojo », sans texte | vous souvenez de « l’œil » |
+| **Lecture** | voyez « el ojo » | vous souvenez de « l’œil » |
+| **Orthographe** | voyez « l’œil » et entendez « el ojo » | épelez e-l-ESPACE-o-j-o, sur du papier, dans votre tête ou sur le tableau blanc des applications Anki pour téléphone |
 
 
 ## Sauter l’orthographe ou la lecture
@@ -97,13 +86,3 @@ l’écriture de la nouvelle langue. Vous pourrez apprendre tout cela plus tard 
 ![Le navigateur de cartes d’Anki avec des cartes Spelling sélectionnées et le menu avec Toggle Suspend](../screenshots/suspend_card_types.png)
 
 **Remarque** : vous pouvez réactiver les cartes quand vous voulez. Les cartes suspendues ne changent rien à vos progrès dans les autres types.
-
-
-## Paquets de paires minimales
-
-Pour les paquets de paires minimales :
-
-- **Écoutez attentivement** : faites attention aux petites différences entre les sons
-- **Répétez à voix haute** : après la réponse, dites les deux mots
-- **Écoutez l’audio plusieurs fois** : autant qu’il le faut
-- **Travaillez régulièrement** : un court moment chaque jour vaut mieux que longtemps de temps en temps

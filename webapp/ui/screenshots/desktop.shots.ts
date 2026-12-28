@@ -165,9 +165,6 @@ test("admin", async ({ browser }) => {
   await dialog.getByLabel("Spanish").check();
   await shoot(dialog, "app/admins/invite", english);
   await page.keyboard.press("Escape");
-  const keys = page.getByRole("region", { name: "API keys" });
-  await keys.getByLabel("Name of the new key").fill("audio, laptop");
-  await shoot(keys, "audio/key", english);
 
   const link = await invite(english);
   const other = await open(browser, english);
@@ -182,13 +179,5 @@ test("admin", async ({ browser }) => {
   await expect(page.locator(".sheet .cell.marked").first()).toBeVisible();
   await page.getByRole("button", { name: "Next" }).click();
   await shoot(page, "app/admins/todo", english);
-
-  await page.goto("/table");
-  await page.getByLabel("Search").fill("the dog");
-  await page.getByRole("rowheader", { name: "the dog" }).click();
-  const spanish = page.getByRole("group", { name: "Spanish" });
-  await spanish.getByTitle(/^Now: /).click();
-  await page.locator("details.voice summary").click();
-  await shoot(page.getByRole("dialog").last(), "audio/voice", english);
   await context.close();
 });

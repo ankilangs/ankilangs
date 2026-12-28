@@ -2,6 +2,7 @@
 title: "Einmalige Aktualisierung"
 description: "So aktualisierst du einen alten AnkiLangs-Stapel auf die Version von 2027, ohne deinen Lernfortschritt zu verlieren."
 weight: 11
+bookHidden: true
 ---
 
 # Einen alten Stapel aktualisieren, nur dieses eine Mal

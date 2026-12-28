@@ -12,12 +12,14 @@ The languages are those of the web app. A translation is next to the English pag
   names of buttons that differ from the app.
 - A computer made the translations. Has a person read all pages of a language? Remove `translated` from `i18n/<language>.yaml`.
 - The page of a deck is only in the language of its learner: `decks/de-to-en-625/_index.de.md`. `al-tools generate-website` makes it.
+- The menu has only pages that many visitors need. `bookHidden: true` hides the others: link to them from a page that needs them.
+- Each page of a deck asks people to check the deck in the app: `layouts/decks/list.html`.
 - Links start with `/` and have no language: `[Decks](/decks)`. The build fails if the page does not exist.
 - Do you move a page? Put its old address into `aliases` (English) or `old_addresses` (other languages, with the full path).
 
 ## Pictures of the app
 
-`make website-screenshots` makes the pictures in `content/app/` and `content/audio/` again, in all languages, with the test data of the
+`make website-screenshots` makes the pictures in `content/app/` again, in all languages, with the test data of the
 app. It needs Docker and takes about 2 minutes. Run it when the app looks different. `webapp/ui/screenshots/` has the steps.
 
 `![](deck.png)` shows `deck.de.png` on a German page, if that exists.

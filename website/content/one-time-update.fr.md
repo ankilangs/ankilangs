@@ -2,6 +2,7 @@
 title: "Mise à jour unique"
 description: "Mettre un ancien paquet AnkiLangs à la version de 2027 sans perdre vos progrès."
 weight: 11
+bookHidden: true
 ---
 
 # Mettre à jour un ancien paquet, cette fois seulement

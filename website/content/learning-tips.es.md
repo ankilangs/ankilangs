@@ -59,25 +59,14 @@ Más tarde puedes hacer lo mismo con `2*`. Si no quieres estudiar un grupo, busc
 
 La mayoría de los mazos de AnkiLangs tiene cuatro tipos de tarjeta que se complementan:
 
-### Pronunciación
-Ves la palabra en tu idioma y la dices en voz alta en el idioma nuevo. Cuida la pronunciación.
+Los ejemplos son para alguien que habla español y aprende inglés:
 
-Ejemplo: hablas español y aprendes inglés. Ves «el ojo», piensas unos segundos y dices en voz alta «the eye», con buena pronunciación inglesa.
-
-### Escucha
-Oyes la palabra en el idioma nuevo y recuerdas qué significa. Así entrenas la comprensión oral.
-
-Ejemplo: oyes «the eye» sin ver ningún texto y, unos segundos después, recuerdas que significa «el ojo».
-
-### Lectura
-Ves la palabra en el idioma nuevo y recuerdas qué significa. Así entrenas la comprensión lectora.
-
-Ejemplo: lees «the eye» y, unos segundos después, recuerdas que significa «el ojo».
-
-### Ortografía
-Ves la palabra en tu idioma, la oyes en el idioma nuevo y la deletreas. Puedes escribirla en papel, deletrearla solo en tu cabeza o usar la pizarra de las apps de Anki para el móvil.
-
-Ejemplo: lees «el ojo» y a la vez oyes «the eye». Unos segundos después sabes cómo se escribe: t-h-e-ESPACIO-e-y-e.
+| Tarjeta | Ves u oyes | Tú |
+|---|---|---|
+| **Pronunciación** | ves «el ojo» | dices en voz alta «the eye» |
+| **Escucha** | oyes «the eye», sin texto | recuerdas «el ojo» |
+| **Lectura** | ves «the eye» | recuerdas «el ojo» |
+| **Ortografía** | ves «el ojo» y oyes «the eye» | deletreas t-h-e-ESPACIO-e-y-e, en papel, en tu cabeza o en la pizarra de las apps de Anki para el móvil |
 
 
 ## Saltarse la ortografía o la lectura
@@ -97,13 +86,3 @@ No todo el mundo quiere practicar los cuatro tipos. Puedes suspender los que no 
 ![El explorador de Anki con tarjetas Spelling seleccionadas y el menú con Toggle Suspend](../screenshots/suspend_card_types.png)
 
 **Nota**: puedes volver a activar las tarjetas cuando quieras. Las tarjetas suspendidas no cambian tu progreso en los demás tipos.
-
-
-## Mazos de pares mínimos
-
-En los mazos de pares mínimos es importante:
-
-- **Escucha con atención**: fíjate en las pequeñas diferencias entre los sonidos
-- **Repite en voz alta**: después de la respuesta, di las dos palabras
-- **Escucha el audio varias veces**: las que necesites
-- **Practica con regularidad**: un rato corto cada día es mejor que mucho de vez en cuando

@@ -33,3 +33,13 @@
   display: block;
   max-width: 100%;
 }
+
+.openapp .book-btn[href],
+.markdown a.book-btn[href] {
+  display: inline-block;
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--border-radius);
+  background: var(--color-link);
+  color: var(--body-background);
+  line-height: 1.4;
+}

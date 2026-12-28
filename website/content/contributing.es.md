@@ -6,6 +6,8 @@ weight: 44
 
 # Ayudar
 
+{{< button href="https://app.ankilangs.org" >}}Abrir la app web{{< /button >}}
+
 No hace falta saber programar. Así puedes ayudar, empezando por lo más fácil:
 
 | Tú… | Qué puedes hacer |
@@ -15,7 +17,6 @@ No hace falta saber programar. Así puedes ayudar, empezando por lo más fácil:
 | tienes buena voz y un micrófono | [Graba palabras](/app/listen#grabar-una-palabra) en la app web. Para muchas palabras a la vez, escríbenos antes |
 | te gusta un mazo | Valóralo en AnkiWeb. El enlace está en la [página del mazo](/decks). Así otros lo encuentran mejor |
 | traduces bien | Mejora los textos de esta web, con el enlace para editar que hay al final de cada página |
-| te manejas con la línea de comandos | [Crea audio](/audio) para un idioma, junto con un administrador |
 | sabes programar | Lee la [documentación para desarrolladores](https://github.com/ankilangs/ankilangs/blob/main/docs/development.md) (en inglés) |
 
 ¿No conoces la app web? Lee [para qué sirve](/app). No es para aprender.

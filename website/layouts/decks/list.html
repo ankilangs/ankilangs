@@ -1,0 +1,13 @@
+{{- /* The page of a deck asks for help, before its first heading: the changelog below can be long. */ -}}
+{{ define "main" }}
+  {{- $content := .Content -}}
+  {{- with .Params.deck_id -}}
+    {{- $box := printf `<blockquote class="book-hint tip"><p>%s</p><p><a class="book-btn" href="https://app.ankilangs.org/decks/%s">%s</a></p></blockquote>` (i18n "checkDeck" | $.RenderString) . (i18n "checkDeckButton") -}}
+    {{- $parts := split $content "<h2" -}}
+    {{- $content = printf "%s%s" (index $parts 0) $box -}}
+    {{- range after 1 $parts }}{{ $content = printf "%s<h2%s" $content . }}{{ end -}}
+  {{- end }}
+  <article class="markdown book-article">
+    {{- $content | safeHTML -}}
+  </article>
+{{ end }}

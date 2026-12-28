@@ -2,6 +2,7 @@
 title: "Screenshots"
 description: "So sehen die Karten der AnkiLangs-Stapel aus: Aussprache, Hören, Lesen und Schreibung."
 weight: 40
+bookHidden: true
 ---
 
 # Screenshots

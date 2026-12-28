@@ -2,12 +2,15 @@
 title: "Web App: Check the Decks"
 description: "What app.ankilangs.org is for: people who know a language check and correct the decks. You learn in Anki, not here."
 weight: 45
+bookCollapseSection: true
 ---
 
 # The Web App: Check the Decks
 
 **[app.ankilangs.org](https://app.ankilangs.org) is where people check and correct the content of the AnkiLangs decks.** You do not learn a
 language there. To learn, you use [Anki](https://apps.ankiweb.net/).
+
+{{< button href="https://app.ankilangs.org" >}}Open the web app{{< /button >}}
 
 ![The list of all decks in the web app](decks.png "Everybody can read all decks in the web app, without an account.")
 
@@ -31,16 +34,7 @@ The names are confusing: both show cards, and both use the word "review".
 | **How often?** | A bit each day, for months | When you have time. Each word needs to be checked only once |
 | **What happens?** | Only your own progress changes | The next version of the deck is better, for all learners |
 
-An example: Ana speaks Spanish as her first language. In the **web app**, she hears "el banco", and confirms that it is right. Tom learns Spanish.
-In **Anki**, he sees "the bank", and must remember "el banco". He can trust the card, because Ana checked it.
-
-## How a correction gets to the learners
-
-1. A reviewer corrects a word in the web app.
-2. The correction goes into the next version of all decks with this word.
-3. Learners [update the deck](/installation#updating-a-deck) in Anki, and keep their progress.
-
-This is not immediate: a new version of a deck comes only from time to time.
+A correction comes to the learners with the next version of the deck, from time to time. They [update it](/installation#updating-a-deck) in Anki and keep their progress.
 
 ## What do you want to do?
 

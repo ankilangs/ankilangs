@@ -2,12 +2,15 @@
 title: "Web-App: Stapel prüfen"
 description: "Wofür app.ankilangs.org da ist: Wer eine Sprache gut kann, prüft und korrigiert dort die Stapel. Gelernt wird in Anki, nicht hier."
 weight: 45
+bookCollapseSection: true
 ---
 
 # Die Web-App: Stapel prüfen
 
 **Auf [app.ankilangs.org](https://app.ankilangs.org) prüfen und korrigieren Menschen den Inhalt der AnkiLangs-Stapel.** Du lernst dort keine Sprache.
 Zum Lernen nimmst du [Anki](https://apps.ankiweb.net/).
+
+{{< button href="https://app.ankilangs.org" >}}Web-App öffnen{{< /button >}}
 
 ![Die Liste aller Stapel in der Web-App](decks.png "Alle können die Stapel in der Web-App lesen, auch ohne Konto.")
 
@@ -31,16 +34,7 @@ Das ist leicht zu verwechseln: Beide zeigen Karten, und in beiden geht man Wört
 | **Wie oft?** | Jeden Tag ein bisschen, monatelang | Wenn du Zeit hast. Jedes Wort muss nur einmal geprüft werden |
 | **Was ändert sich?** | Nur dein eigener Fortschritt | Die nächste Version des Stapels ist besser, für alle |
 
-Ein Beispiel: Anas Muttersprache ist Spanisch. In der **Web-App** hört sie „el banco“ und bestätigt, dass es stimmt. Tom lernt Spanisch.
-In **Anki** sieht er „die Bank“ und muss sich an „el banco“ erinnern. Er kann sich auf die Karte verlassen, weil Ana sie geprüft hat.
-
-## So kommt eine Korrektur zu den Lernenden
-
-1. Jemand korrigiert ein Wort in der Web-App.
-2. Die Korrektur kommt in die nächste Version aller Stapel mit diesem Wort.
-3. Die Lernenden [aktualisieren den Stapel](/installation#einen-stapel-aktualisieren) in Anki und behalten ihren Fortschritt.
-
-Das geht nicht sofort: Eine neue Version eines Stapels erscheint nur ab und zu.
+Eine Korrektur kommt mit der nächsten Version des Stapels zu den Lernenden, ab und zu. Sie [aktualisieren ihn](/installation#einen-stapel-aktualisieren) in Anki und behalten ihren Fortschritt.
 
 ## Was möchtest du tun?
 

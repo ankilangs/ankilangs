@@ -28,25 +28,11 @@ Algunos ejemplos:
 
 ## Sabes bien un idioma
 
-Entonces ayuda a otros a aprenderlo. En nuestra app web, [app.ankilangs.org](https://app.ankilangs.org), escuchas palabras de tu idioma y corriges lo que está mal.
-No sirve para aprender: es donde se hacen los mazos. [Para qué sirve la app web](/app)
+**Entonces ayuda a otros a aprenderlo.** Muchas palabras y audios los hizo un ordenador, y solo una persona puede encontrar los errores. En nuestra app web
+escuchas palabras de tu idioma y corriges lo que está mal. Cualquiera puede ver allí los mazos, también sin cuenta.
 
-¿Has encontrado un error en una tarjeta? [Avísanos](/app/report), también sin cuenta.
+{{< button href="https://app.ankilangs.org" >}}Abrir app.ankilangs.org{{< /button >}}
 
-## ¿Por qué AnkiLangs?
+[Para qué sirve la app web](/app) · [Avisar de un error en una tarjeta](/app/report) · [Otras formas de ayudar](/contributing)
 
-* Muchos mazos de idiomas no tienen estructura, están incompletos o tienen errores.
-* A menudo no se puede enviar una corrección, o solo por correo.
-* Muchas veces nadie sabe de dónde viene el contenido. Si viola derechos de autor, no vale la pena trabajar en él.
-
-## Nuestros objetivos
-
-* La calidad importa más que la cantidad. La información falsa es inaceptable.
-* Mucha gente de todo el mundo puede colaborar fácilmente y mejorar los mazos.
-* Todo el contenido tiene una licencia abierta, para que cualquiera pueda usarlo y ampliarlo.
-
-## Contacto
-
-Escribe a [info@ankilangs.org](mailto:info@ankilangs.org) o mira el proyecto en [GitHub](https://github.com/ankilangs/ankilangs).
-
-AnkiLangs no forma parte de Anki, y el equipo de Anki no lo respalda necesariamente.
+[Sobre AnkiLangs](/about): nuestros objetivos, planes y contacto. AnkiLangs no forma parte de Anki.

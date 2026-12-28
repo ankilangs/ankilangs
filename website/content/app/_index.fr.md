@@ -2,12 +2,15 @@
 title: "Application web : vérifier les paquets"
 description: "À quoi sert app.ankilangs.org : ceux qui connaissent bien une langue y vérifient et corrigent les paquets. On apprend dans Anki, pas ici."
 weight: 45
+bookCollapseSection: true
 ---
 
 # L’application web : vérifier les paquets
 
 **Sur [app.ankilangs.org](https://app.ankilangs.org), on vérifie et on corrige le contenu des paquets AnkiLangs.** On n’y apprend pas une langue.
 Pour apprendre, utilisez [Anki](https://apps.ankiweb.net/).
+
+{{< button href="https://app.ankilangs.org" >}}Ouvrir l’application web{{< /button >}}
 
 ![La liste de tous les paquets dans l’application web](decks.png "Tout le monde peut lire les paquets dans l’application web, même sans compte.")
 
@@ -30,16 +33,7 @@ On les confond facilement : les deux montrent des cartes, et dans les deux on pa
 | **Quand ?** | Un peu chaque jour, pendant des mois | Quand vous avez le temps. Chaque mot n’est à vérifier qu’une fois |
 | **Qu’est-ce qui change ?** | Seulement vos propres progrès | La prochaine version du paquet est meilleure, pour tout le monde |
 
-Un exemple : la langue maternelle d’Ana est l’espagnol. Dans **l’application web**, elle entend « el banco » et confirme que c’est juste. Tom apprend l’espagnol.
-Dans **Anki**, il voit « la banque » et doit se souvenir de « el banco ». Il peut se fier à la carte, parce qu’Ana l’a vérifiée.
-
-## Comment une correction arrive chez ceux qui apprennent
-
-1. Quelqu’un corrige un mot dans l’application web.
-2. La correction entre dans la prochaine version de tous les paquets qui ont ce mot.
-3. Ceux qui apprennent [mettent le paquet à jour](/installation#mettre-un-paquet-à-jour) dans Anki et gardent leurs progrès.
-
-Ce n’est pas immédiat : une nouvelle version d’un paquet ne sort que de temps en temps.
+Une correction arrive chez ceux qui apprennent avec la prochaine version du paquet, de temps en temps. Ils [le mettent à jour](/installation#mettre-un-paquet-à-jour) dans Anki et gardent leurs progrès.
 
 ## Que voulez-vous faire ?
 
