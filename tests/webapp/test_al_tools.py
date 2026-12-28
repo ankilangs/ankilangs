@@ -114,6 +114,27 @@ def test_audio_only_for_some_words(recorded, admin, recording):
     assert said == ["el barco"]
 
 
+def test_force_replaces_audio_that_is_right(recorded, admin, recording):
+    app, said = client(admin), []
+
+    def speak(text, is_ssml, voice):
+        said.append((text, voice))
+        return recording
+
+    make_audio(app, "es_es", ["A"], speak, delay=0)
+    said.clear()
+    words = ["el barco", "Madrid es la capital."]
+    count = make_audio(
+        app, "es_es", ["A", "B"], speak, delay=0, words=words, force=True
+    )
+    assert count == 2 and sorted(said) == [(w, "B") for w in sorted(words)]
+    assert recorded.word("es_es", "el barco").audio_source.endswith("Voice: B")
+    with pytest.raises(AppError, match="Not in the app: el perro"):
+        make_audio(app, "es_es", ["A"], speak, words=["el perro"], force=True)
+    with pytest.raises(AppError, match="which words"):
+        make_audio(app, "es_es", ["A"], speak, force=True)
+
+
 def test_audio_needs_an_admin(ana):
     with pytest.raises(AppError, match="403"):
         make_audio(client(ana), "es_es", ["A"], lambda *_: b"", delay=0)

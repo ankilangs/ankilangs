@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from al_tools import data_files
+from al_tools import data_files, sentences
 from al_tools.filenames import locale_folder
 
 DEFAULT_URL = "https://app.ankilangs.org"
@@ -199,6 +199,44 @@ Speak = Callable[[str, bool, str], bytes]
 SOURCE = "Google Cloud TTS\nVoice: "
 
 
+def _all_audio(app: AppClient, locale: str) -> list[dict[str, Any]]:
+    """Each word and sentence of the language, in the form of `/api/audio/needed`."""
+    files = app.get("/api/export")["files"]
+    data = data_files.from_files({p: json.loads(text) for p, text in files.items()})
+    out = [
+        {
+            "word": w.id,
+            "text": w.text,
+            "tts_text": w.tts_text,
+            "tts_is_ssml": w.tts_is_ssml,
+            "audio": w.audio,
+            "audio_source": w.audio_source,
+            "reason": "forced",
+        }
+        for w in data.words.values()
+        if w.locale == locale
+    ]
+    for deck in data.sentence_decks.values():
+        if deck.target_locale != locale or deck.kind == "sound":
+            continue
+        for note in deck.notes.values():
+            for slot, text in sentences.recordings(deck.kind, note.fields).items():
+                recording = note.recording(slot)
+                out.append(
+                    {
+                        "sentence_note": note.id,
+                        "slot": slot,
+                        "text": text,
+                        "tts_text": "",
+                        "tts_is_ssml": False,
+                        "audio": recording.audio,
+                        "audio_source": recording.audio_source,
+                        "reason": "forced",
+                    }
+                )
+    return out
+
+
 def make_audio(
     app: AppClient,
     locale: str,
@@ -209,21 +247,30 @@ def make_audio(
     seed: int | str = 42,
     words: Sequence[str] = (),
     source: str = SOURCE,
+    force: bool = False,
 ) -> int:
     """Makes the audio that the app needs in this language. Returns the number of files.
 
-    `words`: only these texts.
+    `words`: only these texts. `force`: also if the app does not need new audio for them.
     """
+    if force and not words:
+        raise AppError("Say which words to force.")
     rng = random.Random(None if seed == "random" else seed)
-    needed = app.get(f"/api/audio/needed/{locale}")
+    if force:
+        needed = _all_audio(app, locale)
+    else:
+        needed = app.get(f"/api/audio/needed/{locale}")
     if others := sorted(set(words) - {w["text"] for w in needed}):
+        if force:
+            raise AppError(f"Not in the app: {', '.join(others)}")
         raise AppError(
-            f"No new audio needed for: {', '.join(others)}. Mark the audio as wrong in the app first."
+            f"No new audio needed for: {', '.join(others)}. Mark the audio as wrong in the app first, or use --force."
         )
     needed = [w for w in needed if not words or w["text"] in words][:limit]
     for number, word in enumerate(needed, 1):
-        # A reviewer did not like it, so the same voice would not help.
-        used = word["audio_source"] if word["reason"] == "marked" else ""
+        # Somebody did not like it, so the same voice would not help.
+        disliked = word["reason"] in ("marked", "forced")
+        used = word["audio_source"] if disliked else ""
         others = [v for v in voices if not used.endswith(f": {v}")]
         voice = rng.choice(others or voices)
         text = word["tts_text"] or word["text"]

@@ -72,6 +72,11 @@ def cli():
         help='Only this word, e.g. --word "der Hund". Can be repeated',
     )
     audio_parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Replace the audio of each --word, also if the app does not need new audio",
+    )
+    audio_parser.add_argument(
         "--gemini",
         action="store_true",
         help=f"Use the model {GEMINI} instead of Cloud Text-to-Speech",
@@ -243,9 +248,16 @@ def cli():
     args = parser.parse_args()
 
     if args.command == "audio":
-        locale = args.locale.lower()
+        if args.force and not args.words:
+            audio_parser.error("--force needs --word")
         make_audio_for_app(
-            locale, args.limit, args.delay, args.seed, args.words, args.gemini
+            args.locale.lower(),
+            args.limit,
+            args.delay,
+            args.seed,
+            args.words,
+            args.gemini,
+            args.force,
         )
     elif args.command == "screenshots":
         registry = DeckRegistry()
@@ -355,6 +367,7 @@ def make_audio_for_app(
     seed: str,
     words: list[str],
     gemini: bool,
+    force: bool,
 ) -> int:
     if gemini:
         from google import genai
@@ -377,6 +390,7 @@ def make_audio_for_app(
             seed if seed == "random" else int(seed),
             words,
             source,
+            force,
         )
     except (AppError, ValueError) as e:
         raise SystemExit(f"❌ {e}") from e
