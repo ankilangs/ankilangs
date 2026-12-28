@@ -6,7 +6,9 @@ weight: 44
 
 # Participer
 
-{{< button href="https://app.ankilangs.org" >}}Ouvrir l’application web{{< /button >}}
+{{< button href="https://app.ankilangs.org/decks?language=fr" >}}Vérifier les paquets de français{{< /button >}}
+
+Vous connaissez très bien une autre langue ? Regardez [tous les paquets](https://app.ankilangs.org/decks).
 
 Pas besoin de savoir programmer. Voici comment aider, en commençant par le plus facile :
 

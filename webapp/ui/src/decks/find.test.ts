@@ -1,7 +1,7 @@
 import { beforeEach, expect, test } from "vitest";
 import { session } from "../lib/app";
 import type { Deck } from "../lib/types";
-import { byLanguage, findDecks } from "./find";
+import { byLanguage, decksFor, findDecks } from "./find";
 
 const deck = (id: string, kind: Deck["kind"], name: string): Deck => ({
   id,
@@ -45,6 +45,14 @@ test("finds a deck by any words of its name, languages or ID", () => {
   expect(found("en es 625")).toEqual(["en_to_es_625"]);
   expect(found("arabic alph")).toEqual(["en_to_ar_alphabet"]);
   expect(found("arabic grammar")).toEqual([]);
+});
+
+test("shows the decks for one language, or all if there are none", () => {
+  expect(decksFor(decks, "ar").map((d) => d.id)).toEqual(["en_to_ar_alphabet"]);
+  expect(decksFor(decks, "es_es")).toHaveLength(2);
+  // English is only the language of the learners here.
+  expect(decksFor(decks, "en")).toHaveLength(3);
+  expect(decksFor(decks, "")).toHaveLength(3);
 });
 
 test("groups by the language that people learn", () => {

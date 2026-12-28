@@ -14,10 +14,7 @@
   translation: "{{ .Title }}, with cards in Spanish, Arabic and French"
 
 - id: openApp
-  translation: "Check the decks in our app"
+  translation: "Check the English decks"
 
-- id: checkDeck
-  translation: "**Do you know the language of this deck very well?** Help to make it better: look at the cards in our web app and tell us what is wrong. You do not need an account."
-
-- id: checkDeckButton
-  translation: "Look at the cards"
+- id: deckInApp
+  translation: "You can [see all cards of this deck]({{ .url }}) in our web app, and tell us if something is wrong."

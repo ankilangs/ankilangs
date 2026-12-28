@@ -23,10 +23,7 @@
   translation: 'Cette page a été traduite par un ordinateur. Quelque chose sonne faux ? Écrivez à [info@ankilangs.org](mailto:info@ankilangs.org).'
 
 - id: openApp
-  translation: "Vérifier les paquets dans l’application"
+  translation: "Vérifier les paquets de français"
 
-- id: checkDeck
-  translation: "**Vous connaissez très bien la langue de ce paquet ?** Aidez à l’améliorer : regardez les cartes dans notre application web et dites-nous ce qui est faux. Vous n’avez pas besoin de compte."
-
-- id: checkDeckButton
-  translation: "Voir les cartes"
+- id: deckInApp
+  translation: "Dans notre application web, vous pouvez [voir toutes les cartes de ce paquet]({{ .url }}) et nous dire si quelque chose est faux."

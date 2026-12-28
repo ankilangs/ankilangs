@@ -23,10 +23,7 @@
   translation: 'Diese Seite hat ein Computer übersetzt. Etwas klingt falsch? Schreib an [info@ankilangs.org](mailto:info@ankilangs.org).'
 
 - id: openApp
-  translation: "Stapel in der App prüfen"
+  translation: "Deutsch-Stapel prüfen"
 
-- id: checkDeck
-  translation: "**Kannst du die Sprache dieses Stapels sehr gut?** Hilf mit, ihn besser zu machen: Sieh dir die Karten in unserer Web-App an und sag uns, was falsch ist. Du brauchst kein Konto."
-
-- id: checkDeckButton
-  translation: "Karten ansehen"
+- id: deckInApp
+  translation: "In unserer Web-App kannst du [alle Karten dieses Stapels ansehen]({{ .url }}) und uns sagen, wenn etwas falsch ist."

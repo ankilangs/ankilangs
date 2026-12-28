@@ -6,7 +6,9 @@ weight: 44
 
 # Mithelfen
 
-{{< button href="https://app.ankilangs.org" >}}Web-App öffnen{{< /button >}}
+{{< button href="https://app.ankilangs.org/decks?language=de" >}}Deutsch-Stapel prüfen{{< /button >}}
+
+Du kannst eine andere Sprache sehr gut? Sieh dir [alle Stapel](https://app.ankilangs.org/decks) an.
 
 Du musst nicht programmieren können. So kannst du helfen, das Einfachste zuerst:
 

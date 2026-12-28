@@ -26,12 +26,14 @@ Einige Beispiele:
 * If you speak **English** and want to learn [Russian | 625 Words](/decks/en-to-ru-625)
 * ... und [viele andere](/decks)
 
-## Du kannst eine Sprache gut
+## Du kannst sehr gut Deutsch
 
-**Dann hilf anderen, sie zu lernen.** Viele Wörter und Aufnahmen hat ein Computer gemacht, und nur ein Mensch findet die Fehler. In unserer Web-App hörst du
-Wörter deiner Sprache und korrigierst, was falsch ist. Alle können sich dort die Stapel ansehen, auch ohne Konto.
+**Dann hilf anderen, es zu lernen.** Viele deutsche Wörter und Aufnahmen hat ein Computer gemacht, und nur ein Mensch findet die Fehler. Sieh dir die Karten
+in unserer Web-App an und sag uns, was falsch ist. Du brauchst kein Konto.
 
-{{< button href="https://app.ankilangs.org" >}}app.ankilangs.org öffnen{{< /button >}}
+{{< button href="https://app.ankilangs.org/decks?language=de" >}}Deutsch-Stapel prüfen{{< /button >}}
+
+Du kannst eine andere Sprache sehr gut? Sieh dir [alle Stapel](https://app.ankilangs.org/decks) an.
 
 [Wofür die Web-App da ist](/app) · [Einen Fehler auf einer Karte melden](/app/report) · [Andere Wege zu helfen](/contributing)
 

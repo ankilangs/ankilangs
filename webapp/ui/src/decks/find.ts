@@ -14,6 +14,13 @@ export function findDecks<T extends Deck>(decks: T[], query: string): T[] {
   });
 }
 
+/** The decks to learn this language: "es" or "es_es". All decks if there are none. */
+export function decksFor<T extends Deck>(decks: T[], language: string): T[] {
+  const code = language.split(/[_-]/)[0];
+  const found = decks.filter((d) => d.target.split("_")[0] === code);
+  return found.length ? found : decks;
+}
+
 /** One group per language that people learn, by name. */
 export function byLanguage<T extends Deck>(decks: T[]): [string, T[]][] {
   const groups = new Map<string, T[]>();

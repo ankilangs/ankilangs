@@ -8,7 +8,9 @@ aliases:
 
 # Contributing
 
-{{< button href="https://app.ankilangs.org" >}}Open the web app{{< /button >}}
+{{< button href="https://app.ankilangs.org/decks?language=en" >}}Check the English decks{{< /button >}}
+
+You know another language very well? Look at [all decks](https://app.ankilangs.org/decks).
 
 You do not have to be a programmer. These are the ways to help, the easiest ones first:
 

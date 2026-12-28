@@ -26,12 +26,14 @@ Algunos ejemplos:
 * If you speak **English** and want to learn [Russian | 625 Words](/decks/en-to-ru-625)
 * ... y [muchos otros](/decks)
 
-## Sabes bien un idioma
+## Sabes muy bien español
 
-**Entonces ayuda a otros a aprenderlo.** Muchas palabras y audios los hizo un ordenador, y solo una persona puede encontrar los errores. En nuestra app web
-escuchas palabras de tu idioma y corriges lo que está mal. Cualquiera puede ver allí los mazos, también sin cuenta.
+**Entonces ayuda a otros a aprenderlo.** Muchas palabras y audios en español los hizo un ordenador, y solo una persona puede encontrar los errores. Mira las
+tarjetas en nuestra app web y dinos qué está mal. No necesitas una cuenta.
 
-{{< button href="https://app.ankilangs.org" >}}Abrir app.ankilangs.org{{< /button >}}
+{{< button href="https://app.ankilangs.org/decks?language=es" >}}Revisar los mazos de español{{< /button >}}
+
+¿Sabes muy bien otro idioma? Mira [todos los mazos](https://app.ankilangs.org/decks).
 
 [Para qué sirve la app web](/app) · [Avisar de un error en una tarjeta](/app/report) · [Otras formas de ayudar](/contributing)
 

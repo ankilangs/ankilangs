@@ -440,6 +440,17 @@ test("without an account: find a deck and read it", async ({ page }) => {
   await expect(page.getByText("Do you have a login link?")).toBeVisible();
 });
 
+test("without an account: the website links to the decks of one language", async ({
+  page,
+}) => {
+  await page.goto("/decks?language=ar");
+  await expect(page.locator(".deckline").first()).toBeVisible();
+  await expect(page.locator("section.box")).toHaveCount(1);
+  await expect(page.getByRole("region", { name: "Arabic" })).toBeVisible();
+  await page.getByRole("link", { name: "All decks" }).click();
+  await expect(page.getByRole("region", { name: "Spanish" })).toBeVisible();
+});
+
 test("without an account: shortcuts and IPA stay in the browser", async ({
   page,
 }) => {

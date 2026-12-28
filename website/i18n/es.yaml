@@ -23,10 +23,7 @@
   translation: 'Esta página la tradujo un ordenador. ¿Algo suena mal? Escribe a [info@ankilangs.org](mailto:info@ankilangs.org).'
 
 - id: openApp
-  translation: "Revisar los mazos en la app"
+  translation: "Revisar los mazos de español"
 
-- id: checkDeck
-  translation: "**¿Sabes muy bien el idioma de este mazo?** Ayuda a mejorarlo: mira las tarjetas en nuestra app web y dinos qué está mal. No necesitas una cuenta."
-
-- id: checkDeckButton
-  translation: "Ver las tarjetas"
+- id: deckInApp
+  translation: "En nuestra app web puedes [ver todas las tarjetas de este mazo]({{ .url }}) y decirnos si algo está mal."

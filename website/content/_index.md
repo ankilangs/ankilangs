@@ -28,12 +28,14 @@ Some examples:
 * Si hablas **español** y quieres aprender [Inglés | 625 palabras](/decks/es-to-en-625)
 * ... and [many more](/decks)
 
-## You know a language well
+## You know English very well
 
-**Then help other people to learn it.** A computer made many of the words and recordings, and only a person can find the mistakes. In our web app, you
-listen to words of your language and correct what is wrong. Everybody can look at the decks there, without an account.
+**Then help other people to learn it.** A computer made many of the English words and recordings, and only a person can find the mistakes. Look at the
+cards in our web app and tell us what is wrong. You do not need an account.
 
-{{< button href="https://app.ankilangs.org" >}}Open app.ankilangs.org{{< /button >}}
+{{< button href="https://app.ankilangs.org/decks?language=en" >}}Check the English decks{{< /button >}}
+
+You know another language very well? Look at [all decks](https://app.ankilangs.org/decks).
 
 [What the web app is for](/app) · [Report a mistake on a card](/app/report) · [Other ways to help](/contributing)
 

@@ -6,7 +6,9 @@ weight: 44
 
 # Ayudar
 
-{{< button href="https://app.ankilangs.org" >}}Abrir la app web{{< /button >}}
+{{< button href="https://app.ankilangs.org/decks?language=es" >}}Revisar los mazos de español{{< /button >}}
+
+¿Sabes muy bien otro idioma? Mira [todos los mazos](https://app.ankilangs.org/decks).
 
 No hace falta saber programar. Así puedes ayudar, empezando por lo más fácil:
 

@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { byLanguage, findDecks } from "../decks/find";
+import { byLanguage, decksFor, findDecks } from "../decks/find";
 import { get, messageOf } from "../lib/api";
 import { deckName } from "../lib/app";
 import { plural, t } from "../lib/i18n";
-import { go, link } from "../lib/router";
+import { go, link, usePath } from "../lib/router";
 import type { Deck } from "../lib/types";
 import { useKeys, useShortcuts } from "../ui/keys";
 import { PublicFrame } from "./PublicFrame";
@@ -22,7 +22,12 @@ export default function PublicDecks() {
       .then(setDecks)
       .catch((e) => setProblem(messageOf(e)));
   }, []);
-  const groups = byLanguage(findDecks(decks ?? [], query));
+  // The website links to the decks for the language of its page. A search finds all decks.
+  const language =
+    new URL(usePath(), location.origin).searchParams.get("language") ?? "";
+  const all = decks ?? [];
+  const shown = query.trim() ? findDecks(all, query) : decksFor(all, language);
+  const groups = byLanguage(shown);
   const first = groups[0]?.[1][0];
   return (
     <PublicFrame>
@@ -80,6 +85,11 @@ export default function PublicDecks() {
             ))}
           </section>
         ))}
+        {!query.trim() && shown.length < all.length && (
+          <p>
+            <a {...link("/decks")}>{t("All decks")}</a>
+          </p>
+        )}
       </main>
     </PublicFrame>
   );

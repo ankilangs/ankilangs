@@ -26,12 +26,14 @@ Quelques exemples :
 * Wenn du **Deutsch** sprichst: [Französisch | 625 Wörter](/decks/de-to-fr-625)
 * ... et [beaucoup d’autres](/decks)
 
-## Vous connaissez bien une langue
+## Vous connaissez très bien le français
 
-**Aidez alors les autres à l’apprendre.** Beaucoup de mots et d’enregistrements ont été faits par un ordinateur, et seule une personne peut trouver les erreurs. Dans notre
-application web, vous écoutez des mots de votre langue et vous corrigez ce qui est faux. Tout le monde peut y voir les paquets, même sans compte.
+**Aidez alors les autres à l’apprendre.** Beaucoup de mots et d’enregistrements en français ont été faits par un ordinateur, et seule une personne peut trouver les
+erreurs. Regardez les cartes dans notre application web et dites-nous ce qui est faux. Vous n’avez pas besoin de compte.
 
-{{< button href="https://app.ankilangs.org" >}}Ouvrir app.ankilangs.org{{< /button >}}
+{{< button href="https://app.ankilangs.org/decks?language=fr" >}}Vérifier les paquets de français{{< /button >}}
+
+Vous connaissez très bien une autre langue ? Regardez [tous les paquets](https://app.ankilangs.org/decks).
 
 [À quoi sert l’application web](/app) · [Signaler une erreur sur une carte](/app/report) · [D’autres façons d’aider](/contributing)
 
