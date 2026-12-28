@@ -276,21 +276,24 @@ function makeSession(
 }
 
 function announce(session: ReviewSession, notice: Notice): void {
+  // The actions change the last mark, so an older message must not stay.
+  const show = (text: string, action?: [string, () => void]) =>
+    toast(text, action, "listen");
   if (notice.kind === "offline")
-    return toast(t("No connection. The review waits here."), [
+    return show(t("No connection. The review waits here."), [
       t("Try again"),
       () => session.play(),
     ]);
   if (notice.kind === "unmarked")
-    return toast(t("Not marked any more: {text}", { text: notice.word.text }));
+    return show(t("Not marked any more: {text}", { text: notice.word.text }));
   const { word, before, canMove } = notice;
   if (before)
-    toast(t("Marked the word before: {text}", { text: word.text }), [
+    show(t("Marked the word before: {text}", { text: word.text }), [
       t("No, this one"),
       () => session.moveMark(1),
     ]);
   else
-    toast(
+    show(
       t("Marked: {text}", { text: word.text }),
       canMove
         ? [t("No, the one before"), () => session.moveMark(-1)]

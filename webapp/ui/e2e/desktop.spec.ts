@@ -212,7 +212,7 @@ test("sentence deck: the admin adds and deletes a note", async ({ page }) => {
   const question = page.getByRole("dialog", { name: "Delete this note?" });
   await question.getByRole("button", { name: "Delete" }).click();
   await expect(title).not.toHaveText("to give up");
-  await page.getByRole("button", { name: "Undo" }).click();
+  await page.getByRole("button", { name: "Undo" }).first().click();
   await page.getByLabel("Search").fill("give up");
   await expect(title).toHaveText("to give up");
 });
@@ -390,7 +390,7 @@ test("the app in German: help, cards, history", async ({ page }) => {
   await page.getByRole("button", { name: "bieten / bitten" }).click();
   await expect(page.locator(".cardbox").first()).toContainText("bitten");
   await page.getByRole("button", { name: "Stimmt" }).click();
-  await expect(page.locator("#toast")).toContainText("Geprüft:");
+  await expect(page.locator("#toasts")).toContainText("Geprüft:");
   await saved(page);
   await page.goto("/changes");
   // The history has English titles, and shows them in the language of the person.
@@ -530,7 +530,11 @@ test("a reviewer corrects their words in the table, and comments on others", asy
   await expect(page.getByRole("gridcell").nth(2)).toContainText("la lamparita");
   await saved(page);
   await expect(page.getByText("not saved")).toHaveCount(0);
-  await page.getByRole("button", { name: "Undo" }).click();
+  // Another message does not take the "Undo" away.
+  await page.keyboard.press("?");
+  await page.keyboard.press("?");
+  await expect(page.getByText("Keyboard shortcuts are off.")).toHaveCount(1);
+  await page.getByRole("button", { name: "Undo" }).first().click();
   await expect(page.getByRole("gridcell").nth(2)).toContainText("la lámpara");
 });
 

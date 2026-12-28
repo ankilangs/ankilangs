@@ -12,7 +12,7 @@ import { LoginPage } from "./ui/Login";
 import { Privacy } from "./ui/Privacy";
 import { ProfilePage, Welcome } from "./ui/Profile";
 import { useKeys } from "./ui/keys";
-import { Toast } from "./ui/toast";
+import { Toasts } from "./ui/toast";
 
 // A reviewer on a phone does not load these.
 const DeckList = lazy(() => import("./decks/DeckList"));
@@ -76,7 +76,7 @@ export function App() {
         <Loading />
       )}
       <Questions />
-      <Toast />
+      <Toasts />
     </>
   );
 }

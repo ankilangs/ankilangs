@@ -4,47 +4,68 @@ import { Store, useStore } from "../lib/store";
 interface Message {
   text: string;
   action?: [label: string, action: () => void];
+  slot?: string;
   id: number;
 }
-const current = new Store<Message | null>(null);
+/** The newest is first, so that the older ones do not move when it goes away. */
+export const messages = new Store<Message[]>([]);
 let count = 0;
 
-export const toast = (text: string, action?: Message["action"]): void =>
-  current.set({ text, action, id: ++count });
-export const closeToast = (): void => current.set(null);
+// More would cover the card on a phone.
+const MOST = 3;
+
+/**
+ * Shows a message above the ones before. A message with the same `slot` is replaced:
+ * for actions that are only right for the last thing that happened.
+ */
+export const toast = (
+  text: string,
+  action?: Message["action"],
+  slot?: string,
+): void => {
+  const isReplaced = (old: Message) =>
+    slot ? old.slot === slot : !action && !old.action && old.text === text;
+  messages.set((all) =>
+    [
+      { text, action, slot, id: ++count },
+      ...all.filter((old) => !isReplaced(old)),
+    ].slice(0, MOST),
+  );
+};
+const close = (id: number): void =>
+  messages.set((all) => all.filter((m) => m.id !== id));
 
 const SHOWN_MS = 5000;
 // Time to read, decide and click
 const SHOWN_WITH_ACTION_MS = 10_000;
 
-export function Toast() {
-  const message = useStore(current);
+export const Toasts = () => (
+  <div id="toasts" role="status" aria-atomic="false">
+    {useStore(messages).map((message) => (
+      <Toast key={message.id} message={message} />
+    ))}
+  </div>
+);
+
+function Toast({ message: { id, text, action } }: { message: Message }) {
+  const time = action ? SHOWN_WITH_ACTION_MS : SHOWN_MS;
   useEffect(() => {
-    if (!message) return;
-    const timer = setTimeout(
-      closeToast,
-      message.action ? SHOWN_WITH_ACTION_MS : SHOWN_MS,
-    );
+    const timer = setTimeout(() => close(id), time);
     return () => clearTimeout(timer);
-  }, [message]);
+  }, [id, time]);
   return (
-    <div id="toast" role="status">
-      {message && (
-        <>
-          <span>{message.text}</span>
-          {message.action && (
-            <button
-              type="button"
-              onClick={() => {
-                const run = message.action?.[1];
-                closeToast();
-                run?.();
-              }}
-            >
-              {message.action[0]}
-            </button>
-          )}
-        </>
+    <div className="toast">
+      <span>{text}</span>
+      {action && (
+        <button
+          type="button"
+          onClick={() => {
+            close(id);
+            action[1]();
+          }}
+        >
+          {action[0]}
+        </button>
       )}
     </div>
   );
