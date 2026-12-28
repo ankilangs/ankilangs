@@ -198,8 +198,8 @@ pull request has the complete deck, and nobody needs an API key.
 
 - **Only admins,** because each deck becomes a public page.
 - **The IDs for Anki come from the ID of the deck,** not from chance: the job makes the files again each night until somebody merges them.
-- **The app refuses a deck whose files cannot be made,** for example without texts in the language of the learner. If not, the job would fail
-  each night.
+- **Every pair of languages is possible.** A text that is not translated is in English: that is better than no deck.
+- **The app refuses a deck whose files cannot be made,** for example if a language has no name. If not, the job would fail each night.
 - **The pull stops if Git has a deck that the app does not have.** It would delete the GUIDs, and learners would lose their progress.
 
 ### 34. The daily job commits data, not `build/`, and only into a pull request

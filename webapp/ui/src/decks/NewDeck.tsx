@@ -3,14 +3,12 @@ import { messageOf, post } from "../lib/api";
 import {
   languageName,
   loadSession,
-  session,
   useConceptDecks,
   useLanguages,
 } from "../lib/app";
 import { t } from "../lib/i18n";
 import { newId } from "../lib/queue";
 import { go } from "../lib/router";
-import { useStore } from "../lib/store";
 import { Dialog } from "../ui/Dialog";
 
 /** The other lists are small. Their decks are made with the API. */
@@ -19,20 +17,16 @@ const code = (locale: string) => locale.split("_")[0];
 
 /** A deck with the 625 words. `al-tools pull` makes its files in Git later. */
 export function NewDeck({ onClose }: { onClose: () => void }) {
-  const languages = useLanguages();
   const decks = useConceptDecks().filter((d) => d.list === LIST);
-  const sources = useStore(session)?.deck_sources ?? [];
+  const locales = useLanguages().map((l) => l.locale);
   const [source, setSource] = useState("");
   const [target, setTarget] = useState("");
   const [problem, setProblem] = useState("");
   const [saving, setSaving] = useState(false);
-  const targets = languages
-    .map((l) => l.locale)
-    .filter(
-      (l) =>
-        l !== source &&
-        !decks.some((d) => d.source === source && d.target === l),
-    );
+  const targets = locales.filter(
+    (l) =>
+      l !== source && !decks.some((d) => d.source === source && d.target === l),
+  );
 
   const save = async () => {
     const id = `${code(source)}_to_${code(target)}_625`;
@@ -71,7 +65,7 @@ export function NewDeck({ onClose }: { onClose: () => void }) {
       >
         <Choice
           label={t("Learners speak")}
-          locales={sources}
+          locales={locales}
           value={source}
           onChange={(locale) => {
             setSource(locale);

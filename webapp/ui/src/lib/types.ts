@@ -57,8 +57,6 @@ export interface Session {
   languages?: Language[];
   decks?: Deck[];
   lists?: { id: string; name: string; count: number }[];
-  /** The languages of learners that have the texts for a new deck */
-  deck_sources?: string[];
 }
 
 export type Aspect = "word" | "audio" | "ipa";

@@ -14,7 +14,6 @@ from typing import Dict, List, Optional
 from al_tools.registry import Deck, DeckRegistry
 from al_tools.i18n import (
     get_ui_string,
-    get_ui_string_or_english,
     get_apkg_filename,
     get_language_name,
 )
@@ -144,7 +143,7 @@ def generate_deck_overview_page(registry: DeckRegistry, locale: str = "en_us") -
             decks_by_source[deck.source_locale].append(deck)
 
     def text(key: str) -> str:
-        return get_ui_string_or_english(locale, key)
+        return get_ui_string(locale, key)
 
     # Build frontmatter and introductory content
     frontmatter = [
@@ -259,7 +258,7 @@ class ContentGenerator:
         screenshots_text = get_ui_string(locale, "screenshots")
         changelog_text = get_ui_string(locale, "changelog")
         notes_text = get_ui_string(locale, "notes")
-        release_text = get_ui_string_or_english(locale, "latest_release")
+        release_text = get_ui_string(locale, "latest_release")
         see_text = get_ui_string(
             locale,
             "see_x_and_y",
@@ -305,7 +304,7 @@ class ContentGenerator:
             except (FileNotFoundError, Exception):
                 release_info = f"**{release_text}** {latest_version}"
         else:
-            release_info = get_ui_string_or_english(locale, "status_unreleased")
+            release_info = get_ui_string(locale, "status_unreleased")
 
         sections.extend([release_info, ""])
 

@@ -1,8 +1,8 @@
 locale,card_type,name
-ar_xa,listening,Listening
-ar_xa,pronunciation,Pronunciation
-ar_xa,reading,Reading
-ar_xa,spelling,Spelling
+ar_xa,listening,الاستماع
+ar_xa,pronunciation,النطق
+ar_xa,reading,القراءة
+ar_xa,spelling,الكتابة
 de_de,listening,Hörverständnis
 de_de,pronunciation,Aussprache
 de_de,reading,Leseverständnis
@@ -35,6 +35,10 @@ es_es,sentence_meaning,¿Qué significa?
 es_es,sentence_pronunciation,Dilo
 es_es,sentence_word,¿Qué falta?
 es_es,spelling,Ortografía
+fa_ir,listening,شنیدن
+fa_ir,pronunciation,تلفظ
+fa_ir,reading,خواندن
+fa_ir,spelling,املا
 fr_fr,listening,Compréhension orale
 fr_fr,pronunciation,Prononciation
 fr_fr,reading,Compréhension écrite
@@ -43,22 +47,26 @@ fr_fr,sentence_meaning,Que veut dire cette phrase ?
 fr_fr,sentence_pronunciation,Dis-le
 fr_fr,sentence_word,Que manque-t-il ?
 fr_fr,spelling,Orthographe
-hi_in,listening,Sunna
-hi_in,pronunciation,Ucharan
-hi_in,reading,Padhna
-hi_in,spelling,Spelling
+hi_in,listening,सुनना
+hi_in,pronunciation,उच्चारण
+hi_in,reading,पढ़ना
+hi_in,spelling,वर्तनी
 it_it,listening,Ascolto
 it_it,pronunciation,Pronuncia
 it_it,reading,Lettura
 it_it,spelling,Ortografia
-kn_in,listening,Listening
-kn_in,pronunciation,Pronunciation
-kn_in,reading,Reading
-kn_in,spelling,Spelling
-mr_in,listening,Listening
-mr_in,pronunciation,Pronunciation
-mr_in,reading,Reading
-mr_in,spelling,Spelling
+kn_in,listening,ಆಲಿಸುವಿಕೆ
+kn_in,pronunciation,ಉಚ್ಚಾರಣೆ
+kn_in,reading,ಓದುವಿಕೆ
+kn_in,spelling,ಕಾಗುಣಿತ
+la_la,listening,Auditio
+la_la,pronunciation,Pronuntiatio
+la_la,reading,Lectio
+la_la,spelling,Orthographia
+mr_in,listening,ऐकणे
+mr_in,pronunciation,उच्चार
+mr_in,reading,वाचन
+mr_in,spelling,शुद्धलेखन
 nb_no,listening,Lytting
 nb_no,pronunciation,Uttale
 nb_no,reading,Lesing
@@ -71,15 +79,19 @@ pt_pt,listening,Compreensão oral
 pt_pt,pronunciation,Pronúncia
 pt_pt,reading,Compreensão escrita
 pt_pt,spelling,Ortografia
-ru_ru,listening,Listening
-ru_ru,pronunciation,Pronunciation
-ru_ru,reading,Reading
-ru_ru,spelling,Spelling
+ru_ru,listening,Аудирование
+ru_ru,pronunciation,Произношение
+ru_ru,reading,Чтение
+ru_ru,spelling,Правописание
+sq_al,listening,Dëgjim
+sq_al,pronunciation,Shqiptim
+sq_al,reading,Lexim
+sq_al,spelling,Drejtshkrim
 sv_se,listening,Lyssnande
 sv_se,pronunciation,Uttal
-sv_se,reading,Laesning
+sv_se,reading,Läsning
 sv_se,spelling,Stavning
-ta_in,listening,Listening
-ta_in,pronunciation,Pronunciation
-ta_in,reading,Reading
-ta_in,spelling,Spelling
+ta_in,listening,கேட்டல்
+ta_in,pronunciation,உச்சரிப்பு
+ta_in,reading,வாசித்தல்
+ta_in,spelling,எழுத்துக்கூட்டல்

@@ -10,7 +10,6 @@ import yaml
 from al_tools.content import ContentGenerator
 from al_tools.i18n import (
     get_language_name,
-    get_locales_with_ui_string,
     get_ui_string,
 )
 from al_tools.registry import Deck, DeckRegistry
@@ -18,7 +17,7 @@ from al_tools.registry import Deck, DeckRegistry
 WORD_LIST = "625_words"
 FIRST_VERSION = "0.1.0-dev"
 # In these languages, the name of a language has a small letter inside of a sentence.
-_SMALL_LETTER = {"es_es", "fr_fr"}
+_SMALL_LETTER = set("es_es fr_fr it_it nb_no pt_pt ru_ru sq_al sv_se".split())
 
 
 def deck_id_of(source_locale: str, target_locale: str) -> str:
@@ -26,25 +25,19 @@ def deck_id_of(source_locale: str, target_locale: str) -> str:
     return f"{source}_to_{target}_625"
 
 
-def source_locales() -> list[str]:
-    """The languages of learners that have the texts for a new deck."""
-    return get_locales_with_ui_string("new_deck_description")
-
-
 def problem_of(deck_id: str, source_locale: str, target_locale: str) -> str:
     """Why these files cannot be made, or an empty text."""
-    if source_locale not in source_locales():
-        return f"there are no texts for learners who speak {source_locale}"
-    if not _has_name(source_locale, target_locale):
-        return f"{target_locale} has no name in src/data/i18n/language_names.csv"
+    for locale in (source_locale, target_locale):
+        if not _has_name(locale):
+            return f"{locale} has no name in src/data/i18n/language_names.csv"
     if deck_id != (expected := deck_id_of(source_locale, target_locale)):
         return f"the ID must be {expected}"
     return ""
 
 
-def _has_name(source_locale: str, target_locale: str) -> bool:
+def _has_name(locale: str) -> bool:
     try:
-        return bool(get_language_name(source_locale, target_locale))
+        return bool(get_language_name("en_us", locale))
     except KeyError:
         return False
 

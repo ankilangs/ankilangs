@@ -9,7 +9,7 @@ from typing import Any
 
 import yaml
 
-from al_tools import data_files, deck_creator, sentences
+from al_tools import data_files, sentences
 from al_tools.cards import (
     has_several_words,
     hint_problems,
@@ -85,7 +85,6 @@ def overview(store: Store) -> Row:
             {"id": x.id, "name": x.name, "count": len(x.concepts)}
             for x in data.lists.values()
         ],
-        "deck_sources": deck_creator.source_locales(),
     }
 
 

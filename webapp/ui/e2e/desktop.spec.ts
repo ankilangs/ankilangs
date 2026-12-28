@@ -649,17 +649,17 @@ test("an admin makes a new deck", async ({ page }) => {
   await page.goto("/decks");
   await page.getByRole("button", { name: "New deck" }).click();
   const dialog = page.getByRole("dialog", { name: "New deck" });
-  await dialog.getByLabel("Learners speak").selectOption("French");
-  await dialog.getByLabel("They learn").selectOption("Italian");
+  await dialog.getByLabel("Learners speak").selectOption("Italian");
+  await dialog.getByLabel("They learn").selectOption("Spanish");
   await dialog.getByRole("button", { name: "Create the deck" }).click();
-  await expect(page).toHaveURL(/\/decks\/fr_to_it_625/);
+  await expect(page).toHaveURL(/\/decks\/it_to_es_625/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("↔");
 
   // It exists now, so nobody can make it again.
   await page.goto("/decks");
   await page.getByRole("button", { name: "New deck" }).click();
-  await dialog.getByLabel("Learners speak").selectOption("French");
+  await dialog.getByLabel("Learners speak").selectOption("Italian");
   const targets = dialog.getByLabel("They learn").getByRole("option");
   await expect(targets.filter({ hasText: "German" })).toHaveCount(1);
-  await expect(targets.filter({ hasText: "Italian" })).toHaveCount(0);
+  await expect(targets.filter({ hasText: "Spanish" })).toHaveCount(0);
 });

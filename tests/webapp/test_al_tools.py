@@ -193,15 +193,14 @@ def test_new_deck_gets_its_notes(server, admin):
         create_deck(client(admin), "es_to_de_625", "es_es", "de_de", "words")
 
 
-def test_a_625_deck_needs_texts_for_its_files(server, admin):
+def test_a_625_deck_can_be_for_any_languages(server, admin):
     admin.send({"op": "create_list", "id": "625_words", "name": "625 words"})
     deck = {"op": "create_deck", "list": "625_words", "target_locale": "de_de"}
-    wrong = deck | {"id": "it_to_de_625", "source_locale": "it_it"}
-    assert "learners" in admin.fails(wrong)["message"]
+    wrong = deck | {"id": "xx_to_de_625", "source_locale": "xx_xx"}
+    assert "no name" in admin.fails(wrong)["message"]
     wrong = deck | {"id": "x", "source_locale": "es_es"}
     assert "es_to_de_625" in admin.fails(wrong)["message"]
-    admin.send(deck | {"id": "es_to_de_625", "source_locale": "es_es"})
-    assert "es_es" in admin.get("session")["deck_sources"]
+    admin.send(deck | {"id": "it_to_de_625", "source_locale": "it_it"})
 
 
 def test_pull_makes_the_files_of_a_new_deck(recorded, admin, tmp_path, monkeypatch):

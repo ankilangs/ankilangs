@@ -17,7 +17,7 @@ from al_tools.filenames import locale_folder
 from al_tools.i18n import (
     get_card_type_name,
     get_language_name,
-    get_ui_string_or_english,
+    get_ui_string,
 )
 from al_tools.model import PRIORITIES, Data
 from al_tools.registry import Deck, DeckRegistry
@@ -37,7 +37,7 @@ def card_labels(source_locale: str, target_locale: str) -> dict[str, str]:
 
 def app_link(deck: Deck) -> str:
     """The end of each answer: here a learner can report a mistake."""
-    text = get_ui_string_or_english(deck.source_locale, "view_in_app")
+    text = get_ui_string(deck.source_locale, "view_in_app")
     url = f"{NOTE_URL}/{deck.deck_id}/{{{{ID}}}}"
     style = "font-size: 75%"
     return f'\n\n<div class="info" style="{style}"><a href="{url}">{text}</a></div>'

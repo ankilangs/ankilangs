@@ -300,7 +300,8 @@ data, or in `make pull`:
 Read the texts, then merge. After that, add missing words and hints in the app. `uv run al-tools create-deck es_es nl_nl` does the same from the
 command line, with `AL_API_KEY` of an admin.
 
-Learners must speak English, German, Spanish or French. For another language, translate all keys of `en_us` that `es_es` has too, and the card types.
+Learners can speak any language of the app. Texts that `src/data/i18n/` does not have in their language are in English. A computer made most translations
+there, so ask a person who knows the language to read them before the first release.
 
 Never add a deck only in Git: `make pull` stops if the app does not have a deck of `src/data`. `python -m webapp.server add-decks` adds it to
 the app with the same GUIDs. To remove a deck, delete it in Git first.

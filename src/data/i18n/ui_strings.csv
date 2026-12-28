@@ -1,21 +1,32 @@
 locale,key,value
-ar_xa,changelog,Changelog
-ar_xa,decks,Decks
-ar_xa,download_deck,Download deck
-ar_xa,installation_instructions,Installation Instructions
-ar_xa,learn_other_languages_intro,Learn other languages if you speak Arabic
-ar_xa,learning_tips,Learning Tips
-ar_xa,minimal_pairs,minimal pairs
-ar_xa,notes,Notes
-ar_xa,release_date,Released
-ar_xa,screenshots,Screenshots
-ar_xa,see_x_and_y,See {} and {}.
-ar_xa,source_language_decks_header,Arabic Decks
-ar_xa,to,ila
-ar_xa,unreleased_note,This deck is not yet released and is under development.
-ar_xa,version,Version
-ar_xa,whats_new_in,What's New in {}
-ar_xa,words,kalimat
+ar_xa,also_correct,صحيح أيضًا: {}
+ar_xa,ankiweb_also_available,متوفرة أيضًا على [AnkiWeb]({}). إذا أعجبتك هذه المجموعة، فقيّمها هناك لمساعدة الآخرين على العثور عليها!
+ar_xa,ankiweb_rate_review,إذا كانت هذه المجموعة مفيدة لك، فقيّمها واكتب رأيك لمساعدة الآخرين على العثور عليها!
+ar_xa,changelog,سجل التغييرات
+ar_xa,check_deck_page_html,"راجع <a href=""{}"">صفحة هذه المجموعة</a> للاطلاع على التحديثات والشرح وللإبلاغ عن المشكلات."
+ar_xa,check_more_decks_html,"المزيد من المجموعات على <a href=""https://ankilangs.org"">AnkiLangs.org</a>."
+ar_xa,decks,المجموعات
+ar_xa,download_deck,تنزيل المجموعة
+ar_xa,installation_instructions,تعليمات التثبيت
+ar_xa,latest_release,آخر إصدار:
+ar_xa,learn_other_languages_intro,تعلّم لغات أخرى إذا كنت تتحدث العربية
+ar_xa,learning_tips,نصائح للتعلم
+ar_xa,minimal_pairs,أزواج صغرى
+ar_xa,new_deck_change,أول نسخة قيد التطوير
+ar_xa,new_deck_description,تعلّم أكثر من 800 كلمة مهمة في اللغة {}، استنادًا إلى القائمة المعروفة المكونة من 625 كلمة، إذا كنت تتحدث العربية.
+ar_xa,new_deck_unfinished,تنبيه: هذه المجموعة لم تكتمل بعد!
+ar_xa,notes,ملاحظات
+ar_xa,release_date,تاريخ الإصدار
+ar_xa,screenshots,لقطات الشاشة
+ar_xa,see_x_and_y,راجع {} و{}.
+ar_xa,source_language_decks_header,مجموعات للناطقين بالعربية
+ar_xa,status_unreleased,**الحالة:** لم تصدر بعد
+ar_xa,to,إلى
+ar_xa,unreleased_note,هذه المجموعة لم تصدر بعد وما زالت قيد التطوير.
+ar_xa,version,الإصدار
+ar_xa,view_in_app,شاهد هذه البطاقة على app.ankilangs.org أو أبلغ عن خطأ
+ar_xa,whats_new_in,الجديد في {}
+ar_xa,words,كلمة
 de_de,also_correct,Auch richtig: {}
 de_de,ankiweb_also_available,"Auch auf [AnkiWeb]({}) verfügbar. Wenn dir dieser Stapel gefällt, bewerte ihn dort, um anderen Lernenden zu helfen, ihn zu finden!"
 de_de,ankiweb_rate_review,"Wenn du diesen Stapel nützlich findest, bewerte ihn bitte und hinterlasse eine Rezension, um anderen Lernenden zu helfen!"
@@ -119,6 +130,34 @@ es_es,version,Versión
 es_es,view_in_app,Ver esta tarjeta en app.ankilangs.org o avisar de un error
 es_es,whats_new_in,Novedades en {}
 es_es,words,palabras
+fa_ir,also_correct,این هم درست است: {}
+fa_ir,ankiweb_also_available,در [AnkiWeb]({}) هم موجود است. اگر این دسته را دوست دارید، آنجا به آن امتیاز بدهید تا دیگران هم راحت‌تر پیدایش کنند!
+fa_ir,ankiweb_rate_review,اگر این دسته برایتان مفید است، به آن امتیاز بدهید و نظر بنویسید تا دیگران هم راحت‌تر پیدایش کنند!
+fa_ir,changelog,فهرست تغییرات
+fa_ir,check_deck_page_html,"برای به‌روزرسانی‌ها، راهنما و گزارش مشکلات، <a href=""{}"">صفحهٔ این دسته</a> را ببینید."
+fa_ir,check_more_decks_html,"دسته‌های بیشتر در <a href=""https://ankilangs.org"">AnkiLangs.org</a>."
+fa_ir,decks,دسته‌ها
+fa_ir,download_deck,دانلود دسته
+fa_ir,installation_instructions,راهنمای نصب
+fa_ir,latest_release,آخرین نسخه:
+fa_ir,learn_other_languages_intro,اگر فارسی صحبت می‌کنید، زبان‌های دیگر را یاد بگیرید
+fa_ir,learning_tips,نکته‌های یادگیری
+fa_ir,minimal_pairs,جفت‌های کمینه
+fa_ir,new_deck_change,نخستین نسخهٔ در دست توسعه
+fa_ir,new_deck_description,اگر فارسی صحبت می‌کنید، بیش از 800 واژهٔ مهم {} را بر پایهٔ فهرست شناخته‌شدهٔ 625 واژه‌ای یاد بگیرید.
+fa_ir,new_deck_unfinished,توجه: این دسته هنوز کامل نیست!
+fa_ir,notes,یادداشت‌ها
+fa_ir,release_date,تاریخ انتشار
+fa_ir,screenshots,تصویرهای صفحه
+fa_ir,see_x_and_y,{} و {} را ببینید.
+fa_ir,source_language_decks_header,دسته‌ها برای فارسی‌زبانان
+fa_ir,status_unreleased,**وضعیت:** هنوز منتشر نشده
+fa_ir,to,به
+fa_ir,unreleased_note,این دسته هنوز منتشر نشده و در دست توسعه است.
+fa_ir,version,نسخه
+fa_ir,view_in_app,این کارت را در app.ankilangs.org ببینید یا خطایی را گزارش کنید
+fa_ir,whats_new_in,تازه‌های {}
+fa_ir,words,واژه
 fr_fr,also_correct,Aussi correct : {}
 fr_fr,ankiweb_also_available,"Également disponible sur [AnkiWeb]({}). Si ce paquet vous plaît, notez-le pour aider d'autres apprenants à le trouver !"
 fr_fr,ankiweb_rate_review,"Si ce paquet vous est utile, notez-le et laissez un avis pour aider d'autres apprenants !"
@@ -150,173 +189,339 @@ fr_fr,version,Version
 fr_fr,view_in_app,Voir cette carte sur app.ankilangs.org ou signaler une erreur
 fr_fr,whats_new_in,Nouveautés de {}
 fr_fr,words,mots
-hi_in,changelog,Parivartan log
-hi_in,decks,Decks
-hi_in,download_deck,Deck download karen
-hi_in,installation_instructions,Installation Instructions
-hi_in,learn_other_languages_intro,Agar aap Hindi bolte hain to anya bhashaen seekhen
-hi_in,learning_tips,Sikhne ke sujhav
-hi_in,minimal_pairs,minimal pairs
-hi_in,notes,Notes
-hi_in,release_date,Released
-hi_in,screenshots,Screenshots
-hi_in,see_x_and_y,{} aur {} dekhen.
-hi_in,source_language_decks_header,Hindi Decks
-hi_in,to,se
-hi_in,unreleased_note,Yeh deck abhi release nahin hua hai aur vikas mein hai.
-hi_in,version,Version
-hi_in,whats_new_in,{} mein naya kya hai
-hi_in,words,shabd
+hi_in,also_correct,यह भी सही है: {}
+hi_in,ankiweb_also_available,"[AnkiWeb]({}) पर भी उपलब्ध है। अगर आपको यह डेक पसंद है, तो वहाँ इसे रेटिंग दें, ताकि दूसरे लोग भी इसे ढूँढ सकें!"
+hi_in,ankiweb_rate_review,"अगर यह डेक आपके काम आया, तो इसे रेटिंग दें और अपनी राय लिखें, ताकि दूसरे लोग भी इसे ढूँढ सकें!"
+hi_in,changelog,बदलावों की सूची
+hi_in,check_deck_page_html,"अपडेट, जानकारी और समस्याएँ बताने के लिए <a href=""{}"">इस डेक का पेज</a> देखें।"
+hi_in,check_more_decks_html,"और डेक <a href=""https://ankilangs.org"">AnkiLangs.org</a> पर हैं।"
+hi_in,decks,डेक
+hi_in,download_deck,डेक डाउनलोड करें
+hi_in,installation_instructions,इंस्टॉल करने के निर्देश
+hi_in,latest_release,नवीनतम संस्करण:
+hi_in,learn_other_languages_intro,"अगर आप हिन्दी बोलते हैं, तो दूसरी भाषाएँ सीखें"
+hi_in,learning_tips,सीखने के सुझाव
+hi_in,minimal_pairs,न्यूनतम युग्म
+hi_in,new_deck_change,पहला विकास संस्करण
+hi_in,new_deck_description,"अगर आप हिन्दी बोलते हैं, तो 625 शब्दों की प्रसिद्ध सूची पर आधारित {} के 800 से ज़्यादा ज़रूरी शब्द सीखें।"
+hi_in,new_deck_unfinished,ध्यान दें: यह डेक अभी पूरा नहीं है!
+hi_in,notes,टिप्पणियाँ
+hi_in,release_date,जारी होने की तारीख
+hi_in,screenshots,स्क्रीनशॉट
+hi_in,see_x_and_y,{} और {} देखें।
+hi_in,source_language_decks_header,हिन्दी बोलने वालों के लिए डेक
+hi_in,status_unreleased,**स्थिति:** अभी जारी नहीं हुआ
+hi_in,to,→
+hi_in,unreleased_note,यह डेक अभी जारी नहीं हुआ है और इस पर काम चल रहा है।
+hi_in,version,संस्करण
+hi_in,view_in_app,यह कार्ड app.ankilangs.org पर देखें या गलती बताएँ
+hi_in,whats_new_in,{} में नया क्या है
+hi_in,words,शब्द
+it_it,also_correct,Corretto anche: {}
+it_it,ankiweb_also_available,"Disponibile anche su [AnkiWeb]({}). Se questo mazzo ti piace, valutalo lì per aiutare altri a trovarlo!"
+it_it,ankiweb_rate_review,"Se questo mazzo ti è utile, valutalo e lascia una recensione per aiutare altri a trovarlo!"
 it_it,changelog,Registro delle modifiche
+it_it,check_deck_page_html,"Consulta <a href=""{}"">la pagina di questo mazzo</a> per aggiornamenti, documentazione e per segnalare problemi."
+it_it,check_more_decks_html,"Altri mazzi su <a href=""https://ankilangs.org"">AnkiLangs.org</a>."
 it_it,decks,Mazzi
-it_it,download_deck,Scarica mazzo
+it_it,download_deck,Scarica il mazzo
 it_it,installation_instructions,Istruzioni di installazione
+it_it,latest_release,Ultima versione:
 it_it,learn_other_languages_intro,Impara altre lingue se parli italiano
-it_it,learning_tips,Suggerimenti per l'apprendimento
+it_it,learning_tips,Consigli per imparare
 it_it,minimal_pairs,coppie minime
+it_it,new_deck_change,Prima versione di sviluppo
+it_it,new_deck_description,"Impara più di 800 parole importanti in {}, basate sulla nota lista di 625 parole, se parli già italiano."
+it_it,new_deck_unfinished,Attenzione: questo mazzo non è ancora finito!
 it_it,notes,Note
 it_it,release_date,Pubblicato
-it_it,screenshots,Screenshot
+it_it,screenshots,Schermate
 it_it,see_x_and_y,Vedi {} e {}.
 it_it,source_language_decks_header,Mazzi italiani
+it_it,status_unreleased,**Stato:** Non ancora pubblicato
 it_it,to,a
-it_it,unreleased_note,Questo mazzo non è ancora stato rilasciato ed è in fase di sviluppo.
+it_it,unreleased_note,Questo mazzo non è ancora pubblicato ed è in fase di sviluppo.
 it_it,version,Versione
+it_it,view_in_app,Vedi questa carta su app.ankilangs.org o segnala un errore
 it_it,whats_new_in,Novità in {}
 it_it,words,parole
-kn_in,changelog,Changelog
-kn_in,decks,Decks
-kn_in,download_deck,Download deck
-kn_in,installation_instructions,Installation Instructions
-kn_in,learn_other_languages_intro,Learn other languages if you speak Kannada
-kn_in,learning_tips,Learning Tips
-kn_in,minimal_pairs,minimal pairs
-kn_in,notes,Notes
-kn_in,release_date,Released
-kn_in,screenshots,Screenshots
-kn_in,see_x_and_y,See {} and {}.
-kn_in,source_language_decks_header,Kannada Decks
-kn_in,to,to
-kn_in,unreleased_note,This deck is not yet released and is under development.
-kn_in,version,Version
-kn_in,whats_new_in,What's New in {}
-kn_in,words,words
-mr_in,changelog,Changelog
-mr_in,decks,Decks
-mr_in,download_deck,Download deck
-mr_in,installation_instructions,Installation Instructions
-mr_in,learn_other_languages_intro,Learn other languages if you speak Marathi
-mr_in,learning_tips,Learning Tips
-mr_in,minimal_pairs,minimal pairs
-mr_in,notes,Notes
-mr_in,release_date,Released
-mr_in,screenshots,Screenshots
-mr_in,see_x_and_y,See {} and {}.
-mr_in,source_language_decks_header,Marathi Decks
-mr_in,to,to
-mr_in,unreleased_note,This deck is not yet released and is under development.
-mr_in,version,Version
-mr_in,whats_new_in,What's New in {}
-mr_in,words,words
+kn_in,also_correct,ಇದೂ ಸರಿ: {}
+kn_in,ankiweb_also_available,"[AnkiWeb]({}) ನಲ್ಲಿಯೂ ಲಭ್ಯವಿದೆ. ಈ ಡೆಕ್ ಇಷ್ಟವಾದರೆ, ಇತರರಿಗೂ ಸಿಗುವಂತೆ ಅಲ್ಲಿ ರೇಟಿಂಗ್ ನೀಡಿ!"
+kn_in,ankiweb_rate_review,"ಈ ಡೆಕ್ ಉಪಯುಕ್ತವಾಗಿದ್ದರೆ, ಇತರರಿಗೂ ಸಿಗುವಂತೆ ರೇಟಿಂಗ್ ನೀಡಿ ಮತ್ತು ವಿಮರ್ಶೆ ಬರೆಯಿರಿ!"
+kn_in,changelog,ಬದಲಾವಣೆಗಳ ಪಟ್ಟಿ
+kn_in,check_deck_page_html,"ಅಪ್‌ಡೇಟ್‌ಗಳು, ಮಾಹಿತಿ ಮತ್ತು ಸಮಸ್ಯೆಗಳನ್ನು ತಿಳಿಸಲು <a href=""{}"">ಈ ಡೆಕ್‌ನ ಪುಟ</a> ನೋಡಿ."
+kn_in,check_more_decks_html,"ಇನ್ನಷ್ಟು ಡೆಕ್‌ಗಳು <a href=""https://ankilangs.org"">AnkiLangs.org</a> ನಲ್ಲಿವೆ."
+kn_in,decks,ಡೆಕ್‌ಗಳು
+kn_in,download_deck,ಡೆಕ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ
+kn_in,installation_instructions,ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡುವ ಸೂಚನೆಗಳು
+kn_in,latest_release,ಇತ್ತೀಚಿನ ಆವೃತ್ತಿ:
+kn_in,learn_other_languages_intro,ನೀವು ಕನ್ನಡ ಮಾತನಾಡುವವರಾದರೆ ಇತರ ಭಾಷೆಗಳನ್ನು ಕಲಿಯಿರಿ
+kn_in,learning_tips,ಕಲಿಕೆಯ ಸಲಹೆಗಳು
+kn_in,minimal_pairs,ಕನಿಷ್ಠ ಜೋಡಿಗಳು
+kn_in,new_deck_change,ಮೊದಲ ಅಭಿವೃದ್ಧಿ ಆವೃತ್ತಿ
+kn_in,new_deck_description,"ನೀವು ಕನ್ನಡ ಮಾತನಾಡುವವರಾದರೆ, 625 ಪದಗಳ ಪ್ರಸಿದ್ಧ ಪಟ್ಟಿಯನ್ನು ಆಧರಿಸಿದ {} ಭಾಷೆಯ 800ಕ್ಕೂ ಹೆಚ್ಚು ಮುಖ್ಯ ಪದಗಳನ್ನು ಕಲಿಯಿರಿ."
+kn_in,new_deck_unfinished,ಗಮನಿಸಿ: ಈ ಡೆಕ್ ಇನ್ನೂ ಪೂರ್ಣಗೊಂಡಿಲ್ಲ!
+kn_in,notes,ಟಿಪ್ಪಣಿಗಳು
+kn_in,release_date,ಬಿಡುಗಡೆ
+kn_in,screenshots,ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳು
+kn_in,see_x_and_y,{} ಮತ್ತು {} ನೋಡಿ.
+kn_in,source_language_decks_header,ಕನ್ನಡ ಮಾತನಾಡುವವರಿಗೆ ಡೆಕ್‌ಗಳು
+kn_in,status_unreleased,**ಸ್ಥಿತಿ:** ಇನ್ನೂ ಬಿಡುಗಡೆಯಾಗಿಲ್ಲ
+kn_in,to,→
+kn_in,unreleased_note,ಈ ಡೆಕ್ ಇನ್ನೂ ಬಿಡುಗಡೆಯಾಗಿಲ್ಲ ಮತ್ತು ಅಭಿವೃದ್ಧಿಯಲ್ಲಿದೆ.
+kn_in,version,ಆವೃತ್ತಿ
+kn_in,view_in_app,ಈ ಕಾರ್ಡ್ ಅನ್ನು app.ankilangs.org ನಲ್ಲಿ ನೋಡಿ ಅಥವಾ ತಪ್ಪನ್ನು ತಿಳಿಸಿ
+kn_in,whats_new_in,{} ನಲ್ಲಿ ಹೊಸದೇನು
+kn_in,words,ಪದಗಳು
+la_la,also_correct,Recte etiam: {}
+la_la,ankiweb_also_available,"Etiam in [AnkiWeb]({}) invenitur. Si hic fasciculus tibi placet, ibi eum aestima, ut alii facilius inveniant!"
+la_la,ankiweb_rate_review,"Si hic fasciculus tibi utilis est, aestima eum et sententiam scribe, ut alii facilius inveniant!"
+la_la,changelog,Mutationes
+la_la,check_deck_page_html,"Vide <a href=""{}"">paginam huius fasciculi</a>, ut novissima et documenta invenias vel errores nunties."
+la_la,check_more_decks_html,"Plures fasciculi in <a href=""https://ankilangs.org"">AnkiLangs.org</a>."
+la_la,decks,Fasciculi
+la_la,download_deck,Fasciculum depone
+la_la,installation_instructions,Quomodo instituatur
+la_la,latest_release,Editio novissima:
+la_la,learn_other_languages_intro,Disce alias linguas si Latine loqueris
+la_la,learning_tips,Consilia discendi
+la_la,minimal_pairs,paria minima
+la_la,new_deck_change,Prima editio nondum perfecta
+la_la,new_deck_description,"Disce plus quam 800 verba utilia, ex noto indice 625 verborum, si iam Latine loqueris. Lingua discenda: {}."
+la_la,new_deck_unfinished,Nota bene: hic fasciculus nondum perfectus est!
+la_la,notes,Notae
+la_la,release_date,Editum
+la_la,screenshots,Imagines
+la_la,see_x_and_y,Vide {} et {}.
+la_la,source_language_decks_header,Fasciculi Latini
+la_la,status_unreleased,**Status:** Nondum editus
+la_la,to,ad
+la_la,unreleased_note,Hic fasciculus nondum editus est et adhuc paratur.
+la_la,version,Editio
+la_la,view_in_app,Vide hanc chartam in app.ankilangs.org vel errorem nuntia
+la_la,whats_new_in,Nova in {}
+la_la,words,verba
+mr_in,also_correct,हेही बरोबर: {}
+mr_in,ankiweb_also_available,"[AnkiWeb]({}) वरही उपलब्ध. हा डेक आवडला तर तिथे त्याला रेटिंग द्या, म्हणजे इतरांनाही तो सापडेल!"
+mr_in,ankiweb_rate_review,"हा डेक उपयोगी वाटला तर त्याला रेटिंग द्या आणि अभिप्राय लिहा, म्हणजे इतरांनाही तो सापडेल!"
+mr_in,changelog,बदलांची यादी
+mr_in,check_deck_page_html,"अपडेट, माहिती आणि अडचणी कळवण्यासाठी <a href=""{}"">या डेकचे पान</a> पाहा."
+mr_in,check_more_decks_html,"आणखी डेक <a href=""https://ankilangs.org"">AnkiLangs.org</a> वर आहेत."
+mr_in,decks,डेक
+mr_in,download_deck,डेक डाउनलोड करा
+mr_in,installation_instructions,इंस्टॉल करण्याच्या सूचना
+mr_in,latest_release,नवीनतम आवृत्ती:
+mr_in,learn_other_languages_intro,तुम्ही मराठी बोलत असाल तर इतर भाषा शिका
+mr_in,learning_tips,शिकण्यासाठी सूचना
+mr_in,minimal_pairs,न्यूनतम जोड्या
+mr_in,new_deck_change,पहिली विकास आवृत्ती
+mr_in,new_deck_description,तुम्ही मराठी बोलत असाल तर 625 शब्दांच्या प्रसिद्ध यादीवर आधारित {} भाषेतील 800 हून अधिक महत्त्वाचे शब्द शिका.
+mr_in,new_deck_unfinished,लक्षात घ्या: हा डेक अजून पूर्ण झालेला नाही!
+mr_in,notes,टिपा
+mr_in,release_date,प्रकाशित
+mr_in,screenshots,स्क्रीनशॉट
+mr_in,see_x_and_y,{} आणि {} पाहा.
+mr_in,source_language_decks_header,मराठी भाषकांसाठी डेक
+mr_in,status_unreleased,**स्थिती:** अजून प्रकाशित नाही
+mr_in,to,→
+mr_in,unreleased_note,हा डेक अजून प्रकाशित झालेला नाही आणि त्यावर काम सुरू आहे.
+mr_in,version,आवृत्ती
+mr_in,view_in_app,हे कार्ड app.ankilangs.org वर पाहा किंवा चूक कळवा
+mr_in,whats_new_in,{} मध्ये नवीन काय
+mr_in,words,शब्द
+nb_no,also_correct,Også riktig: {}
+nb_no,ankiweb_also_available,"Også tilgjengelig på [AnkiWeb]({}). Liker du denne kortstokken, vurder den der, så andre lettere finner den!"
+nb_no,ankiweb_rate_review,"Er denne kortstokken nyttig, vurder den og skriv en omtale, så andre lettere finner den!"
 nb_no,changelog,Endringslogg
-nb_no,decks,Deck
-nb_no,download_deck,Last ned deck
-nb_no,installation_instructions,Installasjonsinstruksjoner
-nb_no,learn_other_languages_intro,Laer andre sprak hvis du snakker norsk
-nb_no,learning_tips,Laeringstips
+nb_no,check_deck_page_html,"Se <a href=""{}"">siden til denne kortstokken</a> for oppdateringer, dokumentasjon og for å melde fra om problemer."
+nb_no,check_more_decks_html,"Flere kortstokker på <a href=""https://ankilangs.org"">AnkiLangs.org</a>."
+nb_no,decks,Kortstokker
+nb_no,download_deck,Last ned kortstokken
+nb_no,installation_instructions,Installasjonsveiledning
+nb_no,latest_release,Nyeste versjon:
+nb_no,learn_other_languages_intro,Lær andre språk hvis du snakker norsk
+nb_no,learning_tips,Læringstips
 nb_no,minimal_pairs,minimale par
-nb_no,notes,Notater
+nb_no,new_deck_change,Første utviklingsversjon
+nb_no,new_deck_description,"Lær mer enn 800 viktige ord på {}, basert på den kjente listen med 625 ord, hvis du allerede snakker norsk."
+nb_no,new_deck_unfinished,Merk: Denne kortstokken er ikke ferdig ennå!
+nb_no,notes,Merknader
 nb_no,release_date,Utgitt
 nb_no,screenshots,Skjermbilder
 nb_no,see_x_and_y,Se {} og {}.
-nb_no,source_language_decks_header,Norske Deck
+nb_no,source_language_decks_header,Norske kortstokker
+nb_no,status_unreleased,**Status:** Ikke utgitt ennå
 nb_no,to,til
-nb_no,unreleased_note,Dette decket er ikke utgitt enda og er under utvikling.
+nb_no,unreleased_note,Denne kortstokken er ikke utgitt ennå og er under utvikling.
 nb_no,version,Versjon
-nb_no,whats_new_in,Hva er nytt i {}
+nb_no,view_in_app,Se dette kortet på app.ankilangs.org eller meld fra om en feil
+nb_no,whats_new_in,Nytt i {}
 nb_no,words,ord
-nl_nl,changelog,Wijzigingslogboek
+nl_nl,also_correct,Ook goed: {}
+nl_nl,ankiweb_also_available,"Ook beschikbaar op [AnkiWeb]({}). Vind je dit deck goed? Beoordeel het daar, zodat anderen het makkelijker vinden!"
+nl_nl,ankiweb_rate_review,"Heb je iets aan dit deck? Beoordeel het en schrijf een recensie, zodat anderen het makkelijker vinden!"
+nl_nl,changelog,Wijzigingen
+nl_nl,check_deck_page_html,"Bekijk <a href=""{}"">de pagina van dit deck</a> voor updates, documentatie en om problemen te melden."
+nl_nl,check_more_decks_html,"Meer decks op <a href=""https://ankilangs.org"">AnkiLangs.org</a>."
 nl_nl,decks,Decks
-nl_nl,download_deck,Download deck
+nl_nl,download_deck,Deck downloaden
 nl_nl,installation_instructions,Installatie-instructies
+nl_nl,latest_release,Nieuwste versie:
 nl_nl,learn_other_languages_intro,Leer andere talen als je Nederlands spreekt
 nl_nl,learning_tips,Leertips
 nl_nl,minimal_pairs,minimale paren
-nl_nl,notes,Notities
+nl_nl,new_deck_change,Eerste ontwikkelversie
+nl_nl,new_deck_description,"Leer meer dan 800 belangrijke woorden in het {}, gebaseerd op de bekende lijst van 625 woorden, als je al Nederlands spreekt."
+nl_nl,new_deck_unfinished,Let op: dit deck is nog niet af!
+nl_nl,notes,Opmerkingen
 nl_nl,release_date,Uitgebracht
-nl_nl,screenshots,Screenshots
+nl_nl,screenshots,Schermafbeeldingen
 nl_nl,see_x_and_y,Zie {} en {}.
-nl_nl,source_language_decks_header,Nederlandse Decks
+nl_nl,source_language_decks_header,Nederlandse decks
+nl_nl,status_unreleased,**Status:** Nog niet uitgebracht
 nl_nl,to,naar
 nl_nl,unreleased_note,Dit deck is nog niet uitgebracht en is in ontwikkeling.
 nl_nl,version,Versie
-nl_nl,whats_new_in,Wat is nieuw in {}
+nl_nl,view_in_app,Bekijk deze kaart op app.ankilangs.org of meld een fout
+nl_nl,whats_new_in,Nieuw in {}
 nl_nl,words,woorden
-pt_pt,changelog,Registro de alterações
+pt_pt,also_correct,Também correto: {}
+pt_pt,ankiweb_also_available,"Também disponível no [AnkiWeb]({}). Se gostar deste baralho, avalie-o lá para ajudar outras pessoas a encontrá-lo!"
+pt_pt,ankiweb_rate_review,"Se este baralho lhe for útil, avalie-o e deixe um comentário para ajudar outras pessoas a encontrá-lo!"
+pt_pt,changelog,Registo de alterações
+pt_pt,check_deck_page_html,"Consulte <a href=""{}"">a página deste baralho</a> para atualizações, documentação e para comunicar problemas."
+pt_pt,check_more_decks_html,"Mais baralhos em <a href=""https://ankilangs.org"">AnkiLangs.org</a>."
 pt_pt,decks,Baralhos
-pt_pt,download_deck,Baixar baralho
+pt_pt,download_deck,Descarregar o baralho
 pt_pt,installation_instructions,Instruções de instalação
-pt_pt,learn_other_languages_intro,Aprenda outras línguas se você fala português
+pt_pt,latest_release,Última versão:
+pt_pt,learn_other_languages_intro,Aprenda outras línguas se fala português
 pt_pt,learning_tips,Dicas de aprendizagem
 pt_pt,minimal_pairs,pares mínimos
+pt_pt,new_deck_change,Primeira versão de desenvolvimento
+pt_pt,new_deck_description,"Aprenda mais de 800 palavras importantes em {}, com base na conhecida lista de 625 palavras, se já fala português."
+pt_pt,new_deck_unfinished,Atenção: este baralho ainda não está terminado!
 pt_pt,notes,Notas
 pt_pt,release_date,Publicado
-pt_pt,screenshots,Capturas de tela
+pt_pt,screenshots,Capturas de ecrã
 pt_pt,see_x_and_y,Ver {} e {}.
 pt_pt,source_language_decks_header,Baralhos portugueses
+pt_pt,status_unreleased,**Estado:** Ainda não publicado
 pt_pt,to,para
-pt_pt,unreleased_note,Este baralho ainda não foi lançado e está em desenvolvimento.
+pt_pt,unreleased_note,Este baralho ainda não foi publicado e está em desenvolvimento.
 pt_pt,version,Versão
+pt_pt,view_in_app,Ver este cartão em app.ankilangs.org ou comunicar um erro
 pt_pt,whats_new_in,Novidades em {}
 pt_pt,words,palavras
-ru_ru,changelog,Changelog
-ru_ru,decks,Decks
-ru_ru,download_deck,Download deck
-ru_ru,installation_instructions,Installation Instructions
-ru_ru,learn_other_languages_intro,Learn other languages if you speak Russian
-ru_ru,learning_tips,Learning Tips
-ru_ru,minimal_pairs,minimal pairs
-ru_ru,notes,Notes
-ru_ru,release_date,Released
-ru_ru,screenshots,Screenshots
-ru_ru,see_x_and_y,See {} and {}.
-ru_ru,source_language_decks_header,Russian Decks
-ru_ru,to,to
-ru_ru,unreleased_note,This deck is not yet released and is under development.
-ru_ru,version,Version
-ru_ru,whats_new_in,What's New in {}
-ru_ru,words,words
-sv_se,changelog,Aendringslogg
-sv_se,decks,Deck
-sv_se,download_deck,Ladda ner deck
-sv_se,installation_instructions,Installationsinstruktioner
-sv_se,learn_other_languages_intro,Laer dig andra sprak om du talar svenska
-sv_se,learning_tips,Laeringstips
+ru_ru,also_correct,Также верно: {}
+ru_ru,ankiweb_also_available,"Также доступно на [AnkiWeb]({}). Если вам нравится эта колода, оцените её там, чтобы другим было легче её найти!"
+ru_ru,ankiweb_rate_review,"Если эта колода вам полезна, оцените её и оставьте отзыв, чтобы другим было легче её найти!"
+ru_ru,changelog,История изменений
+ru_ru,check_deck_page_html,"Обновления, документация и сообщения об ошибках — на <a href=""{}"">странице этой колоды</a>."
+ru_ru,check_more_decks_html,"Другие колоды — на <a href=""https://ankilangs.org"">AnkiLangs.org</a>."
+ru_ru,decks,Колоды
+ru_ru,download_deck,Скачать колоду
+ru_ru,installation_instructions,Инструкция по установке
+ru_ru,latest_release,Последняя версия:
+ru_ru,learn_other_languages_intro,"Учите другие языки, если вы говорите по-русски"
+ru_ru,learning_tips,Советы по обучению
+ru_ru,minimal_pairs,минимальные пары
+ru_ru,new_deck_change,Первая версия для разработки
+ru_ru,new_deck_description,"Более 800 важных слов на основе известного списка из 625 слов, для тех, кто уже говорит по-русски. Изучаемый язык: {}."
+ru_ru,new_deck_unfinished,Внимание: эта колода ещё не закончена!
+ru_ru,notes,Примечания
+ru_ru,release_date,Выпущено
+ru_ru,screenshots,Скриншоты
+ru_ru,see_x_and_y,См. {} и {}.
+ru_ru,source_language_decks_header,Русские колоды
+ru_ru,status_unreleased,**Статус:** ещё не выпущена
+ru_ru,to,на
+ru_ru,unreleased_note,Эта колода ещё не выпущена и находится в разработке.
+ru_ru,version,Версия
+ru_ru,view_in_app,Посмотреть эту карточку на app.ankilangs.org или сообщить об ошибке
+ru_ru,whats_new_in,Что нового в {}
+ru_ru,words,слов
+sq_al,also_correct,Gjithashtu e saktë: {}
+sq_al,ankiweb_also_available,"Gjendet edhe në [AnkiWeb]({}). Nëse ju pëlqen kjo paketë, vlerësojeni atje që ta gjejnë më lehtë edhe të tjerët!"
+sq_al,ankiweb_rate_review,"Nëse kjo paketë ju ndihmon, vlerësojeni dhe lini një koment që ta gjejnë më lehtë edhe të tjerët!"
+sq_al,changelog,Ndryshimet
+sq_al,check_deck_page_html,"Shihni <a href=""{}"">faqen e kësaj pakete</a> për përditësime, dokumentacion dhe për të raportuar probleme."
+sq_al,check_more_decks_html,"Më shumë paketa në <a href=""https://ankilangs.org"">AnkiLangs.org</a>."
+sq_al,decks,Paketat
+sq_al,download_deck,Shkarko paketën
+sq_al,installation_instructions,Udhëzime për instalimin
+sq_al,latest_release,Versioni i fundit:
+sq_al,learn_other_languages_intro,Mësoni gjuhë të tjera nëse flisni shqip
+sq_al,learning_tips,Këshilla për të mësuar
+sq_al,minimal_pairs,çifte minimale
+sq_al,new_deck_change,Versioni i parë në zhvillim
+sq_al,new_deck_description,"Mësoni më shumë se 800 fjalë të rëndësishme në {}, bazuar në listën e njohur me 625 fjalë, nëse flisni tashmë shqip."
+sq_al,new_deck_unfinished,Kujdes: kjo paketë nuk është ende e përfunduar!
+sq_al,notes,Shënime
+sq_al,release_date,Publikuar
+sq_al,screenshots,Pamje nga ekrani
+sq_al,see_x_and_y,Shihni {} dhe {}.
+sq_al,source_language_decks_header,Paketat shqip
+sq_al,status_unreleased,**Gjendja:** Ende e papublikuar
+sq_al,to,në
+sq_al,unreleased_note,Kjo paketë nuk është publikuar ende dhe është në zhvillim.
+sq_al,version,Versioni
+sq_al,view_in_app,Shihni këtë kartë në app.ankilangs.org ose raportoni një gabim
+sq_al,whats_new_in,Të rejat në {}
+sq_al,words,fjalë
+sv_se,also_correct,Också rätt: {}
+sv_se,ankiweb_also_available,"Finns också på [AnkiWeb]({}). Gillar du den här kortleken? Betygsätt den där, så hittar andra den lättare!"
+sv_se,ankiweb_rate_review,"Har du nytta av den här kortleken? Betygsätt den och skriv en recension, så hittar andra den lättare!"
+sv_se,changelog,Ändringslogg
+sv_se,check_deck_page_html,"Se <a href=""{}"">sidan för den här kortleken</a> för uppdateringar, dokumentation och för att rapportera problem."
+sv_se,check_more_decks_html,"Fler kortlekar på <a href=""https://ankilangs.org"">AnkiLangs.org</a>."
+sv_se,decks,Kortlekar
+sv_se,download_deck,Ladda ner kortleken
+sv_se,installation_instructions,Installationsanvisningar
+sv_se,latest_release,Senaste versionen:
+sv_se,learn_other_languages_intro,Lär dig andra språk om du talar svenska
+sv_se,learning_tips,Studietips
 sv_se,minimal_pairs,minimala par
-sv_se,notes,Anteckningar
-sv_se,release_date,Utgivningsdatum
-sv_se,screenshots,Skaermdumpar
+sv_se,new_deck_change,Första utvecklingsversionen
+sv_se,new_deck_description,"Lär dig mer än 800 viktiga ord på {}, baserat på den kända listan med 625 ord, om du redan talar svenska."
+sv_se,new_deck_unfinished,Obs! Den här kortleken är inte färdig ännu!
+sv_se,notes,Anmärkningar
+sv_se,release_date,Utgiven
+sv_se,screenshots,Skärmbilder
 sv_se,see_x_and_y,Se {} och {}.
-sv_se,source_language_decks_header,Svenska Deck
+sv_se,source_language_decks_header,Svenska kortlekar
+sv_se,status_unreleased,**Status:** Inte utgiven ännu
 sv_se,to,till
-sv_se,unreleased_note,Detta deck ar aennu inte utgivet och ar under utveckling.
+sv_se,unreleased_note,Den här kortleken är inte utgiven ännu och är under utveckling.
 sv_se,version,Version
-sv_se,whats_new_in,Vad ar nytt i {}
+sv_se,view_in_app,Se det här kortet på app.ankilangs.org eller rapportera ett fel
+sv_se,whats_new_in,Nytt i {}
 sv_se,words,ord
-ta_in,changelog,Changelog
-ta_in,decks,Decks
-ta_in,download_deck,Download deck
-ta_in,installation_instructions,Installation Instructions
-ta_in,learn_other_languages_intro,Learn other languages if you speak Tamil
-ta_in,learning_tips,Learning Tips
-ta_in,minimal_pairs,minimal pairs
-ta_in,notes,Notes
-ta_in,release_date,Released
-ta_in,screenshots,Screenshots
-ta_in,see_x_and_y,See {} and {}.
-ta_in,source_language_decks_header,Tamil Decks
-ta_in,to,to
-ta_in,unreleased_note,This deck is not yet released and is under development.
-ta_in,version,Version
-ta_in,whats_new_in,What's New in {}
-ta_in,words,words
+ta_in,also_correct,இதுவும் சரி: {}
+ta_in,ankiweb_also_available,"[AnkiWeb]({}) தளத்திலும் கிடைக்கிறது. இந்தத் தொகுப்பு பிடித்திருந்தால், மற்றவர்களும் கண்டறிய அங்கே மதிப்பிடுங்கள்!"
+ta_in,ankiweb_rate_review,"இந்தத் தொகுப்பு பயனுள்ளதாக இருந்தால், மற்றவர்களும் கண்டறிய மதிப்பிட்டு கருத்து எழுதுங்கள்!"
+ta_in,changelog,மாற்றங்களின் பட்டியல்
+ta_in,check_deck_page_html,"புதுப்பிப்புகள், விளக்கங்கள் மற்றும் சிக்கல்களைத் தெரிவிக்க <a href=""{}"">இந்தத் தொகுப்பின் பக்கத்தைப்</a> பாருங்கள்."
+ta_in,check_more_decks_html,"மேலும் தொகுப்புகள் <a href=""https://ankilangs.org"">AnkiLangs.org</a> தளத்தில் உள்ளன."
+ta_in,decks,தொகுப்புகள்
+ta_in,download_deck,தொகுப்பைப் பதிவிறக்கு
+ta_in,installation_instructions,நிறுவும் வழிமுறைகள்
+ta_in,latest_release,சமீபத்திய பதிப்பு:
+ta_in,learn_other_languages_intro,நீங்கள் தமிழ் பேசுபவராக இருந்தால் பிற மொழிகளைக் கற்றுக்கொள்ளுங்கள்
+ta_in,learning_tips,கற்றலுக்கான குறிப்புகள்
+ta_in,minimal_pairs,குறைந்தபட்ச இணைகள்
+ta_in,new_deck_change,முதல் உருவாக்கப் பதிப்பு
+ta_in,new_deck_description,"நீங்கள் தமிழ் பேசுபவராக இருந்தால், 625 சொற்களின் பிரபலமான பட்டியலை அடிப்படையாகக் கொண்ட {} மொழியின் 800-க்கும் மேற்பட்ட முக்கியமான சொற்களைக் கற்றுக்கொள்ளுங்கள்."
+ta_in,new_deck_unfinished,கவனிக்கவும்: இந்தத் தொகுப்பு இன்னும் முடிக்கப்படவில்லை!
+ta_in,notes,குறிப்புகள்
+ta_in,release_date,வெளியீடு
+ta_in,screenshots,திரைப்பிடிப்புகள்
+ta_in,see_x_and_y,{} மற்றும் {} பார்க்கவும்.
+ta_in,source_language_decks_header,தமிழ் பேசுபவர்களுக்கான தொகுப்புகள்
+ta_in,status_unreleased,**நிலை:** இன்னும் வெளியிடப்படவில்லை
+ta_in,to,→
+ta_in,unreleased_note,"இந்தத் தொகுப்பு இன்னும் வெளியிடப்படவில்லை, உருவாக்கத்தில் உள்ளது."
+ta_in,version,பதிப்பு
+ta_in,view_in_app,இந்த அட்டையை app.ankilangs.org தளத்தில் பாருங்கள் அல்லது பிழையைத் தெரிவியுங்கள்
+ta_in,whats_new_in,{} பதிப்பில் புதியவை
+ta_in,words,சொற்கள்

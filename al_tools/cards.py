@@ -12,7 +12,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Any, Callable, Iterable
 
-from al_tools.i18n import get_ui_string_or_english
+from al_tools.i18n import get_ui_string
 from al_tools.markup import to_html as line
 from al_tools.markup import with_links
 from al_tools.model import (
@@ -246,7 +246,7 @@ def _earlier_notes(data: Data, deck: DeckData) -> list[Note]:
 def deck_notes(data: Data, deck_id: str) -> list[Note]:
     """All notes of a deck, with the fixed texts in its source language."""
     locale = data.decks[deck_id].source_locale
-    return make_notes(data, deck_id, get_ui_string_or_english(locale, "also_correct"))
+    return make_notes(data, deck_id, get_ui_string(locale, "also_correct"))
 
 
 def make_notes(

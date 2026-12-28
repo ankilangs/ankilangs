@@ -1,7 +1,8 @@
 """Internationalization for AnkiLangs deck content.
 
 Loads translations from the CSV files in src/data/i18n/.
-Raises KeyError if a requested translation is missing.
+A missing translation is in English, so a deck can be for speakers of any language.
+Raises KeyError if the English text is missing too.
 """
 
 from pathlib import Path
@@ -38,6 +39,14 @@ def _ensure_loaded():
         )
         _ui_strings = _load("ui_strings.csv", ("locale", "key", "value"))
         _card_types = _load("card_types.csv", ("locale", "card_type", "name"))
+
+
+def _text(texts: Optional[Dict[str, Dict[str, str]]], locale: str, key: str) -> str:
+    assert texts is not None
+    for language in (locale, "en_us"):
+        if text := texts.get(language, {}).get(key):
+            return text
+    raise KeyError(f"No text '{key}' for '{locale}' or in English")
 
 
 def reload_translations():
@@ -82,15 +91,7 @@ def get_language_name(locale: str, target_locale: str) -> str:
         Language name in source language (e.g., "Spanish" for en_us -> es_es)
     """
     _ensure_loaded()
-    assert _language_names is not None
-
-    if locale not in _language_names:
-        raise KeyError(f"No language names found for locale '{locale}'")
-
-    if target_locale not in _language_names[locale]:
-        raise KeyError(f"No language name for '{target_locale}' in locale '{locale}'")
-
-    return _language_names[locale][target_locale]
+    return _text(_language_names, locale, target_locale)
 
 
 def get_ui_string(locale: str, key: str, *args) -> str:
@@ -105,34 +106,12 @@ def get_ui_string(locale: str, key: str, *args) -> str:
         Localized UI string
     """
     _ensure_loaded()
-    assert _ui_strings is not None
-
-    if locale not in _ui_strings:
-        raise KeyError(f"No UI strings found for locale '{locale}'")
-
-    if key not in _ui_strings[locale]:
-        raise KeyError(f"Missing UI string '{key}' for locale '{locale}'")
-
-    string = _ui_strings[locale][key]
+    string = _text(_ui_strings, locale, key)
 
     if args:
         return string.format(*args)
 
     return string
-
-
-def get_locales_with_ui_string(key: str) -> list[str]:
-    """The languages that have this text."""
-    _ensure_loaded()
-    assert _ui_strings is not None
-    return sorted(locale for locale, texts in _ui_strings.items() if key in texts)
-
-
-def get_ui_string_or_english(locale: str, key: str) -> str:
-    """For texts that exist only in the source languages of the decks."""
-    _ensure_loaded()
-    assert _ui_strings is not None
-    return _ui_strings.get(locale, {}).get(key) or _ui_strings["en_us"][key]
 
 
 def get_card_type_name(locale: str, card_type: str) -> str:
@@ -146,20 +125,18 @@ def get_card_type_name(locale: str, card_type: str) -> str:
         Localized card type name
     """
     _ensure_loaded()
-    assert _card_types is not None
-
-    if locale not in _card_types:
-        raise KeyError(f"No card types found for locale '{locale}'")
-
-    if card_type not in _card_types[locale]:
-        raise KeyError(f"Missing card type '{card_type}' for locale '{locale}'")
-
-    return _card_types[locale][card_type]
+    return _text(_card_types, locale, card_type)
 
 
 def _without_accents(text: str) -> str:
     decomposed = unicodedata.normalize("NFD", text)
     return "".join(c for c in decomposed if not unicodedata.combining(c))
+
+
+def _for_filename(text: str, english: str) -> str:
+    """GitHub allows only simple letters. File names of published releases never had accents."""
+    text = _without_accents(text)
+    return text if text.isascii() else english
 
 
 def get_apkg_filename(
@@ -181,12 +158,11 @@ def get_apkg_filename(
     Returns:
         Filename (e.g., "Spanish.EN.to.ES.-.625.Words.-.AnkiLangs.org.-.v0.2.0.apkg")
     """
-    # Get target language name in source language
-    # Without accents: file names of published releases never had them
-    target_lang_name = _without_accents(get_language_name(source_locale, target_locale))
-
-    # Get localized "to"
-    to_word = _without_accents(get_ui_string(source_locale, "to"))
+    target_lang_name = _for_filename(
+        get_language_name(source_locale, target_locale),
+        get_language_name("en_us", target_locale),
+    )
+    to_word = _for_filename(get_ui_string(source_locale, "to"), "to")
 
     # Convert locales to uppercase for filename
     source_upper = source_locale.split("_")[0].upper()
@@ -194,7 +170,7 @@ def get_apkg_filename(
 
     # Get deck type suffix
     if deck_type == "625":
-        words = _without_accents(get_ui_string(source_locale, "words"))
+        words = _for_filename(get_ui_string(source_locale, "words"), "Words")
         type_suffix = f"625.{words}"
     elif deck_type == "minimal_pairs":
         minimal_pairs = get_ui_string(source_locale, "minimal_pairs")

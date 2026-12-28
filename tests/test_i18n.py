@@ -25,13 +25,14 @@ def test_get_language_name():
     assert i18n_module.get_language_name("en_us", "es_es") == "Spanish"
 
 
-def test_get_language_name_missing_locale():
-    with pytest.raises(KeyError, match="No language names found for locale 'xx_xx'"):
-        i18n_module.get_language_name("xx_xx", "en_us")
+def test_a_missing_translation_is_in_english():
+    assert i18n_module.get_language_name("xx_xx", "es_es") == "Spanish"
+    assert i18n_module.get_ui_string("xx_xx", "download_deck") == "Download deck"
+    assert i18n_module.get_card_type_name("xx_xx", "listening") == "Listening"
 
 
 def test_get_language_name_missing_target():
-    with pytest.raises(KeyError, match="No language name for 'xx_xx'"):
+    with pytest.raises(KeyError, match="xx_xx"):
         i18n_module.get_language_name("en_us", "xx_xx")
 
 
@@ -46,13 +47,8 @@ def test_get_ui_string_with_format_args():
     assert i18n_module.get_ui_string("es_es", "greeting", "Mundo") == "¡Hola Mundo!"
 
 
-def test_get_ui_string_missing_locale():
-    with pytest.raises(KeyError, match="No UI strings found for locale 'xx_xx'"):
-        i18n_module.get_ui_string("xx_xx", "to")
-
-
 def test_get_ui_string_missing_key():
-    with pytest.raises(KeyError, match="Missing UI string 'nonexistent'"):
+    with pytest.raises(KeyError, match="nonexistent"):
         i18n_module.get_ui_string("en_us", "nonexistent")
 
 
@@ -64,8 +60,8 @@ def test_get_card_type_name():
 
 
 def test_get_card_type_name_missing():
-    with pytest.raises(KeyError, match="No card types found for locale 'xx_xx'"):
-        i18n_module.get_card_type_name("xx_xx", "listening")
+    with pytest.raises(KeyError, match="nonexistent"):
+        i18n_module.get_card_type_name("es_es", "nonexistent")
 
 
 # --- locale lists ---

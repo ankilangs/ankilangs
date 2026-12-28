@@ -5,7 +5,13 @@ from pathlib import Path
 
 import pytest
 
-from al_tools.deck_creator import add_new_decks, problem_of, source_locales
+from al_tools import i18n
+from al_tools.content import (
+    WEBSITE_LANGUAGES,
+    ContentGenerator,
+    generate_deck_overview_page,
+)
+from al_tools.deck_creator import add_new_decks, problem_of
 from al_tools.i18n import get_apkg_filename
 from al_tools.registry import DeckRegistry
 
@@ -83,10 +89,57 @@ def test_decks_of_other_lists_are_made_by_hand(folder):
     assert add_new_decks() == []
 
 
+ROOT = Path(__file__).parent.parent
+LOCALES = sorted(p.stem for p in (ROOT / "src/data/words").glob("*.json"))
+
+
+@pytest.mark.parametrize("source", LOCALES)
+def test_learners_can_speak_every_language_of_the_app(folder, source, monkeypatch):
+    # Without a call of Git for each deck
+    monkeypatch.setattr(DeckRegistry, "get_latest_release_version", lambda *_: None)
+    Path("decks.yaml").write_text(OLD.replace("locale: x", "locale: en_us"))
+    targets = [x for x in LOCALES if x != source]
+    for target in targets:
+        _in_app(source, target)
+    assert len(add_new_decks()) == len(targets)
+    for deck in DeckRegistry():
+        if deck.deck_id != "old":
+            title = deck.name.removesuffix(" | AnkiLangs.org")
+            assert title in ContentGenerator(deck).generate_website_page()
+            args = (source, deck.target_locale, "625", "1.0.0")
+            assert get_apkg_filename(*args).isascii()
+    for locale in WEBSITE_LANGUAGES:
+        assert generate_deck_overview_page(DeckRegistry(), locale)
+
+
+def test_a_language_without_texts_is_in_english(folder, monkeypatch):
+    """Somebody can add a language to the app before its texts are translated."""
+    i18n.reload_translations()
+    for texts in (i18n._language_names, i18n._ui_strings, i18n._card_types):
+        monkeypatch.delitem(texts, "it_it")
+    _in_app("it_it", "es_es")
+    assert add_new_decks() == ["it_to_es_625"]
+    assert DeckRegistry().get("it_to_es_625").name.startswith("Spanish (IT to ES)")
+
+
+def test_translations_are_complete():
+    """What English has for 625-word decks, the other languages have too."""
+    i18n.reload_translations()
+    other = ("shape_", "overview_", "usual_spellings", "alphabet", "phrases", "ipa")
+    needed = {k for k in i18n._ui_strings["en_us"] if not k.startswith(other)}
+    for locale, texts in i18n._ui_strings.items():
+        assert needed - {"unreleased"} <= set(texts), locale
+    cards = {"listening", "pronunciation", "reading", "spelling"}
+    for texts, keys in ((i18n._language_names, LOCALES), (i18n._card_types, cards)):
+        assert set(texts) == set(i18n._ui_strings)
+        for locale, names in texts.items():
+            assert set(keys) <= set(names), locale
+
+
 def test_what_cannot_be_made():
-    assert source_locales() == ["de_de", "en_us", "es_es", "fr_fr"]
     assert problem_of("es_to_nl_625", "es_es", "nl_nl") == ""
-    assert "learners" in problem_of("it_to_nl_625", "it_it", "nl_nl")
+    assert problem_of("it_to_es_625", "it_it", "es_es") == ""
+    assert "language_names" in problem_of("xx_to_es_625", "xx_xx", "es_es")
     assert "language_names" in problem_of("es_to_xx_625", "es_es", "xx_xx")
     assert "es_to_nl_625" in problem_of("nl", "es_es", "nl_nl")
 

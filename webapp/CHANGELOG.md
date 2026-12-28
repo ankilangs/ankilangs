@@ -7,7 +7,7 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 
 ### New
 
-- Admins can make a new deck: "New deck" on the page "Decks". The next pull request with new data has its texts and its page
+- Admins can make a new deck for any two languages: "New deck" on the page "Decks". The next pull request with new data has its texts and its page
   on the website.
 - `python -m webapp.server add-decks` also adds missing decks of words, with their GUIDs.
 - `/decks?language=es` shows visitors without an account only the decks to learn Spanish. The website links to it.

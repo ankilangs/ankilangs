@@ -3,6 +3,7 @@
 from pathlib import Path
 from unittest.mock import patch, MagicMock
 
+from al_tools.i18n import get_ui_string
 from al_tools.content import generate_deck_overview_page, website_file
 from al_tools.registry import Deck, DeckRegistry
 from tests.utils import compare_or_update_golden
@@ -52,7 +53,7 @@ def _mock_get_ui_string(locale, key, *args):
             "learn_other_languages_intro",
         ): "Aprende otros idiomas si hablas español",
     }
-    val = strings.get((locale, key), f"missing:{key}")
+    val = strings.get((locale, key)) or get_ui_string(locale, key)
     if args:
         return val.format(*args)
     return val

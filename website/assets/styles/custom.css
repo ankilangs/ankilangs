@@ -28,6 +28,11 @@
   font-size: var(--font-size-smaller);
 }
 
+/* The page of a deck is in the language of its learner, also from right to left. */
+.book-article :is(h1, p, li) {
+  unicode-bidi: plaintext;
+}
+
 /* A wide table scrolls inside of the page on a phone. */
 .markdown table {
   display: block;
