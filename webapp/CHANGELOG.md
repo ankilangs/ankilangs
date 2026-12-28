@@ -9,6 +9,7 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 
 - The first page of a new reviewer says that the app is not for learning. It links to the new
   [guide with pictures](https://ankilangs.org/app/), and so do "Help" and "About".
+- The sign-in page tells people without an account how to get one, and has a form to write to the admins.
 - Admins can mark changes as read on the page "Changes". It then shows only newer changes. Nothing is deleted.
 - In the table, you can mark a word: "Text is right", "Audio is right" or "Something is wrong". You do not need the review for that.
 - The page "Help" shows the version of the app at the bottom.

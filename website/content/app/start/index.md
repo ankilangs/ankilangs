@@ -11,10 +11,11 @@ Is this your first contact with the app? Then read [what it is for](/app).
 
 ## 1. Ask for an account
 
-Write to [info@ankilangs.org](mailto:info@ankilangs.org), and tell us:
+Click **Write to us** on the page [Sign in](https://app.ankilangs.org/login), or write to [info@ankilangs.org](mailto:info@ankilangs.org). Tell us:
 
 - which languages you speak like a native speaker, or almost
 - which other languages you understand
+- how we can reach you, for example your e-mail address
 
 We send you a personal login link. Do not share it: it opens your account.
 

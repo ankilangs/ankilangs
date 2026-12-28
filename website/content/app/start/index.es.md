@@ -11,10 +11,11 @@ Como revisor compruebas las palabras, el sonido y las tarjetas de un idioma que 
 
 ## 1. Conseguir una cuenta
 
-Escribe a [info@ankilangs.org](mailto:info@ankilangs.org):
+Haz clic en **Escríbenos** en la página [Entrar](https://app.ankilangs.org/login), o escribe a [info@ankilangs.org](mailto:info@ankilangs.org). Dinos:
 
 - qué idiomas hablas como tu lengua materna, o casi
 - qué otros idiomas entiendes
+- cómo podemos contactarte, por ejemplo tu dirección de correo
 
 Te enviamos un enlace personal para entrar. No lo compartas: abre tu cuenta.
 

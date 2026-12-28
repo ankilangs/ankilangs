@@ -2,6 +2,8 @@ import type { Messages } from "../lib/i18n";
 
 // Translated by a machine. TODO: a native speaker should read this file.
 const messages: Messages = {
+  "No account yet? If you know a language well, you can help to check it. Write to us which languages you know, and how we can reach you.":
+    "Noch kein Konto? Wenn du eine Sprache gut kannst, kannst du helfen, sie zu prüfen. Schreib uns, welche Sprachen du kannst und wie wir dich erreichen.",
   "This is not a course: you check words that you know already. <a>What is this app for?</a>":
     "Das ist kein Sprachkurs: Du prüfst Wörter, die du schon kennst. <a>Wofür ist diese App?</a>",
   "The <a>guide on ankilangs.org</a> explains each step, with pictures.":

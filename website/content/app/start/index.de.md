@@ -11,10 +11,11 @@ Du kennst die App noch nicht? Dann lies zuerst, [wofür sie da ist](/app).
 
 ## 1. Ein Konto bekommen
 
-Schreib an [info@ankilangs.org](mailto:info@ankilangs.org):
+Klicke auf der Seite [Anmelden](https://app.ankilangs.org/login) auf **Schreib uns**, oder schreib an [info@ankilangs.org](mailto:info@ankilangs.org). Sag uns:
 
 - welche Sprachen du wie deine Muttersprache sprichst, oder fast
 - welche anderen Sprachen du verstehst
+- wie wir dich erreichen, zum Beispiel deine E-Mail-Adresse
 
 Wir schicken dir einen persönlichen Login-Link. Gib ihn nicht weiter: Er öffnet dein Konto.
 

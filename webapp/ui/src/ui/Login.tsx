@@ -5,6 +5,7 @@ import { messageOf, post } from "../lib/api";
 import { loadSession, session } from "../lib/app";
 import { go, link } from "../lib/router";
 import { useStore } from "../lib/store";
+import { FeedbackForm } from "../public/FeedbackForm";
 import { unlockSound } from "../review/player";
 
 const ERRORS: Record<string, string> = {
@@ -108,6 +109,7 @@ function OtherLogin({ error }: { error: string }) {
   const logins = useStore(session)?.logins;
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [writing, setWriting] = useState(false);
   const [message, setMessage] = useState(t(ERRORS[error] ?? ""));
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -165,6 +167,17 @@ function OtherLogin({ error }: { error: string }) {
           {t("Admins: sign in with GitHub")}
         </a>
       )}
+      <p>
+        {t(
+          "No account yet? If you know a language well, you can help to check it. Write to us which languages you know, and how we can reach you.",
+        )}
+      </p>
+      <div>
+        <button type="button" className="btn" onClick={() => setWriting(true)}>
+          {t("Write to us")}
+        </button>
+      </div>
+      {writing && <FeedbackForm onClose={() => setWriting(false)} />}
     </Page>
   );
 }

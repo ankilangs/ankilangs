@@ -45,6 +45,10 @@ test("an unknown address gets the same answer, and no e-mail", async ({
   page,
 }) => {
   await page.goto("/login");
+  // Somebody without an account can ask for one.
+  await page.getByRole("button", { name: "Write to us" }).click();
+  await expect(page.getByLabel("Your message")).toBeVisible();
+  await page.getByRole("button", { name: "Cancel" }).click();
   await page.getByLabel("E-mail address").fill("nobody@example.org");
   await page.getByRole("button", { name: "Send me a link" }).click();
   await expect(page.getByRole("alert")).toContainText(

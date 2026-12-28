@@ -11,10 +11,11 @@ Vous ne connaissez pas l’application ? Lisez d’abord [à quoi elle sert](/ap
 
 ## 1. Obtenir un compte
 
-Écrivez à [info@ankilangs.org](mailto:info@ankilangs.org) :
+Cliquez sur **Écrivez-nous** sur la page [Se connecter](https://app.ankilangs.org/login), ou écrivez à [info@ankilangs.org](mailto:info@ankilangs.org). Dites-nous :
 
 - quelles langues vous parlez comme votre langue maternelle, ou presque
 - quelles autres langues vous comprenez
+- comment vous joindre, par exemple avec votre adresse e-mail
 
 Nous vous envoyons un lien de connexion personnel. Ne le partagez pas : il ouvre votre compte.
 
