@@ -2,10 +2,10 @@
 
 The CSV files, `data.db` and the Excel reviews are gone (2026-12-26). `src/data` now has a copy of the data of the web app. What is left:
 
-1. [ ] Host the app and fill it from `main` ([webapp-hosting.md](webapp-hosting.md)). Until then, change data with the app on
+1. [x] Host the app and fill it from `main` ([webapp-hosting.md](webapp-hosting.md)). Until then, change data with the app on
    your own computer ([development.md](development.md#data-from-the-web-app)). Bring all changes to Git before you fill the hosted app.
 2. [ ] Test it on phones, with the list in [webapp-hosting.md](webapp-hosting.md#before-reviewers-use-it).
-3. [ ] In the settings of the repository, set the variable `AL_APP_IS_SOURCE` to `true`. The workflow "Data From The Web App"
+3. [x] In the settings of the repository, set the variable `AL_APP_IS_SOURCE` to `true`. The workflow "Data From The Web App"
    then updates one pull request with new data each night. Also allow this: Actions, General, "Allow GitHub Actions to create
    and approve pull requests". Merge the pull request when you want, at the latest before a release.
 4. [ ] First review with one real reviewer. Then invite the others.
