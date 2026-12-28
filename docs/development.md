@@ -203,6 +203,7 @@ web app ── make pull ──► src/data (JSON), src/media/audio
 - `uv run al-tools audio -l es_es` makes the audio that the app needs (missing, out of date, or marked by a reviewer) and
   sends it to the app. It needs a key in `AL_API_KEY`, from the page "Accounts", and a Google Cloud account with
   [authentication](https://cloud.google.com/docs/authentication/set-up-adc-local-dev-environment).
+  - `--marked` makes only audio that a reviewer marked as wrong. Without `-l`, it does all languages, each with its own voices.
   - `--word "der Hund"` makes only this word. It must be missing, out of date or marked in the app.
     With `--force`, `al-tools` replaces its audio in each case, with another voice. Reviewers must then check it again.
   - `--gemini` uses Gemini 3.8. The Google Cloud project needs the Agent Platform API (`aiplatform.googleapis.com`), and your

@@ -199,6 +199,16 @@ Speak = Callable[[str, bool, str], bytes]
 SOURCE = "Google Cloud TTS\nVoice: "
 
 
+def marked_locales(app: AppClient) -> list[str]:
+    """The languages with audio that a reviewer marked as wrong."""
+    locales = [x["locale"] for x in app.get("/api/session")["languages"]]
+    return [
+        locale
+        for locale in locales
+        if any(w["reason"] == "marked" for w in app.get(f"/api/audio/needed/{locale}"))
+    ]
+
+
 def _all_audio(app: AppClient, locale: str) -> list[dict[str, Any]]:
     """Each word and sentence of the language, in the form of `/api/audio/needed`."""
     files = app.get("/api/export")["files"]
@@ -248,10 +258,12 @@ def make_audio(
     words: Sequence[str] = (),
     source: str = SOURCE,
     force: bool = False,
+    marked: bool = False,
 ) -> int:
     """Makes the audio that the app needs in this language. Returns the number of files.
 
     `words`: only these texts. `force`: also if the app does not need new audio for them.
+    `marked`: only what a reviewer marked as wrong.
     """
     if force and not words:
         raise AppError("Say which words to force.")
@@ -260,6 +272,8 @@ def make_audio(
         needed = _all_audio(app, locale)
     else:
         needed = app.get(f"/api/audio/needed/{locale}")
+    if marked:
+        needed = [w for w in needed if w["reason"] == "marked"]
     if others := sorted(set(words) - {w["text"] for w in needed}):
         if force:
             raise AppError(f"Not in the app: {', '.join(others)}")

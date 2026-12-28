@@ -921,10 +921,10 @@ def audio_needed(store: Store, locale: str) -> list[Row]:
         reason = (
             "missing"
             if not word.audio
-            else "out of date"
-            if word.audio_outdated
             else "marked"
             if word.id in marked
+            else "out of date"
+            if word.audio_outdated
             else ""
         )
         if reason:
@@ -948,10 +948,10 @@ def audio_needed(store: Store, locale: str) -> list[Row]:
             reason = (
                 "missing"
                 if slot in missing
-                else "out of date"
-                if slot in outdated
                 else "marked"
                 if note.id in marked
+                else "out of date"
+                if slot in outdated
                 else ""
             )
             if reason:

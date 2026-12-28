@@ -13,6 +13,7 @@ from al_tools.app_client import (
     format_problems,
     http,
     make_audio,
+    marked_locales,
     pull,
 )
 from tests.webapp.conftest import Person
@@ -112,6 +113,25 @@ def test_audio_only_for_some_words(recorded, admin, recording):
     with pytest.raises(AppError, match="el barco"):
         make_audio(app, "es_es", ["A"], speak, delay=0, words=["el cielo", *words])
     assert said == ["el barco"]
+
+
+def test_only_marked_audio(recorded, admin, ana, recording):
+    app, said = client(admin), []
+
+    def speak(text, is_ssml, voice):
+        said.append(text)
+        return recording
+
+    assert marked_locales(app) == []
+    cat = recorded.word("es_es", "el gato")
+    ana.send({"op": "open_issue", "kind": "audio", "word": cat.id})
+    assert marked_locales(app) == ["es_es"]
+    # Also if the audio is out of date
+    op = {"op": "set_word", "concept": "c0004", "word": cat.id, "scope": "all"}
+    ana.send(op | {"old": "el gato", "text": "el gatito"})
+    assert make_audio(app, "es_es", ["A"], speak, delay=0, marked=True) == 1
+    assert said == ["el gatito"]
+    assert marked_locales(app) == []
 
 
 def test_force_replaces_audio_that_is_right(recorded, admin, recording):

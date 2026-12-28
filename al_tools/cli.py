@@ -12,6 +12,7 @@ from al_tools.app_client import (
     create_deck,
     format_problems,
     make_audio,
+    marked_locales,
     pull,
 )
 from al_tools.build import build_decks
@@ -45,8 +46,7 @@ def cli():
         "-l",
         "--locale",
         type=str,
-        required=True,
-        help="Locale (e.g., en_us, ES_ES - case insensitive)",
+        help="Locale (e.g., en_us, ES_ES - case insensitive). Only --marked works without it",
     )
     audio_parser.add_argument(
         "--data-dir", type=str, default="src/data", help="Data folder"
@@ -70,6 +70,11 @@ def cli():
         dest="words",
         metavar="TEXT",
         help='Only this word, e.g. --word "der Hund". Can be repeated',
+    )
+    audio_parser.add_argument(
+        "--marked",
+        action="store_true",
+        help="Only audio that a reviewer marked as wrong. Without --locale: in all languages",
     )
     audio_parser.add_argument(
         "--force",
@@ -250,14 +255,19 @@ def cli():
     if args.command == "audio":
         if args.force and not args.words:
             audio_parser.error("--force needs --word")
+        if args.force and args.marked:
+            audio_parser.error("--force and --marked do not go together")
+        if not args.locale and not args.marked:
+            audio_parser.error("--locale is missing")
         make_audio_for_app(
-            args.locale.lower(),
+            (args.locale or "").lower(),
             args.limit,
             args.delay,
             args.seed,
             args.words,
             args.gemini,
             args.force,
+            args.marked,
         )
     elif args.command == "screenshots":
         registry = DeckRegistry()
@@ -368,7 +378,9 @@ def make_audio_for_app(
     words: list[str],
     gemini: bool,
     force: bool,
+    marked: bool,
 ) -> int:
+    """Without `locale`: all languages with marked audio."""
     if gemini:
         from google import genai
 
@@ -379,22 +391,41 @@ def make_audio_for_app(
 
         client = texttospeech.TextToSpeechClient()
         speak, source = synthesize, SOURCE
-    try:
-        count = make_audio(
-            AppClient.from_env(),
+
+    def make(app: AppClient, locale: str) -> int:
+        return make_audio(
+            app,
             locale,
             GEMINI_VOICES if gemini else voices_of(locale),
             lambda text, ssml, voice: speak(client, locale, text, ssml, voice),
-            limit,
+            limit if limit is None else limit - count,
             delay,
             seed if seed == "random" else int(seed),
             words,
             source,
             force,
+            marked,
         )
-    except (AppError, ValueError) as e:
+
+    count, errors = 0, []
+    try:
+        app = AppClient.from_env()
+        locales = [locale] if locale else marked_locales(app)
+    except AppError as e:
         raise SystemExit(f"❌ {e}") from e
-    print(f"Made {count} audio files. A reviewer can check them in the app now.")
+    for each in locales:
+        if limit is not None and count >= limit:
+            break
+        if not locale:
+            print(f"{each}:")
+        try:
+            count += make(app, each)
+        except (AppError, ValueError) as e:
+            errors.append(f"❌ {each}: {e}")  # the other languages can still work
+    if count or not errors:
+        print(f"Made {count} audio files. A reviewer can check them in the app now.")
+    if errors:
+        raise SystemExit("\n".join(errors))
     return count
 
 
