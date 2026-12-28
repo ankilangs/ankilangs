@@ -183,6 +183,14 @@ test("sentence deck: edit, undo, comment, confirm, record", async ({
   await saved(page);
   await page.reload();
   await expect(title).toHaveText("La sopa está fría.");
+
+  // Only the message about the last confirmation stays.
+  await page.keyboard.press("c");
+  await expect(page.getByText("Checked: La sopa está fría.")).toBeVisible();
+  await page.keyboard.press("c");
+  await expect(page.getByText(/^Checked: La fiesta/)).toBeVisible();
+  await expect(page.getByText(/^Checked: /)).toHaveCount(1);
+
   await page.getByLabel("Filter").selectOption("comments");
   await expect(page.getByText("checked", { exact: true })).toBeVisible();
 });

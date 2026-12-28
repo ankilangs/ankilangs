@@ -68,7 +68,13 @@ const ADD = {
   pair: msg("Add a pair"),
 };
 
-type Send = (title: string, ops: Op[], files?: Record<number, Blob>) => string;
+type Send = (
+  title: string,
+  ops: Op[],
+  files?: Record<number, Blob>,
+  /** The message replaces the one before in this slot */
+  slot?: string,
+) => string;
 
 /** A deck without concepts: read the cards, correct them, confirm them. */
 export default function SentenceReview({ deckId }: { deckId: string }) {
@@ -136,34 +142,44 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
     setShowList(false);
     document.querySelector(".cardpage")?.scrollTo(0, 0);
   };
-  const send: Send = (title, ops, files) => {
+  const send: Send = (title, ops, files, slot) => {
     const id = change(title, ops, { files });
-    toast(tx(title), [
-      t("Undo"),
-      () => {
-        undoChange(id)
-          .then(() => {
-            setConfirmed(new Set());
-            return load();
-          })
-          .catch((e) => toast(messageOf(e)));
-      },
-    ]);
+    toast(
+      tx(title),
+      [
+        t("Undo"),
+        () => {
+          undoChange(id)
+            .then(() => {
+              setConfirmed(new Set());
+              return load();
+            })
+            .catch((e) => toast(messageOf(e)));
+        },
+      ],
+      slot,
+    );
     void load();
     return id;
   };
   const confirm = () => {
     if (!note || adding) return;
     if (!note.checked) {
-      send(`Checked: ${note.title}`, [
-        {
-          op: "confirm",
-          aspect: "card",
-          deck: deckId,
-          concept: note.id,
-          value: note.content,
-        },
-      ]);
+      send(
+        `Checked: ${note.title}`,
+        [
+          {
+            op: "confirm",
+            aspect: "card",
+            deck: deckId,
+            concept: note.id,
+            value: note.content,
+          },
+        ],
+        undefined,
+        // With many quick confirmations, a stack would always cover the next note.
+        "checked",
+      );
       setConfirmed(new Set([...confirmed, note.id + note.content]));
     }
     // At the end, go back to the notes that are still open.
