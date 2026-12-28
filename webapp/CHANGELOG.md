@@ -7,6 +7,7 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 
 ### New
 
+- In the table, you can mark a word: "Text is right", "Audio is right" or "Something is wrong". You do not need the review for that.
 - The page "Help" shows the version of the app at the bottom.
 - If keyboard shortcuts are off, the key "?" shows for 5 seconds how to switch them on.
 

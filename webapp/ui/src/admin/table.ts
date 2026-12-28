@@ -2,6 +2,7 @@
 import { msg } from "../lib/i18n";
 import { plain } from "../lib/text";
 import type {
+  Aspect,
   Op,
   Priority,
   TableConcept,
@@ -142,6 +143,18 @@ export function applyLocally(rows: TableConcept[], op: Op): TableConcept[] {
       audio_old: !!w.audio,
       ipa_old: !!w.ipa,
     }));
+  if (op.op === "confirm") {
+    const aspect = String(op.aspect);
+    const next = patch(op.word, (w) => ({
+      ...w,
+      checked: [...new Set([...(w.checked ?? []), aspect])] as Aspect[],
+      ...(aspect === "audio" && { audio_old: false }),
+      ...(aspect === "ipa" && { ipa_old: false }),
+    }));
+    // The text is checked for one meaning.
+    if (aspect !== "word") return next;
+    return rows.map((r, i) => (r.id === op.concept ? (next[i] ?? r) : r));
+  }
   if (op.op === "update_word" && op.field === "ipa")
     return patch(op.word, (w) => ({
       ...w,

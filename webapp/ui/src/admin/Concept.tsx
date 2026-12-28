@@ -524,7 +524,11 @@ function WordRow({
             also: {x.label}
           </button>
         ))}
-        <WordActions word={w} split={() => splitText(w, place)} />
+        <WordActions
+          word={w}
+          concept={d.id}
+          split={() => splitText(w, place)}
+        />
         <button
           type="button"
           className="btn small"

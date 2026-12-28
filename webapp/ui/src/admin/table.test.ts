@@ -50,6 +50,18 @@ it("filters shared words and to-do lists, and keeps the current row", () => {
   expect(markOf(marks, "c3", "es_es")).toBe("too quiet");
 });
 
+it("shows a check at once: the text for one concept, the audio for all", () => {
+  const checked = (aspect: string) =>
+    applyLocally(rows, {
+      op: "confirm",
+      aspect,
+      concept: "c1",
+      word: "w1",
+    }).map((r) => r.cells.es_es?.[0]?.checked);
+  expect(checked("word")).toEqual([["word"], undefined, undefined]);
+  expect(checked("audio")).toEqual([["audio"], ["audio"], undefined]);
+});
+
 it("shows a corrected word at all its concepts at once", () => {
   const next = applyLocally(rows, {
     op: "set_word",

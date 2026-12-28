@@ -5,7 +5,7 @@ import { languageName, languageOf, textIn } from "../lib/app";
 import { editText, findWord } from "../lib/edit";
 import { t } from "../lib/i18n";
 import { pair, parts } from "../lib/text";
-import type { Op, TableWord } from "../lib/types";
+import type { IssueKind, Op, TableWord } from "../lib/types";
 import { TextForm } from "../review/Repair";
 import { audioPath, playSound } from "../review/player";
 import { SoundPanel } from "../review/SoundPanel";
@@ -68,6 +68,67 @@ export const stillRight = (word: TableWord, aspect: "audio" | "ipa") =>
       still_right: true,
     },
   ]);
+
+export const textRight = (word: TableWord, concept: string) =>
+  edit(`Checked: ${word.text}`, [
+    { op: "confirm", aspect: "word", concept, word: word.id, value: word.text },
+  ]);
+
+/** Marks for the admin. To correct a word at once, there are other buttons. */
+export function WrongDialog({
+  word,
+  concept,
+  onClose,
+}: {
+  word: TableWord;
+  concept: string;
+  onClose: () => void;
+}) {
+  const [text, setText] = useState("");
+  const mark = (kind: IssueKind, title: string) => {
+    edit(title, [{ op: "open_issue", kind, concept, word: word.id, text }]);
+    onClose();
+  };
+  const unclear = `Something is wrong: ${word.text}`;
+  return (
+    <Dialog title={t("What is wrong?")} onClose={onClose}>
+      <label>
+        {t("Comment (optional)")}
+        <input
+          type="text"
+          maxLength={2000}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+        />
+      </label>
+      <div className="stack">
+        {word.audio && (
+          <button
+            type="button"
+            className="btn"
+            onClick={() => mark("audio", `Audio is wrong: ${word.text}`)}
+          >
+            {t("The sound")}
+          </button>
+        )}
+        <button
+          type="button"
+          className="btn"
+          onClick={() => mark("text", unclear)}
+        >
+          {t("The text")}
+        </button>
+        <button
+          type="button"
+          className="btn"
+          onClick={() => mark("concept", unclear)}
+        >
+          {t("It does not fit the meaning")}
+        </button>
+      </div>
+    </Dialog>
+  );
+}
 
 /** “el barco; el buque” → the main word and an extra word */
 export function splitText(word: TableWord, place: Place): void {

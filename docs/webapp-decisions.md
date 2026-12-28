@@ -547,3 +547,9 @@ From Ultimate History, with other limits.
 - **A checkbox that is not selected at the start,** not only a text below a button: people can upload files that are not theirs.
 - **Everybody confirms it once,** also who accepted the license before: the old text did not say it. The old date stays saved.
 - **Changes on the device wait until then,** because the server would refuse them.
+
+### 66. Checks in the table
+
+- **Text and audio have their own button,** because nobody knows if the person played the audio. The text is checked for the concept
+  of the row, not for the other concepts of the word.
+- **Marks say what is wrong,** as in the review, so that `al-tools audio --marked` finds wrong audio.

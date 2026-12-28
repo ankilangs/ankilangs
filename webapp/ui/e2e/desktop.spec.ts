@@ -575,3 +575,29 @@ test("a reviewer from before confirms their rights once", async ({ page }) => {
   await accept.click();
   await expect(page.getByLabel("Name for the credits")).toBeVisible();
 });
+
+test("a reviewer checks and marks words in the table", async ({ page }) => {
+  await signIn(page, info().reviewers[5]!, true);
+  await page.goto("/table");
+  await page.getByLabel("Search").fill("the chair");
+  await expect(page.getByText(/^1 of \d+$/)).toBeVisible();
+  // Not in a language of somebody else
+  await page.getByRole("gridcell").nth(1).click();
+  await expect(page.getByRole("button", { name: "Text is right" })).toHaveCount(
+    0,
+  );
+  const cell = page.getByRole("gridcell").nth(2);
+  await cell.click();
+  await page.getByRole("button", { name: "Text is right" }).click();
+  await expect(cell.getByLabel("partly checked")).toBeVisible();
+  await page.keyboard.press("a");
+  await expect(cell.getByLabel("checked", { exact: true })).toBeVisible();
+  await page.keyboard.press("x");
+  const dialog = page.getByRole("dialog", { name: "What is wrong?" });
+  await dialog.getByLabel("Comment (optional)").fill("too quiet");
+  await dialog.getByRole("button", { name: "The sound" }).click();
+  await expect(page.getByText(/^Audio is wrong/)).toBeVisible();
+  await saved(page);
+  await page.reload();
+  await expect(page.getByText("not saved")).toHaveCount(0);
+});

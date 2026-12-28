@@ -52,7 +52,9 @@ import {
   splitText,
   stillRight,
   TextDialog,
+  textRight,
   WordDialog,
+  WrongDialog,
   type WordDialogKind,
 } from "./words";
 
@@ -325,6 +327,7 @@ function Grid({
   const [position, setPosition] = useState<Position>({ row: 0, col: 0 });
   const [editing, setEditing] = useState<string | null>(null);
   const [dialog, setDialog] = useState<WordDialogKind | null>(null);
+  const [wrong, setWrong] = useState(false);
   const [size, setSize] = useState({ width: 1000, height: 600 });
   const [from, setFrom] = useState(0);
 
@@ -405,6 +408,7 @@ function Grid({
     }
   };
 
+  const isActive = active && editing === null && !dialog && !wrong;
   const keys: Keys = {
     ArrowDown: () => move(row + 1, col),
     ArrowUp: () => move(row - 1, col),
@@ -425,11 +429,16 @@ function Grid({
       o: () => concept && onOpen(concept.id),
       m: nextMark,
     }),
-    ...(mayEditWord && { r: () => word && setDialog("sound") }),
+    ...(mayEditWord && {
+      r: () => word && setDialog("sound"),
+      t: () => word && concept && textRight(word, concept.id),
+      a: () => word?.audio && stillRight(word, "audio"),
+      x: () => word && setWrong(true),
+    }),
     ...(mayEditIpa && { i: () => word && setDialog("ipa") }),
   };
-  useKeys(keys, active && editing === null && !dialog, true);
-  useKeys(shortcuts, active && editing === null && !dialog);
+  useKeys(keys, isActive, true);
+  useKeys(shortcuts, isActive);
 
   const isEditing = useRef(false);
   const back = () => {
@@ -553,6 +562,16 @@ function Grid({
           onDialog={setDialog}
           onOpen={() => onOpen(concept.id)}
           onNextMark={marks ? nextMark : undefined}
+        />
+      )}
+      {wrong && word && concept && (
+        <WrongDialog
+          word={word}
+          concept={concept.id}
+          onClose={() => {
+            setWrong(false);
+            box.current?.focus();
+          }}
         />
       )}
       {dialog && word && (
@@ -866,7 +885,11 @@ function Inspector({
           </>
         )}
         {mayEdit && word && place && (
-          <WordActions word={word} split={() => splitText(word, place)} />
+          <WordActions
+            word={word}
+            concept={concept.id}
+            split={() => splitText(word, place)}
+          />
         )}
         {onNextMark && (
           <button type="button" className="btn small" onClick={onNextMark}>
@@ -900,6 +923,7 @@ function ReaderActions({
     <>
       {isMine && (
         <>
+          <CheckActions word={word} concept={concept.id} />
           <button
             type="button"
             className="btn small"
@@ -958,25 +982,63 @@ function ReaderActions({
   );
 }
 
+/** Like in the review, but for one word that the person looked for. */
+function CheckActions({ word, concept }: { word: TableWord; concept: string }) {
+  const [wrong, setWrong] = useState(false);
+  const checked = word.checked ?? [];
+  return (
+    <>
+      <button
+        type="button"
+        className="btn small"
+        aria-pressed={checked.includes("word")}
+        onClick={() => textRight(word, concept)}
+      >
+        {checked.includes("word") && "✓ "}
+        {t("Text is right")} <Key>T</Key>
+      </button>
+      {word.audio && (
+        <button
+          type="button"
+          className="btn small"
+          aria-pressed={checked.includes("audio")}
+          title={word.audio_old ? t("Audio out of date") : undefined}
+          onClick={() => stillRight(word, "audio")}
+        >
+          {checked.includes("audio") && "✓ "}
+          {t("Audio is right")} <Key>A</Key>
+        </button>
+      )}
+      <button
+        type="button"
+        className="btn small"
+        onClick={() => setWrong(true)}
+      >
+        {t("Something is wrong")} <Key>X</Key>
+      </button>
+      {wrong && (
+        <WrongDialog
+          word={word}
+          concept={concept}
+          onClose={() => setWrong(false)}
+        />
+      )}
+    </>
+  );
+}
+
 export function WordActions({
   word,
+  concept,
   split,
 }: {
   word: TableWord;
+  concept: string;
   split: () => void;
 }) {
   return (
     <>
-      {word.audio_old && (
-        <button
-          type="button"
-          className="btn small"
-          title="The audio belongs to the old text"
-          onClick={() => stillRight(word, "audio")}
-        >
-          Audio is still right
-        </button>
-      )}
+      <CheckActions word={word} concept={concept} />
       {word.ipa_old && (
         <button
           type="button"

@@ -389,6 +389,12 @@ const messages: Messages = {
   "Corrected. “{text}” has audio already.":
     "Corrigé. « {text} » a déjà un audio.",
   "Recording saved. Thank you!": "Enregistrement sauvegardé. Merci !",
+  "Text is right": "Le texte est correct",
+  "Audio is right": "L’audio est correct",
+  "Something is wrong": "Quelque chose ne va pas",
+  "Comment (optional)": "Commentaire (facultatif)",
+  "The text is right": "Le texte est correct",
+  "The audio is right": "L’audio est correct",
   "The sound": "Le son",
   "The text": "Le texte",
   "It does not fit the meaning": "Il ne correspond pas au sens",
