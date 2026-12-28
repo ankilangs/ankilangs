@@ -1,235 +1,136 @@
-"""Create new 625 word deck from templates."""
+"""The files in Git for a new 625-word deck. The deck itself is made in the web app."""
 
+import json
 import uuid
+from dataclasses import asdict
 from pathlib import Path
 
 import yaml
 
 from al_tools.content import ContentGenerator
 from al_tools.i18n import (
-    get_supported_locales,
-    get_card_type_locales,
     get_language_name,
+    get_locales_with_ui_string,
     get_ui_string,
 )
-from al_tools.registry import Deck
+from al_tools.registry import Deck, DeckRegistry
+
+WORD_LIST = "625_words"
+FIRST_VERSION = "0.1.0-dev"
+# In these languages, the name of a language has a small letter inside of a sentence.
+_SMALL_LETTER = {"es_es", "fr_fr"}
 
 
-class DeckCreator:
-    """Creates a new 625 word deck from templates."""
-
-    def __init__(
-        self, source_locale: str, target_locale: str, version: str = "0.1.0-dev"
-    ):
-        """Initialize deck creator.
-
-        Args:
-            source_locale: Source language locale (e.g., "en_us")
-            target_locale: Target language locale (e.g., "es_es")
-            version: Initial version (default: "0.1.0-dev")
-        """
-        self.source_locale = source_locale
-        self.target_locale = target_locale
-        self.version = version
-
-        # Validate locales
-        self._validate_locales()
-
-        # Generate identifiers
-        self.source_code = source_locale.split("_")[0]
-        self.target_code = target_locale.split("_")[0]
-        self.deck_id = f"{self.source_code}_to_{self.target_code}"
-
-        # Get language names
-        self.source_lang_name = get_language_name(source_locale, source_locale)
-        self.target_lang_name_in_source = get_language_name(
-            source_locale, target_locale
-        )
-        self.target_lang_name_in_target = get_language_name(
-            target_locale, target_locale
-        )
-
-        # Get UI strings
-        self.to_word = get_ui_string(source_locale, "to")
-        self.words_word = get_ui_string(source_locale, "words")
-
-        # Generate UUIDs
-        self.note_model_uuid = str(uuid.uuid4())
-        self.small_note_model_uuid = str(uuid.uuid4())
-        self.deck_uuid = str(uuid.uuid4())
-
-        # Set up paths
-        self.template_dir = Path(__file__).parent / "templates" / "625_deck"
-        self.deck_content_dir = Path("src/deck_content") / f"{self.deck_id}_625"
-
-    def _validate_locales(self):
-        """Validate that both locales exist in i18n data."""
-        supported_locales = get_supported_locales()
-        card_type_locales = get_card_type_locales()
-
-        if self.source_locale not in supported_locales:
-            raise ValueError(
-                f"Source locale '{self.source_locale}' not found in i18n data. "
-                f"Supported locales: {', '.join(supported_locales)}"
-            )
-
-        if self.target_locale not in supported_locales:
-            raise ValueError(
-                f"Target locale '{self.target_locale}' not found in i18n data. "
-                f"Supported locales: {', '.join(supported_locales)}"
-            )
-
-        if self.source_locale not in card_type_locales:
-            raise ValueError(
-                f"Source locale '{self.source_locale}' not found in card types data. "
-                f"Supported locales: {', '.join(card_type_locales)}"
-            )
-
-    def _render_template(self, template_path: Path) -> str:
-        """Render a template file with variable substitution.
-
-        Args:
-            template_path: Path to template file
-
-        Returns:
-            Rendered template content
-        """
-        content = template_path.read_text()
-
-        replacements = {
-            "{DECK_ID}": self.deck_id,
-            "{SOURCE_LANG_NAME}": self.source_lang_name,
-            "{TARGET_LANG_NAME}": self.target_lang_name_in_target,
-            "{TARGET_LANG_NAME_IN_SOURCE}": self.target_lang_name_in_source,
-            "{VERSION}": self.version,
-        }
-
-        for key, value in replacements.items():
-            content = content.replace(key, value)
-
-        return content
-
-    def _build_deck_object(self) -> Deck:
-        """Build a Deck object from the creator's state."""
-        deck_name = f"{self.target_lang_name_in_source} ({self.source_code.upper()} {self.to_word} {self.target_code.upper()}) | 625 {self.words_word.capitalize()} | AnkiLangs.org"
-        return Deck(
-            deck_id=f"{self.deck_id}_625",
-            name=deck_name,
-            tag_name=f"{self.source_code.upper()}_to_{self.target_code.upper()}_625_Words",
-            description_file=f"src/headers/description_{self.deck_id}-625_words.html",
-            content_dir=str(self.deck_content_dir),
-            version=self.version,
-            ankiweb_id=None,
-            deck_type="625",
-            source_locale=self.source_locale,
-            target_locale=self.target_locale,
-            crowdanki_uuid=self.deck_uuid,
-            note_model_uuid=self.note_model_uuid,
-            small_note_model_uuid=self.small_note_model_uuid,
-            note_model_name=f"{self.source_code.upper()} to {self.target_code.upper()} | Basic | AnkiLangs.org",
-        )
-
-    def create_description_file(self):
-        """Create deck description HTML file using ContentGenerator."""
-        deck = self._build_deck_object()
-        generator = ContentGenerator(deck)
-        content = generator.generate_description_file_content(self.version)
-        description_path = Path(deck.description_file)
-        description_path.write_text(content)
-
-        print(f"✓ Created description file: {description_path}")
-
-    def create_deck_content(self):
-        """Create deck content directory with description and changelog."""
-        self.deck_content_dir.mkdir(parents=True, exist_ok=True)
-
-        # Create screenshots directory
-        (self.deck_content_dir / "screenshots").mkdir(exist_ok=True)
-
-        # Create description.md
-        desc_template = self.template_dir / "description.md"
-        desc_content = self._render_template(desc_template)
-        (self.deck_content_dir / "description.md").write_text(desc_content)
-
-        # Create changelog.md
-        changelog_template = self.template_dir / "changelog.md"
-        changelog_content = self._render_template(changelog_template)
-        (self.deck_content_dir / "changelog.md").write_text(changelog_content)
-
-        print(f"✓ Created deck content directory: {self.deck_content_dir}")
-
-    def update_decks_registry(self):
-        """Update the decks.yaml registry file."""
-        decks_path = Path("decks.yaml")
-
-        with decks_path.open("r") as f:
-            registry = yaml.safe_load(f)
-
-        deck = self._build_deck_object()
-        deck_entry = {
-            deck.deck_id: {
-                "name": deck.name,
-                "tag_name": deck.tag_name,
-                "description_file": deck.description_file,
-                "content_dir": deck.content_dir,
-                "version": deck.version,
-                "ankiweb_id": deck.ankiweb_id,
-                "deck_type": deck.deck_type,
-                "source_locale": deck.source_locale,
-                "target_locale": deck.target_locale,
-                "crowdanki_uuid": deck.crowdanki_uuid,
-                "note_model_uuid": deck.note_model_uuid,
-                "note_model_name": deck.note_model_name,
-                "small_note_model_uuid": deck.small_note_model_uuid,
-            }
-        }
-
-        # Add to registry if not exists
-        if deck.deck_id not in registry["decks"]:
-            registry["decks"].update(deck_entry)
-
-            # Write back to file
-            with decks_path.open("w") as f:
-                yaml.dump(
-                    registry,
-                    f,
-                    default_flow_style=False,
-                    sort_keys=False,
-                    allow_unicode=True,
-                )
-
-            print(f"✓ Updated decks registry: {decks_path}")
-        else:
-            print(f"⚠ Deck '{deck.deck_id}' already exists in decks registry")
-
-    def create_deck(self):
-        """Create all files for a new 625 word deck."""
-        print(
-            f"\nCreating deck: {self.source_code.upper()} → {self.target_code.upper()}"
-        )
-        print(f"Source locale: {self.source_locale}")
-        print(f"Target locale: {self.target_locale}")
-        print(f"Deck ID: {self.deck_id}")
-        print()
-
-        self.create_deck_content()
-        self.create_description_file()
-        self.update_decks_registry()
-
-        print("\n✓ Deck creation complete!")
-        print("\nNext steps:")
-        print("1. Add missing words and hints in the web app")
-        print("2. Get the data: make pull")
-        print(f"3. Build the deck: make build DECKS={self.deck_id}_625")
+def deck_id_of(source_locale: str, target_locale: str) -> str:
+    source, target = (x.split("_")[0] for x in (source_locale, target_locale))
+    return f"{source}_to_{target}_625"
 
 
-def create_625_deck(source_locale: str, target_locale: str, version: str = "0.1.0-dev"):
-    """Create a new 625 word deck.
+def source_locales() -> list[str]:
+    """The languages of learners that have the texts for a new deck."""
+    return get_locales_with_ui_string("new_deck_description")
 
-    Args:
-        source_locale: Source language locale (e.g., "en_us")
-        target_locale: Target language locale (e.g., "es_es")
-        version: Initial version (default: "0.1.0-dev")
+
+def problem_of(deck_id: str, source_locale: str, target_locale: str) -> str:
+    """Why these files cannot be made, or an empty text."""
+    if source_locale not in source_locales():
+        return f"there are no texts for learners who speak {source_locale}"
+    if not _has_name(source_locale, target_locale):
+        return f"{target_locale} has no name in src/data/i18n/language_names.csv"
+    if deck_id != (expected := deck_id_of(source_locale, target_locale)):
+        return f"the ID must be {expected}"
+    return ""
+
+
+def _has_name(source_locale: str, target_locale: str) -> bool:
+    try:
+        return bool(get_language_name(source_locale, target_locale))
+    except KeyError:
+        return False
+
+
+def _uuid(deck_id: str, what: str) -> str:
+    """Always the same, because the nightly job makes the files again until somebody merges them."""
+    return str(
+        uuid.uuid5(uuid.NAMESPACE_URL, f"https://ankilangs.org/{deck_id}#{what}")
+    )
+
+
+def new_deck(source_locale: str, target_locale: str) -> Deck:
+    deck_id = deck_id_of(source_locale, target_locale)
+    source, target = (x.split("_")[0].upper() for x in (source_locale, target_locale))
+    language = get_language_name(source_locale, target_locale)
+    to, words = (get_ui_string(source_locale, x) for x in ("to", "words"))
+    return Deck(
+        deck_id=deck_id,
+        name=f"{language} ({source} {to} {target}) | 625 {words} | AnkiLangs.org",
+        tag_name=f"{source}_to_{target}_625_Words",
+        description_file=f"src/headers/description_{deck_id.removesuffix('_625')}-625_words.html",
+        content_dir=f"src/deck_content/{deck_id}",
+        version=FIRST_VERSION,
+        ankiweb_id=None,
+        deck_type="625",
+        source_locale=source_locale,
+        target_locale=target_locale,
+        crowdanki_uuid=_uuid(deck_id, "deck"),
+        note_model_uuid=_uuid(deck_id, "note-model"),
+        note_model_name=f"{source} to {target} | Basic | AnkiLangs.org",
+        small_note_model_uuid=_uuid(deck_id, "small-note-model"),
+    )
+
+
+def add_new_decks(source_dir: Path = Path("src")) -> list[str]:
+    """Files for each 625-word deck of the app that `decks.yaml` does not have. Returns the IDs.
+
+    Texts that exist already stay.
     """
-    creator = DeckCreator(source_locale, target_locale, version)
-    creator.create_deck()
+    registry = DeckRegistry()
+    added = []
+    for path in sorted((source_dir / "data/decks").glob("*.json")):
+        data = json.loads(path.read_text("utf-8"))
+        if registry.get(path.stem) or data["list"] != WORD_LIST:
+            continue
+        source, target = data["source_locale"], data["target_locale"]
+        if problem := problem_of(path.stem, source, target):
+            raise ValueError(f"{path.stem}: {problem}")
+        deck = new_deck(source, target)
+        _write_texts(deck)
+        _add_to_registry(deck, registry.registry_path)
+        added.append(deck.deck_id)
+    return added
+
+
+def _write_texts(deck: Deck) -> None:
+    locale = deck.source_locale
+    language = get_language_name(locale, deck.target_locale)
+    if locale in _SMALL_LETTER:
+        language = language[0].lower() + language[1:]
+    description = get_ui_string(locale, "new_deck_description", language)
+    unfinished = get_ui_string(locale, "new_deck_unfinished")
+    change = get_ui_string(locale, "new_deck_change")
+
+    folder = Path(deck.content_dir)
+    _write_new(folder / "description.md", f"{description}\n\n{unfinished}\n")
+    _write_new(folder / "changelog.md", f"## {deck.version}\n\n- {change}\n")
+    in_anki = ContentGenerator(deck).generate_description_file_content(deck.version)
+    _write_new(Path(deck.description_file), in_anki)
+
+
+def _write_new(path: Path, text: str) -> None:
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+
+def _add_to_registry(deck: Deck, path: Path) -> None:
+    """At the end of the file. The other lines stay as they are."""
+    entry = asdict(deck)
+    del entry["deck_id"], entry["crowdanki_name"]
+    text = yaml.dump(
+        {"decks": {deck.deck_id: entry}},
+        sort_keys=False,
+        allow_unicode=True,
+        width=1000,
+    )
+    with path.open("a", encoding="utf-8") as f:
+        f.write(text.removeprefix("decks:\n"))

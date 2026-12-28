@@ -8,7 +8,7 @@ from al_tools.content import (
     generate_deck_overview_page,
     website_file,
 )
-from al_tools.deck_creator import create_625_deck
+from al_tools.deck_creator import WORD_LIST, add_new_decks, deck_id_of
 from al_tools import data_files
 from al_tools.app_client import (
     SOURCE,
@@ -33,6 +33,8 @@ from al_tools.tts import (
     synthesize_with_gemini,
     voices_of,
 )
+
+WEBSITE_DECKS = Path("website/content/decks")
 
 
 def cli():
@@ -220,20 +222,14 @@ def cli():
 
     create_deck_parser = subparsers.add_parser(
         "create-deck",
-        help="Create a new 625 word deck from templates",
-        description="Bootstrap a new 625-word language pair deck from templates. Creates the deck in the web app (needs AL_API_KEY), the description files and the entry in decks.yaml.",
+        help="Create a new 625-word deck in the web app, then pull",
+        description="The same as the button in the web app, and then `al-tools pull`. Needs AL_API_KEY of an admin.",
     )
     create_deck_parser.add_argument(
         "source_locale", type=str, help="Source locale (e.g., en_us, de_de, es_es)"
     )
     create_deck_parser.add_argument(
         "target_locale", type=str, help="Target locale (e.g., en_us, de_de, es_es)"
-    )
-    create_deck_parser.add_argument(
-        "--version",
-        type=str,
-        default="0.1.0-dev",
-        help="Initial version (default: 0.1.0-dev)",
     )
 
     apkg_parser = subparsers.add_parser(
@@ -251,6 +247,7 @@ def cli():
         "pull",
         help="Get the newest data and audio from the web app",
         description="Makes src/data and src/media/audio equal to the web app. "
+        "Adds the texts, the website page and the entry in decks.yaml for each new 625-word deck. "
         "AL_APP_URL: another address of the app.",
     )
     pull_parser.add_argument("--source-dir", type=str, default="src")
@@ -307,15 +304,9 @@ def cli():
         )
     elif args.command == "pull":
         try:
-            pulled = pull(AppClient.from_env(), Path(args.source_dir))
-        except AppError as e:
+            pull_all(AppClient.from_env(), Path(args.source_dir))
+        except (AppError, ValueError) as e:
             raise SystemExit(f"❌ {e}") from e
-        for path in [*pulled.data, *pulled.audio]:
-            print(f"Changed: {path}")
-        for path in pulled.removed:
-            print(f"Removed: {path}")
-        if not pulled.anything:
-            print("Nothing new")
     elif args.command == "check-apkg":
         from al_tools.check_apkg import check_apkg
 
@@ -365,14 +356,30 @@ def cli():
         )
     elif args.command == "create-deck":
         source, target = args.source_locale, args.target_locale
-        deck_id = f"{source.split('_')[0]}_to_{target.split('_')[0]}_625"
+        deck_id = deck_id_of(source, target)
         try:
-            create_deck(AppClient.from_env(), deck_id, source, target, "625_words")
-        except AppError as e:
+            app = AppClient.from_env()
+            create_deck(app, deck_id, source, target, WORD_LIST)
+            pull_all(app, Path("src"))
+        except (AppError, ValueError) as e:
             raise SystemExit(f"❌ {e}") from e
-        create_625_deck(source, target, args.version)
     else:
         parser.print_help()
+
+
+def pull_all(app: AppClient, source_dir: Path) -> None:
+    """The newest data, and the files of decks that are new in the app."""
+    pulled = pull(app, source_dir)
+    for path in [*pulled.data, *pulled.audio]:
+        print(f"Changed: {path}")
+    for path in pulled.removed:
+        print(f"Removed: {path}")
+    added = add_new_decks(source_dir)
+    for deck_id in added:
+        print(f"New deck: {deck_id}")
+        generate_website_page_for_deck(DeckRegistry(), deck_id, WEBSITE_DECKS)
+    if not pulled.anything and not added:
+        print("Nothing new")
 
 
 def make_audio_for_app(
@@ -711,7 +718,7 @@ def run_release(
         # Step 5: Generate website page (reload registry to pick up updated version)
         print("[5/7] Generating website page...\n")
         registry = DeckRegistry(registry_path)
-        website_output_dir = Path("website/content/decks")
+        website_output_dir = WEBSITE_DECKS
         generate_website_page_for_deck(registry, deck_id, website_output_dir)
         print()
 

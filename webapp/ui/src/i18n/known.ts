@@ -10,6 +10,7 @@ export const KNOWN = [
   msg("Undo: {change}"),
   msg("New word: {word}"),
   msg("New note"),
+  msg("New deck: {deck}"),
   msg("Checked: {word}"),
   msg("Corrected: {word}"),
   msg("Connected to the existing word “{word}”"),

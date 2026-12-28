@@ -166,11 +166,16 @@ def pull(app: AppClient, source_dir: Path) -> Pulled:
     files = {path: json.loads(text) for path, text in texts.items()}
     if not files.get(data_files.CONCEPTS_FILE, {}).get("concepts"):
         raise AppError("The app has no concepts. Nothing was changed.")
-    old_decks = {f"sentences/{p.name}" for p in data_dir.glob("sentences/*.json")}
+    old_decks = {
+        f"{folder}/{p.name}"
+        for folder in ("decks", "sentences")
+        for p in data_dir.glob(f"{folder}/*.json")
+    }
     if missing := sorted(old_decks - files.keys()):
         raise AppError(
-            f"The app does not have {', '.join(missing)}. To add them: "
-            "uv run python -m webapp.server add-decks"
+            f"The app does not have {', '.join(missing)}. Nothing was changed. To add them with "
+            "the same GUIDs, on the server: python -m webapp.server add-decks. "
+            "To remove a deck, delete its files in Git first."
         )
     result = Pulled()
     wanted, before = _audio_files(files), _audio_files(_saved_files(data_dir))

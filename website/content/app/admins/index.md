@@ -63,6 +63,14 @@ Click the name of a concept in the first column. The panel shows its words in al
 
 Learners keep their progress in both cases.
 
+## Make a new deck
+
+1. Open **Decks** and click **New deck**.
+2. Select the language that the learners speak, and the language that they learn.
+3. Click **Create the deck**. It has the 625 words, with all words and audio that the app has already.
+
+The next pull request with new data has the files of the deck and its page on the website. Read the texts before you merge it.
+
 ## Read the feedback
 
 **Feedback** has the messages of people without an account. Correct the card, answer if they left an address, and delete the message.

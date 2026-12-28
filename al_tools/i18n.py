@@ -121,6 +121,13 @@ def get_ui_string(locale: str, key: str, *args) -> str:
     return string
 
 
+def get_locales_with_ui_string(key: str) -> list[str]:
+    """The languages that have this text."""
+    _ensure_loaded()
+    assert _ui_strings is not None
+    return sorted(locale for locale, texts in _ui_strings.items() if key in texts)
+
+
 def get_ui_string_or_english(locale: str, key: str) -> str:
     """For texts that exist only in the source languages of the decks."""
     _ensure_loaded()
@@ -187,7 +194,7 @@ def get_apkg_filename(
 
     # Get deck type suffix
     if deck_type == "625":
-        words = get_ui_string(source_locale, "words")
+        words = _without_accents(get_ui_string(source_locale, "words"))
         type_suffix = f"625.{words}"
     elif deck_type == "minimal_pairs":
         minimal_pairs = get_ui_string(source_locale, "minimal_pairs")

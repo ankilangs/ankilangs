@@ -63,6 +63,14 @@ Klicke in der ersten Spalte auf den Namen eines Begriffs. Das Fenster zeigt sein
 
 Die Lernenden behalten in beiden Fällen ihren Fortschritt.
 
+## Einen neuen Stapel erstellen
+
+1. Öffne **Decks** und klicke auf **New deck**.
+2. Wähle die Sprache, die die Lernenden sprechen, und die Sprache, die sie lernen.
+3. Klicke auf **Create the deck**. Der Stapel hat die 625 Wörter, mit allen Wörtern und Aufnahmen, die es in der App schon gibt.
+
+Der nächste Pull Request mit neuen Daten enthält die Dateien des Stapels und seine Seite auf der Website. Lies die Texte, bevor du ihn übernimmst.
+
 ## Das Feedback lesen
 
 **Feedback** hat die Nachrichten von Menschen ohne Konto. Korrigiere die Karte, antworte, wenn sie eine Adresse angegeben haben, und lösche die Nachricht.

@@ -1,7 +1,9 @@
 """`al-tools pull` and `al-tools audio` with the real server."""
 
+import json
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
 
 import pytest
 
@@ -16,7 +18,21 @@ from al_tools.app_client import (
     marked_locales,
     pull,
 )
+from al_tools.cli import pull_all
 from tests.webapp.conftest import Person
+from webapp.server.__main__ import _add_decks
+
+OTHER_DECK = """\
+  other:
+    name: Dutch (EN to NL) | 625 Words | AnkiLangs.org
+    tag_name: x
+    description_file: x
+    content_dir: x
+    version: 0.1.0-dev
+    deck_type: '625'
+    source_locale: en_us
+    target_locale: nl_nl
+"""
 
 
 def client(person: Person) -> AppClient:
@@ -175,6 +191,56 @@ def test_new_deck_gets_its_notes(server, admin):
     assert len(set(deck.guids.values())) == len(deck.guids) >= 3
     with pytest.raises(AppError, match="there is a deck"):
         create_deck(client(admin), "es_to_de_625", "es_es", "de_de", "words")
+
+
+def test_a_625_deck_needs_texts_for_its_files(server, admin):
+    admin.send({"op": "create_list", "id": "625_words", "name": "625 words"})
+    deck = {"op": "create_deck", "list": "625_words", "target_locale": "de_de"}
+    wrong = deck | {"id": "it_to_de_625", "source_locale": "it_it"}
+    assert "learners" in admin.fails(wrong)["message"]
+    wrong = deck | {"id": "x", "source_locale": "es_es"}
+    assert "es_to_de_625" in admin.fails(wrong)["message"]
+    admin.send(deck | {"id": "es_to_de_625", "source_locale": "es_es"})
+    assert "es_es" in admin.get("session")["deck_sources"]
+
+
+def test_pull_makes_the_files_of_a_new_deck(recorded, admin, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    Path("decks.yaml").write_text("decks:\n" + OTHER_DECK)
+    admin.send({"op": "create_list", "id": "625_words", "name": "625 words"})
+    create_deck(client(admin), "es_to_de_625", "es_es", "de_de", "625_words")
+    pull_all(client(admin), Path("src"))
+
+    page = Path("website/content/decks/es-to-de-625/_index.es.md").read_text()
+    assert "Alemán (ES a DE) | 625 palabras" in page
+    for language in ("", ".de", ".es", ".fr"):
+        overview = Path(f"website/content/decks/_index{language}.md").read_text()
+        assert "(es-to-de-625)" in overview
+
+
+def test_pull_does_not_delete_a_deck_that_the_app_does_not_have(
+    recorded, admin, tmp_path
+):
+    """For example a deck that somebody added only in Git."""
+    source = tmp_path / "src"
+    pull(client(admin), source)
+    extra = source / "data/decks/es_to_de_625.json"
+    git = json.loads((source / "data/decks/deck.json").read_text())
+    git |= {"source_locale": "es_es", "target_locale": "de_de"}
+    git["notes"] = {c: n | {"guid": f"git-{c}"} for c, n in git["notes"].items()}
+    extra.write_text(json.dumps(git))
+    with pytest.raises(AppError, match="add-decks"):
+        pull(client(admin), source)
+    assert extra.exists()
+
+    _add_decks(recorded.config, source)
+    recorded.store.forget()
+    pull(client(admin), source)
+    after = json.loads(extra.read_text())["notes"]
+    # With new GUIDs, learners would lose their progress.
+    assert {c: n["guid"] for c, n in git["notes"].items()}.items() <= {
+        c: n["guid"] for c, n in after.items()
+    }.items()
 
 
 def test_the_key_goes_only_to_the_app():

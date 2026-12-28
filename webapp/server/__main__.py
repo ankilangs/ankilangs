@@ -36,13 +36,13 @@ def _import(config: Config, source: Path, with_checks: bool = True) -> None:
 
 
 def _add_decks(config: Config, source: Path) -> None:
-    """Add the decks with own notes that are in Git but not in the database."""
+    """Add the decks that are in Git but not in the database."""
     store = _store(config)
     media = store.add_missing_decks(data_files.read(source / "data"))
     for file in sorted((source / "media/audio").rglob("*.mp3")):
         if file.name in media:
             shutil.copyfile(file, store.media.audio / file.name)
-    print(f"{len(store.data.sentence_decks)} decks with own notes")
+    print(f"{len(store.data.decks) + len(store.data.sentence_decks)} decks")
 
 
 def main() -> int:

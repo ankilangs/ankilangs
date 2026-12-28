@@ -1,140 +1,96 @@
-"""Tests for deck_creator — creating new 625-word deck scaffolding."""
+"""The files of decks that are new in the app."""
 
-from unittest.mock import patch
+import json
+from pathlib import Path
 
 import pytest
-import yaml
 
-from al_tools.deck_creator import DeckCreator
+from al_tools.deck_creator import add_new_decks, problem_of, source_locales
+from al_tools.i18n import get_apkg_filename
+from al_tools.registry import DeckRegistry
 
-
-def _mock_get_supported_locales():
-    return ["en_us", "es_es"]
-
-
-def _mock_get_card_type_locales():
-    return ["en_us", "es_es"]
-
-
-def _mock_get_language_name(locale, target_locale):
-    names = {
-        ("en_us", "en_us"): "English",
-        ("en_us", "es_es"): "Spanish",
-        ("es_es", "en_us"): "Inglés",
-        ("es_es", "es_es"): "Español",
-    }
-    return names[(locale, target_locale)]
+OLD = "# a comment\ndecks:\n  old:\n    name: Old\n"
+OLD += "".join(
+    f"    {key}: x\n"
+    for key in (
+        "tag_name description_file content_dir version deck_type "
+        "source_locale target_locale"
+    ).split()
+)
 
 
-def _mock_get_ui_string(locale, key, *args):
-    strings = {
-        ("en_us", "to"): "to",
-        ("en_us", "words"): "Words",
-    }
-    val = strings[(locale, key)]
-    if args:
-        return val.format(*args)
-    return val
+@pytest.fixture
+def folder(tmp_path, monkeypatch) -> Path:
+    monkeypatch.chdir(tmp_path)
+    Path("decks.yaml").write_text(OLD)
+    return tmp_path
 
 
-_I18N_PATCHES = {
-    "al_tools.deck_creator.get_supported_locales": _mock_get_supported_locales,
-    "al_tools.deck_creator.get_card_type_locales": _mock_get_card_type_locales,
-    "al_tools.deck_creator.get_language_name": _mock_get_language_name,
-    "al_tools.deck_creator.get_ui_string": _mock_get_ui_string,
-}
+def _in_app(source: str, target: str, deck_id: str = "", list_: str = "625_words"):
+    codes = [x.split("_")[0] for x in (source, target)]
+    path = Path("src/data/decks") / f"{deck_id or '_to_'.join(codes) + '_625'}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    languages = {"source_locale": source, "target_locale": target}
+    path.write_text(json.dumps({"list": list_, **languages, "notes": {}}))
 
 
-@pytest.fixture()
-def creator(tmp_path):
-    """Create a DeckCreator with mocked i18n, pointed at tmp_path."""
-    with patch.multiple(
-        "al_tools.deck_creator",
-        **{
-            "get_supported_locales": _mock_get_supported_locales,
-            "get_card_type_locales": _mock_get_card_type_locales,
-            "get_language_name": _mock_get_language_name,
-            "get_ui_string": _mock_get_ui_string,
-        },
-    ):
-        dc = DeckCreator("en_us", "es_es", version="0.1.0-dev")
-        # Redirect output paths to tmp_path
-        dc.deck_content_dir = tmp_path / "deck_content" / "en_to_es_625"
-        yield dc
+def test_a_new_deck_gets_its_files_in_the_language_of_the_learner(folder):
+    _in_app("fr_fr", "nl_nl")
+    assert add_new_decks() == ["fr_to_nl_625"]
+
+    assert Path("decks.yaml").read_text().startswith(OLD)
+    deck = DeckRegistry().get("fr_to_nl_625")
+    assert deck.name == "Néerlandais (FR à NL) | 625 mots | AnkiLangs.org"
+    content = Path(deck.content_dir)
+    text = (content / "description.md").read_text()
+    assert "mots importants en néerlandais" in text
+    assert "développement" in (content / "changelog.md").read_text()
+    in_anki = Path(deck.description_file).read_text()
+    assert in_anki.startswith(text.strip()) and "0.1.0-dev" in in_anki
 
 
-def test_validate_locales_invalid():
-    """ValueError raised for unsupported locale."""
-    with patch.multiple(
-        "al_tools.deck_creator",
-        **{
-            "get_supported_locales": _mock_get_supported_locales,
-            "get_card_type_locales": _mock_get_card_type_locales,
-            "get_language_name": _mock_get_language_name,
-            "get_ui_string": _mock_get_ui_string,
-        },
-    ):
-        with pytest.raises(ValueError, match="not found in i18n data"):
-            DeckCreator("xx_xx", "es_es")
+def test_the_next_night_gives_the_same_files(folder):
+    """The pull request must not change each night, and never get other IDs for Anki."""
+    _in_app("es_es", "it_it")
+    add_new_decks()
+    first = Path("decks.yaml").read_text()
+    assert add_new_decks() == []
+    assert Path("decks.yaml").read_text() == first
+
+    Path("decks.yaml").write_text(OLD)
+    description = Path("src/deck_content/es_to_it_625/description.md")
+    description.write_text("Edited by a person\n")
+    assert add_new_decks() == ["es_to_it_625"]
+    assert Path("decks.yaml").read_text() == first
+    assert description.read_text() == "Edited by a person\n"
 
 
-def test_render_template(creator):
-    """Variable substitution works in templates."""
-    template_file = creator.template_dir / "description.md"
-    result = creator._render_template(template_file)
-
-    assert "Spanish" in result
-    assert "English" in result
-    assert "{TARGET_LANG_NAME_IN_SOURCE}" not in result
-    assert "{SOURCE_LANG_NAME}" not in result
-
-
-def test_update_decks_registry(creator, tmp_path):
-    """Adds new deck entry to decks.yaml."""
-    decks_file = tmp_path / "decks.yaml"
-    initial = {"decks": {}}
-    with open(decks_file, "w") as f:
-        yaml.dump(initial, f)
-
-    # Test the registry update logic directly (avoid mocking Path)
-    deck = creator._build_deck_object()
-    deck_entry = {
-        deck.deck_id: {
-            "name": deck.name,
-            "tag_name": deck.tag_name,
-            "description_file": deck.description_file,
-            "content_dir": deck.content_dir,
-            "version": deck.version,
-            "ankiweb_id": deck.ankiweb_id,
-            "deck_type": deck.deck_type,
-            "source_locale": deck.source_locale,
-            "target_locale": deck.target_locale,
-        }
-    }
-
-    registry = yaml.safe_load(decks_file.read_text())
-    registry["decks"].update(deck_entry)
-    with open(decks_file, "w") as f:
-        yaml.dump(
-            registry, f, default_flow_style=False, sort_keys=False, allow_unicode=True
-        )
-
-    # Verify
-    result = yaml.safe_load(decks_file.read_text())
-    assert "en_to_es_625" in result["decks"]
-    entry = result["decks"]["en_to_es_625"]
-    assert entry["source_locale"] == "en_us"
-    assert entry["target_locale"] == "es_es"
-    assert entry["deck_type"] == "625"
+def test_ids_for_anki_are_unique(folder):
+    _in_app("es_es", "it_it")
+    _in_app("es_es", "fr_fr")
+    add_new_decks()
+    decks = [d for d in DeckRegistry() if d.deck_id != "old"]
+    ids = [
+        x
+        for d in decks
+        for x in (d.crowdanki_uuid, d.note_model_uuid, d.small_note_model_uuid)
+    ]
+    assert len(set(ids)) == 6
 
 
-def test_create_deck_content(creator):
-    """Description and changelog are filled in for the languages."""
-    creator.create_deck_content()
-    assert (creator.deck_content_dir / "description.md").exists()
-    assert (creator.deck_content_dir / "changelog.md").exists()
-    assert (creator.deck_content_dir / "screenshots").is_dir()
+def test_decks_of_other_lists_are_made_by_hand(folder):
+    _in_app("es_es", "it_it", "es_to_it_phrases", "phrases")
+    assert add_new_decks() == []
 
-    desc = (creator.deck_content_dir / "description.md").read_text()
-    assert "Spanish" in desc
-    assert "{TARGET_LANG_NAME_IN_SOURCE}" not in desc
+
+def test_what_cannot_be_made():
+    assert source_locales() == ["de_de", "en_us", "es_es", "fr_fr"]
+    assert problem_of("es_to_nl_625", "es_es", "nl_nl") == ""
+    assert "learners" in problem_of("it_to_nl_625", "it_it", "nl_nl")
+    assert "language_names" in problem_of("es_to_xx_625", "es_es", "xx_xx")
+    assert "es_to_nl_625" in problem_of("nl", "es_es", "nl_nl")
+
+
+def test_file_names_of_releases_have_no_accents():
+    name = get_apkg_filename("de_de", "fr_fr", "625", "1.0.0")
+    assert name == "Franzosisch.DE.zu.FR.-.625.Worter.-.AnkiLangs.org.-.v1.0.0.apkg"

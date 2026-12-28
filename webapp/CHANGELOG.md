@@ -5,6 +5,12 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 
 ## Unreleased
 
+### New
+
+- Admins can make a new deck: "New deck" on the page "Decks". The next pull request with new data has its texts and its page
+  on the website.
+- `python -m webapp.server add-decks` also adds missing decks of words, with their GUIDs.
+
 ## 0.4.0 - 2026-12-28
 
 ### New

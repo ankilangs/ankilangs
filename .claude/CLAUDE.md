@@ -88,6 +88,7 @@ Hints disambiguate ambiguous words without revealing the translation. There are 
 Follow the testing guidelines in `docs/development.md`.
 
 ## Common Commands
+- New 625-word deck: an admin makes it in the app ("New deck"), then `make pull` makes its files. Never only in Git
 - `make build DECKS=<deck>`: Build a deck into `build/`
 - `make dev`: Run the web app with test data and test users
 - `make pull`: Get the newest data from the app

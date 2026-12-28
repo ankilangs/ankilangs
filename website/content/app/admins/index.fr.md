@@ -63,6 +63,14 @@ Cliquez sur le nom d’un concept dans la première colonne. La fenêtre montre 
 
 Dans les deux cas, ceux qui apprennent gardent leurs progrès.
 
+## Créer un nouveau paquet
+
+1. Ouvrez **Decks** et cliquez sur **New deck**.
+2. Choisissez la langue que parlent les apprenants et la langue qu’ils apprennent.
+3. Cliquez sur **Create the deck**. Le paquet contient les 625 mots, avec tous les mots et l’audio que l’application a déjà.
+
+La prochaine pull request avec de nouvelles données contient les fichiers du paquet et sa page sur le site. Lisez les textes avant de l’accepter.
+
 ## Lire les commentaires du public
 
 **Feedback** a les messages des personnes sans compte. Corrigez la carte, répondez si elles ont laissé une adresse, et supprimez le message.

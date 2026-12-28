@@ -63,6 +63,14 @@ Haz clic en el nombre de un concepto en la primera columna. La ventana muestra s
 
 En ambos casos, quienes aprenden conservan su progreso.
 
+## Crear un mazo nuevo
+
+1. Abre **Decks** y haz clic en **New deck**.
+2. Elige el idioma que hablan quienes aprenden y el idioma que aprenden.
+3. Haz clic en **Create the deck**. El mazo tiene las 625 palabras, con todas las palabras y el audio que ya hay en la app.
+
+El próximo pull request con datos nuevos contiene los archivos del mazo y su página en el sitio web. Lee los textos antes de aceptarlo.
+
 ## Leer los comentarios del público
 
 **Feedback** tiene los mensajes de personas sin cuenta. Corrige la tarjeta, responde si dejaron una dirección y borra el mensaje.

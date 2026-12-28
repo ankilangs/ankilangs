@@ -849,5 +849,12 @@ const messages: Messages = {
   "Something is wrong: {word}": "Etwas stimmt nicht: {word}",
   "The list has all cards. Select “More than one meaning” there to see only the open cards that need this most.":
     "Die Liste hat alle Karten. Wähl dort „Mehr als eine Bedeutung“, um nur die offenen Karten zu sehen, die das am meisten brauchen.",
+  "New deck: {deck}": "Neuer Stapel: {deck}",
+  "New deck": "Neuer Stapel",
+  "Learners speak": "Die Lernenden sprechen",
+  "They learn": "Sie lernen",
+  "Create the deck": "Den Stapel erstellen",
+  "The deck has the list of 625 words, with all words and audio that the app has already. It comes to the website with the next update of the data.":
+    "Der Stapel hat die Liste mit 625 Wörtern, mit allen Wörtern und Aufnahmen, die es in der App schon gibt. Auf die Website kommt er mit der nächsten Aktualisierung der Daten.",
 };
 export default messages;

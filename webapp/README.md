@@ -36,7 +36,7 @@ uv run python -m webapp.server local-admin  # prints a login link for you
 make webapp-server                          # http://localhost:8000
 ```
 
-If decks with sentences, letters, sounds or pairs are missing in an older database: `uv run python -m webapp.server add-decks`.
+If decks of `src/data` are missing in the database: `uv run python -m webapp.server add-decks`.
 
 ## Checks
 

@@ -289,24 +289,21 @@ that need a hint.
 
 ## Creating New Decks
 
-To create a new 625-word deck:
+To create a new 625-word deck, an admin clicks "New deck" on the page "Decks" of the web app. The rest is in the next pull request with new
+data, or in `make pull`:
 
-```bash
-uv run al-tools create-deck <source_locale> <target_locale>
-```
+- The words that exist already, with a GUID for each note
+- The description and the changelog, in the language of the learner. The texts are in `src/data/i18n/ui_strings.csv` (`new_deck_…`)
+- The entry in `decks.yaml`, with IDs for the deck and its note types
+- The page on the website, and the lists of decks
 
-Example:
+Read the texts, then merge. After that, add missing words and hints in the app. `uv run al-tools create-deck es_es nl_nl` does the same from the
+command line, with `AL_API_KEY` of an admin.
 
-```bash
-uv run al-tools create-deck it_it pt_pt  # Italian → Portuguese
-```
+Learners must speak English, German, Spanish or French. For another language, translate all keys of `en_us` that `es_es` has too, and the card types.
 
-This automatically:
-- Creates the deck in the web app (needs `AL_API_KEY`). Words that exist already are used at once
-- Creates the deck description
-- Adds the deck to `decks.yaml`, with new IDs for the deck and its note type
-
-After creating, add missing words and hints in the app.
+Never add a deck only in Git: `make pull` stops if the app does not have a deck of `src/data`. `python -m webapp.server add-decks` adds it to
+the app with the same GUIDs. To remove a deck, delete it in Git first.
 
 To create a deck of sounds, letters or pairs for another language: as an admin, send `create_sentence_deck` to the app
 (`AppClient.change`) with the kind `sound`, `letter` or `pair`, then add the notes on the page of the deck. Then `make pull`, and add

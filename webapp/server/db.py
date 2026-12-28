@@ -461,7 +461,8 @@ def _insert_own_notes(insert: Insert, s: SentenceDeck) -> None:
 
 
 def add_missing_decks(conn: sqlite3.Connection, data: Data) -> dict[str, str]:
-    """Decks with own notes that the database does not have. Returns their audio files."""
+    """Decks that the database does not have. Returns the audio files of their own notes."""
+    _add_word_decks(conn, data)
     known = {r[0] for r in conn.execute("SELECT id FROM sentence_deck")}
     used = {r[0] for r in conn.execute("SELECT id FROM sentence_note")}
     used |= {r[0] for r in conn.execute("SELECT about FROM change_about")}
@@ -484,6 +485,53 @@ def add_missing_decks(conn: sqlite3.Connection, data: Data) -> dict[str, str]:
         _insert_own_notes(partial(_insert, conn), deck)
     _insert(conn, "media", [m for m in media.items() if m[0] not in files])
     return media
+
+
+def _add_word_decks(conn: sqlite3.Connection, data: Data) -> None:
+    """With the GUIDs of Git: with others, learners would lose their progress."""
+
+    def ids(sql: str) -> set[str]:
+        return {r[0] for r in conn.execute(sql)}
+
+    known, lists = ids("SELECT id FROM deck"), ids("SELECT id FROM list")
+    concepts = ids("SELECT id FROM concept")
+    words = ids("SELECT id FROM word") | {""}
+    for id_, deck in data.decks.items():
+        if id_ in known or deck.list not in lists:
+            continue
+        # A concept or a word can be gone in the app.
+        deck.concepts = {k: v for k, v in deck.concepts.items() if k in concepts}
+        deck.hints = {
+            k: v for k, v in deck.hints.items() if k[0] in concepts and k[1] in words
+        }
+        # GUIDs are never deleted, so they can be there from a deck with this ID before.
+        there = ids("SELECT guid FROM note")
+        keys = set(
+            conn.execute(
+                "SELECT concept_id, word_id FROM note WHERE deck_id = ?", (id_,)
+            )
+        )
+        deck.guids = {
+            k: g for k, g in deck.guids.items() if g not in there and k not in keys
+        }
+        _insert_deck(partial(_insert, conn), deck)
+    ensure_guids(conn)
+
+
+def _insert_deck(insert: Insert, d: DeckData) -> None:
+    insert("deck", [(d.id, d.list, d.source_locale, d.target_locale, d.builds_on)])
+    insert(
+        "deck_concept",
+        [
+            (d.id, id_, x.excluded_reason, x.keep_separate, x.notes)
+            for id_, x in d.concepts.items()
+        ],
+    )
+    insert("note", [(g, d.id, *key) for key, g in d.guids.items()])
+    insert(
+        "hint",
+        [(d.id, *key, h.addition, h.replacement) for key, h in d.hints.items()],
+    )
 
 
 def _ids_of(data: Data) -> set[str]:
@@ -541,22 +589,7 @@ def save_new(
             [(x.id, id_) for x in data.lists.values() for id_ in x.concepts],
         )
         for d in data.decks.values():
-            insert(
-                "deck",
-                [(d.id, d.list, d.source_locale, d.target_locale, d.builds_on)],
-            )
-            insert(
-                "deck_concept",
-                [
-                    (d.id, id_, x.excluded_reason, x.keep_separate, x.notes)
-                    for id_, x in d.concepts.items()
-                ],
-            )
-            insert("note", [(g, d.id, *key) for key, g in d.guids.items()])
-            insert(
-                "hint",
-                [(d.id, *key, h.addition, h.replacement) for key, h in d.hints.items()],
-            )
+            _insert_deck(insert, d)
         for s in data.sentence_decks.values():
             _insert_own_notes(insert, s)
         insert("media", list(data.media.items()))

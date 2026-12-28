@@ -13,7 +13,7 @@ from typing import Annotated, Any, ClassVar, Literal, Union
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
-from al_tools import alphabet, sentences
+from al_tools import alphabet, deck_creator, sentences
 from al_tools.cards import Note
 from al_tools.crowdanki import new_guid
 from al_tools.model import EXTRA, MAIN, PRIORITIES, Data, SentenceNote
@@ -883,6 +883,11 @@ class CreateDeck(Op):
         ctx.row("list", "list", id=self.list)
         if self.source_locale == self.target_locale:
             raise OpError("invalid", "the languages are the same", "target_locale")
+        if self.list == deck_creator.WORD_LIST:
+            # `al-tools pull` makes the files of these decks. It must not fail later.
+            languages = self.source_locale, self.target_locale
+            if problem := deck_creator.problem_of(self.id, *languages):
+                raise OpError("invalid", problem)
         if self.builds_on:
             base = ctx.row("deck", "builds_on", id=self.builds_on)
             same = (base["source_locale"], base["target_locale"])

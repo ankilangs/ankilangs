@@ -29,6 +29,9 @@ de_de,latest_release,Neueste Version:
 de_de,learn_other_languages_intro,"Lerne andere Sprachen, wenn du Deutsch sprichst"
 de_de,learning_tips,Lerntipps
 de_de,minimal_pairs,Minimalpaar
+de_de,new_deck_change,Erste Entwicklungsversion
+de_de,new_deck_description,"Lerne mehr als 800 wichtige Wörter auf {}, auf Grundlage der bekannten Liste mit 625 Wörtern, wenn du bereits Deutsch sprichst."
+de_de,new_deck_unfinished,"Beachte, dass dieser Stapel unfertig ist!"
 de_de,notes,Hinweise
 de_de,overview_description,"Alle kostenlosen AnkiLangs-Stapel: erste Wörter und Sätze, Alphabete und Laute in vielen Sprachen, mit Audio und IPA."
 de_de,overview_note,"Wir arbeiten noch an allen Stapeln, und einigen fehlen noch Wörter. Mehr dazu steht auf der Seite des Stapels."
@@ -44,7 +47,7 @@ de_de,unreleased_note,Dieses Deck ist noch nicht veröffentlicht und befindet si
 de_de,version,Version
 de_de,view_in_app,Diese Karte auf app.ankilangs.org ansehen oder einen Fehler melden
 de_de,whats_new_in,Was ist neu in {}
-de_de,words,Worter
+de_de,words,Wörter
 en_us,alphabet,Alphabet
 en_us,also_correct,Also correct: {}
 en_us,ankiweb_also_available,"Also available on [AnkiWeb]({}). If you enjoy this deck, please rate it there to help other learners find it!"
@@ -60,6 +63,9 @@ en_us,latest_release,Latest release:
 en_us,learn_other_languages_intro,Learn other languages if you speak English
 en_us,learning_tips,Learning Tips
 en_us,minimal_pairs,Minimal Pairs
+en_us,new_deck_change,Initial development version
+en_us,new_deck_description,"Learn more than 800 important {} words, based on the well-known list of 625 words, if you already speak English."
+en_us,new_deck_unfinished,Note that this deck is not finished!
 en_us,notes,Notes
 en_us,overview_description,"All free AnkiLangs decks: first words, phrases, alphabets, sounds and sentences in many languages, with audio and IPA."
 en_us,overview_note,"We still work on all decks, and some do not have all words yet. The page of a deck says more."
@@ -95,6 +101,9 @@ es_es,latest_release,Última versión:
 es_es,learn_other_languages_intro,Aprende otros idiomas si hablas español
 es_es,learning_tips,Consejos de aprendizaje
 es_es,minimal_pairs,pares mínimos
+es_es,new_deck_change,Versión inicial de desarrollo
+es_es,new_deck_description,"Aprende más de 800 palabras importantes en {}, basadas en la conocida lista de 625 palabras, si ya hablas español."
+es_es,new_deck_unfinished,¡Atención: este mazo todavía no está terminado!
 es_es,notes,Notas
 es_es,overview_description,"Todos los mazos gratuitos de AnkiLangs: primeras palabras y frases, alfabetos y sonidos en muchos idiomas, con audio y AFI."
 es_es,overview_note,"Seguimos trabajando en todos los mazos, y a algunos todavía les faltan palabras. La página de cada mazo dice más."
@@ -123,6 +132,9 @@ fr_fr,latest_release,Dernière version :
 fr_fr,learn_other_languages_intro,Apprenez d'autres langues si vous parlez français
 fr_fr,learning_tips,Conseils d'apprentissage
 fr_fr,minimal_pairs,paires minimales
+fr_fr,new_deck_change,Première version de développement
+fr_fr,new_deck_description,"Apprenez plus de 800 mots importants en {}, à partir de la célèbre liste de 625 mots, si vous parlez déjà français."
+fr_fr,new_deck_unfinished,Attention : ce paquet n’est pas encore terminé !
 fr_fr,notes,Notes
 fr_fr,overview_description,"Tous les paquets gratuits d’AnkiLangs : premiers mots et phrases, alphabets et sons dans de nombreuses langues, avec audio et API."
 fr_fr,overview_note,"Nous travaillons encore à tous les paquets, et il manque des mots à certains. La page de chaque paquet en dit plus."

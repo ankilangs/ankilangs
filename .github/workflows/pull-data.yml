@@ -22,7 +22,11 @@ jobs:
     env:
       AL_APP_URL: ${{ vars.AL_APP_URL || 'https://app.ankilangs.org' }}
     steps:
+      # With the tags of the releases: the list of decks on the website has their versions.
       - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          filter: blob:none
       - uses: astral-sh/setup-uv@v7
       - run: uv run al-tools pull
       # A push with this token starts no other workflow, so the check is here.
@@ -33,15 +37,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add src/data src/media/audio
+          # A deck that is new in the app also gets texts, a page and an entry in decks.yaml.
+          git add src/data src/media/audio src/deck_content src/headers decks.yaml website/content/decks
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore: get the newest data from the app"
-          if ! git fetch --depth 1 origin app-data || ! git diff --quiet HEAD FETCH_HEAD; then
+          if ! git fetch origin app-data || ! git diff --quiet HEAD FETCH_HEAD; then
             git push --force origin HEAD:app-data
           fi
           if [ "$(gh pr list --head app-data --base main --state open --json number --jq length)" = 0 ]; then
             gh pr create --head app-data --base main --title "chore: get the newest data from the app" \
-              --body "Made by the workflow \"Data From The Web App\", which updates it each night. All decks can be built."
+              --body "Made by the workflow \"Data From The Web App\", which updates it each night. All decks can be built. A deck that is new in the app also gets its texts and its page on the website: please read them."
           fi

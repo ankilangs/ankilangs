@@ -8,9 +8,11 @@ import { Frame } from "../ui/Frame";
 import { HelpTip } from "../ui/HelpTip";
 import { useKeys, useShortcuts } from "../ui/keys";
 import { byLanguage, findDecks } from "./find";
+import { NewDeck } from "./NewDeck";
 
 export default function DeckList() {
-  const { locales } = useAccount();
+  const { locales, role } = useAccount();
+  const [adding, setAdding] = useState(false);
   const [decks, setDecks] = useState<DeckSummary[]>();
   const [problem, setProblem] = useState("");
   const [query, setQuery] = useState("");
@@ -77,7 +79,13 @@ export default function DeckList() {
               onChange={(e) => setQuery(e.target.value)}
             />
           </form>
+          {role === "admin" && (
+            <button className="btn" onClick={() => setAdding(true)}>
+              {t("New deck")}
+            </button>
+          )}
         </div>
+        {adding && <NewDeck onClose={() => setAdding(false)} />}
         {problem && <p role="alert">{problem}</p>}
         {!decks && !problem && <p role="status">{t("Loading …")}</p>}
         {decks && !first && (

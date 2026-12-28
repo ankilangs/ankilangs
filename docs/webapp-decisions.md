@@ -191,9 +191,16 @@ To remove a word from a concept, use the panel of the concept. An empty cell is 
 A reviewer did not like the first voice, so `al-tools audio` chooses one of the others for this word. If all voices are
 wrong, only a recording or another TTS text helps.
 
-### 33. New decks are made in the app and in `decks.yaml`
+### 33. New decks start in the app, and the pull makes their files
 
-`al-tools create-deck` does both. The app gives the notes their GUIDs, and `decks.yaml` has the names and IDs for Anki.
+An admin makes the deck with a button. `al-tools pull` then adds the entry in `decks.yaml`, the texts and the website page. So the daily
+pull request has the complete deck, and nobody needs an API key.
+
+- **Only admins,** because each deck becomes a public page.
+- **The IDs for Anki come from the ID of the deck,** not from chance: the job makes the files again each night until somebody merges them.
+- **The app refuses a deck whose files cannot be made,** for example without texts in the language of the learner. If not, the job would fail
+  each night.
+- **The pull stops if Git has a deck that the app does not have.** It would delete the GUIDs, and learners would lose their progress.
 
 ### 34. The daily job commits data, not `build/`, and only into a pull request
 

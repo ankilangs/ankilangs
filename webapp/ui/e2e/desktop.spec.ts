@@ -632,3 +632,23 @@ test("an admin marks changes as read", async ({ page }) => {
   await expect(comments).toContainText("first");
   await comments.screenshot({});
 });
+
+test("an admin makes a new deck", async ({ page }) => {
+  await signIn(page, info().admins[1]!);
+  await page.goto("/decks");
+  await page.getByRole("button", { name: "New deck" }).click();
+  const dialog = page.getByRole("dialog", { name: "New deck" });
+  await dialog.getByLabel("Learners speak").selectOption("French");
+  await dialog.getByLabel("They learn").selectOption("Italian");
+  await dialog.getByRole("button", { name: "Create the deck" }).click();
+  await expect(page).toHaveURL(/\/decks\/fr_to_it_625/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("↔");
+
+  // It exists now, so nobody can make it again.
+  await page.goto("/decks");
+  await page.getByRole("button", { name: "New deck" }).click();
+  await dialog.getByLabel("Learners speak").selectOption("French");
+  const targets = dialog.getByLabel("They learn").getByRole("option");
+  await expect(targets.filter({ hasText: "German" })).toHaveCount(1);
+  await expect(targets.filter({ hasText: "Italian" })).toHaveCount(0);
+});

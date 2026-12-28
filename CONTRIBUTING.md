@@ -7,6 +7,7 @@ If you're comfortable with technical tools and want to set up the full developme
 ## Quick Navigation
 
 - [Corrections and Reviews](#corrections-and-reviews) - Fix mistakes, or review a whole language
+- [New Decks](#new-decks) - Ask for a deck that we do not have yet
 - [Contributing Audio](#contributing-audio) - Record or improve audio files
 - [Learning Hints](docs/learning-hints.md) - Add hints for ambiguous words
 - [Sending Your Changes](#send-a-pull-request) - How to submit your contributions
@@ -27,6 +28,14 @@ The [guide to the web app](https://ankilangs.org/app/) explains what it is for a
 You found only one mistake? Then [report it in the app](https://ankilangs.org/app/report/), without an account.
 
 Please do not change the files in `src/data/words/` and `src/data/decks/`: they are a copy, and the next update replaces them.
+
+## New Decks
+
+You want a deck for two languages that we do not have yet? [Open an issue](https://github.com/ankilangs/ankilangs/issues/new/choose) or write to
+[info@ankilangs.org](mailto:info@ankilangs.org). An admin makes the deck in the web app, with all words that exist already. Then you can add and
+check words and hints there.
+
+Please do not send a pull request with a new deck: the app must have it first.
 
 ## Contributing Audio
 
