@@ -87,6 +87,25 @@ _VOICE_MAP = {
 GEMINI = "gemini-3.8-flash-tts"
 # Each voice speaks all languages.
 GEMINI_VOICES = ["Aoede", "Achernar", "Achird"]
+_GEMINI_LANGUAGES = {
+    "ar_xa": "Modern Standard Arabic",
+    "de_de": "German as spoken in Germany",
+    "en_us": "English as spoken in the United States",
+    "es_es": "Spanish as spoken in Spain",
+    "fa_ir": "Persian as spoken in Iran",
+    "fr_fr": "French as spoken in France",
+    "hi_in": "Hindi",
+    "it_it": "Italian as spoken in Italy",
+    "kn_in": "Kannada",
+    "mr_in": "Marathi",
+    "nb_no": "Norwegian Bokmål",
+    "nl_nl": "Dutch as spoken in the Netherlands",
+    "pt_pt": "Portuguese as spoken in Portugal",
+    "ru_ru": "Russian",
+    "sq_al": "Albanian",
+    "sv_se": "Swedish as spoken in Sweden",
+    "ta_in": "Tamil",
+}
 
 
 def voices_of(locale: str) -> list[str]:
@@ -115,17 +134,21 @@ def synthesize_with_gemini(
     """One MP3 file from Gemini 3.8, which Cloud Text-to-Speech does not have."""
     if is_ssml:
         raise ValueError(f"Gemini cannot read SSML: {text}")
-    language, region = locale.split("_")
+    if locale not in _GEMINI_LANGUAGES:
+        raise ValueError(f"Gemini has no language for {locale}")
+    # Gemini detects the language and ignores `language_code`: "April" was American.
+    style = f"native speaker of {_GEMINI_LANGUAGES[locale]}"
     answer = client.models.generate_content(
         model=GEMINI,
-        contents=[{"role": "user", "parts": [{"text": text}]}],
+        contents=[
+            {
+                "role": "user",
+                "parts": [{"text": text, "speech_metadata": {"style": style}}],
+            }
+        ],
         config={
             "response_modalities": ["AUDIO"],
-            "speech_config": {
-                # One word is too short to detect the language: "April".
-                "language_code": f"{language}-{region.upper()}",
-                "voice_config": {"voice": voice},
-            },
+            "speech_config": {"voice_config": {"voice": voice}},
             # The configuration of the SDK has no field for the format.
             "http_options": {
                 "extra_body": {

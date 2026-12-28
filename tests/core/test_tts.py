@@ -77,19 +77,21 @@ def test_gemini_makes_mp3_in_the_right_language(gemini):
     parts.append({"inlineData": {"mimeType": "audio/mp3", "data": data}})
     assert synthesize_with_gemini(client, "de_de", "April", False, "Aoede") == b"mp3"
     (body,) = sent
-    assert body["contents"][0]["parts"] == [{"text": "April"}]
+    style = "native speaker of German as spoken in Germany"
+    assert body["contents"][0]["parts"] == [
+        {"text": "April", "speechMetadata": {"style": style}}
+    ]
     config = body["generationConfig"]
     assert config["responseFormat"] == [{"audio": {"mimeType": "AUDIO_MP3"}}]
-    assert config["speechConfig"] == {
-        "languageCode": "de-DE",
-        "voiceConfig": {"voice": "Aoede"},
-    }
+    assert config["speechConfig"] == {"voiceConfig": {"voice": "Aoede"}}
 
 
 def test_gemini_without_audio_or_with_ssml(gemini):
     client, sent, _ = gemini
     with pytest.raises(ValueError, match="no audio for: April"):
         synthesize_with_gemini(client, "de_de", "April", False, "Aoede")
+    with pytest.raises(ValueError, match="no language for la_la"):
+        synthesize_with_gemini(client, "la_la", "x", False, "Aoede")
     with pytest.raises(ValueError, match="SSML"):
         synthesize_with_gemini(client, "de_de", "<speak>x</speak>", True, "Aoede")
     assert len(sent) == 1
