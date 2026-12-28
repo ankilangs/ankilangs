@@ -1,4 +1,4 @@
-import { rich, t } from "../lib/i18n";
+import { guideUrl, rich, t } from "../lib/i18n";
 import { useEffect, type ReactNode } from "react";
 import { session, useAccount } from "../lib/app";
 import { link } from "../lib/router";
@@ -50,6 +50,18 @@ export default function HelpPage() {
         <p>
           {t(
             "You cannot break anything. Every change can be undone, and you can stop at any time.",
+          )}
+        </p>
+        <p>
+          {rich(
+            "The <a>guide on ankilangs.org</a> explains each step, with pictures.",
+            {
+              a: (x) => (
+                <a href={guideUrl()} target="_blank" rel="noreferrer">
+                  {x}
+                </a>
+              ),
+            },
           )}
         </p>
       </>,

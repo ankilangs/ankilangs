@@ -8,6 +8,9 @@ const wordOf = (line: Locator): Promise<string> =>
 test("login link → listen → mark → record → confirm", async ({ page }) => {
   const reviewer = info().reviewers[0]!;
   await page.goto(reviewer.link);
+  await expect(
+    page.getByRole("link", { name: "What is this app for?" }),
+  ).toHaveAttribute("href", "https://ankilangs.org/app/");
   await page.getByRole("button", { name: "Start" }).click();
   await expect(page.getByLabel("English", { exact: true })).toBeChecked();
   await page.getByLabel("Name for the credits").fill("Ana M.");

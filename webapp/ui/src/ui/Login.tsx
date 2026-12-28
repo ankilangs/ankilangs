@@ -1,5 +1,5 @@
 import { LanguageSelect } from "./LanguageSelect";
-import { msg, t } from "../lib/i18n";
+import { guideUrl, msg, rich, t } from "../lib/i18n";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { messageOf, post } from "../lib/api";
 import { loadSession, session } from "../lib/app";
@@ -77,6 +77,20 @@ function LinkLogin({ token }: { token: string }) {
                   "You help to check the words, the sound and the cards of AnkiLangs. Thank you!",
                 )}
           </p>
+          {!found.confirms_email && (
+            <p>
+              {rich(
+                "This is not a course: you check words that you know already. <a>What is this app for?</a>",
+                {
+                  a: (x) => (
+                    <a href={guideUrl()} target="_blank" rel="noreferrer">
+                      {x}
+                    </a>
+                  ),
+                },
+              )}
+            </p>
+          )}
           <button
             type="button"
             className="btn primary large"

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { rich, t } from "../lib/i18n";
+import { guideUrl, rich, t } from "../lib/i18n";
 import { link } from "../lib/router";
 import { ShortcutsSection } from "../ui/Shortcuts";
 import { FeedbackForm } from "./FeedbackForm";
@@ -29,6 +29,18 @@ export default function About() {
             {rich(
               "Do you only want to learn? Then get the finished decks on <a>ankilangs.org</a>.",
               { a: (x) => <a href="https://ankilangs.org">{x}</a> },
+            )}
+          </p>
+          <p>
+            {rich(
+              "The <a>guide on ankilangs.org</a> explains each step, with pictures.",
+              {
+                a: (x) => (
+                  <a href={guideUrl()} target="_blank" rel="noreferrer">
+                    {x}
+                  </a>
+                ),
+              },
             )}
           </p>
         </section>

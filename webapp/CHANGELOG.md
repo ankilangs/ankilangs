@@ -7,6 +7,8 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 
 ### New
 
+- The first page of a new reviewer says that the app is not for learning. It links to the new
+  [guide with pictures](https://ankilangs.org/app/), and so do "Help" and "About".
 - Admins can mark changes as read on the page "Changes". It then shows only newer changes. Nothing is deleted.
 - In the table, you can mark a word: "Text is right", "Audio is right" or "Something is wrong". You do not need the review for that.
 - The page "Help" shows the version of the app at the bottom.
@@ -21,6 +23,12 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 - The help explains better why a phrase such as "good morning" is one concept.
 - After listening, two buttons have clearer names: "No, don't confirm" and "Continue with review".
 - A recording shows the name of the reviewer only if they entered a name for the credits. If not, it is from "a volunteer".
+
+### Update from 0.3.0
+
+- **Make a backup first.** The database changes from version 7 to 8, and 0.3.0 cannot open it after that.
+- No new settings.
+- Reviewers must confirm their rights once before they can continue. You can tell them before the update.
 
 ## 0.3.0 - 2026-12-27
 

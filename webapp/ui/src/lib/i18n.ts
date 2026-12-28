@@ -32,6 +32,12 @@ export const ui = new Store<{ language: UiLanguage; messages: Messages }>({
 });
 export const uiLanguage = (): UiLanguage => ui.get().language;
 
+/** The guide on the website, which has the same languages. It says first what the app is for. */
+export const guideUrl = (): string => {
+  const language = uiLanguage();
+  return `https://ankilangs.org/${language === "en" ? "" : `${language}/`}app/`;
+};
+
 const isKnown = (code: unknown): code is UiLanguage =>
   typeof code === "string" && Object.hasOwn(UI_LANGUAGES, code);
 const REMEMBERED = "language";
