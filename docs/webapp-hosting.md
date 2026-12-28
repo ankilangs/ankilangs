@@ -41,11 +41,12 @@ The app has its own versions, with tags like `app/v0.1.0`.
 
 1. In [webapp/CHANGELOG.md](../webapp/CHANGELOG.md), read "Unreleased" and compare it with the commits. Add a section
    "Update from ..." if the person who hosts the app must do something.
-2. Rename "Unreleased" to `0.1.0 - 2026-01-31` (version and date), and add a new empty "Unreleased" above it. Commit and
-   push to `main`.
-3. Push the tag:
+2. Rename "Unreleased" to `0.1.0 - 2026-01-31` (version and date). Do not add a new "Unreleased": the changelog of a
+   release shows only releases. Commit this as `chore(webapp): release 0.1.0`.
+3. In a second commit, add an empty "Unreleased" at the top again, for the next changes.
+4. Push both commits to `main`. Then push the tag, on the release commit and not on the second one:
    ```bash
-   git tag app/v0.1.0 main && git push origin app/v0.1.0
+   git tag app/v0.1.0 <release commit> && git push origin app/v0.1.0
    ```
 
 The workflow "Web App Image" then publishes the images `0.1.0` and `latest`, and makes the GitHub release with the text of
