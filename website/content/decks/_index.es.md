@@ -18,6 +18,7 @@ Aprende otros idiomas si hablas español.
 
 - [Alemán (ES a DE) | 625 palabras](es-to-de-625) (0.2.0 - 2025-01-22)
 - [Español | Español en frases](es-to-es-sentences) (sin publicar)
+- [Holandés (ES a NL) | 625 palabras](es-to-nl-625) (sin publicar)
 - [Inglés (ES a EN) | 625 palabras](es-to-en-625) (0.2.0 - 2025-01-22)
 
 ## English Decks
