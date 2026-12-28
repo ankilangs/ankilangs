@@ -442,6 +442,19 @@ test("without an account: shortcuts and IPA stay in the browser", async ({
   await expect(card.locator("pre")).toContainText("/");
   await page.keyboard.press("j");
   await expect(title).toHaveText(first);
+
+  // "?" explains how to switch them on, but not while somebody types.
+  const hint = page.getByText("Keyboard shortcuts are off.");
+  await page.getByLabel("Search").press("?");
+  await expect(page.getByLabel("Search")).toHaveValue("?");
+  await expect(hint).toHaveCount(0);
+  await page.getByLabel("Search").fill("");
+  await page.getByLabel("Search").blur();
+  await page.keyboard.press("?");
+  await expect(hint).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(hint).toHaveCount(0, { timeout: 7000 });
+
   await page.getByRole("button", { name: "Shortcuts: off" }).click();
   await expect(page.getByText("Add a word")).toHaveCount(0);
   await page.getByRole("switch").check();

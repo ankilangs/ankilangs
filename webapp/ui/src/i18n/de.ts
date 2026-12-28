@@ -660,6 +660,8 @@ const messages: Messages = {
   "Use keyboard shortcuts": "Tastenkürzel benutzen",
   "Shortcuts: on": "Tastenkürzel: an",
   "Shortcuts: off": "Tastenkürzel: aus",
+  "Keyboard shortcuts are off. To switch them on, click “{button}” at the top.":
+    "Tastenkürzel sind aus. Zum Einschalten klick oben auf „{button}“.",
   "One key instead of a click. With many cards or words, this is a lot faster.":
     "Eine Taste statt eines Klicks. Bei vielen Karten oder Wörtern ist das viel schneller.",
   "On every page: {key} shows this list.":

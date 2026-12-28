@@ -659,6 +659,8 @@ const messages: Messages = {
   "Use keyboard shortcuts": "Utiliser les raccourcis clavier",
   "Shortcuts: on": "Raccourcis : oui",
   "Shortcuts: off": "Raccourcis : non",
+  "Keyboard shortcuts are off. To switch them on, click “{button}” at the top.":
+    "Les raccourcis clavier sont désactivés. Pour les activer, cliquez en haut sur « {button} ».",
   "One key instead of a click. With many cards or words, this is a lot faster.":
     "Une touche au lieu d’un clic. Avec beaucoup de cartes ou de mots, c’est beaucoup plus rapide.",
   "On every page: {key} shows this list.":

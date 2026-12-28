@@ -437,6 +437,7 @@ Many reviewers do not expect that a single key does something, and a wrong `C` c
 in the dialog "Shortcuts", in the help or in the profile. The admin can do it for a person.
 
 - **The button "Shortcuts: off" is in the bar of every page** on a computer. A switch only in the settings would not be found.
+- **The key `?` works also without shortcuts**: a short message tells how to switch them on.
 - **Buttons show their key only if shortcuts are on.**
 - **`Esc`, and the arrows, `Enter` and `Tab` in the table always work**, because everybody expects them there.
 

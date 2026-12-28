@@ -6,6 +6,7 @@ import { useStore } from "../lib/store";
 import { Dialog } from "./Dialog";
 import { Icon } from "./Icon";
 import { useKeys, useShortcuts } from "./keys";
+import { toast } from "./toast";
 
 /** The key on a button. Only for people who use shortcuts. */
 export const Key = ({ children }: { children: ReactNode }) =>
@@ -157,7 +158,15 @@ export function ShortcutsButton({ group }: { group: KeyGroup }) {
   const on = useShortcuts();
   const level = useLevel();
   const [open, setOpen] = useState(false);
-  useKeys({ "?": () => setOpen(true) });
+  // Also without shortcuts, for people who expect them. No action in the toast: it must go away soon.
+  const explain = () =>
+    toast(
+      t(
+        "Keyboard shortcuts are off. To switch them on, click “{button}” at the top.",
+        { button: t("Shortcuts: off") },
+      ),
+    );
+  useKeys({ "?": () => (on ? setOpen(true) : explain()) }, true, true);
   return (
     <>
       <button
