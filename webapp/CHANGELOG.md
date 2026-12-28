@@ -15,6 +15,7 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 - Up to three messages show at the same time, so a new message does not hide "Undo" of the one before.
 - The help explains better why a phrase such as "good morning" is one concept.
 - After listening, two buttons have clearer names: "No, don't confirm" and "Continue with review".
+- A recording shows the name of the reviewer only if they entered a name for the credits. If not, it is from "a volunteer".
 
 ## 0.3.0 - 2026-12-27
 

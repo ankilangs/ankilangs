@@ -235,6 +235,7 @@ def test_shortcuts_are_off_and_the_admin_can_switch_them(server, admin, ana):
 def test_a_removed_name_changes_nothing_of_others(server, admin, ana):
     """People select their name for the credits, so it can be the one of somebody else."""
     dieter = server.person("Dieter", "de_de")
+    dieter.http.patch("/api/session", json={"credit_name": "Dieter"})
     word = server.word("de_de", "die Katze")
     upload = server.store.media.stage(b"mp3")
     op = {"op": "set_audio", "word": word.id, "upload": upload, "old": word.audio}
@@ -248,6 +249,7 @@ def test_a_removed_name_changes_nothing_of_others(server, admin, ana):
 
 
 def test_a_removed_name_is_gone_from_sentences_and_undo(server, admin, ana):
+    ana.http.patch("/api/session", json={"credit_name": "Ana M."})
     upload = server.store.media.stage(b"mp3")
     ana.send({"op": "set_sentence_audio", "note": "s0001", "upload": upload, "old": ""})
     assert "Ana" in server.data.sentence_decks["es_gaps"].notes["s0001"].audio_source

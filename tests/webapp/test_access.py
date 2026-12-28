@@ -290,9 +290,18 @@ def test_reviewers_cannot_invent_the_source_of_a_recording(server, ana):
     word = server.word("es_es", "el gato")
     upload = server.store.media.stage(b"mp3")
     op = {"op": "set_audio", "word": word.id, "upload": upload, "old": word.audio}
+    ana.http.patch("/api/session", json={"credit_name": "Ana M."})
     ana.send(op | {"source": "https://example.org"})
     source = server.data.words[word.id].audio_source
-    assert source == "Recording: Ana (CC BY-SA 4.0)"
+    assert source == "Recording: Ana M. (CC BY-SA 4.0)"
+
+
+def test_recordings_do_not_show_the_name_of_the_account(server, ana):
+    word = server.word("es_es", "el gato")
+    upload = server.store.media.stage(b"mp3")
+    ana.send({"op": "set_audio", "word": word.id, "upload": upload, "old": word.audio})
+    source = server.data.words[word.id].audio_source
+    assert source == "Recording: a volunteer (CC BY-SA 4.0)"
 
 
 def test_uploads_are_not_in_shared_caches(server, ana):

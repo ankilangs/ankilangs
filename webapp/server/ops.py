@@ -362,7 +362,8 @@ def _keep_audio(ctx: Context, upload: str, locale: str, label: str) -> str:
 
 def _audio_source(ctx: Context, given: str) -> str:
     """Only `al-tools` says where a recording is from. A reviewer sends their own."""
-    who = ctx.account["credit_name"] or ctx.account["name"]
+    # The source is public. The name of the account is not.
+    who = ctx.account["credit_name"] or "a volunteer"
     return (_clean(given) if ctx.is_admin else "") or f"Recording: {who} (CC BY-SA 4.0)"
 
 
