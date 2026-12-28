@@ -21,10 +21,12 @@ def _store(config: Config) -> Store:
     )
 
 
-def _import(config: Config, source: Path) -> None:
+def _import(config: Config, source: Path, with_checks: bool = True) -> None:
     """Fill an empty database from the copy in Git."""
     store = _store(config)
     data = data_files.read(source / "data")
+    if not with_checks:
+        data.checked.clear()
     store.fill(data)
     for folder, target in (("audio", store.media.audio), ("imgs", store.media.images)):
         for file in sorted((source / "media" / folder).rglob("*")):

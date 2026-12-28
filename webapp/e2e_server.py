@@ -66,7 +66,8 @@ def main() -> None:
             smtp=Smtp("127.0.0.1", smtp_port, "none", "", "", "app@example.org"),
             mail_to=(ADMIN_MAIL,),
         )
-        _import(config, Path("src"))
+        # A deck opens at the first card that nobody checked. New checks must not change the tests.
+        _import(config, Path("src"), with_checks=False)
         app = create_app(config)
         accounts = app.state.accounts
 
