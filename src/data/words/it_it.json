@@ -616,7 +616,7 @@
   "w04923": {"text": "tu", "main": ["c0628"], "ipa": "/tu/", "audio": "al_it_it_you_singular.mp3", "audio_source": "Google Cloud TTS\nVoice: it-IT-Journey-O", "sha256": "a98070620a58b0565087a915985e45809f331d38abbcbf46568d6590689f8ed7"},
   "w04924": {"text": "giovane", "main": ["c0629"], "ipa": "/ˈdʒovane/", "audio": "al_it_it_young.mp3", "audio_source": "Google Cloud TTS\nVoice: it-IT-Journey-F", "sha256": "3dc1364103ab811d1fb999663b8d8868dc9348ff38ccc58779f23f0ff8191309"},
   "w11433": {"text": "Ciao.", "main": ["c0630"], "ipa": "/ˈtʃao/"},
-  "w11434": {"text": "Buongiorno.", "main": ["c0631"], "ipa": "/ˌbwɔnˈdʒorno/"},
+  "w11434": {"text": "Buongiorno.", "main": ["c0631", "c0949"], "ipa": "/ˌbwɔnˈdʒorno/"},
   "w11435": {"text": "Buon pomeriggio.", "main": ["c0632"], "ipa": "/ˌbwɔn pomeˈriddʒo/"},
   "w11436": {"text": "Buonasera.", "main": ["c0633"], "ipa": "/ˌbwɔnaˈseːra/"},
   "w11437": {"text": "Buonanotte.", "main": ["c0634"], "ipa": "/ˌbwɔnaˈnɔtte/"},

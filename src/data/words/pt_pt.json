@@ -615,7 +615,7 @@
   "w08592": {"text": "tu", "main": ["c0628"], "ipa": "/tu/", "audio": "al_pt_pt_you_singular.mp3", "audio_source": "Google Cloud TTS\nVoice: pt-PT-Standard-D", "sha256": "95bb8764d43a670ef739f6d1a79121507bd89550ba79417f4b3cd5ef5a9586b3"},
   "w08593": {"text": "jovem", "main": ["c0629"], "ipa": "/ˈʒɔvɐ̃j/", "audio": "al_pt_pt_young.mp3", "audio_source": "Google Cloud TTS\nVoice: pt-PT-Standard-F", "sha256": "0ef7a27ccb5ad42a3cca2221710e7ebc5c85c2717780ed2242fc06c2dde966d6"},
   "w11533": {"text": "Olá.", "main": ["c0630"], "ipa": "/ɔˈla/"},
-  "w11534": {"text": "Bom dia.", "main": ["c0631"], "ipa": "/bõ ˈdiɐ/"},
+  "w11534": {"text": "Bom dia.", "main": ["c0631", "c0949"], "ipa": "/bõ ˈdiɐ/"},
   "w11535": {"text": "Boa tarde.", "main": ["c0632"], "ipa": "/ˈboɐ ˈtaɾdɨ/"},
   "w11536": {"text": "Boa noite.", "main": ["c0633", "c0634"], "ipa": "/ˈboɐ ˈnojtɨ/"},
   "w11537": {"text": "Adeus.", "main": ["c0635"], "ipa": "/ɐˈdewʃ/"},
