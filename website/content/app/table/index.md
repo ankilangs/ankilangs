@@ -56,8 +56,9 @@ each page. Some examples:
 | Where | Key | What it does |
 |---|---|---|
 | Listen | `X` | This word is wrong |
-| Listen | `Space` | Pause, go on |
+| Listen | `Space` or `P` | Pause, go on |
 | Cards | `C` | It is right, go to the next card |
 | Cards | `Space` | Show or hide the answers |
+| Cards | `P` | Play the audio of all cards, or pause |
 | Table | arrow keys, `Enter` | Move, edit (also without shortcuts) |
 | Table | `T`, `A`, `X` | The text is right, the audio is right, something is wrong |

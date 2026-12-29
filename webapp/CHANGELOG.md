@@ -11,8 +11,9 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
   on the website.
 - `python -m webapp.server add-decks` also adds missing decks of words, with their GUIDs.
 - `/decks?language=es` shows visitors without an account only the decks to learn Spanish. The website links to it.
-- "Play all" on the page of a deck plays the audio of all cards in order, from the selected card. The shortcut is P. Pause and speed are the
-  ones of the listening page.
+- "Play all" on the page of a deck plays the audio of all cards in order, from the selected card. The button next to it changes speed and
+  pause, also for the listening page. The shortcuts are P, S, + and −.
+- The key P plays or pauses the audio on all pages: also when you listen to words, and in the table. Space works there as before.
 - An admin selects the rights of a new API key: all that an admin can do, or only what a reviewer of some languages can do, with
   `al-tools audio` for these languages. A key can also end after some days. Existing keys do not change.
 

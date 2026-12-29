@@ -666,6 +666,9 @@ const messages: Messages = {
   "It is right. Go to the next card": "Está bien. Pasar a la tarjeta siguiente",
   "Next card, without a check": "Tarjeta siguiente, sin revisar",
   "Play all": "Reproducir todo",
+  "Speed and pause": "Velocidad y pausa",
+  "These settings are also for “Listen to words”.":
+    "Estos ajustes también valen para «Escuchar palabras».",
   "Play the audio of all cards": "Reproducir el audio de todas las tarjetas",
   "Play the audio of all cards in order, or pause":
     "Reproducir el audio de todas las tarjetas en orden, o pausar",

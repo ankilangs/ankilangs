@@ -144,8 +144,8 @@ GET    /api/export                 public: JSON, and names and hashes of the aud
 - Copy from UH: key table, command palette (`Ctrl+K`), help (`?`), undo (`u`), card preview.
 - Shortcuts are off by default (decision 54). `useKeys` checks this, and `<Key>` shows a key on a button.
 - Help: the page `/help`, and `<HelpTip>`, a (?) with a short text next to what it explains.
-- Listening screen (stream): tap or click marks a word. `X` wrong, `←` back or move the mark, `Space` pause, `R`
-  repeat. `X` in the first 0.4 s of a word counts for the word before. The next words load in advance.
+- Listening screen (stream): tap or click marks a word. `X` wrong, `←` back or move the mark, `Space` or `P` pause,
+  `R` repeat. `P` plays or pauses on all pages: `Space` shows the answers on the cards, as in Anki. `X` in the first 0.4 s of a word counts for the word before. The next words load in advance.
 - Table (spreadsheet): draw only the visible rows. A move of the cursor redraws two cells, so it stays under 50 ms
   with 18 languages.
 - **Test early on real phones,** above all iOS Safari: automatic play after the first tap, screen stays on

@@ -1,7 +1,7 @@
 import { t } from "../lib/i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { messageOf } from "../lib/api";
-import { useSettings } from "../lib/app";
+import { saveSettings, useSettings } from "../lib/app";
 import {
   audioPath,
   keepAwake,
@@ -12,7 +12,10 @@ import {
   unlockSound,
 } from "../review/player";
 import { DEFAULTS } from "../review/session";
-import { Icon } from "../ui/Icon";
+import { nextSpeed, SoundSliders } from "../review/SoundSettings";
+import { Dialog } from "../ui/Dialog";
+import { Icon, IconButton } from "../ui/Icon";
+import { useKeys } from "../ui/keys";
 import { Key } from "../ui/Shortcuts";
 import { toast } from "../ui/toast";
 
@@ -121,22 +124,63 @@ export function usePlayAll(
   return { playing, sound, possible, toggle, stop };
 }
 
+/** The button, its settings, and the keys for both. They are the same as on the listening page. */
 export function PlayAllButton({ all }: { all: PlayAll }) {
+  const { pause = DEFAULTS.pause, speed = DEFAULTS.speed } = useSettings();
+  const [settings, setSettings] = useState(false);
+  const openSettings = () => {
+    all.stop();
+    setSettings(true);
+  };
+  const changeSpeed = (direction: 1 | -1) =>
+    saveSettings({ speed: nextSpeed(speed, direction) });
+  useKeys({
+    p: all.toggle,
+    s: openSettings,
+    "+": () => changeSpeed(1),
+    "-": () => changeSpeed(-1),
+  });
   const label = all.playing ? t("Pause") : t("Play the audio of all cards");
   return (
-    <button
-      type="button"
-      className="btn small"
-      aria-label={label}
-      title={label}
-      disabled={!all.possible && !all.playing}
-      onClick={all.toggle}
-    >
-      <Icon name={all.playing ? "pause" : "play"} />
-      <span className="notphone">
-        {all.playing ? t("Pause") : t("Play all")}
-      </span>{" "}
-      <Key>P</Key>
-    </button>
+    <>
+      <button
+        type="button"
+        className="btn small"
+        aria-label={label}
+        title={label}
+        disabled={!all.possible && !all.playing}
+        onClick={all.toggle}
+      >
+        <Icon name={all.playing ? "pause" : "play"} />
+        <span className="notphone">
+          {all.playing ? t("Pause") : t("Play all")}
+        </span>{" "}
+        <Key>P</Key>
+      </button>
+      <IconButton
+        icon="gear"
+        label={t("Speed and pause")}
+        shortcut="S"
+        className="plain"
+        onClick={openSettings}
+      />
+      {settings && (
+        <Dialog title={t("Speed and pause")} onClose={() => setSettings(false)}>
+          <div className="stack">
+            <SoundSliders pause={pause} speed={speed} onChange={saveSettings} />
+            <p className="muted">
+              {t("These settings are also for “Listen to words”.")}
+            </p>
+            <button
+              type="button"
+              className="btn primary"
+              onClick={() => setSettings(false)}
+            >
+              {t("Done")}
+            </button>
+          </div>
+        </Dialog>
+      )}
+    </>
   );
 }

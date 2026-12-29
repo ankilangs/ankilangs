@@ -27,6 +27,8 @@ const KEY_GROUPS: Record<KeyGroup, [title: string, rows: Row[]]> = {
       [["→", "J"], msg("Next card, without a check"), 1],
       [["←", "K"], msg("Card before")],
       [["P"], msg("Play the audio of all cards in order, or pause"), 1],
+      [["+", "−"], msg("Faster, slower"), 1],
+      [["S"], msg("Speed and pause"), 1],
       [["E"], msg("Edit, in a deck with its own notes"), 1],
       [["N"], msg("Add a word"), 1],
       [["/"], msg("Search")],
@@ -36,7 +38,7 @@ const KEY_GROUPS: Record<KeyGroup, [title: string, rows: Row[]]> = {
     msg("Listen to words"),
     [
       [["X"], msg("This word is wrong"), 1],
-      [[msg("Space")], msg("Pause, go on"), 1],
+      [[msg("Space"), "P"], msg("Pause, go on"), 1],
       [["R"], msg("Repeat"), 1],
       [["←"], msg("Back, or move the mark to the word before"), 1],
       [["→"], msg("Next word"), 1],
@@ -48,7 +50,7 @@ const KEY_GROUPS: Record<KeyGroup, [title: string, rows: Row[]]> = {
   table: [
     msg("Table"),
     [
-      [[msg("Space")], msg("Play the audio")],
+      [[msg("Space"), "P"], msg("Play the audio")],
       [["R"], msg("Record or upload audio"), 1],
       [["I"], msg("Edit the IPA"), 1],
       [["T"], msg("The text is right"), 1],

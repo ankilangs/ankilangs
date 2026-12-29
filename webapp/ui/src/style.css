@@ -1810,6 +1810,19 @@ table.example.concepts th:first-child {
     display: none;
   }
 }
+/* A small phone has no room for the name of the deck next to all buttons: they get their own line. */
+@media (max-width: 480px) {
+  .deckbar {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  .deckbar .decktitle {
+    flex: 1 1 0;
+  }
+  .deckbar .grow {
+    flex: 0 0 100%;
+  }
+}
 .deckline.public {
   grid-template-columns: minmax(0, 1fr) auto;
 }

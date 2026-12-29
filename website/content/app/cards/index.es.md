@@ -28,7 +28,7 @@ La mayoría de las palabras tiene cuatro tarjetas. Esto es lo que hace quien apr
 
 Desactiva **Mostrar las respuestas** para ver solo las preguntas, como quien aprende.
 
-Haz clic en **Reproducir todo**, arriba, para oír todas las tarjetas de la lista, una tras otra. Un clic en otra tarjeta sigue desde ahí.
+Haz clic en **Reproducir todo**, arriba, para oír todas las tarjetas de la lista, una tras otra. Un clic en otra tarjeta sigue desde ahí. El botón de al lado cambia la velocidad y la pausa.
 
 ## Decidir
 

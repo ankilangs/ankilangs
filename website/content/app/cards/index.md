@@ -28,7 +28,7 @@ Most words have four cards. This is what the learner does with them:
 
 Switch **Show the answers** on or off to see the questions alone, like a learner.
 
-Click **Play all** at the top to hear all cards of the list, one after the other. A click on another card goes on from there.
+Click **Play all** at the top to hear all cards of the list, one after the other. A click on another card goes on from there. The button next to it changes the speed and the pause.
 
 ## Decide
 

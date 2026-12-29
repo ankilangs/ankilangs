@@ -16,8 +16,8 @@ import { IconButton } from "../ui/Icon";
 import { HelpTip } from "../ui/HelpTip";
 import { ShortcutsButton } from "../ui/Shortcuts";
 import { useKeys, useShortcuts } from "../ui/keys";
-import { toast } from "../ui/toast";
 import { averageSeconds, currentSeconds, keepAwake } from "./player";
+import { nextSpeed, Slider, SoundSliders } from "./SoundSettings";
 import { secondsLeft, type Options, type ReviewSession } from "./session";
 
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -79,23 +79,18 @@ export function Listen({
     session.pause();
     setSettings(true);
   };
-  const changeSpeed = (step: number) => {
-    const speed = Math.min(
-      1.8,
-      Math.max(0.6, +(session.options.speed + step).toFixed(1)),
-    );
-    onOptions({ speed });
-    toast(t("Speed: {n} ×", { n: speed.toFixed(1) }));
-  };
+  const changeSpeed = (direction: 1 | -1) =>
+    onOptions({ speed: nextSpeed(session.options.speed, direction) });
   useKeys({
     x: session.markCurrent,
     Space: session.toggle,
+    p: session.toggle,
     r: session.repeat,
     ArrowLeft: session.back,
     ArrowRight: session.next,
     s: openSettings,
-    "+": () => changeSpeed(0.1),
-    "-": () => changeSpeed(-0.1),
+    "+": () => changeSpeed(1),
+    "-": () => changeSpeed(-1),
   });
   const playFrom = useCallback(
     (i: number) => {
@@ -346,39 +341,27 @@ function ListenSettings({
   onChange: (options: Partial<Options> & { show_ipa?: boolean }) => void;
   onClose: () => void;
 }) {
-  const slider = (
-    label: string,
-    key: keyof Options,
-    min: number,
-    max: number,
-    step: number,
-    show: (value: number) => string,
-  ) => (
-    <label>
-      {label}: {show(options[key])}
-      <input
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={options[key]}
-        onChange={(e) => onChange({ [key]: +e.target.value })}
-      />
-    </label>
-  );
   return (
     <Dialog title={t("Settings")} onClose={onClose}>
       <div className="stack">
-        {slider(t("Pause after a word"), "pause", 0, 3, 0.25, (v) => `${v} s`)}
-        {slider(t("Speed"), "speed", 0.6, 1.8, 0.1, (v) => `${v.toFixed(1)} ×`)}
-        {slider(
-          t("A late tap on ✗ counts for the word before"),
-          "late",
-          0,
-          1,
-          0.1,
-          (v) => (v ? t("in the first {n} s", { n: v }) : t("never")),
-        )}
+        <SoundSliders
+          pause={options.pause}
+          speed={options.speed}
+          onChange={onChange}
+        />
+        <Slider
+          label={t("A late tap on ✗ counts for the word before")}
+          text={
+            options.late
+              ? t("in the first {n} s", { n: options.late })
+              : t("never")
+          }
+          min={0}
+          max={1}
+          step={0.1}
+          value={options.late}
+          onChange={(late) => onChange({ late })}
+        />
         <label className="check">
           <input
             type="checkbox"

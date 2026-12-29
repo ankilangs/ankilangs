@@ -425,6 +425,7 @@ function Grid({
   };
   const shortcuts: Keys = {
     Space: () => say(word),
+    p: () => say(word),
     ...(mayEdit && {
       o: () => concept && onOpen(concept.id),
       m: nextMark,

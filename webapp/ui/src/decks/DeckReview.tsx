@@ -198,7 +198,6 @@ export default function DeckReview({ deckId }: { deckId: string }) {
     k: () => select(index - 1),
     "/": () => search.current?.select(),
     n: () => mayAdd && startAdding(),
-    p: all.toggle,
   });
 
   if (problem && !cards)
@@ -214,7 +213,7 @@ export default function DeckReview({ deckId }: { deckId: string }) {
   const open = notes.filter((n) => !n.checked).length;
   return (
     <Frame full keys="cards">
-      <div className="tools">
+      <div className="tools deckbar">
         <a
           {...link("/decks")}
           className="iconbtn plain"

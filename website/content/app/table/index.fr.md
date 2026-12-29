@@ -55,8 +55,9 @@ Vous vérifiez beaucoup de mots sur un ordinateur ? Cliquez en haut sur **Raccou
 | Où | Touche | Effet |
 |---|---|---|
 | Écoute | `X` | Ce mot est faux |
-| Écoute | `Espace` | Pause, continuer |
+| Écoute | `Espace` ou `P` | Pause, continuer |
 | Cartes | `C` | C’est juste, carte suivante |
 | Cartes | `Espace` | Montrer ou cacher les réponses |
+| Cartes | `P` | Écouter l’audio de toutes les cartes, ou mettre en pause |
 | Tableau | Flèches, `Entrée` | Se déplacer, modifier (aussi sans raccourcis) |
 | Tableau | `T`, `A`, `X` | Le texte est correct, l’audio est correct, quelque chose ne va pas |

@@ -704,6 +704,25 @@ test("play the audio of all cards in order", async ({ page }) => {
   await expect(start).toBeVisible();
   await expect(now).toHaveCount(0);
 
+  // The settings are the ones of the listening page.
+  await page.keyboard.press("p");
+  await page.keyboard.press("s");
+  const dialog = page.getByRole("dialog", { name: "Speed and pause" });
+  await expect(dialog.getByLabel("Pause after a word")).toHaveValue("0.25");
+  await dialog.getByLabel("Pause after a word").fill("0.5");
+  await dialog.getByRole("button", { name: "Done" }).click();
+  await expect(start).toBeVisible();
+  await page.keyboard.press("+");
+  await expect
+    .poll(async () => {
+      const answer = await page.request.get("/api/session");
+      const { account } = (await answer.json()) as {
+        account: { settings: { pause: number; speed: number } };
+      };
+      return account.settings;
+    })
+    .toMatchObject({ pause: 0.5, speed: 1.1 });
+
   // The next card must not take the form away.
   await start.click();
   await page.getByRole("button", { name: /^Comment/ }).click();
@@ -730,6 +749,21 @@ test("play the audio of all cards in order", async ({ page }) => {
   const log = () =>
     page.evaluate(() => (window as unknown as { sounds: string[] }).sounds);
   await expect.poll(async () => (await log()).at(-1)).toBe("ended");
+
+  // P plays on the other pages too.
+  await page.goto("/table");
+  await page.getByLabel("Search").fill("the chair");
+  await expect(page.getByText(/^1 of \d+$/)).toBeVisible();
+  await page.getByRole("gridcell").nth(2).click();
+  await page.keyboard.press("p");
+  await expect.poll(async () => (await log()).at(-1)).toBe("ended");
+  await page.goto("/review/es_es");
+  await page.getByRole("button", { name: /^Start/ }).click();
+  await expect(pause).toBeVisible();
+  await page.keyboard.press("p");
+  await expect(pause).toBeHidden();
+  await page.keyboard.press("p");
+  await expect(pause).toBeVisible();
 });
 
 test("an admin makes an API key with limited rights", async ({

@@ -209,7 +209,6 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
     j: () => select(index + 1),
     k: () => select(index - 1),
     "/": () => search.current?.select(),
-    p: () => !adding && all.toggle(),
   });
 
   if (problem && !cards)
@@ -243,7 +242,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
   };
   return (
     <Frame full keys="cards">
-      <div className="tools">
+      <div className="tools deckbar">
         <a
           {...link("/decks")}
           className="iconbtn plain"
