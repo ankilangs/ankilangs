@@ -1225,6 +1225,14 @@ function Columns({ onClose }: { onClose: () => void }) {
         >
           {t("All")}
         </button>
+        <button
+          type="button"
+          className="btn"
+          disabled={selected.length === 1}
+          onClick={() => setColumns(selected.slice(0, 1))}
+        >
+          {t("Only {language}", { language: languageName(selected[0] ?? "") })}
+        </button>
       </div>
     </Dialog>
   );

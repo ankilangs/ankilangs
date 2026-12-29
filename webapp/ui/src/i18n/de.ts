@@ -748,6 +748,7 @@ const messages: Messages = {
   "Language {n}": "Sprache {n}",
   "Nothing here.": "Hier ist nichts.",
   "Languages in the table": "Sprachen in der Tabelle",
+  "Only {language}": "Nur {language}",
   "The order is the order of your clicks.":
     "Die Reihenfolge ist die deiner Klicks.",
   "Word with several concepts": "Wort mit mehreren Konzepten",

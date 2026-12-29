@@ -11,6 +11,7 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 - The to-do list "Several words in one text" also shows texts with two genders (`el actor / la actriz`) and without spaces (`ai/ajo`).
 - One card for two meanings, such as "they" for a mixed group and a group of women: the hint says only what the meanings have in common.
 - The profile is wider on a desktop.
+- Admins can select all languages with one click, for a new account or API key. In the table, you can go back to one language with one click.
 
 ### Fixed
 

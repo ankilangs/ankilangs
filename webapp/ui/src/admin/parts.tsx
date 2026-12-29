@@ -17,9 +17,11 @@ export function LanguageChips({
   selected: string[];
   onChange: (locales: string[]) => void;
 }) {
+  const languages = useLanguages();
+  const all = languages.every((l) => selected.includes(l.locale));
   return (
     <div className="chips">
-      {useLanguages().map((l) => (
+      {languages.map((l) => (
         <label key={l.locale} className="chip">
           <input
             type="checkbox"
@@ -35,6 +37,13 @@ export function LanguageChips({
           {l.name}
         </label>
       ))}
+      <button
+        type="button"
+        className="btn small"
+        onClick={() => onChange(all ? [] : languages.map((l) => l.locale))}
+      >
+        {all ? "Unselect all" : "Select all"}
+      </button>
     </div>
   );
 }

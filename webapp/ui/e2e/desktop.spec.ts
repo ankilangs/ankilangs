@@ -535,6 +535,11 @@ test("without an account: the table is only to read", async ({ page }) => {
   await page.getByRole("button", { name: "Done" }).click();
   await page.reload();
   await expect(page.getByRole("columnheader")).toHaveCount(4);
+  await page.getByRole("button", { name: "Languages" }).click();
+  await page.getByRole("button", { name: "All", exact: true }).click();
+  await page.getByRole("button", { name: /^Only / }).click();
+  await page.getByRole("button", { name: "Done" }).click();
+  await expect(page.getByRole("columnheader")).toHaveCount(2);
   expect(refused).toEqual([]);
 });
 
@@ -800,8 +805,11 @@ test("an admin makes an API key with limited rights", async ({
   await dialog.getByLabel("For what?").fill("Correct a word");
   await dialog.getByRole("button", { name: "Make the key" }).click();
   await expect(dialog.getByRole("alert")).toContainText("one language");
-  for (const language of await dialog.getByRole("checkbox").all())
-    await language.check();
+  await dialog.getByRole("button", { name: "Select all" }).click();
+  await expect(dialog.getByLabel("French")).toBeChecked();
+  await dialog.getByRole("button", { name: "Unselect all" }).click();
+  await expect(dialog.getByLabel("French")).not.toBeChecked();
+  await dialog.getByRole("button", { name: "Select all" }).click();
   await dialog.getByLabel("How long does it work?").selectOption("1 day");
   await dialog.getByRole("button", { name: "Make the key" }).click();
   const key = await page.getByRole("textbox", { name: "API key" }).inputValue();
