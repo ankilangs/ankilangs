@@ -1,7 +1,7 @@
 # ADR-007: Concepts, Words and Card Rules
 
 ## Status
-In use (2026-12-26). Extends the storage part of [ADR-003](adr-003-sentences.md).
+In use (2026-12-26, gender and number forms: 2026-12-29). Extends the storage part of [ADR-003](adr-003-sentences.md).
 
 ## Context
 
@@ -14,21 +14,64 @@ language, and its name is an English word. Words and concepts do not match one t
 - 42 texts hold several words (`el barco; el buque`). The learner cannot learn them separately.
 - The 1,917 hints are written per deck, but only 478 are different per concept and source language.
 
+## What a concept is
+
+**A concept is a cluster of things, real or imaginary, that people by convention group together and label.** It is not a word, and
+it is not a dictionary entry.
+
+- **Nature does not make the groups.** No law of nature separates a chair from a table. There are objects between the two, and
+  people do not agree about them. We group them anyway, to talk to each other.
+- **The borders are not sharp, and that is normal.** "Blue" goes over into green and purple step by step, but most people understand it.
+  This is also true for abstract things, such as love.
+- **A word points to one or more concepts.** The love of a parent and the love of a couple are two concepts. Some languages have a word
+  for each. English uses "love" for both. That English has one word does not make them one concept.
+- **So a concept does not belong to a language.** Its English name in the app is only a label for us. Never decide from the English
+  word, or from the words of any one language, how many concepts there are.
+
+**The test: do the words point to different things?** Things are also people, groups, relations, situations and who speaks.
+
+| Words | Do they point to different things? | Concepts |
+|---|---|---|
+| `el profesor`, `la profesora` | Yes: a man, a woman | 2 |
+| `ellos`, `ellas` | Yes: a group with a man in it, a group of women | 2 |
+| `Obrigado.`, `Obrigada.` | Yes: a man thanks, a woman thanks | 2 |
+| `die Fahrkarte`, `die Eintrittskarte` | Yes: for travel, for an event | 2 |
+| `mein`, `meine` | No: the owner is the same. The form follows the noun next to it | 1, with an extra word |
+| "to mix", "to stir" | Almost the same for a beginner | 1, with an extra word |
+
+The last row shows that there is no perfect answer. We select the groups that help learners, see "Split a concept" below.
+
+This is near to ideas of Ludwig Wittgenstein (*Philosophical Investigations*): the things that we call "games" have no single common
+property, only "family resemblances" (§ 66–67), and a concept with "blurred edges" is still useful (§ 71). One difference: he
+warned against the idea that each word simply stands for a thing, and looked at how people use it (§ 1, § 43). "A word points to a concept"
+is thus a simple model for flashcards, not a theory of language. In psychology, the prototype theory of Eleanor Rosch is similar: a
+kitchen chair is a better example of a chair than a beanbag.
+
 ## Decision
 
-**A concept is what a person wants to say. Languages have words or phrases for it.** "Tengo frío" and "Mir
+**The data connects words to concepts, not words to words. A concept is what a person wants to say, and languages have words or phrases for it.** "Tengo frío" and "Mir
 ist kalt" are one concept, although no word matches.
 
 - **Concept:** neutral ID, English working name (only in the app), picture.
 - **Word:** a text with its sound in one language, with IPA and audio. It exists once, also if it has several
-  concepts. A phrase or sentence is a word in this sense. Gender forms (`el actor / la actriz`) are one word.
+  concepts. A phrase or sentence is a word in this sense. A text
+  never holds two words (`el actor / la actriz`).
 - **Link:** one main word per concept and language, and any number of extra words.
 - **Explanation:** one short text per concept and language ("unit of length"). It is the source of the hints.
 - **Deck:** one list of concepts and two languages. Hints and duplicates are calculated only inside a deck.
 
-**Split a concept only if a deck needs the difference.** Categories are never exactly equal: an armchair is a
+**Two concepts can exist without two entries in our data: split one only if a deck needs the difference.** Categories are never exactly equal: an armchair is a
 chair, but in German a "Sessel" and not a "Stuhl". A beginner needs only chair → Stuhl. A later deck adds
 "armchair", and only there the difference matters. So the level of the learner needs no feature.
+
+**Gender and number forms (#59): a different meaning gives two concepts. A different grammar form of the same meaning
+gives one concept with several words.**
+
+- **It is a different meaning if the words point to different people.** "Male teacher" and "female teacher" are two concepts. So are
+  a mixed group and a group of women (`ellos`, `ellas`), and a man and a woman who speak (`Obrigado.`, `Obrigada.`).
+- **It is only grammar if the form follows another word of the sentence.** `mein`, `meine` are one concept: `mein` is the main word,
+  `meine` an extra word.
+- A language with one word uses it for both concepts, and then the deck has one note. Its hint says only what both have in common.
 
 ### Card rules
 
@@ -38,6 +81,7 @@ chair, but in German a "Sessel" and not a "Stuhl". A beginner needs only chair �
 |---|---|---|
 | Two concepts, same words in both languages | `Himmel` ↔ `cielo` | One note, no hint |
 | Two concepts, one language has two words | the sky, heaven ↔ `el cielo` | Two notes, hints where the word is unclear |
+| Two concepts, same text in the source language | the teacher ↔ `el profesor`, `la profesora` | Two notes with a Pronunciation hint. The answer also shows the explanation ("female") |
 | Extra word in the target language | the ship ↔ `el barco`, `el buque` | Full note for `el barco`. Its answer says "Also correct: el buque". Small note (Reading, Listening) for `el buque` |
 | Rare extra word | an admin switches the test of `el buque` off | Full note only. It still says "Also correct: el buque" |
 | No own word in both languages | "you two" (Arabic) in EN → ES | Not in the deck (#97) |
@@ -99,7 +143,5 @@ chair, but in German a "Sessel" and not a "Stuhl". A beginner needs only chair �
 - A correction of a word or an explanation improves all decks that use it.
 - A new deck between two existing languages needs mainly a review of its cards.
 - A split affects all languages, so only admins do it.
-- 19 texts with several words, which are not gender forms, must be split by hand. Until then, their words are
-  tested together. Some are two concepts:
-  `die Fahrkarte / die Eintrittskarte` (travel, event), `hablar / decir` (to speak, to say).
-- Solves #15 (partly), #20, #56, #57, #75, #97. Decides #58 and #59: gender forms stay in one text.
+- About 260 texts with two words are split by a script (`scripts/issue_59/`). A new one goes on the to-do list of the app.
+- Solves #15 (partly), #20, #56, #57, #75, #97. Decides #58 and #59.

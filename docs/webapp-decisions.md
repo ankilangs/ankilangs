@@ -351,7 +351,7 @@ audio, no native speaker has checked them, and they are not released.
 - **Dutch "geneesmiddel" became "het medicijn"**, as a native speaker wrote in #127. Its recording already existed.
 - **Hints for 19 English words with several everyday meanings** (letter, court, note, to play, …) in all decks from English. They
   only help with the Pronunciation card: without one, "the letter" could also be "la letra".
-- **Spanish feminine forms** in one text, as ADR-007 says. German, French, Italian and Portuguese
+- **Spanish feminine forms** in one text. #59 changed this later, see [ADR-007](adr-007-concept-model.md). German, French, Italian and Portuguese
   have them too (73 words, [data-review-2026-12.md](data-review-2026-12.md)). A reviewer checks the finished deck before its release.
 
 ### 44. Screenshots are made by a command

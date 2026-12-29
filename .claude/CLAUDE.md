@@ -45,6 +45,13 @@ To fix the pronunciation without a change of the text, set `tts_text` of the wor
 - **SSML**: set `tts_is_ssml`
 - **Other spelling** that the voice says correctly
 
+## Concepts
+**A concept is a cluster of real or imaginary things that people group together by convention. It is not a word, and no language decides it,
+also not English.** Words point to concepts. If two words point to different things (man/woman, mixed group/group of women, a man/a woman
+who speaks, travel/event), they are two concepts, also if English has one word. Only if the form follows another word of the sentence
+(`mein`/`meine`), it is one concept with an extra word. Never two words in one text (`a / b`). Read "What a concept is" in
+`docs/adr-007-concept-model.md` before you split, merge or make concepts.
+
 ## Hints System
 Hints disambiguate ambiguous words without revealing the translation. There are 4 card types, each with its own hint. The usual hint is the explanation of the concept, and the app shows it only on cards that need it:
 
