@@ -821,5 +821,6 @@
   "w15335": {"text": "bakeriet", "main": ["c0944"], "ipa": "/bɑːkəˈriːə/"},
   "w15353": {"text": "fabrikken", "main": ["c0945"], "ipa": "/fɑˈbrɪkːən/"},
   "w15371": {"text": "grensen", "main": ["c0946"], "ipa": "/ˈɡrɛnsən/"},
-  "w15389": {"text": "parkeringsplassen", "main": ["c0947"], "ipa": "/pɑrˈkeːrɪŋsˌplɑsːən/"}
+  "w15389": {"text": "parkeringsplassen", "main": ["c0947"], "ipa": "/pɑrˈkeːrɪŋsˌplɑsːən/"},
+  "w15407": {"text": "kalle på", "main": ["c0948"], "ipa": "/ˈkɑlːə poː/", "audio": "al_nb_no_to_summon.mp3", "audio_source": "Google gemini-3.8-flash-tts\nVoice: Achird", "sha256": "34ee987e622010aca8cf9b2477623e57f2f74bc29b3efb3a3813ee8f6066b16a"}
 }

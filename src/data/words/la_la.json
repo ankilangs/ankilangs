@@ -504,7 +504,7 @@
   "w06041": {"text": "aedificāre", "main": ["c0524"], "ipa": "/ae̯difiˈkaːre/"},
   "w06042": {"text": "ūrere", "main": ["c0525"], "ipa": "/ˈuːrere/"},
   "w06043": {"text": "emere", "main": ["c0526"], "ipa": "/ˈemere/"},
-  "w06044": {"text": "vocāre", "main": ["c0527"], "ipa": "/woˈkaːre/"},
+  "w06044": {"text": "vocāre", "main": ["c0948"], "ipa": "/woˈkaːre/"},
   "w06045": {"text": "portāre", "main": ["c0528"], "ipa": "/porˈtaːre/"},
   "w06046": {"text": "capere", "main": ["c0529", "c0825"], "ipa": "/ˈkapere/"},
   "w06047": {"text": "mundāre", "main": ["c0530"], "ipa": "/munˈdaːre/"},
@@ -811,5 +811,6 @@
   "w15333": {"text": "pistrīna", "main": ["c0944"], "ipa": "/pisˈtriːna/"},
   "w15351": {"text": "fabrica", "main": ["c0945"], "ipa": "/ˈfabrika/"},
   "w15369": {"text": "fīnis", "main": ["c0946"], "ipa": "/ˈfiːnis/"},
-  "w15387": {"text": "ārea statīva", "main": ["c0947"], "ipa": "/ˈaːrea staˈtiːwa/"}
+  "w15387": {"text": "ārea statīva", "main": ["c0947"], "ipa": "/ˈaːrea staˈtiːwa/"},
+  "w15400": {"text": "telephōnāre", "main": ["c0527"], "ipa": "/telefoːˈnaːre/"}
 }

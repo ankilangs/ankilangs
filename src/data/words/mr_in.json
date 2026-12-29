@@ -509,7 +509,7 @@
   "w06652": {"text": "बांधणे", "main": ["c0524"], "ipa": "/bɑːnd̪ʱɳe/", "audio": "al_mr_in_to_build.mp3", "audio_source": "Google Cloud TTS\nVoice: mr-IN-Standard-B", "sha256": "ba8c9a230df5a5d10f3d147310ae10487bdcfc57b95a8406080bf923677ee7b2"},
   "w06653": {"text": "जाळणे", "main": ["c0525"], "ipa": "/d͡ʒɑːɭɳe/", "audio": "al_mr_in_to_burn.mp3", "audio_source": "Google Cloud TTS\nVoice: mr-IN-Standard-B", "sha256": "abb0cdc20d2710adb4a0013507daf1b3198d9ecfc9b5328de3b2af11940eb39d"},
   "w06654": {"text": "खरेदी करणे", "main": ["c0526"], "ipa": "/kʰəɾeːd̪iː kəɾɳe/", "audio": "al_mr_in_to_buy.mp3", "audio_source": "Google Cloud TTS\nVoice: mr-IN-Standard-A", "sha256": "73c6e15a5465998b86744a20c08df1b5c3b9ffd02256930f8d1ef0c39ebc02fa"},
-  "w06655": {"text": "हाक मारणे", "main": ["c0527"], "ipa": "/ɦɑːk mɑːɾɳe/", "audio": "al_mr_in_to_call.mp3", "audio_source": "Google Cloud TTS\nVoice: mr-IN-Standard-A", "sha256": "27ee06ffca298328c6cb56f4c7c33b7c97ae47f8041685cc320f5b46b9db6169"},
+  "w06655": {"text": "हाक मारणे", "main": ["c0948"], "ipa": "/ɦɑːk mɑːɾɳe/", "audio": "al_mr_in_to_call.mp3", "audio_source": "Google Cloud TTS\nVoice: mr-IN-Standard-A", "sha256": "27ee06ffca298328c6cb56f4c7c33b7c97ae47f8041685cc320f5b46b9db6169"},
   "w06656": {"text": "वाहून नेणे", "main": ["c0528"], "ipa": "/ʋɑːɦuːn neːɳe/", "audio": "al_mr_in_to_carry.mp3", "audio_source": "Google Cloud TTS\nVoice: mr-IN-Standard-A", "sha256": "3c295a64193c1f10ddd61ac320e26064debb06745fca0d384aa66f842441ac8a"},
   "w06657": {"text": "पकडणे", "main": ["c0529"], "ipa": "/pəkəɖɳe/", "audio": "al_mr_in_to_catch.mp3", "audio_source": "Google Cloud TTS\nVoice: mr-IN-Standard-A", "sha256": "38d107fb036c20139bae6ca4ea5672e29775c339aa0d41feabfed8747f905eba"},
   "w06658": {"text": "स्वच्छ करणे", "main": ["c0530"], "ipa": "/sʋət͡ʃʰ kəɾɳe/", "audio": "al_mr_in_to_clean.mp3", "audio_source": "Google Cloud TTS\nVoice: mr-IN-Standard-B", "sha256": "97c2ad138ad4458a854c9528c3700b543393f9b81d1d5d0047533eb61f9d1f8d"},
@@ -809,5 +809,6 @@
   "w15334": {"text": "बेकरी", "main": ["c0944"], "ipa": "/beːkəɾiː/"},
   "w15352": {"text": "कारखाना", "main": ["c0945"], "ipa": "/kɑːɾkʰɑːnɑː/"},
   "w15370": {"text": "सीमा", "main": ["c0946"], "ipa": "/siːmɑː/"},
-  "w15388": {"text": "वाहनतळ", "main": ["c0947"], "ipa": "/ʋɑːɦənt̪əɭ/"}
+  "w15388": {"text": "वाहनतळ", "main": ["c0947"], "ipa": "/ʋɑːɦənt̪əɭ/"},
+  "w15401": {"text": "फोन करणे", "main": ["c0527"], "ipa": "/foːn kəɾɳeː/", "audio": "al_mr_in_to_call_2.mp3", "audio_source": "Google gemini-3.8-flash-tts\nVoice: Achird", "sha256": "9721c394dd2d38fc706c0e580ffaa56ce267d182a8bb5a9d2c3c4621437edea0"}
 }

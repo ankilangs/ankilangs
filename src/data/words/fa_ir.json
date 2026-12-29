@@ -509,7 +509,7 @@
   "w02985": {"text": "ساختن", "main": ["c0524", "c0822"], "ipa": "/sɒːxtæn/", "audio": "al_fa_ir_to_build.mp3", "audio_source": "Google Cloud TTS\nVoice: Achernar", "sha256": "341999ad178f01743b1bbe0c2d0f18fb30a48b260f1ba2203914cc1185f0789b"},
   "w02986": {"text": "سوزاندن", "main": ["c0525"], "ipa": "/suzɒːndæn/", "audio": "al_fa_ir_to_burn.mp3", "audio_source": "Google Cloud TTS\nVoice: Achird", "sha256": "2fec695b769cffa6d154a4d2992b3f5987963400092f9af692e886c76c21f408"},
   "w02987": {"text": "خریدن", "main": ["c0526"], "ipa": "/xæɾidæn/", "audio": "al_fa_ir_to_buy.mp3", "audio_source": "Google Cloud TTS\nVoice: Achird", "sha256": "8a409936961b41b9d6424767a10f8b458696f4e2184d84300412042c90306ddf"},
-  "w02988": {"text": "صدا زدن", "main": ["c0527"], "ipa": "/sedɒː zædæn/", "audio": "al_fa_ir_to_call.mp3", "audio_source": "Google Cloud TTS\nVoice: Achird", "sha256": "09e3f64801fb4ec37a5f1e46ea7f2a4de69f763931ce830399c9cce008f12af4"},
+  "w02988": {"text": "صدا زدن", "main": ["c0948"], "ipa": "/sedɒː zædæn/", "audio": "al_fa_ir_to_call.mp3", "audio_source": "Google Cloud TTS\nVoice: Achird", "sha256": "09e3f64801fb4ec37a5f1e46ea7f2a4de69f763931ce830399c9cce008f12af4"},
   "w02989": {"text": "حمل کردن", "main": ["c0528"], "ipa": "/hæml kæɾdæn/", "audio": "al_fa_ir_to_carry.mp3", "audio_source": "Google Cloud TTS\nVoice: Aoede", "sha256": "d420b20d0486baeeb8c3e9670c70df827a4cdfa660b9ee79e109d79a76b02b7e"},
   "w02990": {"text": "گرفتن", "main": ["c0529", "c0823"], "ipa": "/ɡeɾeftæn/", "audio": "al_fa_ir_to_catch.mp3", "audio_source": "Google Cloud TTS\nVoice: Achird", "sha256": "5c0c46daa5ed0623abc1ea12da579a53f5fbdb717c2f43f5a66fdad715d79d36"},
   "w02991": {"text": "تمیز کردن", "main": ["c0530"], "ipa": "/tæmiz kæɾdæn/", "audio": "al_fa_ir_to_clean.mp3", "audio_source": "Google Cloud TTS\nVoice: Achernar", "sha256": "7017ce129e43355b90ef0d7635d67542e2d2a3df10bf483b0c657592b2df6970"},
@@ -814,5 +814,6 @@
   "w15328": {"text": "نانوایی", "main": ["c0944"], "ipa": "/nɒːnvɒːji/"},
   "w15346": {"text": "کارخانه", "main": ["c0945"], "ipa": "/kɒːɾxɒːne/"},
   "w15364": {"text": "مرز", "main": ["c0946"], "ipa": "/mæɾz/"},
-  "w15382": {"text": "پارکینگ", "main": ["c0947"], "ipa": "/pɒːɾkinɡ/"}
+  "w15382": {"text": "پارکینگ", "main": ["c0947"], "ipa": "/pɒːɾkinɡ/"},
+  "w15397": {"text": "زنگ زدن", "main": ["c0527"], "ipa": "/zæŋɡ zædæn/", "audio": "al_fa_ir_to_call_2.mp3", "audio_source": "Google gemini-3.8-flash-tts\nVoice: Achird", "sha256": "b21d69b62b10a691a4e68da71e35628d30f04eb85de84951763c85751cdea623"}
 }

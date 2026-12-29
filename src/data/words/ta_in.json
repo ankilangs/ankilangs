@@ -505,7 +505,7 @@
   "w10937": {"text": "கட்ட", "main": ["c0524"], "ipa": "/kaʈʈa/", "audio": "al_ta_in_to_build.mp3", "audio_source": "Google Cloud TTS\nVoice: ta-IN-Standard-A", "sha256": "90b6678717426acd6e7afd84526546eea50710f2672895deca004e225a96bc29"},
   "w10938": {"text": "எரிக்க", "main": ["c0525"], "ipa": "/erikka/", "audio": "al_ta_in_to_burn.mp3", "audio_source": "Google Cloud TTS\nVoice: ta-IN-Standard-A", "sha256": "9bda3c6d514642909124fa680f496090fcc7ad4aa54c91e4250d71c04417e8bf"},
   "w10939": {"text": "வாங்க", "main": ["c0526"], "ipa": "/ʋaːŋɡa/", "audio": "al_ta_in_to_buy.mp3", "audio_source": "Google Cloud TTS\nVoice: ta-IN-Standard-A", "sha256": "9b77a26fbf31b67de8b177d7c68e8f40557408b64b80e6279e771cbf801edb82"},
-  "w10940": {"text": "அழைக்க", "main": ["c0527"], "ipa": "/aɻaikka/", "audio": "al_ta_in_to_call.mp3", "audio_source": "Google Cloud TTS\nVoice: ta-IN-Standard-A", "sha256": "9f0a399497cdb5f83d92dc5a7fa32136dd65e1360197be858f7058af0e41f8eb"},
+  "w10940": {"text": "அழைக்க", "main": ["c0948"], "ipa": "/aɻaikka/", "audio": "al_ta_in_to_call.mp3", "audio_source": "Google Cloud TTS\nVoice: ta-IN-Standard-A", "sha256": "9f0a399497cdb5f83d92dc5a7fa32136dd65e1360197be858f7058af0e41f8eb"},
   "w10941": {"text": "சுமக்க", "main": ["c0528"], "ipa": "/sumakka/", "audio": "al_ta_in_to_carry.mp3", "audio_source": "Google Cloud TTS\nVoice: ta-IN-Standard-A", "sha256": "2a5e77d5b079c1a0f6a1c0c839ed6807598985bb7715edf0a74c24ab4ad34044"},
   "w10942": {"text": "பிடிக்க", "main": ["c0529", "c0858"], "ipa": "/piɖikka/", "audio": "al_ta_in_to_catch.mp3", "audio_source": "Google Cloud TTS\nVoice: ta-IN-Standard-A", "sha256": "d635312740558762647673699aedee0f2bfeee171ed6aa9aa7eabf56f649332f"},
   "w10943": {"text": "சுத்தம் செய்ய", "main": ["c0530"], "ipa": "/suttam sejja/", "audio": "al_ta_in_to_clean.mp3", "audio_source": "Google Cloud TTS\nVoice: ta-IN-Standard-A", "sha256": "80101c299747e2c60da94dd3629dba4f1d32180dc524f4f166b27931b2e3fbd5"},
@@ -813,5 +813,6 @@
   "w15341": {"text": "பேக்கரி", "main": ["c0944"], "ipa": "/beːkkaɾi/"},
   "w15359": {"text": "தொழிற்சாலை", "main": ["c0945"], "ipa": "/toɻirtʃaːlai/"},
   "w15377": {"text": "எல்லை", "main": ["c0946"], "ipa": "/ellai/"},
-  "w15395": {"text": "வாகன நிறுத்துமிடம்", "main": ["c0947"], "ipa": "/ʋaːɡana niɾuttumiɖam/"}
+  "w15395": {"text": "வாகன நிறுத்துமிடம்", "main": ["c0947"], "ipa": "/ʋaːɡana niɾuttumiɖam/"},
+  "w15404": {"text": "போன் செய்ய", "main": ["c0527"], "ipa": "/poːn sejja/", "audio": "al_ta_in_to_call_2.mp3", "audio_source": "Google gemini-3.8-flash-tts\nVoice: Achird", "sha256": "7b44d7e390011fbe182a2506e4f16cc246bbd7fa89a78547a89fdba6afd2d788"}
 }
