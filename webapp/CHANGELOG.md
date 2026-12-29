@@ -3,6 +3,8 @@
 For users and for the person who hosts the app. Each change that they can notice adds a line to "Unreleased".
 A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use full URLs, because relative links do not work there.
 
+## Unreleased
+
 ## 0.6.0 - 2026-12-29
 
 ### Changed
