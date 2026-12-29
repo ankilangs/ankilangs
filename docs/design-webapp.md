@@ -142,14 +142,48 @@ GET    /api/export                 public: JSON, and names and hashes of the aud
 - Optimistic: the screen changes at once. Changes wait in a queue in the browser (IndexedDB) until the server
   accepts them.
 - Copy from UH: key table, command palette (`Ctrl+K`), help (`?`), undo (`u`), card preview.
-- Shortcuts are off by default (decision 54). `useKeys` checks this, and `<Key>` shows a key on a button.
+- Shortcuts are off by default (decision 54). `useKeys` checks this, and `<Key>` shows a key on a button. For the
+  meaning of each key, see [Keyboard shortcuts](#keyboard-shortcuts).
 - Help: the page `/help`, and `<HelpTip>`, a (?) with a short text next to what it explains.
 - Listening screen (stream): tap or click marks a word. `X` wrong, `←` back or move the mark, `Space` or `P` pause,
-  `R` repeat. `P` plays or pauses on all pages: `Space` shows the answers on the cards, as in Anki. `X` in the first 0.4 s of a word counts for the word before. The next words load in advance.
+  `R` repeat. `X` in the first 0.4 s of a word counts for the word before. The next words load in advance.
 - Table (spreadsheet): draw only the visible rows. A move of the cursor redraws two cells, so it stays under 50 ms
   with 18 languages.
 - **Test early on real phones,** above all iOS Safari: automatic play after the first tap, screen stays on
   (Wake Lock), recording (MediaRecorder), sound with a locked screen.
+
+### Keyboard shortcuts
+
+**Consistency is important: a key does the same on all pages.** People learn the keys once, and a key with another meaning
+can change data by mistake. Before you add a key, look here:
+
+1. Does the action exist on another page? Use its key.
+2. Is it a new action? Use a letter that is free on all pages.
+3. Update this table, the list in `ui/Shortcuts.tsx` (what people see) and the guide `website/content/app/table/`.
+
+| Key | Meaning | Listen | Cards | Table | Correct a word |
+|---|---|---|---|---|---|
+| `P` | Play or pause the audio | yes | all cards | yes | yes |
+| `Space` | Play or pause | yes | **shows the answers** | yes | stops a recording |
+| `+` `−` | Faster, slower | yes | yes | | |
+| `S` | Settings of the audio | yes | yes | | **the sound is wrong** |
+| `X` | It is wrong | yes | | yes | |
+| `C` | It is right, next card | | yes | **select the languages** | |
+| `T` | The text | | | is right | is wrong |
+| `A` | The audio is right | | | yes | |
+| `I` | The IPA | | | edit | is wrong |
+| `M` | | | | next mark of the to-do list | does not fit the meaning |
+| `R` | Record audio | **repeat** | | yes | yes |
+| `U` | Undo | | | yes | **upload a file** |
+| `E` | Edit the note | | yes | | |
+| `N` | New word or concept | | yes | yes | **nothing is wrong** |
+| `O` | Open the concept | | | yes | |
+| `←` `→` | Back, next | yes | yes, also `K` `J` | move | |
+| `/` | Search | | yes | yes | |
+| `?`, `Ctrl+K` | List of the keys, go to a page (admins) | yes | yes | yes | yes |
+
+**Bold** is an exception. `Space` shows the answers because it does so in Anki; `P` is the key that plays on all pages. The others are
+older than this rule. Do not add more.
 
 ## 6. Audio
 

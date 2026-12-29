@@ -17,6 +17,7 @@ type Level = 0 | 1 | 2;
 type Row = [keys: string[], text: string, from?: Level, to?: Level];
 export type KeyGroup = "cards" | "listen" | "table";
 
+/** A key does the same on all pages: see "Keyboard shortcuts" in docs/design-webapp.md. */
 const KEY_GROUPS: Record<KeyGroup, [title: string, rows: Row[]]> = {
   cards: [
     msg("Cards of a deck"),
