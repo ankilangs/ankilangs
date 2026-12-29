@@ -621,7 +621,7 @@
   "w01853": {"text": "young", "main": ["c0629"], "ipa": "/jʌŋ/", "audio": "al_en_us_young.mp3", "audio_source": "Google Cloud TTS\nVoice: en-US-Studio-O", "sha256": "3cd61977ad5969dad96a1c0109d92b786adf8c77571f93a4a0cca5e3dbb2b792"},
   "w11038": {"text": "Hello.", "main": ["c0630"]},
   "w11039": {"text": "Good morning.", "main": ["c0631"]},
-  "w11040": {"text": "Good afternoon.", "main": ["c0632"]},
+  "w11040": {"text": "Good afternoon.", "main": ["c0632", "c0949"]},
   "w11041": {"text": "Good evening.", "main": ["c0633"]},
   "w11042": {"text": "Good night.", "main": ["c0634"]},
   "w11043": {"text": "Goodbye.", "main": ["c0635"]},

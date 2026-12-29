@@ -612,7 +612,7 @@
   "w03699": {"text": "vous", "main": ["c0627"], "ipa": "/vu/", "audio": "al_fr_fr_you_plural_y_all.mp3", "audio_source": "Google Cloud TTS\nVoice: fr-FR-Studio-D", "sha256": "855f3fb31a2550ae00edc65ef3378cec0fe6a1e6d6769807995ba948d8a57b2a"},
   "w03700": {"text": "tu", "main": ["c0628"], "ipa": "/ty/", "audio": "al_fr_fr_you_singular.mp3", "audio_source": "Google Cloud TTS\nVoice: fr-FR-Studio-D", "sha256": "2d0691d3f25a56e9c7106fd41850fc259ca09d4450d9bd616ce994b1086868ed"},
   "w03701": {"text": "jeune", "main": ["c0629"], "ipa": "/ʒœn/", "audio": "al_fr_fr_young.mp3", "audio_source": "Google Cloud TTS\nVoice: fr-FR-Studio-D", "sha256": "a16f49199a9befa8d5f064d8fd7d0cb5f619cd03b67b3be43a61e28246a544f6"},
-  "w11235": {"text": "Bonjour.", "main": ["c0630", "c0631", "c0632"], "ipa": "/bɔ̃ʒuʁ/"},
+  "w11235": {"text": "Bonjour.", "main": ["c0630", "c0631", "c0632", "c0949"], "ipa": "/bɔ̃ʒuʁ/"},
   "w11236": {"text": "Bonsoir.", "main": ["c0633"], "ipa": "/bɔ̃swaʁ/"},
   "w11237": {"text": "Bonne nuit.", "main": ["c0634"], "ipa": "/bɔn nɥi/"},
   "w11238": {"text": "Au revoir.", "main": ["c0635"], "ipa": "/o ʁəvwaʁ/"},
