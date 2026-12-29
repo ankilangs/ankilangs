@@ -4,7 +4,6 @@ import pytest
 
 from al_tools.cards import (
     find_problems,
-    is_gender_pair,
     make_notes,
     note_fields,
 )
@@ -275,16 +274,52 @@ def test_language_without_audio_is_one_problem():
     assert [p.kind for p in problems if "audio" in p.kind] == ["language_without_audio"]
 
 
-@pytest.mark.parametrize(
-    ("text", "pair"),
-    [
-        ("Obrigado. / Obrigada.", True),
-        ("Enchanté. / Enchantée.", True),
-        ("Soy alérgico a eso. / Soy alérgica a eso.", True),
-        ("Voy a casa. / Voy a comer.", False),
-        ("Hola. / Hola.", False),
-        ("Hola. / Buenas.", False),
-    ],
-)
-def test_gender_forms_of_a_phrase_are_one_word(text, pair):
-    assert is_gender_pair(text) is pair
+def test_the_answer_says_which_of_two_concepts_with_the_same_source_text():
+    b = Builder()
+    b.concept("teacher m", en="the teacher", es="el profesor", explain={"en": "male"})
+    b.concept(
+        "teacher f", en="the teacher", es="la profesora", explain={"en": "female"}
+    )
+    b.concept("cat", en="the cat", es="el gato", explain={"en": "animal"})
+    man, woman, cat = make_notes(b.data, "deck")
+    assert (man.hints, man.notes) == ({PRONUNCIATION: "male"}, "male")
+    assert (woman.hints, woman.notes) == ({PRONUNCIATION: "female"}, "female")
+    assert (cat.hints, cat.notes) == ({}, "")
+
+
+def test_two_concepts_with_one_word_in_both_languages_stay_one_note():
+    b = Builder("en", "fa")
+    b.concept("teacher m", en="the teacher", fa="moallem", explain={"en": "male"})
+    b.concept("teacher f", en="the teacher", fa="moallem", explain={"en": "female"})
+    (note,) = make_notes(b.data, "deck")
+    assert (note.guid, note.hints, note.notes) == ("deck-c0001", {}, "")
+
+
+def test_hint_of_a_note_with_two_concepts_is_what_they_have_in_common():
+    b = Builder("en", "de")
+    b.concept("they m", en="they", de="sie", explain={"en": "plural, male or mixed"})
+    b.concept("they f", en="they", de="sie", explain={"en": "plural, only female"})
+    b.concept("she", en="she", de="sie", explain={"en": "one woman"})
+    they, she = make_notes(b.data, "deck")
+    assert they.hints == {READING: "plural", LISTENING: "plural"}
+    assert she.hints == {READING: "one woman", LISTENING: "one woman"}
+
+
+def test_two_concepts_that_sound_the_same_need_a_listening_hint():
+    b = Builder("en", "fr")
+    b.concept("friend m", en="the friend", fr="l'ami /la.mi/", explain={"en": "male"})
+    b.concept(
+        "friend f", en="the friend", fr="l'amie /la.mi/", explain={"en": "female"}
+    )
+    man, woman = make_notes(b.data, "deck")
+    assert man.hints == {LISTENING: "male", PRONUNCIATION: "male"}
+    assert woman.hints == {LISTENING: "female", PRONUNCIATION: "female"}
+
+
+def test_two_forms_of_one_concept_need_no_hint():
+    b = Builder("en", "fr")
+    b.concept("sorry", en="I'm sorry.", fr=["Désolé. /dezɔle/", "Désolée. /dezɔle/"])
+    full, small = make_notes(b.data, "deck")
+    assert (full.hints, full.notes) == ({}, "Also correct: Désolée.")
+    assert (small.hints, small.notes, small.small) == ({}, "", True)
+    assert not [p for p in find_problems(b.data, "deck") if p.kind.startswith("hint")]

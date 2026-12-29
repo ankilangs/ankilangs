@@ -98,8 +98,9 @@ Input: one deck with list L, source language S, target language T.
    - Reading: another note has the same word in T.
    - Listening: another note has the same word or the same IPA in T.
    - Spelling: never by rule.
+   - If a note of another concept has the same `Source Text`, `Notes` starts with the explanation: the answer says which one it is.
 6. **Hint text:** `replacement`, or the explanation in S plus `addition`. If the rule needs no hint, only
-   `addition` or `replacement` is shown.
+   `addition` or `replacement` is shown. For a note with several concepts, the explanation is the part that they have in common.
 7. **Problems** of the deck, as in the requirements (§6 Release).
 
 A small note uses a second note type of the deck: same fields and CSS, only Reading and Listening.
@@ -229,7 +230,7 @@ Done on 2026-12-26. The import made the new data from the CSV files:
 | 45 cards that need a pronunciation or reading hint and have none | To-do list |
 | 77 TTS overrides | 25. The other 52 are equal to the text |
 | 13,838 GUIDs | All stay |
-| 19 texts with several words, no gender forms | Stay one word and go on a to-do list. An admin splits them |
+| Texts with several words | Stay one word and go on a to-do list. An admin splits them (#59: `scripts/issue_59/`) |
 
 ## 9. Security
 

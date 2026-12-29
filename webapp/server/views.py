@@ -14,7 +14,6 @@ from al_tools.cards import (
     has_several_words,
     hint_problems,
     included_concepts,
-    is_gender_pair,
     note_fields,
 )
 from al_tools.i18n import get_card_type_name, get_language_name
@@ -373,7 +372,7 @@ def todo(store: Store, locales: list[str]) -> Row:
             add("ipa_outdated", concept, **at, text=f"for: {word.ipa_for}")
         elif not word.ipa:
             add("ipa_missing", concept, **at)
-        if has_several_words(word.text) and not is_gender_pair(word.text):
+        if has_several_words(word.text):
             add("several_words", concept, **at, text=word.text)
     needed: dict[tuple[str, str], None] = {}
     for deck in data.decks.values():

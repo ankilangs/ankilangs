@@ -97,6 +97,13 @@ def _joined(parts: Iterable[str], separator: str) -> str:
     return separator.join(dict.fromkeys(p for p in parts if p))
 
 
+def _common_explanation(explanations: list[str]) -> str:
+    """For `ils` and "sie": "plural, male" and "plural, female" together are only "plural"."""
+    parts = [[p.strip() for p in e.split(",")] for e in explanations if e]
+    common = [p for p in parts[0] if all(p in o for o in parts)] if parts else []
+    return ", ".join(common) or _joined(explanations, "; ")
+
+
 def included_concepts(data: Data, deck: DeckData) -> list[str]:
     """Rule 1: without excluded concepts, and those with no own word in both languages."""
     out = []
@@ -167,8 +174,8 @@ def _raw_notes(data: Data, deck: DeckData, also_correct: str) -> list[Note]:
             "concepts": concepts,
             "source_text": _joined(questions, SOURCE_SEPARATOR),
             "picture": with_picture.picture if with_picture else "",
-            "explanation": _joined(
-                (c.explanations.get(deck.source_locale, "") for c in owned), "; "
+            "explanation": _common_explanation(
+                [c.explanations.get(deck.source_locale, "") for c in owned]
             ),
             "question": questions[0],
             "priority": min((c.priority for c in owned if c.priority), default=""),
@@ -263,8 +270,8 @@ def make_notes(
         for card, text in _questions(note):
             for other in by_question[card, text]:
                 same = note.same_question.setdefault(card, [])
-                shared = set(other.concepts) & set(note.concepts)
-                if other is note or (other.deck != note.deck and shared):
+                # Two forms of one concept have the same answer: `désolé`, `désolée`.
+                if other is note or _share_concept(other, note):
                     continue
                 if card == LISTENING and _differ_in_sound(note, other, text):
                     continue
@@ -272,7 +279,22 @@ def make_notes(
                     same.append(other)
         note.same_question = {c: o for c, o in note.same_question.items() if o}
         note.hints = {c: h for c in note.cards if (h := _hint(deck, note, c))}
+    _explain_answers(notes)
     return notes
+
+
+def _share_concept(note: Note, other: Note) -> bool:
+    return not set(note.concepts).isdisjoint(other.concepts)
+
+
+def _explain_answers(notes: list[Note]) -> None:
+    """Rule 5: `la profesora` is "the teacher", as `el profesor`. The answer says which one."""
+    by_source: dict[str, list[Note]] = defaultdict(list)
+    for note in notes:
+        by_source[note.source_text].append(note)
+    for note in notes:
+        if any(not _share_concept(note, o) for o in by_source[note.source_text]):
+            note.notes = _joined((note.explanation, note.notes), "\n")
 
 
 def _hint(deck: DeckData, note: Note, card: str) -> str:
@@ -307,29 +329,8 @@ def note_fields(note: Note) -> list[str]:
 
 
 def has_several_words(text: str) -> bool:
-    """`el barco; el buque`. Also true for gender forms, which are one word (ADR-007)."""
-    return re.search(r";| / ", text) is not None
-
-
-def is_gender_pair(text: str) -> bool:
-    """`el actor / la actriz`, `nosotros / nosotras`."""
-    parts = re.split(r"\s*[;/]\s*", text)
-    if len(parts) != 2:
-        return False
-    first, second = parts
-    if text[-1] in ".!?":  # a phrase: `Obrigado. / Obrigada.`, `Enchanté. / Enchantée.`
-        words = first.rstrip(".!?").split(), second.rstrip(".!?").split()
-        if len(words[0]) != len(words[1]):
-            return False
-        # Also in the middle: `Soy alérgico a… / Soy alérgica a…`
-        different = [(m, f) for m, f in zip(*words, strict=True) if m != f]
-        return bool(different) and all(
-            f == m + "e" or (m[-1], f) == ("o", m[:-1] + "a") for m, f in different
-        )
-    if first.split()[0] in ("el", "o") and second.split()[0] in ("la", "a"):
-        same_start = first.split()[-1][:3] == second.split()[-1][:3]
-        return same_start
-    return first[:-2] == second[:-2] and first[-2:] in ("os", "to", "do")
+    """`el barco; el buque`, `el actor / la actriz`. Such a text must be split (ADR-007)."""
+    return re.search("[;/]", text) is not None
 
 
 def hint_problems(data: Data, notes: list[Note]) -> list[Problem]:

@@ -5,6 +5,12 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 
 ## Unreleased
 
+### Changed
+
+- If two cards have the same question, "the teacher" for `el profesor` and `la profesora`, the answer now says which one it is: "male".
+- The to-do list "Several words in one text" also shows texts with two genders (`el actor / la actriz`) and without spaces (`ai/ajo`).
+- One card for two meanings, such as "they" for a mixed group and a group of women: the hint says only what the meanings have in common.
+
 ## 0.5.0 - 2026-12-29
 
 ### New
