@@ -86,6 +86,24 @@ export async function playSound(url: string, speed = 1): Promise<boolean> {
   return finished;
 }
 
+/** Resolves true after this time, or false if a sound or `stopSound` came first. */
+export function silence(ms: number): Promise<boolean> {
+  stopSound();
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => resolve(true), ms);
+    end = () => {
+      clearTimeout(timer);
+      resolve(false);
+    };
+  });
+}
+
+/** Loads these files, so that they start at once later. */
+export function prepareSounds(names: string[]): void {
+  for (const name of names)
+    if (name) void load(audioPath(name)).catch(() => undefined);
+}
+
 /** Durations of the words that played, for "… minutes left". */
 const durations: number[] = [];
 export const averageSeconds = (): number =>
@@ -95,26 +113,14 @@ export const averageSeconds = (): number =>
 
 export const player: Player = {
   async play(word: ReviewWord, speed: number) {
-    if (!word.audio) {
-      stopSound();
-      return new Promise<boolean>((resolve) => {
-        const timer = setTimeout(() => resolve(true), READ_MS);
-        end = () => {
-          clearTimeout(timer);
-          resolve(false);
-        };
-      });
-    }
+    if (!word.audio) return silence(READ_MS);
     const complete = await playSound(audioPath(word.audio), speed);
     if (complete && element && Number.isFinite(element.duration))
       durations.push(element.duration);
     return complete;
   },
   stop: stopSound,
-  prepare(words) {
-    for (const word of words)
-      if (word.audio) void load(audioPath(word.audio)).catch(() => undefined);
-  },
+  prepare: (words) => prepareSounds(words.map((w) => w.audio ?? "")),
 };
 
 /** For the seconds of the current word on the bar. */

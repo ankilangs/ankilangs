@@ -663,3 +663,71 @@ test("an admin makes a new deck", async ({ page }) => {
   await expect(targets.filter({ hasText: "German" })).toHaveCount(1);
   await expect(targets.filter({ hasText: "Spanish" })).toHaveCount(0);
 });
+
+test("play the audio of all cards in order", async ({ page }) => {
+  await page.addInitScript(() => {
+    const log: string[] = [];
+    Object.assign(window, { sounds: log });
+    window.Audio = class extends Audio {
+      constructor() {
+        super();
+        for (const name of ["pause", "ended"])
+          this.addEventListener(name, () => log.push(name));
+      }
+    };
+  });
+  await signIn(page, info().reviewers[7]!, true);
+  await page.request.patch("/api/session", {
+    data: { settings: { pause: 0.25 } },
+  });
+  const title = page.getByRole("heading", { level: 1 });
+  const now = page.locator(".list .item.now");
+  const start = page.getByRole("button", { name: "Play the audio of all" });
+  const pause = page.getByRole("button", { name: "Pause", exact: true });
+
+  await page.goto("/decks/en_to_es_625");
+  const items = page.locator(".list .item");
+  await expect(items.first()).toHaveAttribute("aria-current", "true");
+  await page.keyboard.press("p");
+  await expect(items.first()).toHaveClass(/now/);
+  await expect(
+    page.getByRole("region", { name: "Listening" }).locator(".sound.now"),
+  ).toBeVisible();
+  await expect(items.nth(2)).toHaveClass(/now/);
+  await expect(now).toHaveCount(1);
+
+  // It goes on from another card, and the list follows.
+  await items.nth(20).click();
+  await expect(items.nth(22)).toHaveClass(/now/);
+  await expect(items.nth(22)).toBeInViewport();
+  await page.keyboard.press("p");
+  await expect(start).toBeVisible();
+  await expect(now).toHaveCount(0);
+
+  // The next card must not take the form away.
+  await start.click();
+  await page.getByRole("button", { name: /^Comment/ }).click();
+  await expect(start).toBeVisible();
+  const selected = await title.innerText();
+  await page.waitForTimeout(1500);
+  await expect(title).toHaveText(selected);
+
+  // Both words of each pair, until the last one.
+  await page.goto("/decks/en_to_de_minimal_pairs");
+  const buttons = page.getByRole("button", { name: /^Play “/ });
+  await start.click();
+  await expect(buttons.nth(0)).toHaveClass(/now/);
+  await expect(buttons.nth(1)).toHaveClass(/now/);
+  await expect(items.last()).toHaveClass(/now/);
+  await expect(start).toBeVisible();
+  await expect(now).toHaveCount(0);
+
+  // Another sound stops it, and is not stopped itself.
+  await start.click();
+  await expect(pause).toBeVisible();
+  await buttons.nth(1).click();
+  await expect(start).toBeVisible();
+  const log = () =>
+    page.evaluate(() => (window as unknown as { sounds: string[] }).sounds);
+  await expect.poll(async () => (await log()).at(-1)).toBe("ended");
+});

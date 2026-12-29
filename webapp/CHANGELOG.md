@@ -11,6 +11,8 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
   on the website.
 - `python -m webapp.server add-decks` also adds missing decks of words, with their GUIDs.
 - `/decks?language=es` shows visitors without an account only the decks to learn Spanish. The website links to it.
+- "Play all" on the page of a deck plays the audio of all cards in order, from the selected card. The shortcut is P. Pause and speed are the
+  ones of the listening page.
 
 ## 0.4.0 - 2026-12-28
 

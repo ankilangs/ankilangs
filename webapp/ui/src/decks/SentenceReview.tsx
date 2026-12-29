@@ -39,6 +39,7 @@ import { Key } from "../ui/Shortcuts";
 import { useKeys } from "../ui/keys";
 import { toast } from "../ui/toast";
 import { CardPreview } from "./CardPreview";
+import { PlayAllButton, usePlayAll } from "./PlayAll";
 import {
   AddLabel,
   AnswerSwitch,
@@ -142,6 +143,19 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
     setShowList(false);
     document.querySelector(".cardpage")?.scrollTo(0, 0);
   };
+  const all = usePlayAll(
+    useMemo(
+      () =>
+        notes.map((n) => ({
+          key: n.id,
+          sounds: n.recordings.map((r) => r.audio).filter(Boolean),
+        })),
+      [notes],
+    ),
+    index,
+    // Not `select`: on a phone, the open list and the place on the page stay.
+    (i) => notes[i] && setCurrent(notes[i].id),
+  );
   const send: Send = (title, ops, files, slot) => {
     const id = change(title, ops, { files });
     toast(
@@ -195,6 +209,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
     j: () => select(index + 1),
     k: () => select(index - 1),
     "/": () => search.current?.select(),
+    p: () => !adding && all.toggle(),
   });
 
   if (problem && !cards)
@@ -254,12 +269,14 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
           <a {...link("/help#decks")}>{t("More in the help")}</a>
         </HelpTip>
         <span className="grow" />
+        {!adding && <PlayAllButton all={all} />}
         {mayCheck && (
           <button
             type="button"
             className="btn small"
             aria-label={t(ADD[deck.kind])}
             onClick={() => {
+              all.stop();
               setAdding(true);
               setShowList(false);
             }}
@@ -283,6 +300,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
               aria-label={t("Filter")}
               value={filter}
               onChange={(e) => {
+                all.stop();
                 setFilter(e.target.value as Filter);
                 setCurrent("");
               }}
@@ -299,7 +317,10 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
               placeholder={t("Search")}
               aria-label={t("Search")}
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                all.stop();
+                setQuery(e.target.value);
+              }}
             />
           </div>
           <ul ref={list} className="list">
@@ -307,7 +328,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
               <li key={n.id}>
                 <button
                   type="button"
-                  className={n.subtitle ? "item two" : "item"}
+                  className={`item ${n.subtitle ? "two" : ""} ${n === note && all.playing ? "now" : ""}`}
                   aria-current={(!adding && n === note) || undefined}
                   onClick={() => select(i)}
                 >
@@ -340,6 +361,8 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
               send={send}
               mayEdit={mayCheck}
               onDeleted={() => setCurrent("")}
+              sound={all.sound}
+              onEdit={all.stop}
             />
           ) : (
             <p className="empty huge">
@@ -389,12 +412,18 @@ function NoteReview({
   send,
   mayEdit,
   onDeleted,
+  sound,
+  onEdit,
 }: {
   cards: SentenceCards;
   note: SentenceNote;
   send: Send;
   mayEdit: boolean;
   onDeleted: () => void;
+  /** The audio file that plays now */
+  sound: string;
+  /** The next note must not come before the person is ready. `useCallback` is necessary. */
+  onEdit: () => void;
 }) {
   const account = useAccount();
   const isAdmin = account.role === "admin";
@@ -407,6 +436,9 @@ function NoteReview({
     setPanel("");
     setRecording(undefined);
   };
+  useEffect(() => {
+    if (panel || recording) onEdit();
+  }, [panel, recording, onEdit]);
   const mayRecord = isAdmin || account.locales.includes(deck.target);
   useKeys(mayEdit && !panel ? { e: () => setPanel("edit") } : {});
 
@@ -426,6 +458,7 @@ function NoteReview({
     close();
   };
   const remove = async () => {
+    onEdit();
     const yes = await ask(
       t("Delete this note?"),
       [{ value: "yes", label: t("Delete"), bad: true }],
@@ -442,7 +475,9 @@ function NoteReview({
   return (
     <div className="stack">
       <div className="row">
-        <h1 {...textIn(deck.target)}>{note.title}</h1>
+        <h1 className={sound ? "now" : ""} {...textIn(deck.target)}>
+          {note.title}
+        </h1>
         {note.checked && <span className="badge">{t("checked")}</span>}
         {note.values.tags && <span className="badge">{note.values.tags}</span>}
         <AnswerSwitch answers={answer} />
@@ -498,6 +533,7 @@ function NoteReview({
               card={card}
               answer={answer}
               shown={shown}
+              sound={sound}
             />
           </section>
         ))}
@@ -586,7 +622,7 @@ function NoteReview({
               {r.audio && (
                 <button
                   type="button"
-                  className="btn"
+                  className={`btn ${sound === r.audio ? "now" : ""}`}
                   onClick={() => {
                     playSound(audioPath(r.audio)).catch((e) =>
                       toast(messageOf(e)),

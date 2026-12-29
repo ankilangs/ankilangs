@@ -663,6 +663,10 @@ const messages: Messages = {
   "Show or hide the answers": "Antworten zeigen oder verbergen",
   "It is right. Go to the next card": "Stimmt. Weiter zur nächsten Karte",
   "Next card, without a check": "Nächste Karte, ohne Prüfung",
+  "Play all": "Alle abspielen",
+  "Play the audio of all cards": "Das Audio aller Karten abspielen",
+  "Play the audio of all cards in order, or pause":
+    "Das Audio aller Karten nacheinander abspielen, oder Pause",
   "Card before": "Karte davor",
   "Edit, in a deck with its own notes":
     "Bearbeiten, in einem Deck mit eigenen Notizen",

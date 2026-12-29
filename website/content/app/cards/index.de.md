@@ -28,6 +28,8 @@ Die meisten Wörter haben vier Karten. Das tun die Lernenden damit:
 
 Schalte **Antworten zeigen** aus, um nur die Fragen zu sehen, wie beim Lernen.
 
+Klicke oben auf **Alle abspielen**, um alle Karten der Liste nacheinander zu hören. Ein Klick auf eine andere Karte macht dort weiter.
+
 ## Entscheiden
 
 Frage dich: **Kann jemand, der dieses Wort kennt, nur diese Antwort geben?**

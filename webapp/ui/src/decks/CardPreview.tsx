@@ -14,6 +14,7 @@ pre { white-space: pre-wrap; font-family: Gentium, "Gentium Plus", serif; margin
 pre:empty { display: none; }
 .sound { min-width: 48px; min-height: 40px; font-size: 16px; border: 1px solid #a9bdc0;
   border-radius: 20px; background: #fff; color: #0b6a73; cursor: pointer; }
+.sound.now { background: #0b6a73; color: #fff; }
 `;
 
 const loaded = new Set<string>();
@@ -39,6 +40,7 @@ export function CardPreview({
   answer,
   shown = 0,
   ipa = true,
+  sound = "",
 }: {
   model: NoteModel;
   note: { fields: string[] };
@@ -47,6 +49,8 @@ export function CardPreview({
   /** Which sentence, if the card shows another one from day to day */
   shown?: number;
   ipa?: boolean;
+  /** The audio file that plays now */
+  sound?: string;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const html = useMemo(() => {
@@ -77,5 +81,13 @@ export function CardPreview({
     root.addEventListener("click", play);
     return () => root.removeEventListener("click", play);
   }, [html, shown, model.css]);
+  useEffect(() => {
+    const buttons = host.current?.shadowRoot?.querySelectorAll(".sound") ?? [];
+    for (const button of buttons)
+      button.classList.toggle(
+        "now",
+        !!sound && button.getAttribute("data-sound") === sound,
+      );
+  }, [html, shown, model.css, sound]);
   return <div ref={host} />;
 }

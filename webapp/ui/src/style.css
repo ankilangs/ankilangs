@@ -904,6 +904,17 @@ dialog input[type="range"] {
   background: var(--accent-soft);
   font-weight: 650;
 }
+.item.now {
+  box-shadow: inset 4px 0 var(--accent);
+}
+.cardpage h1 .now,
+h1.now {
+  color: var(--accent);
+}
+.btn.now {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
 .cardpage {
   overflow: auto;
   padding: 1rem;

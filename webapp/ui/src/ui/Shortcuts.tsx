@@ -26,6 +26,7 @@ const KEY_GROUPS: Record<KeyGroup, [title: string, rows: Row[]]> = {
       [["→", "J"], msg("Next card"), 0, 0],
       [["→", "J"], msg("Next card, without a check"), 1],
       [["←", "K"], msg("Card before")],
+      [["P"], msg("Play the audio of all cards in order, or pause"), 1],
       [["E"], msg("Edit, in a deck with its own notes"), 1],
       [["N"], msg("Add a word"), 1],
       [["/"], msg("Search")],

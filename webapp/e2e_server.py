@@ -85,7 +85,7 @@ def main() -> None:
             "admin": link("Ada", role="admin"),
             # Who is for which test: see `Info` in webapp/ui/e2e/helpers.ts.
             "admins": [link(f"Ben {i}", role="admin") for i in range(3)],
-            "reviewers": [link(f"Ana {i}", "es_es") for i in range(7)],
+            "reviewers": [link(f"Ana {i}", "es_es") for i in range(8)],
             "persian": link("Pari", "fa_ir"),
             "german": link("Dieter", "de_de"),
         }

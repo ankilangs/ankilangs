@@ -25,6 +25,7 @@ import { useKeys } from "../ui/keys";
 import { toast } from "../ui/toast";
 import { AddWord } from "./AddWord";
 import { CardPreview } from "./CardPreview";
+import { PlayAllButton, usePlayAll } from "./PlayAll";
 import {
   AddLabel,
   AnswerSwitch,
@@ -119,6 +120,23 @@ export default function DeckReview({ deckId }: { deckId: string }) {
     setShowList(false);
     document.querySelector(".cardpage")?.scrollTo(0, 0);
   };
+  const all = usePlayAll(
+    useMemo(
+      () =>
+        notes.map((n) => ({
+          key: keyOf(n),
+          sounds: n.audio ? [n.audio] : [],
+        })),
+      [notes],
+    ),
+    index,
+    // Not `select`: on a phone, the open list and the place on the page stay.
+    (i) => notes[i] && setCurrent(keyOf(notes[i])),
+  );
+  const startAdding = () => {
+    all.stop();
+    setAdding(true);
+  };
   const send = (title: string, ops: Op[]) => {
     const id = change(title, ops);
     toast(tx(title), [
@@ -179,7 +197,8 @@ export default function DeckReview({ deckId }: { deckId: string }) {
     j: () => select(index + 1),
     k: () => select(index - 1),
     "/": () => search.current?.select(),
-    n: () => mayAdd && setAdding(true),
+    n: () => mayAdd && startAdding(),
+    p: all.toggle,
   });
 
   if (problem && !cards)
@@ -223,12 +242,13 @@ export default function DeckReview({ deckId }: { deckId: string }) {
           <a {...link("/help#decks")}>{t("More in the help")}</a>
         </HelpTip>
         <span className="grow" />
+        <PlayAllButton all={all} />
         {mayAdd && (
           <button
             type="button"
             className="btn small"
             aria-label={t("Add a word")}
-            onClick={() => setAdding(true)}
+            onClick={startAdding}
           >
             <AddLabel>{t("Add a word")}</AddLabel> <Key>N</Key>
           </button>
@@ -249,6 +269,7 @@ export default function DeckReview({ deckId }: { deckId: string }) {
               aria-label={t("Filter")}
               value={filter}
               onChange={(e) => {
+                all.stop();
                 setFilter(e.target.value as Filter);
                 setCurrent("");
               }}
@@ -265,7 +286,10 @@ export default function DeckReview({ deckId }: { deckId: string }) {
               placeholder={t("Search")}
               aria-label={t("Search")}
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                all.stop();
+                setQuery(e.target.value);
+              }}
             />
           </div>
           <ul ref={list} className="list">
@@ -273,7 +297,7 @@ export default function DeckReview({ deckId }: { deckId: string }) {
               <li key={keyOf(n)}>
                 <button
                   type="button"
-                  className="item two"
+                  className={`item two ${n === note && all.playing ? "now" : ""}`}
                   aria-current={n === note || undefined}
                   onClick={() => select(i)}
                 >
@@ -294,6 +318,8 @@ export default function DeckReview({ deckId }: { deckId: string }) {
               cards={cards}
               note={note}
               send={send}
+              sound={all.sound}
+              onEdit={all.stop}
             />
           ) : (
             <p className="empty huge">
@@ -343,16 +369,25 @@ function NoteReview({
   cards,
   note,
   send,
+  sound,
+  onEdit,
 }: {
   cards: DeckCards;
   note: DeckNote;
   send: (title: string, ops: Op[]) => void;
+  /** The audio file that plays now */
+  sound: string;
+  /** The next card must not come before the person is ready. `useCallback` is necessary. */
+  onEdit: () => void;
 }) {
   const account = useAccount();
   const { deck, model } = cards;
   const answer = useAnswers(false);
   const [editing, setEditing] = useState<Editing>(null);
   const close = () => setEditing(null);
+  useEffect(() => {
+    if (editing) onEdit();
+  }, [editing, onEdit]);
   const mayEdit = (locale: string) =>
     account.role === "admin" || account.locales.includes(locale);
   const mayHint = mayEdit(deck.source) || mayEdit(deck.target);
@@ -409,7 +444,9 @@ function NoteReview({
         <h1>
           <span {...textIn(deck.source)}>{note.source_text}</span>
           {" ↔ "}
-          <span {...textIn(deck.target)}>{note.target_text}</span>
+          <span className={sound ? "now" : ""} {...textIn(deck.target)}>
+            {note.target_text}
+          </span>
         </h1>
         {note.checked && <span className="badge">{t("checked")}</span>}
         {note.small && (
@@ -443,6 +480,7 @@ function NoteReview({
               note={note}
               card={card}
               answer={answer}
+              sound={sound}
             />
             {note.same[card] && (
               <p className="muted same">
