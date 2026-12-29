@@ -22,7 +22,7 @@
     "c0646": {"guid": "A;)M3(+[t#"},
     "c0647": {"guid": "cx7fi`.U2H"},
     "c0648": {"guid": "b@Rq#+rM$I"},
-    "c0649": {"guid": "FeUfh-Zhz!", "notes": "Die erste Form sagt ein Mann, die zweite eine Frau."},
+    "c0649": {"guid": "FeUfh-Zhz!"},
     "c0650": {"guid": "LP@]AtGo;X"},
     "c0651": {"guid": "E/rB5d1zMM"},
     "c0652": {"guid": "d^|YqL?#^n"},
@@ -30,7 +30,7 @@
     "c0654": {"guid": "lj&t|z_,xk"},
     "c0655": {"guid": "od%wnalm*|"},
     "c0656": {"guid": "I<:-R::~W5"},
-    "c0657": {"guid": "eGPcco1|F?", "notes": "Die erste Form sagt ein Mann, die zweite eine Frau."},
+    "c0657": {"guid": "eGPcco1|F?"},
     "c0658": {"guid": "qJ(`7)7+kG"},
     "c0659": {"guid": "EVL2y?~lc!"},
     "c0660": {"guid": "q6aMm}Z`n1"},
@@ -60,7 +60,7 @@
     "c0684": {"guid": "Fqso4~.Rx~"},
     "c0685": {"guid": "C<>qG9CVf,"},
     "c0686": {"guid": "zCT3E~g^,#"},
-    "c0687": {"guid": "O[Zr?%[Zw8", "notes": "Die erste Form sagt ein Mann, die zweite eine Frau."},
+    "c0687": {"guid": "O[Zr?%[Zw8"},
     "c0688": {"guid": "O$<@Fm?nba"},
     "c0689": {"guid": "vcp3<foHa,"},
     "c0690": {"guid": "K[KfXj<S~1"},
@@ -103,6 +103,13 @@
     "c0727": {"guid": "HvKCE0jB7|"},
     "c0728": {"guid": "L&cA]keFfQ"},
     "c0729": {"guid": "i9z:v{!4z<"},
-    "c0949": {"guid": "xxLL{e2h}T"}
+    "c0949": {"guid": "xxLL{e2h}T"},
+    "c0979": {"guid": "kQZ{OFgB=F"},
+    "c0980": {"guid": "P#1S}^qY_1"},
+    "c0981": {"guid": "xSTvNbdvQL"},
+    "c0982": {"guid": "hHR7Y(4b2g"},
+    "c0983": {"guid": "K`WO^%0}9:"},
+    "c0984": {"guid": "QnZTr>0}u$"},
+    "c0985": {"guid": "su.==w}=wc"}
   }
 }

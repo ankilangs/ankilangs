@@ -38,7 +38,7 @@
     "s0218": {"guid": "G/@P?vg@:D", "symbol": "s", "sound": "like \"s\" in \"sun\"", "spellings": "s, ss, ç, c before e, i, y", "word_1": "salt", "word_2": "deaf", "word_3": "the bone", "priority": "3"},
     "s0219": {"guid": "QCLGpo^oUb", "symbol": "z", "sound": "like \"z\" in \"zoo\"", "spellings": "z, s between two vowels", "tip": "Compare poisson /pwasɔ̃/ and poison /pwazɔ̃/.", "word_1": "pink", "word_2": "twelve", "word_3": "music", "priority": "3"},
     "s0220": {"guid": "v,<P8h!:;{", "symbol": "m", "sound": "like \"m\" in \"man\"", "spellings": "m, mm", "word_1": "the sea", "word_2": "one thousand", "word_3": "the wife", "priority": "3"},
-    "s0221": {"guid": "O4%qSG!^j9", "symbol": "n", "sound": "like \"n\" in \"no\"", "spellings": "n, nn", "tip": "The tongue touches the upper teeth.", "word_1": "we", "word_2": "the note", "word_3": "the snow", "priority": "3"},
+    "s0221": {"guid": "O4%qSG!^j9", "symbol": "n", "sound": "like \"n\" in \"no\"", "spellings": "n, nn", "tip": "The tongue touches the upper teeth.", "word_1": "we [male or mixed group]", "word_2": "the note", "word_3": "the snow", "priority": "3"},
     "s0222": {"guid": "AjofZ<:HMN", "symbol": "l", "sound": "like \"l\" in \"light\"", "spellings": "l, ll", "tip": "At the end of a word too: not the dark \"l\" of \"full\".", "word_1": "she", "word_2": "the moon", "word_3": "heavy", "priority": "3"}
   }
 }
