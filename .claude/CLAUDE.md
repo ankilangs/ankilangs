@@ -38,7 +38,7 @@ the default of `al-tools` and `make pull`. A local app is an option (`webapp/REA
 ## Audio Generation
 
 `uv run al-tools audio -l <locale>` makes the audio that the app needs (missing, out of date, marked by a reviewer) with Google Cloud
-Text-to-Speech, and sends it to the app. `--limit N` makes only N files, `--delay N` waits N seconds between calls.
+Text-to-Speech, and sends it to the app. Use `--gemini`: its voices are much better (not for SSML). `--limit N` makes only N files, `--delay N` waits N seconds between calls.
 
 To fix the pronunciation without a change of the text, set `tts_text` of the word in the app:
 - **Stress marks**: U+0301 after the stressed vowel, `замо́к` (lock) and `за́мок` (castle)
