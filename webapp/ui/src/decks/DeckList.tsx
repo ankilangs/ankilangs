@@ -23,7 +23,7 @@ export default function DeckList() {
       .then(setDecks)
       .catch((e) => setProblem(messageOf(e)));
   }, []);
-  useKeys({ "/": () => search.current?.select() });
+  useKeys({ search: () => search.current?.select() });
   const mine = (decks ?? []).filter(
     (d) =>
       !locales.length ||

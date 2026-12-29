@@ -1,73 +1,78 @@
 import { msg, rich, t } from "../lib/i18n";
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { saveSettings, session } from "../lib/app";
 import { link } from "../lib/router";
 import { useStore } from "../lib/store";
 import { Dialog } from "./Dialog";
 import { Icon } from "./Icon";
-import { useKeys, useShortcuts } from "./keys";
+import { keyNames, useKeys, useShortcuts, type Action } from "./keys";
 import { toast } from "./toast";
 
 /** The key on a button. Only for people who use shortcuts. */
-export const Key = ({ children }: { children: ReactNode }) =>
-  useShortcuts() ? <kbd>{children}</kbd> : null;
+export const Key = ({
+  action,
+  inTable,
+}: {
+  action: Action;
+  inTable?: boolean;
+}) => (useShortcuts() ? <kbd>{keyNames(action, inTable)[0]}</kbd> : null);
 
 /** Who can use a key: everybody, people with an account, or admins */
 type Level = 0 | 1 | 2;
-type Row = [keys: string[], text: string, from?: Level, to?: Level];
+type Limits = [from?: Level, to?: Level];
+type Row = [actions: Action | Action[], text: string, ...Limits];
 export type KeyGroup = "cards" | "listen" | "table";
 
-/** A key does the same on all pages: see "Keyboard shortcuts" in docs/design-webapp.md. */
 const KEY_GROUPS: Record<KeyGroup, [title: string, rows: Row[]]> = {
   cards: [
     msg("Cards of a deck"),
     [
-      [[msg("Space")], msg("Show or hide the answers")],
-      [["C"], msg("It is right. Go to the next card"), 1],
-      [["→", "J"], msg("Next card"), 0, 0],
-      [["→", "J"], msg("Next card, without a check"), 1],
-      [["←", "K"], msg("Card before")],
-      [["P"], msg("Play the audio of all cards in order, or pause"), 1],
-      [["+", "−"], msg("Faster, slower"), 1],
-      [["S"], msg("Speed and pause"), 1],
-      [["E"], msg("Edit, in a deck with its own notes"), 1],
-      [["N"], msg("Add a word"), 1],
-      [["/"], msg("Search")],
+      ["answers", msg("Show or hide the answers")],
+      ["right", msg("It is right. Go to the next card"), 1],
+      ["next", msg("Next card"), 0, 0],
+      ["next", msg("Next card, without a check"), 1],
+      ["back", msg("Card before")],
+      ["play", msg("Play the audio of all cards in order, or pause"), 1],
+      [["faster", "slower"], msg("Faster, slower"), 1],
+      ["settings", msg("Speed and pause"), 1],
+      ["edit", msg("Edit, in a deck with its own notes"), 1],
+      ["new", msg("Add a word"), 1],
+      ["search", msg("Search")],
     ],
   ],
   listen: [
     msg("Listen to words"),
     [
-      [["X"], msg("This word is wrong"), 1],
-      [[msg("Space"), "P"], msg("Pause, go on"), 1],
-      [["R"], msg("Repeat"), 1],
-      [["←"], msg("Back, or move the mark to the word before"), 1],
-      [["→"], msg("Next word"), 1],
-      [["+", "−"], msg("Faster, slower"), 1],
-      [["S"], msg("Settings"), 1],
+      ["wrong", msg("This word is wrong"), 1],
+      ["play", msg("Pause, go on"), 1],
+      ["again", msg("Repeat"), 1],
+      ["back", msg("Back, or move the mark to the word before"), 1],
+      ["next", msg("Next word"), 1],
+      [["faster", "slower"], msg("Faster, slower"), 1],
+      ["settings", msg("Settings"), 1],
     ],
   ],
   // The texts of keys for admins are in English, like their pages.
   table: [
     msg("Table"),
     [
-      [[msg("Space"), "P"], msg("Play the audio")],
-      [["R"], msg("Record or upload audio"), 1],
-      [["I"], msg("Edit the IPA"), 1],
-      [["T"], msg("The text is right"), 1],
-      [["A"], msg("The audio is right"), 1],
-      [["X"], msg("Something is wrong"), 1],
-      [["O"], "Open the concept with all languages", 2],
-      [["M"], "Go to the next mark of the to-do list", 2],
-      [["N"], "New concept", 2],
-      [["C"], msg("Select the languages")],
-      [["/"], msg("Search")],
-      [["U"], msg("Undo your last change"), 1],
+      ["play", msg("Play the audio")],
+      ["record", msg("Record or upload audio"), 1],
+      ["ipa", msg("Edit the IPA"), 1],
+      ["text", msg("The text is right"), 1],
+      ["audio", msg("The audio is right"), 1],
+      ["wrong", msg("Something is wrong"), 1],
+      ["open", "Open the concept with all languages", 2],
+      ["next", "Go to the next mark of the to-do list", 2],
+      ["new", "New concept", 2],
+      ["languages", msg("Select the languages")],
+      ["search", msg("Search")],
+      ["undo", msg("Undo your last change"), 1],
     ],
   ],
 };
 /** These work for everybody, as in every spreadsheet. */
-const TABLE_KEYS: Row[] = [
+const TABLE_KEYS: [keys: string[], text: string, ...Limits][] = [
   [["↑", "↓", "←", "→"], msg("Move")],
   [["Enter"], msg("Edit. Again: save and go down"), 1],
   [["Tab"], msg("Save and go to the next language"), 1],
@@ -78,16 +83,18 @@ const useLevel = (): Level => {
   const account = useStore(session)?.account;
   return !account ? 0 : account.role === "admin" ? 2 : 1;
 };
-const rowsFor = (rows: Row[], level: Level): Row[] =>
-  rows.filter(([, , from = 0, to = 2]) => from <= level && level <= to);
+const rowsFor = <T extends [unknown, string, ...Limits]>(
+  rows: T[],
+  level: Level,
+): T[] => rows.filter(([, , from = 0, to = 2]) => from <= level && level <= to);
 
-const KeyTable = ({ rows }: { rows: Row[] }) => (
+const KeyTable = ({ rows }: { rows: [keys: string[], text: string][] }) => (
   <dl className="keylist">
     {rows.map(([keys, text]) => (
       <div key={text}>
         <dt>
           {keys.map((k) => (
-            <kbd key={k}>{t(k)}</kbd>
+            <kbd key={k}>{k}</kbd>
           ))}
         </dt>
         <dd>{t(text)}</dd>
@@ -98,13 +105,24 @@ const KeyTable = ({ rows }: { rows: Row[] }) => (
 
 function KeyGroupTable({ group }: { group: KeyGroup }) {
   const level = useLevel();
+  const isTable = group === "table";
   return (
     <>
-      <KeyTable rows={rowsFor(KEY_GROUPS[group][1], level)} />
-      {group === "table" && (
+      <KeyTable
+        rows={rowsFor(KEY_GROUPS[group][1], level).map(([actions, text]) => [
+          [actions].flat().flatMap((action) => keyNames(action, isTable)),
+          text,
+        ])}
+      />
+      {isTable && (
         <>
           <p className="muted">{t("Always, also without shortcuts:")}</p>
-          <KeyTable rows={rowsFor(TABLE_KEYS, level)} />
+          <KeyTable
+            rows={rowsFor(TABLE_KEYS, level).map(([keys, text]) => [
+              keys,
+              text,
+            ])}
+          />
         </>
       )}
     </>
@@ -127,8 +145,11 @@ export function ShortcutsSection() {
         <p>
           {level
             ? rich(
-                "Do you check more than a few cards or words on a computer? Try the keyboard shortcuts: {key} shows the answer, {key2} confirms and goes to the next card. Your hand does not have to move, and you learn the keys in some minutes: the buttons show them.",
-                { key: <kbd>{t("Space")}</kbd>, key2: <kbd>C</kbd> },
+                "Do you check more than a few cards or words on a computer? Try the keyboard shortcuts: {key} plays the audio, {key2} confirms and goes to the next card. Your hand does not have to move, and you learn the keys in some minutes: the buttons show them.",
+                {
+                  key: <kbd>{keyNames("play")}</kbd>,
+                  key2: <kbd>{keyNames("right")}</kbd>,
+                },
               )
             : t(
                 "One key instead of a click. With many cards or words, this is a lot faster.",
@@ -173,7 +194,7 @@ export function ShortcutsButton({ group }: { group: KeyGroup }) {
         { button: t("Shortcuts: off") },
       ),
     );
-  useKeys({ "?": () => (on ? setOpen(true) : explain()) }, true, true);
+  useKeys({ help: () => (on ? setOpen(true) : explain()) }, true, true);
   return (
     <>
       <button
@@ -195,11 +216,11 @@ export function ShortcutsButton({ group }: { group: KeyGroup }) {
           <KeyGroupTable group={group} />
           <p className="muted">
             {rich("On every page: {key} shows this list.", {
-              key: <kbd>?</kbd>,
+              key: <kbd>{keyNames("help")}</kbd>,
             })}{" "}
             {level === 2 &&
               rich("{key} goes to a page, deck or concept.", {
-                key: <kbd>Ctrl K</kbd>,
+                key: <kbd>{keyNames("palette")}</kbd>,
               })}{" "}
             <a
               {...link(level ? "/help#shortcuts" : "/about#shortcuts")}

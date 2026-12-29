@@ -12,10 +12,15 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 - `python -m webapp.server add-decks` also adds missing decks of words, with their GUIDs.
 - `/decks?language=es` shows visitors without an account only the decks to learn Spanish. The website links to it.
 - "Play all" on the page of a deck plays the audio of all cards in order, from the selected card. The button next to it changes speed and
-  pause, also for the listening page. The shortcuts are P, S, + and −.
-- The key P plays or pauses the audio on all pages: also when you listen to words, and in the table. Space works there as before.
+  pause, also for the listening page. The shortcuts are Space, S, + and −.
 - An admin selects the rights of a new API key: all that an admin can do, or only what a reviewer of some languages can do, with
   `al-tools audio` and the text for the voice for these languages. A key can also end after some days. Existing keys do not change.
+
+### Changed
+
+- **A keyboard shortcut now does the same on all pages.** Space always plays or pauses. New keys: H shows or hides the answers (was Space), L selects
+  the languages of the table (was C), J goes to the next mark in the table (was M), G repeats a word (was R), F uploads a file (was U). When you
+  say what is wrong with a word: A is the sound (was S), C is "nothing, it is right" (was N). The key P has no function now.
 
 ### Update from 0.4.0
 

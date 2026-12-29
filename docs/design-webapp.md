@@ -145,8 +145,8 @@ GET    /api/export                 public: JSON, and names and hashes of the aud
 - Shortcuts are off by default (decision 54). `useKeys` checks this, and `<Key>` shows a key on a button. For the
   meaning of each key, see [Keyboard shortcuts](#keyboard-shortcuts).
 - Help: the page `/help`, and `<HelpTip>`, a (?) with a short text next to what it explains.
-- Listening screen (stream): tap or click marks a word. `X` wrong, `←` back or move the mark, `Space` or `P` pause,
-  `R` repeat. `X` in the first 0.4 s of a word counts for the word before. The next words load in advance.
+- Listening screen (stream): tap or click marks a word. `X` wrong, `←` back or move the mark, `Space` pause,
+  `G` again. `X` in the first 0.4 s of a word counts for the word before. The next words load in advance.
 - Table (spreadsheet): draw only the visible rows. A move of the cursor redraws two cells, so it stays under 50 ms
   with 18 languages.
 - **Test early on real phones,** above all iOS Safari: automatic play after the first tap, screen stays on
@@ -155,35 +155,38 @@ GET    /api/export                 public: JSON, and names and hashes of the aud
 ### Keyboard shortcuts
 
 **Consistency is important: a key does the same on all pages.** People learn the keys once, and a key with another meaning
-can change data by mistake. Before you add a key, look here:
+can change data by mistake.
 
-1. Does the action exist on another page? Use its key.
-2. Is it a new action? Use a letter that is free on all pages.
-3. Update this table, the list in `ui/Shortcuts.tsx` (what people see) and the guide `website/content/app/table/`.
+`KEYS` in `webapp/ui/src/ui/keys.ts` is the list of all actions with their keys. `useKeys({ play: … })` and `<Key action="play" />` take an
+action, not a key, so a page cannot have its own keys. A test refuses a key with two actions.
 
-| Key | Meaning | Listen | Cards | Table | Correct a word |
-|---|---|---|---|---|---|
-| `P` | Play or pause the audio | yes | all cards | yes | yes |
-| `Space` | Play or pause | yes | **shows the answers** | yes | stops a recording |
-| `+` `−` | Faster, slower | yes | yes | | |
-| `S` | Settings of the audio | yes | yes | | **the sound is wrong** |
-| `X` | It is wrong | yes | | yes | |
-| `C` | It is right, next card | | yes | **select the languages** | |
-| `T` | The text | | | is right | is wrong |
-| `A` | The audio is right | | | yes | |
-| `I` | The IPA | | | edit | is wrong |
-| `M` | | | | next mark of the to-do list | does not fit the meaning |
-| `R` | Record audio | **repeat** | | yes | yes |
-| `U` | Undo | | | yes | **upload a file** |
-| `E` | Edit the note | | yes | | |
-| `N` | New word or concept | | yes | yes | **nothing is wrong** |
-| `O` | Open the concept | | | yes | |
-| `←` `→` | Back, next | yes | yes, also `K` `J` | move | |
-| `/` | Search | | yes | yes | |
-| `?`, `Ctrl+K` | List of the keys, go to a page (admins) | yes | yes | yes | yes |
+| Key | Meaning | Where |
+|---|---|---|
+| `Space` | Play or pause, or stop a recording | Listen, cards (all in order), table, correction |
+| `G` | Again, the same sound from the start | Listen |
+| `+` `−` | Faster, slower | Listen, cards |
+| `S` | Settings of the audio | Listen, cards |
+| `→` `J`, `←` `K` | Next, back | Listen, cards. In the table, the arrows move, and `J` goes to the next mark of the to-do list |
+| `C` | It is right, go on | Cards, correction ("nothing is wrong") |
+| `X` | Something is wrong | Listen, table |
+| `T` `A` `I` `M` | A part of the word: text, audio, IPA, meaning | Table: the text or audio is right, edit the IPA. Correction: this part is wrong |
+| `H` | Show or hide the answers | Cards |
+| `R` `F` `Enter` | Record, upload a file, use it | Everywhere with a recorder |
+| `E` | Edit | Cards with their own notes |
+| `N` | New word or concept | Cards, table |
+| `O` | Open the concept | Table |
+| `U` | Undo | Table |
+| `L` | Select the languages | Table |
+| `/` | Search | Decks, cards, table |
+| `?` `Ctrl+K` `Esc` | List of the keys, go to a page (admins), close | Everywhere |
 
-**Bold** is an exception. `Space` shows the answers because it does so in Anki; `P` is the key that plays on all pages. The others are
-older than this rule. Do not add more.
+For a new shortcut:
+
+1. Does the action exist? Use it. If not, add it to `KEYS` with a free key.
+2. Add it to the list that people see (`ui/Shortcuts.tsx`), to this table, and if it is important to the guide `website/content/app/table/`.
+
+The newest open part of a page gets a key first: with an open recorder on a card, `Space` stops the recording. The usual keys of a
+spreadsheet (arrows, `Enter`, `Tab`) are not shortcuts and only for the table (`useGridKeys`).
 
 ## 6. Audio
 

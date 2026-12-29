@@ -10,7 +10,7 @@ import { Key } from "../ui/Shortcuts";
 /** Stays the same for the next cards, and for the next visit. */
 export function useAnswers(standard: boolean): boolean {
   const answers = useSettings().show_answers ?? standard;
-  useKeys({ Space: () => saveSettings({ show_answers: !answers }) });
+  useKeys({ answers: () => saveSettings({ show_answers: !answers }) });
   return answers;
 }
 
@@ -21,7 +21,7 @@ export const AnswerSwitch = ({ answers }: { answers: boolean }) => (
       checked={answers}
       onChange={(e) => saveSettings({ show_answers: e.target.checked })}
     />
-    {t("Show the answers")} <Key>{t("Space")}</Key>
+    {t("Show the answers")} <Key action="answers" />
   </label>
 );
 

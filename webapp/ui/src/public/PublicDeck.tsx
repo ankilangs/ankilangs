@@ -52,11 +52,9 @@ export default function PublicDeck({ deckId }: { deckId: string }) {
   const next = () => select(index + 1);
   const back = () => select(index - 1);
   useKeys({
-    ArrowRight: next,
-    ArrowLeft: back,
-    j: next,
-    k: back,
-    "/": () => search.current?.select(),
+    next,
+    back,
+    search: () => search.current?.select(),
   });
   if (problem)
     return (
@@ -137,7 +135,7 @@ export default function PublicDeck({ deckId }: { deckId: string }) {
             disabled={index === 0}
             onClick={back}
           >
-            {t("Back")} <Key>←</Key>
+            {t("Back")} <Key action="back" />
           </button>
           <button
             type="button"
@@ -145,7 +143,7 @@ export default function PublicDeck({ deckId }: { deckId: string }) {
             disabled={index === notes.length - 1}
             onClick={next}
           >
-            {t("Next")} <Key>→</Key>
+            {t("Next")} <Key action="next" />
           </button>
         </footer>
       )}

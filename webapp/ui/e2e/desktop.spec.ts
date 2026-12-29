@@ -161,7 +161,7 @@ test("sentence deck: edit, undo, comment, confirm, record", async ({
 
   const card = page.getByRole("region", { name: "Gap" });
   await expect(card.locator("hr")).toHaveCount(1);
-  await page.keyboard.press("Space");
+  await page.keyboard.press("h");
   await expect(card.getByText("…", { exact: true })).toBeVisible();
 
   await page.getByRole("button", { name: "Comment", exact: true }).click();
@@ -170,6 +170,18 @@ test("sentence deck: edit, undo, comment, confirm, record", async ({
   await expect(page.getByText("Too easy")).toBeVisible();
 
   await page.getByRole("button", { name: "Add audio" }).click();
+  // The recorder gets the space key, not "Play all".
+  await page.keyboard.press("r");
+  const live = page.getByRole("button", { name: /Recording/ });
+  await expect(live).toBeVisible();
+  await page.waitForTimeout(1200);
+  await page.keyboard.press("Space");
+  await expect(live).toBeHidden();
+  await expect(page.getByText("Listen to it. Is it right?")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Use it" })).toBeEnabled();
+  await page.keyboard.press("Space");
+  await expect(page.getByText("Listen to it. Is it right?")).toBeVisible();
+  await page.getByRole("button", { name: "Cancel" }).click();
   await page.getByRole("button", { name: /Record it/ }).click();
   await page.waitForTimeout(1200);
   await page.getByRole("button", { name: /Recording/ }).click();
@@ -241,7 +253,7 @@ test("decks: search, letters, answers stay, the list follows", async ({
   await expect(card.locator("hr")).toHaveCount(1);
   // No shortcuts yet: neither the keys nor the signs on the buttons.
   await expect(page.locator(".bottom kbd")).toHaveCount(0);
-  await page.keyboard.press("Space");
+  await page.keyboard.press("h");
   await page.keyboard.press("j");
   await expect(title).toHaveText("ل");
   await expect(card.locator("hr")).toHaveCount(1);
@@ -250,7 +262,7 @@ test("decks: search, letters, answers stay, the list follows", async ({
   await page.getByRole("switch").check();
   await page.getByRole("button", { name: "Done" }).click();
   await expect(page.locator(".bottom kbd")).toHaveCount(2);
-  await page.keyboard.press("Space");
+  await page.keyboard.press("h");
   await expect(card.locator("hr")).toHaveCount(0);
   for (let i = 0; i < 25; i++) await page.keyboard.press("j");
   await expect(title).not.toHaveText("ل");
@@ -486,7 +498,7 @@ test("without an account: shortcuts and IPA stay in the browser", async ({
   await page.reload();
   await expect(page.locator(".bottom kbd")).toHaveCount(2);
   await expect(page.getByLabel("Show the IPA")).not.toBeChecked();
-  await page.keyboard.press("Space");
+  await page.keyboard.press("h");
   await expect(card.locator("hr")).toHaveCount(1);
   await expect(page.getByLabel(/Show the answers/)).not.toBeChecked();
 });
@@ -688,7 +700,7 @@ test("play the audio of all cards in order", async ({ page }) => {
   await page.goto("/decks/en_to_es_625");
   const items = page.locator(".list .item");
   await expect(items.first()).toHaveAttribute("aria-current", "true");
-  await page.keyboard.press("p");
+  await page.keyboard.press("Space");
   await expect(items.first()).toHaveClass(/now/);
   await expect(
     page.getByRole("region", { name: "Listening" }).locator(".sound.now"),
@@ -700,12 +712,12 @@ test("play the audio of all cards in order", async ({ page }) => {
   await items.nth(20).click();
   await expect(items.nth(22)).toHaveClass(/now/);
   await expect(items.nth(22)).toBeInViewport();
-  await page.keyboard.press("p");
+  await page.keyboard.press("Space");
   await expect(start).toBeVisible();
   await expect(now).toHaveCount(0);
 
   // The settings are the ones of the listening page.
-  await page.keyboard.press("p");
+  await page.keyboard.press("Space");
   await page.keyboard.press("s");
   const dialog = page.getByRole("dialog", { name: "Speed and pause" });
   await expect(dialog.getByLabel("Pause after a word")).toHaveValue("0.25");
@@ -750,20 +762,30 @@ test("play the audio of all cards in order", async ({ page }) => {
     page.evaluate(() => (window as unknown as { sounds: string[] }).sounds);
   await expect.poll(async () => (await log()).at(-1)).toBe("ended");
 
-  // P plays on the other pages too.
+  // The same key plays on the other pages.
   await page.goto("/table");
   await page.getByLabel("Search").fill("the chair");
   await expect(page.getByText(/^1 of \d+$/)).toBeVisible();
   await page.getByRole("gridcell").nth(2).click();
-  await page.keyboard.press("p");
+  await page.keyboard.press("Space");
   await expect.poll(async () => (await log()).at(-1)).toBe("ended");
   await page.goto("/review/es_es");
   await page.getByRole("button", { name: /^Start/ }).click();
   await expect(pause).toBeVisible();
-  await page.keyboard.press("p");
+  await page.keyboard.press("Space");
   await expect(pause).toBeHidden();
-  await page.keyboard.press("p");
+  await page.keyboard.press("Space");
   await expect(pause).toBeVisible();
+
+  // What is wrong? A is the audio, as in the table, and C says that it is right.
+  await page.keyboard.press("x");
+  await page.getByRole("button", { name: "Stop", exact: true }).click();
+  await expect(page.getByText("What is wrong?")).toBeVisible();
+  await page.keyboard.press("a");
+  await expect(page.getByRole("button", { name: "Record it" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("c");
+  await expect(page.getByText("What is wrong?")).toBeHidden();
 });
 
 test("an admin makes an API key with limited rights", async ({

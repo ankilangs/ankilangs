@@ -191,13 +191,11 @@ export default function DeckReview({ deckId }: { deckId: string }) {
     setFilter("all");
   };
   useKeys({
-    c: confirm,
-    ArrowRight: () => select(index + 1),
-    ArrowLeft: () => select(index - 1),
-    j: () => select(index + 1),
-    k: () => select(index - 1),
-    "/": () => search.current?.select(),
-    n: () => mayAdd && startAdding(),
+    right: confirm,
+    next: () => select(index + 1),
+    back: () => select(index - 1),
+    search: () => search.current?.select(),
+    new: () => mayAdd && startAdding(),
   });
 
   if (problem && !cards)
@@ -249,7 +247,7 @@ export default function DeckReview({ deckId }: { deckId: string }) {
             aria-label={t("Add a word")}
             onClick={startAdding}
           >
-            <AddLabel>{t("Add a word")}</AddLabel> <Key>N</Key>
+            <AddLabel>{t("Add a word")}</AddLabel> <Key action="new" />
           </button>
         )}
         <button
@@ -342,14 +340,14 @@ export default function DeckReview({ deckId }: { deckId: string }) {
             disabled={index === 0}
             onClick={() => select(index - 1)}
           >
-            {t("Back")} <Key>←</Key>
+            {t("Back")} <Key action="back" />
           </button>
           <span className="muted">
             {t("{count} left", { count: plural(open, "card") })}
           </span>
           <button type="button" className="btn primary" onClick={confirm}>
             {note.checked ? t("Next") : t("It is clear")}{" "}
-            <Key>{note.checked ? "→" : "C"}</Key>
+            <Key action={note.checked ? "next" : "right"} />
           </button>
         </footer>
       )}

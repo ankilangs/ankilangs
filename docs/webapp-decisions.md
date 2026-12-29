@@ -451,6 +451,8 @@ in the dialog "Shortcuts", in the help or in the profile. The admin can do it fo
 - **The button "Shortcuts: off" is in the bar of every page** on a computer. A switch only in the settings would not be found.
 - **The key `?` works also without shortcuts**: a short message tells how to switch them on.
 - **Buttons show their key only if shortcuts are on.**
+- **A key has one meaning on all pages.** So `Space` always plays, and `H` shows the answers. `Space` shows the answer in Anki, but here this is
+  a setting for all cards, and to play is more frequent. See "Keyboard shortcuts" in [the design](design-webapp.md#keyboard-shortcuts).
 - **`Esc`, and the arrows, `Enter` and `Tab` in the table always work**, because everybody expects them there.
 
 ### 55. The preview of a card is as wide as a phone

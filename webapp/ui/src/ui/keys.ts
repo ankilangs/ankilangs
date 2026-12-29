@@ -1,7 +1,72 @@
 import { useEffect, useRef } from "react";
 import { currentSettings, useSettings } from "../lib/app";
+import { t } from "../lib/i18n";
 
-export type Keys = Record<string, (event: KeyboardEvent) => void>;
+/**
+ * All shortcuts of the app. A key has one meaning, on all pages: a page can only use an action of this
+ * list, and a test refuses a key with two actions. See "Keyboard shortcuts" in docs/design-webapp.md.
+ */
+export const KEYS = {
+  /** Play or pause. Also: stop a recording */
+  play: ["Space"],
+  /** The same sound from the start */
+  again: ["g"],
+  faster: ["+"],
+  slower: ["-"],
+  settings: ["s"],
+  next: ["ArrowRight", "j"],
+  back: ["ArrowLeft", "k"],
+  /** It is right. Go on */
+  right: ["c"],
+  /** Something is wrong */
+  wrong: ["x"],
+  // A part of the word. The page says if it is right, or asks what is wrong.
+  text: ["t"],
+  audio: ["a"],
+  ipa: ["i"],
+  meaning: ["m"],
+  answers: ["h"],
+  record: ["r"],
+  upload: ["f"],
+  accept: ["Enter"],
+  edit: ["e"],
+  new: ["n"],
+  open: ["o"],
+  undo: ["u"],
+  languages: ["l"],
+  search: ["/"],
+  help: ["?"],
+  palette: ["Ctrl+k"],
+  close: ["Escape"],
+} satisfies Record<string, string[]>;
+export type Action = keyof typeof KEYS;
+
+const ACTIONS = new Map(
+  Object.entries(KEYS).flatMap(([action, keys]) =>
+    keys.map((key) => [key, action as Action]),
+  ),
+);
+
+const NAMES: Record<string, string> = {
+  ArrowRight: "→",
+  ArrowLeft: "←",
+  "-": "−",
+  "Ctrl+k": "Ctrl K",
+  Escape: "Esc",
+};
+/** What a person reads. `inTable`: the arrows move there, and are no shortcuts. */
+export const keyNames = (action: Action, inTable = false): string[] =>
+  KEYS[action]
+    .filter((key) => !inTable || !key.startsWith("Arrow"))
+    .map((key) =>
+      key === "Space"
+        ? t("Space")
+        : (NAMES[key] ?? (key.length === 1 ? key.toUpperCase() : key)),
+    );
+
+type Handler = (event: KeyboardEvent) => void;
+export type Shortcuts = Partial<Record<Action, Handler>>;
+export type GridKeys = Record<string, Handler>;
 
 const isTyping = (target: EventTarget | null): boolean =>
   target instanceof HTMLElement &&
@@ -11,44 +76,81 @@ const isTyping = (target: EventTarget | null): boolean =>
 const areOn = (): boolean => currentSettings().shortcuts === true;
 export const useShortcuts = (): boolean => useSettings().shortcuts === true;
 
-/**
- * Keys of a page. Names: `x`, `Space`, `ArrowLeft`, `Ctrl+k`. Not while somebody types.
- * `always`: also without shortcuts, for the usual keys of a table. Escape always works.
- */
-export function useKeys(keys: Keys, active = true, always = false): void {
-  const latest = useRef(keys);
+/** Finds what a key does. `always`: also without shortcuts. */
+interface Layer {
+  find: (key: string) => Handler | undefined;
+  always: boolean;
+}
+/** The newest is last, and comes first: a recorder that opens on a card gets the key, not the card. */
+const layers: Layer[] = [];
+
+function onKey(event: KeyboardEvent): void {
+  if (event.defaultPrevented || event.altKey) return;
+  const control = event.ctrlKey || event.metaKey;
+  if (!control && isTyping(event.target)) return;
+  if (document.querySelector("dialog[open]")) return;
+  let key = event.key === " " ? "Space" : event.key;
+  if (key.length === 1) key = key.toLowerCase();
+  if (control) key = `Ctrl+${key}`;
+  const hasFocus =
+    event.target instanceof HTMLElement &&
+    event.target.matches("button, a, summary, input, [role=button]");
+  // These keys belong to the button that has the focus.
+  if (hasFocus && (key === "Space" || key === "Enter")) return;
+  if (event.repeat && !/^Arrow|^[jk]$/.test(key)) return;
+  const on = areOn() || key === "Escape";
+  const handler = layers
+    .filter((layer) => on || layer.always)
+    .map((layer) => layer.find(key))
+    .findLast(Boolean);
+  if (!handler) return;
+  event.preventDefault();
+  handler(event);
+}
+
+function useLayer(
+  find: (key: string) => Handler | undefined,
+  active: boolean,
+  always: boolean,
+): void {
+  const latest = useRef(find);
   useEffect(() => {
-    latest.current = keys;
+    latest.current = find;
   });
   useEffect(() => {
     if (!active) return;
-    const listener = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || event.altKey) return;
-      const control = event.ctrlKey || event.metaKey;
-      if (!control && isTyping(event.target)) return;
-      if (document.querySelector("dialog[open]")) return;
-      let name = event.key === " " ? "Space" : event.key;
-      if (name.length === 1) name = name.toLowerCase();
-      if (control) name = `Ctrl+${name}`;
-      if (!always && name !== "Escape" && !areOn()) return;
-      const isButton =
-        event.target instanceof HTMLElement &&
-        event.target.matches("button, a, summary, [role=button]");
-      // These keys belong to the button that has the focus.
-      if (isButton && (name === "Space" || name === "Enter")) return;
-      const action = latest.current[name];
-      if (!action || (event.repeat && !/^Arrow|^[jk]$/.test(name))) return;
-      event.preventDefault();
-      action(event);
+    const layer = { find: (key: string) => latest.current(key), always };
+    if (!layers.length) window.addEventListener("keydown", onKey);
+    layers.push(layer);
+    return () => {
+      layers.splice(layers.indexOf(layer), 1);
+      if (!layers.length) window.removeEventListener("keydown", onKey);
     };
-    window.addEventListener("keydown", listener);
-    return () => window.removeEventListener("keydown", listener);
   }, [active, always]);
 }
 
-/** After a click, the space key must not click the same button again. */
+/** Shortcuts of a page. Not while somebody types. `always`: also if shortcuts are off, as Escape. */
+export function useKeys(
+  shortcuts: Shortcuts,
+  active = true,
+  always = false,
+): void {
+  const find = (key: string) => {
+    const action = ACTIONS.get(key);
+    return action && shortcuts[action];
+  };
+  useLayer(find, active, always);
+}
+
+/** Only for the usual keys of a spreadsheet, such as the arrows. They work without shortcuts. */
+export const useGridKeys = (keys: GridKeys, active: boolean): void =>
+  useLayer((key) => keys[key], active, true);
+
+/** After a click, the space key must not click the same button or checkbox again. */
 if (typeof window !== "undefined")
   window.addEventListener("click", (event) => {
-    if (event.detail && event.target instanceof Element)
-      event.target.closest<HTMLElement>("button")?.blur();
+    if (!event.detail || !(event.target instanceof Element)) return;
+    event.target.closest<HTMLElement>("button")?.blur();
+    const field = event.target.closest("label")?.control;
+    if (field?.matches("[type=checkbox]")) setTimeout(() => field.blur());
   });

@@ -110,7 +110,7 @@ function Page(): ReactNode {
 
 function PaletteKey() {
   const [open, setOpen] = useState(false);
-  useKeys({ "Ctrl+k": () => setOpen(true) });
+  useKeys({ palette: () => setOpen(true) });
   return open && <Palette onClose={() => setOpen(false)} />;
 }
 

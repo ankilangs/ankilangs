@@ -55,9 +55,9 @@ Si alguien cambió la misma palabra después de ti, la app no deshace tu cambio,
 | Dónde | Tecla | Qué hace |
 |---|---|---|
 | Escuchar | `X` | Esta palabra está mal |
-| Escuchar | `Espacio` o `P` | Pausa, continuar |
+| Escuchar | `Espacio` | Pausa, continuar |
 | Tarjetas | `C` | Está bien, siguiente tarjeta |
-| Tarjetas | `Espacio` | Mostrar u ocultar las respuestas |
-| Tarjetas | `P` | Reproducir el audio de todas las tarjetas, o pausar |
+| Tarjetas | `H` | Mostrar u ocultar las respuestas |
+| Tarjetas | `Espacio` | Reproducir el audio de todas las tarjetas, o pausar |
 | Tabla | Flechas, `Intro` | Moverse, editar (también sin atajos) |
 | Tabla | `T`, `A`, `X` | El texto está bien, el audio está bien, algo está mal |

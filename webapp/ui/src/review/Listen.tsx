@@ -14,7 +14,7 @@ import type { Review, ReviewWord } from "../lib/types";
 import { Dialog } from "../ui/Dialog";
 import { IconButton } from "../ui/Icon";
 import { HelpTip } from "../ui/HelpTip";
-import { ShortcutsButton } from "../ui/Shortcuts";
+import { Key, ShortcutsButton } from "../ui/Shortcuts";
 import { useKeys, useShortcuts } from "../ui/keys";
 import { averageSeconds, currentSeconds, keepAwake } from "./player";
 import { nextSpeed, Slider, SoundSliders } from "./SoundSettings";
@@ -82,15 +82,14 @@ export function Listen({
   const changeSpeed = (direction: 1 | -1) =>
     onOptions({ speed: nextSpeed(session.options.speed, direction) });
   useKeys({
-    x: session.markCurrent,
-    Space: session.toggle,
-    p: session.toggle,
-    r: session.repeat,
-    ArrowLeft: session.back,
-    ArrowRight: session.next,
-    s: openSettings,
-    "+": () => changeSpeed(1),
-    "-": () => changeSpeed(-1),
+    wrong: session.markCurrent,
+    play: session.toggle,
+    again: session.repeat,
+    back: session.back,
+    next: session.next,
+    settings: openSettings,
+    faster: () => changeSpeed(1),
+    slower: () => changeSpeed(-1),
   });
   const playFrom = useCallback(
     (i: number) => {
@@ -130,7 +129,7 @@ export function Listen({
         <IconButton
           icon="gear"
           label={t("Settings")}
-          shortcut="S"
+          shortcut="settings"
           className="plain"
           onClick={openSettings}
         />
@@ -178,26 +177,26 @@ export function Listen({
             <IconButton
               icon="back"
               label={t("Back")}
-              shortcut="←"
+              shortcut="back"
               onClick={session.back}
             />
             <IconButton
               icon={running ? "pause" : "play"}
               label={running ? t("Pause") : t("Play")}
-              shortcut={t("Space")}
+              shortcut="play"
               className="big"
               onClick={session.toggle}
             />
             <IconButton
               icon="repeat"
               label={t("Repeat")}
-              shortcut="R"
+              shortcut="again"
               onClick={session.repeat}
             />
             <IconButton
               icon="x"
               label={t("Wrong")}
-              shortcut="X"
+              shortcut="wrong"
               className="wrong"
               onClick={session.markCurrent}
             />
@@ -206,16 +205,18 @@ export function Listen({
       </div>
       {shortcuts && (
         <div className="keys">
-          <span>{rich("{key} wrong", { key: <kbd>X</kbd> })}</span>
+          <span>{rich("{key} wrong", { key: <Key action="wrong" /> })}</span>
           <span>
-            {rich("{key} back, or move the mark", { key: <kbd>←</kbd> })}
+            {rich("{key} back, or move the mark", {
+              key: <Key action="back" />,
+            })}
           </span>
-          <span>{rich("{key} pause", { key: <kbd>{t("Space")}</kbd> })}</span>
-          <span>{rich("{key} repeat", { key: <kbd>R</kbd> })}</span>
+          <span>{rich("{key} pause", { key: <Key action="play" /> })}</span>
+          <span>{rich("{key} repeat", { key: <Key action="again" /> })}</span>
           <span>
             {rich("{key} {key2} speed", {
-              key: <kbd>+</kbd>,
-              key2: <kbd>−</kbd>,
+              key: <Key action="faster" />,
+              key2: <Key action="slower" />,
             })}
           </span>
           <span>

@@ -91,7 +91,7 @@ export function ConceptPanel({
     >
       <div className="tools">
         <button type="button" className="btn small" onClick={onClose}>
-          <Icon name="left" /> Back <Key>Esc</Key>
+          <Icon name="left" /> Back <Key action="close" />
         </button>
         <span className="grow" />
         {details && (

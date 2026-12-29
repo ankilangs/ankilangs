@@ -135,10 +135,10 @@ export function PlayAllButton({ all }: { all: PlayAll }) {
   const changeSpeed = (direction: 1 | -1) =>
     saveSettings({ speed: nextSpeed(speed, direction) });
   useKeys({
-    p: all.toggle,
-    s: openSettings,
-    "+": () => changeSpeed(1),
-    "-": () => changeSpeed(-1),
+    play: all.toggle,
+    settings: openSettings,
+    faster: () => changeSpeed(1),
+    slower: () => changeSpeed(-1),
   });
   const label = all.playing ? t("Pause") : t("Play the audio of all cards");
   return (
@@ -155,12 +155,12 @@ export function PlayAllButton({ all }: { all: PlayAll }) {
         <span className="notphone">
           {all.playing ? t("Pause") : t("Play all")}
         </span>{" "}
-        <Key>P</Key>
+        <Key action="play" />
       </button>
       <IconButton
         icon="gear"
         label={t("Speed and pause")}
-        shortcut="S"
+        shortcut="settings"
         className="plain"
         onClick={openSettings}
       />

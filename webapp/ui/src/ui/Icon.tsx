@@ -1,4 +1,4 @@
-import { useShortcuts } from "./keys";
+import { keyNames, useShortcuts, type Action } from "./keys";
 
 const PATHS = {
   back: "M19 5v14L9 12zM5 5v14",
@@ -38,7 +38,7 @@ export const IconButton = ({
 }: {
   icon: IconName;
   label: string;
-  shortcut?: string;
+  shortcut?: Action;
   onClick: () => void;
   className?: string;
   disabled?: boolean;
@@ -47,7 +47,9 @@ export const IconButton = ({
     type="button"
     className={`iconbtn ${className}`}
     aria-label={label}
-    title={useShortcuts() && shortcut ? `${label} (${shortcut})` : label}
+    title={
+      useShortcuts() && shortcut ? `${label} (${keyNames(shortcut)[0]})` : label
+    }
     onClick={onClick}
     disabled={disabled}
   >

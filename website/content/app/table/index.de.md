@@ -55,9 +55,9 @@ Du prüfst viele Wörter am Computer? Klicke oben auf **Tastenkürzel: aus** und
 | Wo | Taste | Was sie tut |
 |---|---|---|
 | Anhören | `X` | Dieses Wort ist falsch |
-| Anhören | `Leertaste` oder `P` | Pause, weiter |
+| Anhören | `Leertaste` | Pause, weiter |
 | Karten | `C` | Stimmt, zur nächsten Karte |
-| Karten | `Leertaste` | Antworten zeigen oder verstecken |
-| Karten | `P` | Das Audio aller Karten abspielen, oder Pause |
+| Karten | `H` | Antworten zeigen oder verstecken |
+| Karten | `Leertaste` | Das Audio aller Karten abspielen, oder Pause |
 | Tabelle | Pfeiltasten, `Enter` | Bewegen, bearbeiten (auch ohne Tastenkürzel) |
 | Tabelle | `T`, `A`, `X` | Der Text stimmt, das Audio stimmt, etwas stimmt nicht |

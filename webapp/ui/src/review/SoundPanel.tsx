@@ -131,14 +131,14 @@ export function SoundPanel({
 
   useKeys(
     live
-      ? { r: stop, Space: stop, Enter: stop }
+      ? { record: stop, play: stop, accept: stop }
       : recording
         ? {
-            r: () => void record(),
-            p: () => listen(recording.url),
-            Enter: () => use(),
+            record: () => void record(),
+            play: () => listen(recording.url),
+            accept: use,
           }
-        : { r: () => void record(), u: () => file.current?.click() },
+        : { record: () => void record(), upload: () => file.current?.click() },
   );
 
   if (live)
@@ -178,10 +178,10 @@ export function SoundPanel({
             className="btn"
             onClick={() => listen(recording.url)}
           >
-            {t("Play again")} <Key>P</Key>
+            {t("Play again")} <Key action="play" />
           </button>
           <button type="button" className="btn" onClick={() => void record()}>
-            {t("Record again")} <Key>R</Key>
+            {t("Record again")} <Key action="record" />
           </button>
           <button
             type="button"
@@ -202,7 +202,7 @@ export function SoundPanel({
         onClick={() => void record()}
       >
         <span className="row middle">
-          <Icon name="mic" /> {t("Record it")} <Key>R</Key>
+          <Icon name="mic" /> {t("Record it")} <Key action="record" />
         </span>
       </button>
       <div className="row">
@@ -211,7 +211,7 @@ export function SoundPanel({
           className="btn"
           onClick={() => file.current?.click()}
         >
-          {t("Upload a file")} <Key>U</Key>
+          {t("Upload a file")} <Key action="upload" />
         </button>
         {children}
         <button type="button" className="btn quiet" onClick={onCancel}>

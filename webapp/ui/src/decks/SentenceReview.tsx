@@ -203,12 +203,10 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
     else if (filter !== "all") setCurrent("");
   };
   useKeys({
-    c: confirm,
-    ArrowRight: () => select(index + 1),
-    ArrowLeft: () => select(index - 1),
-    j: () => select(index + 1),
-    k: () => select(index - 1),
-    "/": () => search.current?.select(),
+    right: confirm,
+    next: () => select(index + 1),
+    back: () => select(index - 1),
+    search: () => search.current?.select(),
   });
 
   if (problem && !cards)
@@ -380,7 +378,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
             disabled={index === 0}
             onClick={() => select(index - 1)}
           >
-            {t("Back")} <Key>←</Key>
+            {t("Back")} <Key action="back" />
           </button>
           <span className="muted">
             {t("{count} left", { count: plural(open, "note") })}
@@ -388,7 +386,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
           {mayCheck ? (
             <button type="button" className="btn primary" onClick={confirm}>
               {note.checked ? t("Next") : t("It is right")}{" "}
-              <Key>{note.checked ? "→" : "C"}</Key>
+              <Key action={note.checked ? "next" : "right"} />
             </button>
           ) : (
             <button
@@ -396,7 +394,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
               className="btn primary"
               onClick={() => select(index + 1)}
             >
-              {t("Next")} <Key>→</Key>
+              {t("Next")} <Key action="next" />
             </button>
           )}
         </footer>
@@ -439,7 +437,7 @@ function NoteReview({
     if (panel || recording) onEdit();
   }, [panel, recording, onEdit]);
   const mayRecord = isAdmin || account.locales.includes(deck.target);
-  useKeys(mayEdit && !panel ? { e: () => setPanel("edit") } : {});
+  useKeys(mayEdit && !panel ? { edit: () => setPanel("edit") } : {});
 
   const setAudio = (r: NoteRecording, upload: string): Op => ({
     op: "set_sentence_audio",
@@ -613,7 +611,7 @@ function NoteReview({
               className="btn"
               onClick={() => setPanel("edit")}
             >
-              {t("Edit")} <Key>E</Key>
+              {t("Edit")} <Key action="edit" />
             </button>
           )}
           {note.recordings.map((r) => (

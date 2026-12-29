@@ -24,7 +24,7 @@ import { Icon, IconButton, type IconName } from "../ui/Icon";
 import { IpaKeys } from "../ui/IpaKeys";
 import { HelpTip } from "../ui/HelpTip";
 import { Key } from "../ui/Shortcuts";
-import { useKeys } from "../ui/keys";
+import { useKeys, type Action } from "../ui/keys";
 import { toast } from "../ui/toast";
 import { knownText } from "./Listen";
 import { audioPath, playSound } from "./player";
@@ -176,20 +176,20 @@ function RepairWord({
     finish(t("Recording saved. Thank you!"));
   };
 
-  const choices: [string, IconName, string, () => void][] = [
-    ["s", "sound", t("The sound"), () => setPanel("sound")],
-    ["t", "text", t("The text"), () => setPanel("text")],
+  const choices: [Action, IconName, string, () => void][] = [
+    ["audio", "sound", t("The sound"), () => setPanel("sound")],
+    ["text", "text", t("The text"), () => setPanel("text")],
     [
-      "m",
+      "meaning",
       "notEqual",
       t("It does not fit the meaning"),
       () => setPanel("meaning"),
     ],
   ];
   if (account.can_read_ipa)
-    choices.push(["i", "text", t("The IPA"), () => setPanel("ipa")]);
+    choices.push(["ipa", "text", t("The IPA"), () => setPanel("ipa")]);
   choices.push([
-    "n",
+    "right",
     "check",
     t("Nothing, it is right"),
     () => session.unmark(word.id),
@@ -199,10 +199,10 @@ function RepairWord({
   ).length;
 
   useKeys({
-    p: say,
+    play: say,
     ...(panel === "choices"
       ? Object.fromEntries(choices.map(([key, , , action]) => [key, action]))
-      : { Escape: () => setPanel("choices") }),
+      : { close: () => setPanel("choices") }),
   });
 
   return (
@@ -212,7 +212,7 @@ function RepairWord({
           <IconButton
             icon="play"
             label={t("Play")}
-            shortcut="P"
+            shortcut="play"
             className="big"
             onClick={say}
           />
@@ -261,7 +261,7 @@ function RepairWord({
             <button key={key} type="button" className="choice" onClick={action}>
               <Icon name={icon} />
               <b>{label}</b>
-              <Key>{key.toUpperCase()}</Key>
+              <Key action={key} />
             </button>
           ))}
           <button

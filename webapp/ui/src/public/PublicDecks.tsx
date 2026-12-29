@@ -16,7 +16,7 @@ export default function PublicDecks() {
   const [query, setQuery] = useState("");
   const search = useRef<HTMLInputElement>(null);
   const shortcuts = useShortcuts();
-  useKeys({ "/": () => search.current?.select() });
+  useKeys({ search: () => search.current?.select() });
   useEffect(() => {
     get<PublicDeck[]>("/api/decks")
       .then(setDecks)

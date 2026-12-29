@@ -564,8 +564,8 @@ const messages: Messages = {
     "Un {x} dans une page explique ce qui est à côté.",
   "You use shortcuts": "Vous utilisez les raccourcis",
   "Work faster with the keyboard": "Travaillez plus vite avec le clavier",
-  "Do you check more than a few cards or words on a computer? Try the keyboard shortcuts: {key} shows the answer, {key2} confirms and goes to the next card. Your hand does not have to move, and you learn the keys in some minutes: the buttons show them.":
-    "Vous vérifiez plus que quelques cartes ou mots sur un ordinateur ? Essayez les raccourcis clavier : {key} montre la réponse, {key2} confirme et passe à la carte suivante. Votre main n’a pas à bouger, et vous apprenez les touches en quelques minutes : les boutons les montrent.",
+  "Do you check more than a few cards or words on a computer? Try the keyboard shortcuts: {key} plays the audio, {key2} confirms and goes to the next card. Your hand does not have to move, and you learn the keys in some minutes: the buttons show them.":
+    "Vous vérifiez plus que quelques cartes ou mots sur un ordinateur ? Essayez les raccourcis clavier : {key} lit l’audio, {key2} confirme et passe à la carte suivante. Votre main n’a pas à bouger, et vous apprenez les touches en quelques minutes : les boutons les montrent.",
   "More questions? Ask the person who invited you. <a>Privacy</a>":
     "D’autres questions ? Demandez à la personne qui vous a invité. <a>Confidentialité</a>",
   "Version {version}": "Version {version}",

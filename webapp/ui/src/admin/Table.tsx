@@ -28,7 +28,13 @@ import { Dialog } from "../ui/Dialog";
 import { Frame } from "../ui/Frame";
 import { Key } from "../ui/Shortcuts";
 import { HelpTip } from "../ui/HelpTip";
-import { useKeys, useShortcuts, type Keys } from "../ui/keys";
+import {
+  useGridKeys,
+  useKeys,
+  useShortcuts,
+  type GridKeys,
+  type Shortcuts,
+} from "../ui/keys";
 import { ConceptPanel, NewConcept } from "./Concept";
 import { columns, problem, rows, todo, undo, useTableData } from "./store";
 import {
@@ -134,14 +140,14 @@ export default function TablePage() {
 
   useKeys(
     {
-      "/": () => search.current?.select(),
-      c: () => setDialog("columns"),
-      ...(mayEdit && { n: () => setDialog("new") }),
-      ...(account && { u: () => void undo() }),
+      search: () => search.current?.select(),
+      languages: () => setDialog("columns"),
+      ...(mayEdit && { new: () => setDialog("new") }),
+      ...(account && { undo: () => void undo() }),
     },
     !concept,
   );
-  useKeys({ Escape: close, u: () => void undo() }, !!concept);
+  useKeys({ close, undo: () => void undo() }, !!concept);
 
   return (
     <Page full keys="table">
@@ -193,7 +199,7 @@ export default function TablePage() {
             className="btn small"
             onClick={() => setDialog("columns")}
           >
-            {t("Languages")} <Key>C</Key>
+            {t("Languages")} <Key action="languages" />
           </button>
         )}
         {mayEdit && (
@@ -202,7 +208,7 @@ export default function TablePage() {
             className="btn small"
             onClick={() => setDialog("new")}
           >
-            {isPhone ? "New" : "New concept"} <Key>N</Key>
+            {isPhone ? "New" : "New concept"} <Key action="new" />
           </button>
         )}
         <HelpTip about={t("the signs in the table")}>
@@ -409,7 +415,7 @@ function Grid({
   };
 
   const isActive = active && editing === null && !dialog && !wrong;
-  const keys: Keys = {
+  const keys: GridKeys = {
     ArrowDown: () => move(row + 1, col),
     ArrowUp: () => move(row - 1, col),
     ArrowRight: () => move(row, col + 1),
@@ -423,23 +429,23 @@ function Grid({
       F2: () => setEditing(word?.text ?? ""),
     }),
   };
-  const shortcuts: Keys = {
-    Space: () => say(word),
-    p: () => say(word),
+  const shortcuts: Shortcuts = {
+    play: () => say(word),
     ...(mayEdit && {
-      o: () => concept && onOpen(concept.id),
-      m: nextMark,
+      open: () => concept && onOpen(concept.id),
+      next: nextMark,
     }),
     ...(mayEditWord && {
-      r: () => word && setDialog("sound"),
-      t: () => word && concept && textRight(word, concept.id),
-      a: () => word?.audio && stillRight(word, "audio"),
-      x: () => word && setWrong(true),
+      record: () => word && setDialog("sound"),
+      text: () => word && concept && textRight(word, concept.id),
+      audio: () => word?.audio && stillRight(word, "audio"),
+      wrong: () => word && setWrong(true),
     }),
-    ...(mayEditIpa && { i: () => word && setDialog("ipa") }),
+    ...(mayEditIpa && { ipa: () => word && setDialog("ipa") }),
   };
-  useKeys(keys, isActive, true);
   useKeys(shortcuts, isActive);
+  // After the shortcuts, so these come first: the arrows move.
+  useGridKeys(keys, isActive);
 
   const isEditing = useRef(false);
   const back = () => {
@@ -847,7 +853,7 @@ function Inspector({
       <div className="line">
         {word?.audio && (
           <button type="button" className="btn small" onClick={() => say(word)}>
-            {t("Play")} <Key>{t("Space")}</Key>
+            {t("Play")} <Key action="play" />
           </button>
         )}
         {!mayEdit && (
@@ -870,7 +876,7 @@ function Inspector({
               disabled={!word}
               onClick={() => onDialog("sound")}
             >
-              Record <Key>R</Key>
+              Record <Key action="record" />
             </button>
             <button
               type="button"
@@ -878,10 +884,10 @@ function Inspector({
               disabled={!word}
               onClick={() => onDialog("ipa")}
             >
-              IPA <Key>I</Key>
+              IPA <Key action="ipa" />
             </button>
             <button type="button" className="btn small" onClick={onOpen}>
-              All languages <Key>O</Key>
+              All languages <Key action="open" />
             </button>
           </>
         )}
@@ -894,7 +900,7 @@ function Inspector({
         )}
         {onNextMark && (
           <button type="button" className="btn small" onClick={onNextMark}>
-            Next <Key>M</Key>
+            Next <Key action="next" inTable />
           </button>
         )}
       </div>
@@ -937,7 +943,7 @@ function ReaderActions({
             className="btn small"
             onClick={() => onDialog("sound")}
           >
-            {t("Record it")} <Key>R</Key>
+            {t("Record it")} <Key action="record" />
           </button>
           {account?.can_read_ipa && (
             <button
@@ -945,7 +951,7 @@ function ReaderActions({
               className="btn small"
               onClick={() => onDialog("ipa")}
             >
-              {t("IPA")} <Key>I</Key>
+              {t("IPA")} <Key action="ipa" />
             </button>
           )}
         </>
@@ -996,7 +1002,7 @@ function CheckActions({ word, concept }: { word: TableWord; concept: string }) {
         onClick={() => textRight(word, concept)}
       >
         {checked.includes("word") && "✓ "}
-        {t("Text is right")} <Key>T</Key>
+        {t("Text is right")} <Key action="text" />
       </button>
       {word.audio && (
         <button
@@ -1007,7 +1013,7 @@ function CheckActions({ word, concept }: { word: TableWord; concept: string }) {
           onClick={() => stillRight(word, "audio")}
         >
           {checked.includes("audio") && "✓ "}
-          {t("Audio is right")} <Key>A</Key>
+          {t("Audio is right")} <Key action="audio" />
         </button>
       )}
       <button
@@ -1015,7 +1021,7 @@ function CheckActions({ word, concept }: { word: TableWord; concept: string }) {
         className="btn small"
         onClick={() => setWrong(true)}
       >
-        {t("Something is wrong")} <Key>X</Key>
+        {t("Something is wrong")} <Key action="wrong" />
       </button>
       {wrong && (
         <WrongDialog
