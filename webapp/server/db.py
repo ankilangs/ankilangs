@@ -61,7 +61,13 @@ CREATE TABLE feedback(
     note_id TEXT NOT NULL, text TEXT NOT NULL, contact TEXT NOT NULL);
 """
 
-SCHEMA_VERSION = 8
+# The rights of an API key. An empty role: the same as the account, as all keys had before.
+KEY_COLUMNS = """
+ALTER TABLE credential ADD COLUMN role TEXT NOT NULL DEFAULT '';
+ALTER TABLE credential ADD COLUMN locales TEXT NOT NULL DEFAULT '[]';
+"""
+
+SCHEMA_VERSION = 9
 # From version n to n + 1. A new database gets the whole schema at once.
 MIGRATIONS = {
     1: "ALTER TABLE concept ADD COLUMN priority TEXT NOT NULL DEFAULT ''",
@@ -71,6 +77,7 @@ MIGRATIONS = {
     5: FEEDBACK_TABLE,
     6: "ALTER TABLE account ADD COLUMN github_id INTEGER",
     7: "ALTER TABLE account ADD COLUMN rights_confirmed_at TEXT",
+    8: KEY_COLUMNS,
 }
 
 # "" means "nothing" in all text columns, so that it can be in a primary key and in a comparison.
@@ -161,6 +168,7 @@ CREATE TABLE change_about(
 CREATE INDEX change_about_about ON change_about(about);
 CREATE TABLE media(name TEXT PRIMARY KEY, sha256 TEXT NOT NULL);
 """
+    + KEY_COLUMNS
 )
 
 KEYS = {

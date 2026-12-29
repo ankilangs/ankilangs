@@ -15,7 +15,7 @@ The maintainer edits all data in one place. The app replaces the CSV files as th
 |---|---|---|
 | Reviewer | Login link, password or e-mail link | For their languages: edit words, IPA and audio, and the hints and notes of all decks with this language. Comment on everything else that they see |
 | Admin | GitHub | Everything. Only admins split and merge concepts, manage accounts and release decks |
-| Agent | API key of an admin | The same as the admin, through the API |
+| Agent | API key of an admin | The same as the admin or, with a limited key, the same as a reviewer of some languages, through the API |
 
 Without an account, people can read all decks and send feedback. They see no comments, names or history, and change nothing.
 

@@ -42,7 +42,7 @@ SIGNED_IN = {
     "POST /api/audio",
     "GET /media/uploads/{sha256}.mp3",
 }
-ADMIN = {"GET /api/todo", "GET /api/audio/needed/{locale}"}
+ADMIN = {"GET /api/todo", "GET /api/audio/needed/{locale}"}  # the second: also a key
 ADMIN_IN_BROWSER = {
     "GET /api/accounts",
     "POST /api/accounts",
@@ -164,10 +164,23 @@ def test_routes_refuse_others(server, ana):
         assert _call(ana, route) == 403, route
 
 
-def test_api_key_cannot_manage_accounts(server, admin):
-    key = admin.http.post("/api/keys", json={"label": "agent"}).json()["key"]
+def _agent(server, admin, **rights):
+    answer = admin.http.post("/api/keys", json={"label": "agent"} | rights)
+    assert answer.status_code == 201, answer.text
     agent = server.visitor()
-    agent.http.headers["Authorization"] = f"Bearer {key}"
+    agent.http.headers["Authorization"] = f"Bearer {answer.json()['key']}"
+    return agent
+
+
+@pytest.fixture
+def limited(server, admin):
+    """An API key of Ada, only to review Spanish. She did not confirm her rights."""
+    server.accounts.update(admin.id, rights_confirmed_at=None)
+    return _agent(server, admin, role="reviewer", locales=["es_es"])
+
+
+def test_api_key_cannot_manage_accounts(server, admin):
+    agent = _agent(server, admin, role="admin")
     assert agent.get("todo")
     for route in ADMIN_IN_BROWSER | {"PATCH /api/session", "DELETE /api/session"}:
         assert _call(agent, route) == 403, route
@@ -180,6 +193,79 @@ def test_api_key_cannot_manage_accounts(server, admin):
     (info,) = admin.get("keys")
     admin.http.delete(f"/api/keys/{info['id']}")
     assert agent.http.get("/api/todo").status_code == 401
+
+
+@pytest.mark.parametrize("name", OPS)
+def test_a_limited_key_can_do_what_a_reviewer_can(server, admin, limited, name):
+    op = {"op": name} | OPS[name]
+    french = _agent(server, admin, role="reviewer", locales=["fr_fr"])
+    if name == "confirm":
+        assert limited.fails(op)["code"] == "not_for_agents"
+    elif name in FOR_REVIEWERS:
+        if name != "open_issue":
+            assert french.fails(op, status=403)["code"] == "forbidden"
+        limited.send(op)
+        assert admin.get("changes")[0]["by_agent"] is True
+        assert server.data.checked == set()
+    else:
+        assert limited.fails(op, status=403)["code"] == "forbidden"
+
+
+def test_a_limited_key_has_no_rights_of_its_admin(server, admin, limited):
+    for route in ADMIN | ADMIN_IN_BROWSER | {"PATCH /api/session"}:
+        assert _call(limited, route) == 403, route
+    # What the admin did is not the work of the agent, also if it has the same account.
+    change = admin.send({"op": "delete_sentence_note", "note": "s0001"})
+    limited.undo(change["id"], status=403)
+    comment = {"op": "open_issue", "kind": "comment", "concept": CAT, "text": "?"}
+    issue = admin.send(comment)["results"][0]["issue"]
+    assert limited.fails({"op": "close_issue", "issue": issue}, status=403)
+    voice = {"op": "update_word"} | OPS["update_word"] | {"field": "tts_text"}
+    assert limited.fails(voice, status=403)["code"] == "forbidden"
+    account = limited.get("session")["account"]
+    assert (account["role"], account["locales"]) == ("reviewer", ["es_es"])
+    assert admin.get("session")["account"]["role"] == "admin"
+
+
+def test_a_limited_key_sends_audio_with_its_source(server, limited):
+    assert limited.get("audio/needed/es_es")
+    assert limited.http.get("/api/audio/needed/de_de").status_code == 403
+    word = server.word("es_es", "el gato")
+    upload = server.store.media.stage(b"mp3")
+    op = {"op": "set_audio", "word": word.id, "upload": upload, "old": word.audio}
+    assert limited.fails(op)["field"] == "source"
+    limited.send(op | {"source": "Google Cloud TTS"})
+    assert server.data.words[word.id].audio_source == "Google Cloud TTS"
+
+
+def test_a_key_ends(server, admin):
+    agent = _agent(server, admin, role="admin", days=1)
+    _agent(server, admin, role="reviewer", locales=["es_es", "de_de"])
+    first, second = admin.get("keys")
+    assert (first["role"], first["locales"]) == ("admin", [])
+    assert first["expires_at"] == "2026-01-02T12:00:00Z"
+    assert (second["role"], second["locales"]) == ("reviewer", ["de_de", "es_es"])
+    assert second["expires_at"] is None
+    server.clock.wait(hours=23)
+    assert agent.get("todo")
+    server.clock.wait(hours=2)
+    assert agent.http.get("/api/todo").status_code == 401
+    assert [k["role"] for k in admin.get("keys")] == ["reviewer"]
+
+
+@pytest.mark.parametrize(
+    "rights",
+    [
+        {},
+        {"role": "reviewer"},
+        {"role": "admin", "locales": ["es_es"]},
+        {"role": "admin", "days": 0},
+    ],
+)
+def test_rights_of_a_key_must_be_clear(admin, rights):
+    body = {"label": "x"} | rights
+    assert admin.http.post("/api/keys", json=body).status_code == 422
+    assert admin.get("keys") == []
 
 
 def test_each_op_is_listed():

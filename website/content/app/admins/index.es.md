@@ -81,3 +81,5 @@ El próximo pull request con datos nuevos contiene los archivos del mazo y su p�
 ## Crear una clave de API
 
 `al-tools` necesita una clave para enviar audio a la app. Se crea en la página **Accounts**. Mira [Crear audio con al-tools](https://github.com/ankilangs/ankilangs/blob/main/docs/audio.md).
+
+Para un agente con una tarea pequeña, crea una clave con el rol **Reviewer**, solo los idiomas necesarios y una fecha de fin. Con ella no puede hacer el trabajo de un administrador.

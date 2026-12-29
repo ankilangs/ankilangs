@@ -731,3 +731,37 @@ test("play the audio of all cards in order", async ({ page }) => {
     page.evaluate(() => (window as unknown as { sounds: string[] }).sounds);
   await expect.poll(async () => (await log()).at(-1)).toBe("ended");
 });
+
+test("an admin makes an API key with limited rights", async ({
+  page,
+  playwright,
+}) => {
+  await signIn(page, info().admins[1]!);
+  await page.goto("/accounts");
+  const keys = page.getByRole("region", { name: "API keys" });
+  await keys.getByRole("button", { name: "New key" }).click();
+  const dialog = page.getByRole("dialog", { name: "New API key" });
+  await dialog.getByLabel("For what?").fill("Correct a word");
+  await dialog.getByRole("button", { name: "Make the key" }).click();
+  await expect(dialog.getByRole("alert")).toContainText("one language");
+  await dialog.getByLabel("French").check();
+  await dialog.getByLabel("How long does it work?").selectOption("1 day");
+  await dialog.getByRole("button", { name: "Make the key" }).click();
+  const key = await page.getByRole("textbox", { name: "API key" }).inputValue();
+  await page.getByRole("button", { name: "Done" }).click();
+  const line = keys.getByRole("listitem");
+  await expect(line).toContainText("reviewer: French");
+  await expect(line).toContainText("Ends:");
+
+  const agent = await playwright.request.newContext({
+    baseURL: info().url,
+    extraHTTPHeaders: { Authorization: `Bearer ${key}` },
+  });
+  const status = async (path: string) => (await agent.get(path)).status();
+  expect(await status("/api/audio/needed/fr_fr")).toBe(200);
+  expect(await status("/api/audio/needed/es_es")).toBe(403);
+  await line.getByRole("button", { name: "Delete" }).click();
+  await expect(line).toHaveCount(0);
+  expect(await status("/api/audio/needed/fr_fr")).toBe(401);
+  await agent.dispose();
+});

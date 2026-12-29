@@ -205,14 +205,23 @@ class Accounts:
 
     # ------------------------------------------------------------ Tokens
 
-    def _token(self, account: str, kind: str, label: str = "", **valid: float) -> str:
+    def _token(
+        self,
+        account: str,
+        kind: str,
+        label: str = "",
+        role: str = "",
+        locales: list[str] | None = None,
+        **valid: float,
+    ) -> str:
         token = secrets.token_urlsafe(32)
         with self.store.writing() as conn:
             conn.execute(
                 "DELETE FROM credential WHERE expires_at < ?", (self.store.now,)
             )
             conn.execute(
-                "INSERT INTO credential VALUES (?, ?, ?, ?, ?, ?)",
+                "INSERT INTO credential(token_hash, account_id, kind, label, "
+                "created_at, expires_at, role, locales) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                 (
                     token_hash(token),
                     account,
@@ -220,6 +229,8 @@ class Accounts:
                     label,
                     self.store.now,
                     self.store.later(**valid) if valid else None,
+                    role,
+                    json.dumps(sorted(set(locales or []))),
                 ),
             )
         return token
@@ -297,15 +308,29 @@ class Accounts:
 
     # ------------------------------------------------------------ API keys
 
-    def create_api_key(self, account: Row, label: str) -> str:
-        return self._token(account["id"], "api_key", label.strip()[:100] or "API key")
+    def create_api_key(
+        self,
+        account: Row,
+        label: str,
+        locales: list[str] | None = None,
+        days: int | None = None,
+    ) -> str:
+        """With `locales`, the key can only do what a reviewer of these languages can do."""
+        valid = {"days": days} if days else {}
+        label = label.strip()[:100] or "API key"
+        role = "reviewer" if locales else ""
+        return self._token(account["id"], "api_key", label, role, locales, **valid)
 
     def api_keys(self, account: str) -> list[Row]:
-        return self.store.rows(
-            "SELECT substr(token_hash, 1, 16) AS id, label, created_at FROM credential "
-            "WHERE account_id = ? AND kind = 'api_key' ORDER BY created_at",
+        rows = self.store.rows(
+            "SELECT substr(token_hash, 1, 16) AS id, label, created_at, expires_at, "
+            "coalesce(nullif(role, ''), 'admin') AS role, locales FROM credential "
+            "WHERE account_id = ? AND kind = 'api_key' "
+            "AND (expires_at IS NULL OR expires_at > ?) ORDER BY created_at",
             account,
+            self.store.now,
         )
+        return [r | {"locales": json.loads(r["locales"])} for r in rows]
 
     def delete_api_key(self, account: str, id_: str) -> None:
         with self.store.writing() as conn:
@@ -316,9 +341,17 @@ class Accounts:
             )
 
     def by_api_key(self, token: str) -> Row | None:
+        """The account of the admin, with the rights of the key instead of their own."""
         found = self._credential(token, "api_key")
         account = self.get(found["account_id"]) if found else None
-        return account if account and account["role"] == "admin" else None
+        if not found or not account or account["role"] != "admin":
+            return None
+        if found["role"]:
+            account |= {
+                "role": found["role"],
+                "locales": json.loads(found["locales"]),
+            }
+        return account
 
     # ------------------------------------------------------------ E-mail and password
 

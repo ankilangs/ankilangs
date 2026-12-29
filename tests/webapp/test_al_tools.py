@@ -142,6 +142,12 @@ def test_only_marked_audio(recorded, admin, ana, recording):
     cat = recorded.word("es_es", "el gato")
     ana.send({"op": "open_issue", "kind": "audio", "word": cat.id})
     assert marked_locales(app) == ["es_es"]
+    for locale, marked in (("es_es", ["es_es"]), ("de_de", [])):  # a limited API key
+        rights = {"role": "reviewer", "locales": [locale]}
+        key = admin.http.post("/api/keys", json=rights).json()["key"]
+        agent = recorded.visitor()
+        agent.http.headers["Authorization"] = f"Bearer {key}"
+        assert marked_locales(client(agent)) == marked
     # Also if the audio is out of date
     op = {"op": "set_word", "concept": "c0004", "word": cat.id, "scope": "all"}
     ana.send(op | {"old": "el gato", "text": "el gatito"})

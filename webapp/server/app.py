@@ -12,7 +12,7 @@ from typing import Annotated, Any, Literal
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from starlette.middleware.gzip import GZipMiddleware
 
 from webapp.server import views
@@ -83,6 +83,17 @@ class AccountBody(Body):
 
 class ApiKeyBody(Body):
     label: Annotated[str, Field(max_length=100)] = ""
+    role: Literal["admin", "reviewer"]
+    locales: list[Locale] = []  # only for a reviewer
+    days: Annotated[int, Field(ge=1, le=3650)] | None = None
+
+    @model_validator(mode="after")
+    def _check(self) -> "ApiKeyBody":
+        if (self.role == "reviewer") != bool(self.locales):
+            raise ValueError(
+                "a key for a reviewer needs languages, one for an admin not"
+            )
+        return self
 
 
 class DeleteFeedbackBody(Body):
@@ -98,7 +109,10 @@ class FeedbackBody(Body):
 
 
 class Caller:
-    """Who sends the request."""
+    """Who sends the request.
+
+    `by_agent`: with an API key, which only admins have. If it is no admin here, the key is limited.
+    """
 
     def __init__(self, account: Row, by_agent: bool) -> None:
         self.account, self.by_agent = account, by_agent
@@ -110,6 +124,10 @@ class Caller:
     @property
     def is_admin(self) -> bool:
         return self.account["role"] == "admin"
+
+    @property
+    def has_limited_key(self) -> bool:
+        return self.by_agent and not self.is_admin
 
 
 def _forbidden(message: str) -> HTTPException:
@@ -433,7 +451,10 @@ def create_app(
 
     @app.post("/api/keys", status_code=201)
     def create_api_key(body: ApiKeyBody, caller: AdminInBrowser) -> Row:
-        return {"key": accounts.create_api_key(caller.account, body.label)}
+        key = accounts.create_api_key(
+            caller.account, body.label, body.locales, body.days
+        )
+        return {"key": key}
 
     @app.delete("/api/keys/{key_id}", status_code=204)
     def delete_api_key(key_id: str, caller: AdminInBrowser) -> None:
@@ -549,7 +570,9 @@ def create_app(
     @app.post("/api/changes")
     def change(body: ChangeBody, caller: SignedIn) -> Row:
         accounts.limits.use(f"changes of {caller.id}", 600, 10)
-        if not caller.is_admin and not caller.account["rights_confirmed_at"]:
+        # An admin has no such page, and the key is theirs.
+        must_confirm = not caller.is_admin and not caller.by_agent
+        if must_confirm and not caller.account["rights_confirmed_at"]:
             raise _forbidden("confirm your rights and accept the license first")
         ops: list[Any] = body.ops
         return store.apply(
@@ -563,6 +586,9 @@ def create_app(
 
     @app.post("/api/changes/{change_id}/undo")
     def undo(change_id: str, body: UndoBody, caller: SignedIn) -> Row:
+        if caller.has_limited_key:
+            # The changes have the account of the admin: it could undo all that they did.
+            raise _forbidden("not with a limited API key")
         return store.undo(caller.account, change_id, body.id)
 
     @app.get("/api/export")
@@ -577,13 +603,19 @@ def create_app(
         """The body is the file. Any format that ffmpeg can read."""
         from starlette.concurrency import run_in_threadpool
 
-        count = 5000 if caller.is_admin else 500
+        count = 5000 if caller.is_admin or caller.by_agent else 500
         accounts.limits.use(f"uploads of {caller.id}", count, 60)
         data = await request.body()
         return {"upload": await run_in_threadpool(media.upload, data)}
 
     @app.get("/api/audio/needed/{locale}")
-    def get_audio_needed(locale: str, _: Admin) -> list[Row]:
+    def get_audio_needed(locale: str, caller: SignedIn) -> list[Row]:
+        """For `al-tools audio`, so also for a limited API key in its languages."""
+        if caller.has_limited_key:
+            if locale not in caller.account["locales"]:
+                raise _forbidden("this is not a language of the API key")
+        elif not caller.is_admin:
+            raise _forbidden("only for admins")
         return views.audio_needed(store, locale)
 
     @app.get("/media/uploads/{sha256}.mp3")

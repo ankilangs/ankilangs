@@ -30,8 +30,8 @@ month. Not free: Albanian, Farsi and all with `--gemini`.
    gcloud auth application-default set-quota-project my-audio-123456
    ```
 
-4. In the app, make a key: **Accounts**, **Your API keys**. The app shows it only once. A person with this key can do almost everything that you
-   can do, so do not share it or save it in the project.
+4. In the app, make a key: **Accounts**, **New key**. **Reviewer** with the languages of the audio is enough. The app shows the key only once.
+   What it does has your name, so do not share it or save it in the project.
 
 ## Make the audio
 
@@ -73,7 +73,8 @@ Try another voice with `--force`, or `--force --gemini`. If this does not help, 
 
 | Message | What to do |
 |---|---|
-| `Set AL_API_KEY` | Enter the key again in this terminal |
+| `Set AL_API_KEY` | Enter the key again in this terminal, or make a new one if it is too old |
+| `this is not a language of the API key` | Make a key with this language |
 | `Your default credentials were not found` | `gcloud auth application-default login` |
 | `… API has not been used in project …` | Activate the API and wait some minutes. If it is not your project, do `set-quota-project` again |
 | `Permission 'aiplatform.endpoints.predict' denied` | Your account needs the role `roles/aiplatform.user` |

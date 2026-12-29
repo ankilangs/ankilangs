@@ -76,7 +76,9 @@ class AppClient:
     ) -> bytes:
         status, answer = self._send(method, path, body, kind)
         if status == 401:
-            raise AppError("Set AL_API_KEY. You get a key on the page “Accounts”.")
+            raise AppError(
+                "Set AL_API_KEY. You get a key on the page “Accounts”. Is it too old? A key can have an end."
+            )
         if status >= 400:
             try:
                 text = "; ".join(e["message"] for e in json.loads(answer)["errors"])
@@ -205,8 +207,12 @@ SOURCE = "Google Cloud TTS\nVoice: "
 
 
 def marked_locales(app: AppClient) -> list[str]:
-    """The languages with audio that a reviewer marked as wrong."""
-    locales = [x["locale"] for x in app.get("/api/session")["languages"]]
+    """The languages with audio that a reviewer marked as wrong. Only those of the API key."""
+    session = app.get("/api/session")
+    locales = [x["locale"] for x in session["languages"]]
+    account = session["account"]
+    if account and account["role"] != "admin":
+        locales = [x for x in locales if x in account["locales"]]
     return [
         locale
         for locale in locales

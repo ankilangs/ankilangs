@@ -13,6 +13,13 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 - `/decks?language=es` shows visitors without an account only the decks to learn Spanish. The website links to it.
 - "Play all" on the page of a deck plays the audio of all cards in order, from the selected card. The shortcut is P. Pause and speed are the
   ones of the listening page.
+- An admin selects the rights of a new API key: all that an admin can do, or only what a reviewer of some languages can do, with
+  `al-tools audio` for these languages. A key can also end after some days. Existing keys do not change.
+
+### Update from 0.4.0
+
+- **Make a backup first.** The database changes from version 8 to 9, and 0.4.0 cannot open it after that.
+- No new settings.
 
 ## 0.4.0 - 2026-12-28
 

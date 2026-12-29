@@ -81,3 +81,5 @@ The next pull request with new data has the files of the deck and its page on th
 ## Make an API key
 
 `al-tools` needs a key to send audio to the app. You make it on the page **Accounts**. See [Make audio with al-tools](https://github.com/ankilangs/ankilangs/blob/main/docs/audio.md).
+
+For an agent with a small task, make a key with the role **Reviewer**, only the necessary languages and an end date. It cannot do the work of an admin.

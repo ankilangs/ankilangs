@@ -64,6 +64,11 @@ class Context:
     def is_admin(self) -> bool:
         return self.account["role"] == "admin"
 
+    @property
+    def has_limited_key(self) -> bool:
+        """An API key of an admin with the rights of a reviewer: `account` has these rights."""
+        return self.by_agent and not self.is_admin
+
     def knows(self, locale: str) -> bool:
         """The own work of a person in their language counts as checked."""
         return not self.by_agent and locale in self.account["locales"]
@@ -362,9 +367,14 @@ def _keep_audio(ctx: Context, upload: str, locale: str, label: str) -> str:
 
 def _audio_source(ctx: Context, given: str) -> str:
     """Only `al-tools` says where a recording is from. A reviewer sends their own."""
+    given = _clean(given)
+    if ctx.has_limited_key and not given:
+        # It would say that the admin recorded it.
+        raise OpError("empty", "say where the recording is from", "source")
     # The source is public. The name of the account is not.
     who = ctx.account["credit_name"] or "a volunteer"
-    return (_clean(given) if ctx.is_admin else "") or f"Recording: {who} (CC BY-SA 4.0)"
+    may_say = ctx.is_admin or ctx.by_agent
+    return (given if may_say else "") or f"Recording: {who} (CC BY-SA 4.0)"
 
 
 class SetAudio(Op):
@@ -1272,7 +1282,9 @@ class CloseIssue(Op):
     reviewer = True
 
     def locales(self, ctx: Context) -> set[str]:
-        """Reviewers close only their own."""
+        """Reviewers close only their own. For a limited API key, these are of the admin."""
+        if ctx.has_limited_key:
+            return set()
         own = ctx.row("issue", "issue", id=self.issue)["account_id"]
         return set(ctx.account["locales"]) if own == ctx.account["id"] else set()
 

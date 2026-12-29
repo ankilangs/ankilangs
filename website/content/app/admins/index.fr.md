@@ -81,3 +81,5 @@ La prochaine pull request avec de nouvelles données contient les fichiers du pa
 ## Créer une clé d’API
 
 `al-tools` a besoin d’une clé pour envoyer l’audio à l’application. Vous la créez sur la page **Accounts**. Voyez [Créer l’audio avec al-tools](https://github.com/ankilangs/ankilangs/blob/main/docs/audio.md).
+
+Pour un agent avec une petite tâche, créez une clé avec le rôle **Reviewer**, seulement les langues nécessaires et une date de fin. Elle ne permet pas le travail d’un administrateur.
