@@ -27,8 +27,9 @@ Before committing language data changes, always:
 
 ## Language Data Management
 **CRITICAL**: Never edit `concepts.json`, `credits.json`, `words/`, `decks/` or `sentences/` in `src/data/`. Change the data in the web app, by hand or
-through its API, then `make pull`. See `docs/development.md` ("Data from the Web App"). The app is not hosted yet: run it locally
-(`webapp/README.md`, "Real data") and use `AL_APP_URL=http://localhost:8000`.
+through its API, then `make pull`. See `docs/development.md` ("Data from the Web App"). Use the hosted app, https://app.ankilangs.org,
+the default of `al-tools` and `make pull`. A local app is an option (`webapp/README.md`, "Local app with real data",
+`AL_APP_URL=http://localhost:8000`). When in doubt which one to use, ask the user.
 
 - API: `POST /api/changes` with operations (`webapp/server/ops.py`), key in `AL_API_KEY`. Use `AppClient` in `al_tools/app_client.py`.
 - IPA must be enclosed in forward slashes: `/ˈɛksæmpəl/`. Every word needs text and IPA.

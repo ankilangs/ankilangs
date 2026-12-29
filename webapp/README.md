@@ -25,9 +25,10 @@ UI with live reload, and prints a login link for each user. Your test changes st
 
 After a change of the Python code, stop `make dev` and start it again.
 
-## Real data
+## Local app with real data
 
-While the app is not hosted, the real data is in `webapp-data/`. `make clean` does not delete it.
+Usually, use the hosted app, [app.ankilangs.org](https://app.ankilangs.org). A local app has its own copy of the data in
+`webapp-data/`, which `make clean` does not delete. Changes there do not reach the hosted app.
 
 ```bash
 make webapp-build

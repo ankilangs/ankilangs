@@ -19,7 +19,7 @@ Nomenclature:
 
 ## Corrections and Reviews
 
-All words, IPA, hints and recordings are in a web app that works on a phone and on a computer. You listen to the words of
+All words, IPA, hints and recordings are in a web app, [app.ankilangs.org](https://app.ankilangs.org), that works on a phone and on a computer. You listen to the words of
 your language, mark what is wrong and correct it. You can stop at any time, a part of a language helps too.
 
 **Write to [info@ankilangs.org](mailto:info@ankilangs.org)** and say which language you speak. We send you a link to sign in.

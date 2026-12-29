@@ -214,8 +214,10 @@ web app ── make pull ──► src/data (JSON), src/media/audio
   problems are saved in the release commit.
 - A scheduled job updates one pull request with new data each night, when the repository variable `AL_APP_IS_SOURCE` is `true`.
 
-While the app is not hosted, run it on your computer ([webapp/README.md](../webapp/README.md)): import, change the data, then
-`AL_APP_URL=http://localhost:8000 make pull` and commit. Only one app can be the source at a time.
+Use the hosted app, [app.ankilangs.org](https://app.ankilangs.org): it is the default, you do not have to set `AL_APP_URL`.
+You can also [run the app on your computer](../webapp/README.md#local-app-with-real-data), to try changes without risk. Only
+the hosted app is the source: changes in a local app do not reach it, and the next pull from the hosted app replaces them in
+Git.
 
 ### Import into Anki
 
