@@ -2,7 +2,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 
-// `make webapp-e2e` starts the server with real data in a temporary folder.
+// `make webapp-e2e` starts the server with webapp/e2e_data in a temporary folder.
 const port = process.env.E2E_PORT ?? "8123";
 process.env.E2E_INFO ??= join(tmpdir(), `ankilangs-e2e-${port}.json`);
 

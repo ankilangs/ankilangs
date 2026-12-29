@@ -1,0 +1,11 @@
+{
+  "kind": "pair",
+  "name": "German | Minimal Pairs | AnkiLangs.org",
+  "source_locale": "en_us",
+  "target_locale": "de_de",
+  "notes": {
+    "s0181": {"guid": "BA7lDDu[z7", "text_1": "vieler", "ipa_1": "/ˈfiːlɐ/", "meaning_1": "of many", "text_2": "Filla", "ipa_2": "/ˈfɪlaː/", "meaning_2": "(made up)", "audio": "al_de_de_vieler.mp3", "sha256": "e97122e046338a775226ff73dbb687c79cd89b773dbdf0b83dba8cd410bfb441", "more_audio": {"text_2": {"audio": "al_de_de_filla.mp3", "sha256": "83cdb69e796f1b37c6216ea5626be98f177bd11f075f6f1f1d6e3bb43146a995"}}},
+    "s0182": {"guid": "DXRhSITCXQ", "text_1": "bieten", "ipa_1": "/ˈbiːtn̩/", "meaning_1": "to offer", "text_2": "bitten", "ipa_2": "/ˈbɪtn̩/", "meaning_2": "to ask for", "audio": "al_de_de_bieten.mp3", "sha256": "dbd43aa3380e44d13c55843963c141915bceab54dc3b26716c16406e7341c8ef", "more_audio": {"text_2": {"audio": "al_de_de_bitten.mp3", "sha256": "494bfb24838c2f9d0de670519a7d82d2a0f647f802585d1c51eaa733bed5f622"}}},
+    "s0183": {"guid": "FX=WXYjuB^", "text_1": "stiehlt", "ipa_1": "/ʃtiːlt/", "meaning_1": "(he) steals", "text_2": "stillt", "ipa_2": "/ʃtɪlt/", "meaning_2": "(she) breastfeeds", "audio": "al_de_de_stiehlt.mp3", "sha256": "7927e7f45e7dad63202c3e5329afcd127b8db31b392e3ef8e48e6dd1cd7b146f", "more_audio": {"text_2": {"audio": "al_de_de_stillt.mp3", "sha256": "b1efcdc861388399b3207eb5889881df25b1511b08f76748e12af640dac33dd5"}}}
+  }
+}

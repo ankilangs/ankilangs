@@ -1,0 +1,13 @@
+{
+  "kind": "gap",
+  "name": "Spanish (EN to ES) | Grammar in Sentences | AnkiLangs.org",
+  "source_locale": "en_us",
+  "target_locale": "es_es",
+  "notes": {
+    "s0145": {"guid": "K[yOg;=JK!", "sentence": "Madrid {es} la capital de España.", "cue": "ser / estar", "translation": "Madrid is the capital of Spain.", "rule": "What something is, its identity: ser.", "tags": "A2 ser-estar"},
+    "s0146": {"guid": "i5wS1rL{,i", "sentence": "La sopa {está} fría.", "cue": "ser / estar", "translation": "The soup is cold.", "rule": "A state that can change: estar.", "tags": "A2 ser-estar"},
+    "s0147": {"guid": "AIu+GX`5Gz", "sentence": "La fiesta {es} en mi casa.", "cue": "ser / estar", "translation": "The party is at my house.", "rule": "Where an event takes place: ser. Where a thing or a person is: estar.", "tags": "B1 ser-estar"},
+    "s0148": {"guid": "xE#>!l>mS_", "sentence": "Mis llaves {están} en la mesa.", "cue": "ser / estar", "translation": "My keys are on the table.", "rule": "Where a thing is: estar.", "tags": "A2 ser-estar"},
+    "s0149": {"guid": "E8I4GI!9y:", "sentence": "¿Por qué {estás} tan callado hoy?", "cue": "ser / estar", "translation": "Why are you so quiet today?", "rule": "Only today, not his character: estar. \"Es callado\" means that he is a quiet person.", "tags": "B1 ser-estar"}
+  }
+}

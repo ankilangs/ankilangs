@@ -40,8 +40,12 @@ webapp-check: $(UI_PACKAGES) ## Format, lint, type check and unit tests of the U
 	cd $(UI) && npm run format && npm run check
 
 .PHONY: webapp-e2e
-webapp-e2e: webapp-build ## Browser tests with a copy of the real data. ARGS="--headed"
+webapp-e2e: webapp-build ## Browser tests with the data in webapp/e2e_data. ARGS="--headed"
 	cd $(UI) && npm run e2e -- $(ARGS)
+
+.PHONY: e2e-data
+e2e-data: ## Make webapp/e2e_data again from src/, after a change of the data format
+	uv run python -m webapp.make_e2e_data
 
 ##@ Website
 

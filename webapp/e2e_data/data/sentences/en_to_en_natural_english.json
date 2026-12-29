@@ -1,0 +1,11 @@
+{
+  "kind": "word",
+  "name": "English | Natural English in Sentences | AnkiLangs.org",
+  "source_locale": "en_us",
+  "target_locale": "en_us",
+  "notes": {
+    "s0031": {"guid": "Ew7-ebe^%d", "word": "to catch up with somebody", "part_of_speech": "phrasal verb", "definition": "to reach a person who is in front of you", "sentence_1": "You go ahead. I'll {catch up} with you later.", "sentence_2": "She ran fast, but I {caught up with} her at the corner.", "sentence_3": "We'll never {catch up with} the leaders now.", "tags": "phrasal-verbs"},
+    "s0032": {"guid": "o>WYWOX,.;", "word": "to call something off", "part_of_speech": "phrasal verb", "definition": "to cancel something that was planned", "sentence_1": "The meeting was {called off} because nobody had time.", "sentence_2": "They {called} the wedding {off} two days before.", "sentence_3": "It's raining. Shall we {call} it {off}?", "tags": "phrasal-verbs"},
+    "s0033": {"guid": "yVA*mnBVC`", "word": "to run into somebody", "part_of_speech": "phrasal verb", "definition": "to meet somebody by chance", "sentence_1": "I {ran into} my old teacher at the station.", "sentence_2": "Guess who I {ran into} yesterday!", "sentence_3": "I hope I don't {run into} my boss at the beach.", "tags": "phrasal-verbs"}
+  }
+}

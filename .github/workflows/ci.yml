@@ -6,6 +6,28 @@ on:
   pull_request:
 
 jobs:
+  # Does a change touch only the data from the app, as the pull request of pull-data.yml does?
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      only_data: ${{ steps.files.outputs.only_data }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - id: files
+        env:
+          # A pull request is checked out as a merge with its base.
+          BEFORE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}
+        run: |
+          # Without an answer (a new branch, a forced push), all jobs run.
+          if files=$(git diff --name-only --no-renames "$BEFORE" HEAD) && [ -n "$files" ] && ! grep -qvE \
+            '^(src/data/((words|decks|sentences)/|(concepts|credits)\.json$)|src/media/audio/|src/deck_content/|src/headers/|decks\.yaml$|website/content/decks/)' <<< "$files"
+          then only_data=true; else only_data=false; fi
+          echo "only_data=$only_data" | tee -a "$GITHUB_OUTPUT"
+
   lint:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -32,7 +54,10 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
       - run: make test
 
+  # Its tests have their own data (webapp/e2e_data), so new data from the app cannot break them.
   webapp:
+    needs: changes
+    if: needs.changes.outputs.only_data != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

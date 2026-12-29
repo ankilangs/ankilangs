@@ -1,4 +1,6 @@
-"""The app with a copy of the real data in a temporary folder, for the browser tests.
+"""The app with fixed test data in a temporary folder, for the browser tests.
+
+The data is `webapp/e2e_data/`, or the folder in `E2E_SOURCE`: the pictures for the website show the real data.
 
 Writes the login links to the file `E2E_INFO` when it is ready. The e-mails go to a Mailpit in
 Docker, where the tests read them.
@@ -67,7 +69,8 @@ def main() -> None:
             mail_to=(ADMIN_MAIL,),
         )
         # A deck opens at the first card that nobody checked. New checks must not change the tests.
-        _import(config, Path("src"), with_checks=False)
+        source = Path(os.environ.get("E2E_SOURCE", "webapp/e2e_data"))
+        _import(config, source, with_checks=False)
         app = create_app(config)
         accounts = app.state.accounts
 

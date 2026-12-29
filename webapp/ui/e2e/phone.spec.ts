@@ -135,7 +135,7 @@ test("only listen, and choose the words", async ({ page }) => {
   await page.getByRole("button", { name: /^(Start|Go on)/ }).click();
   // All words again, from the start. Another test can confirm the first ones now.
   await expect(lines.first()).toHaveClass(/now/);
-  expect(await lines.count()).toBeGreaterThan(100);
+  expect(await lines.count()).toBeGreaterThan(50);
 });
 
 test("a long name of a deck does not move the buttons out", async ({

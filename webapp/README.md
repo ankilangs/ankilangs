@@ -6,7 +6,8 @@ Design: [docs/design-webapp.md](../docs/design-webapp.md). Decisions made during
 - `server/`: FastAPI and SQLite. The rules for cards and data are in `al_tools/`, shared with the deck build.
 - `ui/`: React, no other libraries at runtime. `src/review` (listen, repair, confirm), `src/decks` (cards),
   `src/admin` (table, changes, feedback, accounts), `src/public` (pages without an account), `src/lib` (server, queue of changes, routes).
-- `e2e_server.py`: the app with a copy of the real data in a temporary folder, for the browser tests.
+- `e2e_server.py`: the app with the fixed test data of `e2e_data/` in a temporary folder, for the browser tests.
+- `make_e2e_data.py`: makes `e2e_data/` from a small part of `src/`.
 
 ## Try it
 
@@ -49,3 +50,7 @@ make webapp-e2e    # browser tests: phone and desktop
 
 The browser tests need Docker: the e-mails of the server go to a [Mailpit](https://mailpit.axllent.org) container, which the tests start and
 remove.
+
+They use the words in `e2e_data/`, not in `src/`, so a corrected word cannot break them. If a test needs more data, or after a
+change of the data format: change the lists in `make_e2e_data.py`, run `make e2e-data` and read the diff. It also gets the newest
+corrections. CI skips the browser tests for changes that touch only the data from the app.

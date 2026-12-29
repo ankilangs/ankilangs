@@ -1,0 +1,11 @@
+{
+  "kind": "gap",
+  "name": "Englisch (DE zu EN) | Feste Wortverbindungen | AnkiLangs.org",
+  "source_locale": "de_de",
+  "target_locale": "en_us",
+  "notes": {
+    "s0117": {"guid": "EaNN<PMZeH", "sentence": "We need to {make} a decision today.", "cue": "eine Entscheidung treffen", "translation": "Wir müssen heute eine Entscheidung treffen.", "rule": "make a decision, not \"meet\" or \"hit\"", "also_correct": "take", "tags": "make"},
+    "s0118": {"guid": "K2IG_c(_GE", "sentence": "Can I {take} a photo of you?", "cue": "ein Foto machen", "translation": "Darf ich ein Foto von dir machen?", "rule": "take a photo, not \"make\"", "tags": "take"},
+    "s0119": {"guid": "Q7mlOCGzr/", "sentence": "She {made} a mistake in the first line.", "cue": "einen Fehler machen", "translation": "Sie hat in der ersten Zeile einen Fehler gemacht.", "rule": "make a mistake, not \"do\"", "tags": "make"}
+  }
+}
