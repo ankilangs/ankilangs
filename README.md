@@ -22,6 +22,14 @@ See [here](https://ankilangs.org/) for instructions and to download decks to
 try yourself.
 
 
+## Web app
+
+[app.ankilangs.org](https://app.ankilangs.org) is where people check and correct the words, hints and recordings of
+the decks. You do not learn a language there, you learn in Anki. Everybody can read the decks and report a mistake
+without an account. To check a language that you know well, you get an account, see the
+[guide](https://ankilangs.org/app/).
+
+
 ## Contributing
 
 Translations, corrections and improved audio are much appreciated! Have a look at our [instructions for contributors](CONTRIBUTING.md).
