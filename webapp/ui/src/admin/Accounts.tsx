@@ -511,7 +511,7 @@ function KeyForm({
           {choice(
             "reviewer",
             "Reviewer",
-            "the same as a reviewer of some languages, and `al-tools audio` for them. It cannot undo changes or close comments.",
+            "the same as a reviewer of some languages, and `al-tools audio` with the text for the voice. It cannot undo changes or close comments.",
           )}
           {choice(
             "admin",

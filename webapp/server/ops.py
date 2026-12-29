@@ -330,8 +330,11 @@ class UpdateWord(Op):
     reviewer = True
 
     def locales(self, ctx: Context) -> set[str]:
-        # The texts for the voice are for the person who makes the audio.
-        return _word_locale(ctx, self.word) if self.field == "ipa" else set()
+        # The texts for the voice are for who makes the audio with it: admins and agents.
+        # The source of an existing recording is public, and only admins correct it.
+        voice = self.field in ("tts_text", "tts_is_ssml") and ctx.has_limited_key
+        allowed = self.field == "ipa" or voice
+        return _word_locale(ctx, self.word) if allowed else set()
 
     def apply(self, ctx: Context) -> Row:
         row = ctx.word(self.word)

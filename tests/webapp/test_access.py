@@ -220,8 +220,8 @@ def test_a_limited_key_has_no_rights_of_its_admin(server, admin, limited):
     comment = {"op": "open_issue", "kind": "comment", "concept": CAT, "text": "?"}
     issue = admin.send(comment)["results"][0]["issue"]
     assert limited.fails({"op": "close_issue", "issue": issue}, status=403)
-    voice = {"op": "update_word"} | OPS["update_word"] | {"field": "tts_text"}
-    assert limited.fails(voice, status=403)["code"] == "forbidden"
+    source = {"op": "update_word"} | OPS["update_word"] | {"field": "audio_source"}
+    assert limited.fails(source, status=403)["code"] == "forbidden"
     account = limited.get("session")["account"]
     assert (account["role"], account["locales"]) == ("reviewer", ["es_es"])
     assert admin.get("session")["account"]["role"] == "admin"
@@ -236,6 +236,19 @@ def test_a_limited_key_sends_audio_with_its_source(server, limited):
     assert limited.fails(op)["field"] == "source"
     limited.send(op | {"source": "Google Cloud TTS"})
     assert server.data.words[word.id].audio_source == "Google Cloud TTS"
+
+
+def test_a_limited_key_changes_the_text_for_the_voice(server, admin, limited):
+    word = server.word("es_es", "el gato")
+    op = {"op": "update_word", "word": word.id}
+    text = op | {"field": "tts_text", "value": "el gáto", "old": ""}
+    ssml = op | {"field": "tts_is_ssml", "value": True, "old": False}
+    french = _agent(server, admin, role="reviewer", locales=["fr_fr"])
+    for change in (text, ssml):
+        assert french.fails(change, status=403)["code"] == "forbidden"
+        limited.send(change)
+    word = server.data.words[word.id]
+    assert (word.tts_text, word.tts_is_ssml) == ("el gáto", True)
 
 
 def test_a_key_ends(server, admin):

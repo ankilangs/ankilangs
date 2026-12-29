@@ -81,7 +81,8 @@ app, and an API key can neither manage accounts nor make keys.
 
 An API key belongs to an admin and stops with them. It has all their rights for the data, or only those of a reviewer of some languages, for an
 agent with a small task. The changes have the name of the admin in both cases. So a limited key cannot undo changes or close comments: it could
-do that to the own work of the admin. It must say where a recording is from. Texts for the voice stay for admins and their full keys.
+do that to the own work of the admin. It must say where a recording is from. It can change the texts for
+the voice, which human reviewers cannot: a wrong stress is a typical small task for an agent, and only the next recording changes.
 
 GitHub gives the old name of a person to anybody. So the first login saves the number of the GitHub account, and the same name
 with another number is refused. An admin with a new name keeps the account: change the name in `AL_ADMINS`.

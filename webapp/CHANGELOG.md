@@ -15,7 +15,7 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
   pause, also for the listening page. The shortcuts are P, S, + and −.
 - The key P plays or pauses the audio on all pages: also when you listen to words, and in the table. Space works there as before.
 - An admin selects the rights of a new API key: all that an admin can do, or only what a reviewer of some languages can do, with
-  `al-tools audio` for these languages. A key can also end after some days. Existing keys do not change.
+  `al-tools audio` and the text for the voice for these languages. A key can also end after some days. Existing keys do not change.
 
 ### Update from 0.4.0
 
