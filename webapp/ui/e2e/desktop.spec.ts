@@ -718,7 +718,7 @@ test("play the audio of all cards in order", async ({ page }) => {
 
   // The settings are the ones of the listening page.
   await page.keyboard.press("Space");
-  await page.keyboard.press("s");
+  await page.getByRole("button", { name: "Speed and pause" }).click();
   const dialog = page.getByRole("dialog", { name: "Speed and pause" });
   await expect(dialog.getByLabel("Pause after a word")).toHaveValue("0.25");
   await dialog.getByLabel("Pause after a word").fill("0.5");
@@ -820,4 +820,90 @@ test("an admin makes an API key with limited rights", async ({
   await expect(line).toHaveCount(0);
   expect(await status("/api/audio/needed/fr_fr")).toBe(401);
   await agent.dispose();
+});
+
+test("the Tab key reaches everything, also with shortcuts", async ({
+  page,
+}) => {
+  test.slow(); // many pages
+  await signIn(page, info().admins[1]!, true);
+  await page.addInitScript(() =>
+    window.addEventListener("focusin", (e) =>
+      (e.target as Element).classList.add("reached"),
+    ),
+  );
+  /** All controls that somebody sees, without the ones that the Tab key visited */
+  const missing = () =>
+    page.evaluate(() => {
+      const root = document.querySelector("dialog[open]") ?? document;
+      return [
+        ...root.querySelectorAll<HTMLElement>(
+          "a[href], button, input, select, textarea, summary",
+        ),
+      ]
+        .filter((e) => e.checkVisibility() && !e.matches(":disabled, .reached"))
+        .filter((e) => !e.matches("[type=radio]:not(:checked)"))
+        .filter((e) => !e.closest("[role=grid]")) // the arrows move there
+        .map((e) => e.outerHTML.slice(0, 120));
+    });
+  const walk = async () => {
+    for (let i = 0; i < 12 && (await missing()).length; i++)
+      for (let k = 0; k < 20; k++) await page.keyboard.press("Tab");
+    expect(await missing()).toEqual([]);
+  };
+  for (const path of [
+    "/decks/en_to_es_625",
+    "/decks/en_to_ar_alphabet",
+    "/changes",
+    "/accounts",
+    "/table",
+    "/table?concept=c0001",
+    "/profile",
+    "/review/es_es",
+  ]) {
+    await page.goto(path);
+    await page.waitForLoadState("networkidle");
+    await walk();
+  }
+
+  // The words of the listening page, and the characters of the IPA
+  await page.getByRole("button", { name: /^Start/ }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".stream li").first()).toBeVisible();
+  await page.keyboard.press("Space");
+  await walk();
+  await page.goto("/table");
+  await page.getByLabel("Search").fill("the chair");
+  await expect(page.getByText(/^1 of \d+$/)).toBeVisible();
+  await page.getByLabel("Search").press("Enter");
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("i");
+  const ipa = page.getByRole("dialog").locator("input[type=text]").first();
+  await ipa.fill("");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Enter");
+  await expect(ipa).toHaveValue("ˌː");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Save" })).toBeFocused();
+
+  // Space presses the selected button. It is not "Play all".
+  await page.goto("/decks/en_to_es_625");
+  const settings = page.getByRole("button", { name: "Speed and pause" });
+  await settings.focus();
+  await page.keyboard.press("Space");
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await walk();
+  await page.keyboard.press("Escape");
+  await expect(settings).toBeFocused();
+  const answers = page.getByLabel(/Show the answers/);
+  const before = await answers.isChecked();
+  await answers.focus();
+  await page.keyboard.press("Space");
+  await expect(answers).toBeChecked({ checked: !before });
+  await expect(
+    page.getByRole("button", { name: "Pause", exact: true }),
+  ).toHaveCount(0);
 });

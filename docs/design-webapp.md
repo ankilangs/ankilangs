@@ -165,25 +165,26 @@ action, not a key, so a page cannot have its own keys. A test refuses a key with
 | `Space` | Play or pause, or stop a recording | Listen, cards (all in order), table, correction |
 | `G` | Again, the same sound from the start | Listen |
 | `+` `−` | Faster, slower | Listen, cards |
-| `S` | Settings of the audio | Listen, cards |
 | `→` `J`, `←` `K` | Next, back | Listen, cards. In the table, the arrows move, and `J` goes to the next mark of the to-do list |
 | `C` | It is right, go on | Cards, correction ("nothing is wrong") |
 | `X` | Something is wrong | Listen, table |
 | `T` `A` `I` `M` | A part of the word: text, audio, IPA, meaning | Table: the text or audio is right, edit the IPA. Correction: this part is wrong |
 | `H` | Show or hide the answers | Cards |
-| `R` `F` `Enter` | Record, upload a file, use it | Everywhere with a recorder |
+| `R` `Enter` | Record, use it | Everywhere with a recorder |
 | `E` | Edit | Cards with their own notes |
-| `N` | New word or concept | Cards, table |
 | `O` | Open the concept | Table |
 | `U` | Undo | Table |
-| `L` | Select the languages | Table |
 | `/` | Search | Decks, cards, table |
 | `?` `Ctrl+K` `Esc` | List of the keys, go to a page (admins), close | Everywhere |
 
 For a new shortcut:
 
-1. Does the action exist? Use it. If not, add it to `KEYS` with a free key.
-2. Add it to the list that people see (`ui/Shortcuts.tsx`), to this table, and if it is important to the guide `website/content/app/table/`.
+1. Do people do it often? If not, it gets no key: too many keys are hard to learn. The `Tab` key reaches it.
+2. Does the action exist? Use it. If not, add it to `KEYS` with a free key.
+3. Add it to the list that people see (`ui/Shortcuts.tsx`), to this table, and if it is important to the guide `website/content/app/table/`.
+
+**`Tab` always works, also without shortcuts.** It reaches everything that a click can do, and `Space` or `Enter` then press the selected
+button, not the shortcut. A browser test goes through the pages with `Tab`.
 
 The newest open part of a page gets a key first: with an open recorder on a card, `Space` stops the recording. The usual keys of a
 spreadsheet (arrows, `Enter`, `Tab`) are not shortcuts and only for the table (`useGridKeys`).

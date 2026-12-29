@@ -804,7 +804,6 @@ const messages: Messages = {
     "Si vous changez un réglage, par exemple la langue ou les raccourcis, seul votre navigateur l’enregistre. Il ne nous est pas envoyé.",
   "Next card": "Carte suivante",
   "Play the audio": "Écouter l’audio",
-  "Select the languages": "Choisir les langues",
   "Accept and continue": "Accepter et continuer",
   "The app shows the meaning of a word in the first one that you select, so that you can say if the word is right. This does not change what you can check.":
     "L’application montre le sens d’un mot dans la première que vous choisissez, pour que vous puissiez dire si le mot est juste. Cela ne change pas ce que vous pouvez vérifier.",
@@ -823,7 +822,7 @@ const messages: Messages = {
   "A deck has two languages: the one that the learner knows, and the new one. You see all decks with at least one language that you check. If you check English, these are almost all decks. Check only the cards of decks where you understand both languages.":
     "Un paquet a deux langues : celle que l’apprenant connaît, et la nouvelle. Vous voyez tous les paquets avec au moins une langue que vous vérifiez. Si vous vérifiez l’anglais, ce sont presque tous les paquets. Vérifiez seulement les cartes des paquets dont vous comprenez les deux langues.",
   "Connected to the existing word “{word}”": "Relié au mot existant « {word} »",
-  "Record or upload audio": "Enregistrer ou envoyer un audio",
+  "Record audio": "Enregistrer l’audio",
   "Edit the IPA": "Modifier l’API",
   "Undo your last change": "Annuler votre dernière modification",
   "Edit. Again: save and go down":

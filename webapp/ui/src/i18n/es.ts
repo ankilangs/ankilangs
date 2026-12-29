@@ -807,7 +807,6 @@ const messages: Messages = {
     "Si cambias un ajuste, por ejemplo el idioma o los atajos, solo lo guarda tu navegador. No se nos envía.",
   "Next card": "Tarjeta siguiente",
   "Play the audio": "Reproducir el audio",
-  "Select the languages": "Elegir los idiomas",
   "Accept and continue": "Aceptar y continuar",
   "The app shows the meaning of a word in the first one that you select, so that you can say if the word is right. This does not change what you can check.":
     "La aplicación muestra el significado de una palabra en el primero que elijas, para que puedas decir si la palabra está bien. Esto no cambia lo que puedes revisar.",
@@ -827,7 +826,7 @@ const messages: Messages = {
     "Un mazo tiene dos idiomas: el que ya sabe quien aprende, y el nuevo. Ves todos los mazos con al menos un idioma que revisas. Si revisas inglés, son casi todos. Revisa solo las tarjetas de mazos en los que entiendes los dos idiomas.",
   "Connected to the existing word “{word}”":
     "Conectada con la palabra existente «{word}»",
-  "Record or upload audio": "Grabar o subir audio",
+  "Record audio": "Grabar audio",
   "Edit the IPA": "Editar el AFI",
   "Undo your last change": "Deshacer tu último cambio",
   "Edit. Again: save and go down": "Editar. Otra vez: guardar y bajar",

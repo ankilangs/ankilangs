@@ -136,7 +136,6 @@ export function PlayAllButton({ all }: { all: PlayAll }) {
     saveSettings({ speed: nextSpeed(speed, direction) });
   useKeys({
     play: all.toggle,
-    settings: openSettings,
     faster: () => changeSpeed(1),
     slower: () => changeSpeed(-1),
   });
@@ -160,7 +159,6 @@ export function PlayAllButton({ all }: { all: PlayAll }) {
       <IconButton
         icon="gear"
         label={t("Speed and pause")}
-        shortcut="settings"
         className="plain"
         onClick={openSettings}
       />

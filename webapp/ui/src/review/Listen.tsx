@@ -87,7 +87,6 @@ export function Listen({
     again: session.repeat,
     back: session.back,
     next: session.next,
-    settings: openSettings,
     faster: () => changeSpeed(1),
     slower: () => changeSpeed(-1),
   });
@@ -129,7 +128,6 @@ export function Listen({
         <IconButton
           icon="gear"
           label={t("Settings")}
-          shortcut="settings"
           className="plain"
           onClick={openSettings}
         />

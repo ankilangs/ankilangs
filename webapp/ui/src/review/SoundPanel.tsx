@@ -138,7 +138,7 @@ export function SoundPanel({
             play: () => listen(recording.url),
             accept: use,
           }
-        : { record: () => void record(), upload: () => file.current?.click() },
+        : { record: () => void record() },
   );
 
   if (live)
@@ -211,7 +211,7 @@ export function SoundPanel({
           className="btn"
           onClick={() => file.current?.click()}
         >
-          {t("Upload a file")} <Key action="upload" />
+          {t("Upload a file")}
         </button>
         {children}
         <button type="button" className="btn quiet" onClick={onCancel}>

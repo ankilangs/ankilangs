@@ -807,7 +807,6 @@ const messages: Messages = {
     "Wenn du eine Einstellung änderst, zum Beispiel die Sprache oder die Tastenkürzel, speichert sie nur dein Browser. Sie wird nicht an uns gesendet.",
   "Next card": "Nächste Karte",
   "Play the audio": "Das Audio abspielen",
-  "Select the languages": "Die Sprachen auswählen",
   "Accept and continue": "Zustimmen und weiter",
   "The app shows the meaning of a word in the first one that you select, so that you can say if the word is right. This does not change what you can check.":
     "Die App zeigt die Bedeutung eines Wortes in der ersten, die du auswählst, damit du sagen kannst, ob das Wort stimmt. Das ändert nicht, was du prüfen kannst.",
@@ -827,7 +826,7 @@ const messages: Messages = {
     "Ein Deck hat zwei Sprachen: die, die der Lernende kann, und die neue. Du siehst alle Decks mit mindestens einer Sprache, die du prüfst. Wenn du Englisch prüfst, sind das fast alle Decks. Prüfe nur die Karten von Decks, bei denen du beide Sprachen verstehst.",
   "Connected to the existing word “{word}”":
     "Mit dem vorhandenen Wort „{word}“ verbunden",
-  "Record or upload audio": "Audio aufnehmen oder hochladen",
+  "Record audio": "Audio aufnehmen",
   "Edit the IPA": "Das IPA bearbeiten",
   "Undo your last change": "Deine letzte Änderung rückgängig machen",
   "Edit. Again: save and go down":

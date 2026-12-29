@@ -4,7 +4,8 @@ import { t } from "../lib/i18n";
 
 /**
  * All shortcuts of the app. A key has one meaning, on all pages: a page can only use an action of this
- * list, and a test refuses a key with two actions. See "Keyboard shortcuts" in docs/design-webapp.md.
+ * list, and a test refuses a key with two actions. Only frequent actions have a key: the Tab key
+ * reaches all others. See "Keyboard shortcuts" in docs/design-webapp.md.
  */
 export const KEYS = {
   /** Play or pause. Also: stop a recording */
@@ -13,7 +14,6 @@ export const KEYS = {
   again: ["g"],
   faster: ["+"],
   slower: ["-"],
-  settings: ["s"],
   next: ["ArrowRight", "j"],
   back: ["ArrowLeft", "k"],
   /** It is right. Go on */
@@ -27,13 +27,10 @@ export const KEYS = {
   meaning: ["m"],
   answers: ["h"],
   record: ["r"],
-  upload: ["f"],
   accept: ["Enter"],
   edit: ["e"],
-  new: ["n"],
   open: ["o"],
   undo: ["u"],
-  languages: ["l"],
   search: ["/"],
   help: ["?"],
   palette: ["Ctrl+k"],

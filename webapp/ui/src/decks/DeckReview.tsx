@@ -195,7 +195,6 @@ export default function DeckReview({ deckId }: { deckId: string }) {
     next: () => select(index + 1),
     back: () => select(index - 1),
     search: () => search.current?.select(),
-    new: () => mayAdd && startAdding(),
   });
 
   if (problem && !cards)
@@ -247,7 +246,7 @@ export default function DeckReview({ deckId }: { deckId: string }) {
             aria-label={t("Add a word")}
             onClick={startAdding}
           >
-            <AddLabel>{t("Add a word")}</AddLabel> <Key action="new" />
+            <AddLabel>{t("Add a word")}</AddLabel>
           </button>
         )}
         <button

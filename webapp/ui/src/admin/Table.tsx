@@ -141,8 +141,6 @@ export default function TablePage() {
   useKeys(
     {
       search: () => search.current?.select(),
-      languages: () => setDialog("columns"),
-      ...(mayEdit && { new: () => setDialog("new") }),
       ...(account && { undo: () => void undo() }),
     },
     !concept,
@@ -199,7 +197,7 @@ export default function TablePage() {
             className="btn small"
             onClick={() => setDialog("columns")}
           >
-            {t("Languages")} <Key action="languages" />
+            {t("Languages")}
           </button>
         )}
         {mayEdit && (
@@ -208,7 +206,7 @@ export default function TablePage() {
             className="btn small"
             onClick={() => setDialog("new")}
           >
-            {isPhone ? "New" : "New concept"} <Key action="new" />
+            {isPhone ? "New" : "New concept"}
           </button>
         )}
         <HelpTip about={t("the signs in the table")}>
