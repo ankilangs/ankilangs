@@ -49,12 +49,8 @@ export default function ApiKeys() {
         {keys.map((k) => (
           <li key={k.id} className="row">
             <span className="grow">
-              {k.label}{" "}
-              <span className="badge">
-                {k.role === "admin"
-                  ? "admin"
-                  : `reviewer: ${k.locales.map(languageName).join(", ")}`}
-              </span>{" "}
+              {k.label} <span className="badge">{k.role}</span>{" "}
+              {k.locales.map(languageName).join(", ")}{" "}
               <span className="muted">
                 Made: {when(k.created_at)} ·{" "}
                 {k.expires_at ? `Ends: ${when(k.expires_at)}` : "No end"}

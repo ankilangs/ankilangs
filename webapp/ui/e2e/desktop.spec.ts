@@ -800,13 +800,21 @@ test("an admin makes an API key with limited rights", async ({
   await dialog.getByLabel("For what?").fill("Correct a word");
   await dialog.getByRole("button", { name: "Make the key" }).click();
   await expect(dialog.getByRole("alert")).toContainText("one language");
-  await dialog.getByLabel("French").check();
+  for (const language of await dialog.getByRole("checkbox").all())
+    await language.check();
   await dialog.getByLabel("How long does it work?").selectOption("1 day");
   await dialog.getByRole("button", { name: "Make the key" }).click();
   const key = await page.getByRole("textbox", { name: "API key" }).inputValue();
   await page.getByRole("button", { name: "Done" }).click();
   const line = keys.getByRole("listitem");
-  await expect(line).toContainText("reviewer: French");
+  await expect(line).toContainText(/reviewer.*Spanish.*French/);
+  // Also a long list of languages is not cut off.
+  await page.setViewportSize({ width: 390, height: 800 });
+  const cut = () =>
+    page.locator("main").evaluate((m) => m.scrollWidth - m.clientWidth);
+  expect(await cut()).toBe(0);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  expect(await cut()).toBe(0);
   await expect(line).toContainText("Ends:");
 
   const agent = await playwright.request.newContext({
@@ -815,7 +823,7 @@ test("an admin makes an API key with limited rights", async ({
   });
   const status = async (path: string) => (await agent.get(path)).status();
   expect(await status("/api/audio/needed/fr_fr")).toBe(200);
-  expect(await status("/api/audio/needed/es_es")).toBe(403);
+  expect(await status("/api/accounts")).toBe(403);
   await line.getByRole("button", { name: "Delete" }).click();
   await expect(line).toHaveCount(0);
   expect(await status("/api/audio/needed/fr_fr")).toBe(401);
