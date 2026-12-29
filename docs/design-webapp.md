@@ -230,7 +230,7 @@ Done on 2026-12-26. The import made the new data from the CSV files:
 | 45 cards that need a pronunciation or reading hint and have none | To-do list |
 | 77 TTS overrides | 25. The other 52 are equal to the text |
 | 13,838 GUIDs | All stay |
-| Texts with several words | Stay one word and go on a to-do list. An admin splits them (#59: `scripts/issue_59/`) |
+| Texts with several words | Stay one word and go on a to-do list. An admin splits them (#59) |
 
 ## 9. Security
 

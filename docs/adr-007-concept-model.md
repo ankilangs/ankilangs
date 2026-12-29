@@ -36,6 +36,8 @@ it is not a dictionary entry.
 | `ellos`, `ellas` | Yes: a group with a man in it, a group of women | 2 |
 | `Obrigado.`, `Obrigada.` | Yes: a man thanks, a woman thanks | 2 |
 | `die Fahrkarte`, `die Eintrittskarte` | Yes: for travel, for an event | 2 |
+| Arabic ـكَ, ـكِ ("your"), Portuguese `deles`, `delas` ("their") | Yes: the owner is a man, a woman | 2. German `dein`, `deine` belong to both |
+| `la tarde`, `la noche` for "the evening" | Yes: still light, already dark | 2 |
 | `mein`, `meine` | Only to different classes of nouns, not of objects | 1, with an extra word |
 | "to mix", "to stir" | A little: to stir is one way to mix | 1, with an extra word |
 
@@ -74,7 +76,8 @@ gives one concept with several words.**
   a mixed group and a group of women (`ellos`, `ellas`), and a man and a woman who speak (`Obrigado.`, `Obrigada.`).
 - **It is only grammar if the form follows another word of the sentence.** Here the difference is too small to be useful for a learner. `mein`, `meine` are one concept: `mein` is the main word,
   `meine` an extra word.
-- A language with one word uses it for both concepts, and then the deck has one note. Its hint says only what both have in common.
+- If a usual word for a woman exists (`de lerares`), the second concept gets it. If one word is usual for both (`läraren`, `legen`), both
+  concepts use it, and then the deck has one note. Its hint says only what both have in common.
 
 ### Card rules
 
@@ -146,5 +149,5 @@ gives one concept with several words.**
 - A correction of a word or an explanation improves all decks that use it.
 - A new deck between two existing languages needs mainly a review of its cards.
 - A split affects all languages, so only admins do it.
-- About 260 texts with two words are split by a script (`scripts/issue_59/`). A new one goes on the to-do list of the app.
+- About 260 texts with two words are split (#59). A new one goes on the to-do list of the app.
 - Solves #15 (partly), #20, #56, #57, #75, #97. Decides #58 and #59.

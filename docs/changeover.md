@@ -9,7 +9,7 @@ The CSV files, `data.db` and the Excel reviews are gone (2026-12-26). `src/data`
    and approve pull requests". Merge the pull request when you want, at the latest before a release.
 4. [ ] First review with one real reviewer. Then invite the others.
 5. [ ] In the app: `medicine` gets "drug" as an extra word, and `to call` is split (#127).
-6. [ ] Split the texts with two words (#59): `scripts/issue_59/apply.py`, then new audio, then `make pull`. After that, delete the folder.
+6. [ ] Split the texts with two words (#59), with a temporary script that is not in this repository. Then make the audio, and `make pull`.
 7. [ ] Before the next release of any deck: for the published decks, learners need
    the [one-time steps](../website/content/one-time-update.md). Copy them into the text on AnkiWeb.
 8. [ ] With the next release of each deck: copy its "Old notes" from [concept-model-differences.md](concept-model-differences.md)
