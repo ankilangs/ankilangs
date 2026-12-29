@@ -36,16 +36,19 @@ it is not a dictionary entry.
 | `ellos`, `ellas` | Yes: a group with a man in it, a group of women | 2 |
 | `Obrigado.`, `Obrigada.` | Yes: a man thanks, a woman thanks | 2 |
 | `die Fahrkarte`, `die Eintrittskarte` | Yes: for travel, for an event | 2 |
-| `mein`, `meine` | No: the owner is the same. The form follows the noun next to it | 1, with an extra word |
-| "to mix", "to stir" | Almost the same for a beginner | 1, with an extra word |
+| `mein`, `meine` | Only to different classes of nouns, not of objects | 1, with an extra word |
+| "to mix", "to stir" | A little: to stir is one way to mix | 1, with an extra word |
 
-The last row shows that there is no perfect answer. We select the groups that help learners, see "Split a concept" below.
+**The number of concepts is always a tradeoff.** We could find a difference in almost each pair. We split if the difference helps the learner,
+and put the words together if it is too small to be useful. The last two rows are such decisions, not laws.
+
+**Help for the decision:** keep the thing, and use another noun for it. If the form changes, it follows the noun, and a split does not help.
+The same car is `mein Wagen` or `meine Karre`. But a woman says `Obrigada.`, whatever she gives thanks for.
 
 This is near to ideas of Ludwig Wittgenstein (*Philosophical Investigations*): the things that we call "games" have no single common
-property, only "family resemblances" (§ 66–67), and a concept with "blurred edges" is still useful (§ 71). One difference: he
-warned against the idea that each word simply stands for a thing, and looked at how people use it (§ 1, § 43). "A word points to a concept"
-is thus a simple model for flashcards, not a theory of language. In psychology, the prototype theory of Eleanor Rosch is similar: a
-kitchen chair is a better example of a chair than a beanbag.
+property, only "family resemblances" (§ 66–67), and a concept with "blurred edges" is still useful (§ 71). What a word means depends on how
+people use it (§ 43). In psychology, the prototype theory of Eleanor Rosch is similar: a kitchen chair is a better example of a chair than a
+beanbag.
 
 ## Decision
 
@@ -69,7 +72,7 @@ gives one concept with several words.**
 
 - **It is a different meaning if the words point to different people.** "Male teacher" and "female teacher" are two concepts. So are
   a mixed group and a group of women (`ellos`, `ellas`), and a man and a woman who speak (`Obrigado.`, `Obrigada.`).
-- **It is only grammar if the form follows another word of the sentence.** `mein`, `meine` are one concept: `mein` is the main word,
+- **It is only grammar if the form follows another word of the sentence.** Here the difference is too small to be useful for a learner. `mein`, `meine` are one concept: `mein` is the main word,
   `meine` an extra word.
 - A language with one word uses it for both concepts, and then the deck has one note. Its hint says only what both have in common.
 
