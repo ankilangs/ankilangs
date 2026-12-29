@@ -793,7 +793,7 @@ test("an admin makes an API key with limited rights", async ({
   playwright,
 }) => {
   await signIn(page, info().admins[1]!);
-  await page.goto("/accounts");
+  await page.goto("/profile");
   const keys = page.getByRole("region", { name: "API keys" });
   await keys.getByRole("button", { name: "New key" }).click();
   const dialog = page.getByRole("dialog", { name: "New API key" });

@@ -30,7 +30,7 @@ month. Not free: Albanian, Farsi and all with `--gemini`.
    gcloud auth application-default set-quota-project my-audio-123456
    ```
 
-4. In the app, make a key: **Accounts**, **New key**. **Reviewer** with the languages of the audio is enough. The app shows the key only once.
+4. In the app, make a key: your profile (the icon at the top right), **New key**. **Reviewer** with the languages of the audio is enough. The app shows the key only once.
    What it does has your name, so do not share it or save it in the project.
 
 ## Make the audio

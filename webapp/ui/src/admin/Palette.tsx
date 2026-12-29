@@ -38,9 +38,9 @@ export default function Palette({ onClose }: { onClose: () => void }) {
     const pages = [
       ["Table", "/table"],
       ["Changes", "/changes"],
-      ["Accounts and API keys", "/accounts"],
+      ["Accounts", "/accounts"],
       ["Decks", "/decks"],
-      ["Your profile", "/profile"],
+      ["Your profile and API keys", "/profile"],
       ["Help", "/help"],
     ] as const;
     return [

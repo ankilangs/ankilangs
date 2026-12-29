@@ -80,6 +80,6 @@ Der nächste Pull Request mit neuen Daten enthält die Dateien des Stapels und s
 
 ## Einen API-Schlüssel machen
 
-`al-tools` braucht einen Schlüssel, um Audio an die App zu senden. Du machst ihn auf der Seite **Accounts**. Siehe [Audio mit al-tools machen](https://github.com/ankilangs/ankilangs/blob/main/docs/audio.md).
+`al-tools` braucht einen Schlüssel, um Audio an die App zu senden. Du machst ihn in deinem Profil: Klicke auf das Symbol oben rechts. Siehe [Audio mit al-tools machen](https://github.com/ankilangs/ankilangs/blob/main/docs/audio.md).
 
 Für einen Agenten mit einer kleinen Aufgabe machst du einen Schlüssel mit der Rolle **Reviewer**, nur den nötigen Sprachen und einem Enddatum. Admin-Aufgaben kann er damit nicht machen.

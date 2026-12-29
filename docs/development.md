@@ -201,7 +201,7 @@ web app ── make pull ──► src/data (JSON), src/media/audio
 
 - `make pull` makes `src/data` (JSON) and `src/media/audio` equal to the app. `AL_APP_URL` is another address of the app.
 - [Step by step](audio.md), with the setup of Google Cloud. `uv run al-tools audio -l es_es` makes the audio that the app needs (missing, out of date, or marked by a reviewer) and
-  sends it to the app. It needs a key in `AL_API_KEY`, from the page "Accounts", and a Google Cloud account with
+  sends it to the app. It needs a key in `AL_API_KEY`, from your profile in the app, and a Google Cloud account with
   [authentication](https://cloud.google.com/docs/authentication/set-up-adc-local-dev-environment).
   - `--marked` makes only audio that a reviewer marked as wrong. Without `-l`, it does all languages, each with its own voices.
   - `--word "der Hund"` makes only this word. It must be missing, out of date or marked in the app.

@@ -77,7 +77,7 @@ class AppClient:
         status, answer = self._send(method, path, body, kind)
         if status == 401:
             raise AppError(
-                "Set AL_API_KEY. You get a key on the page “Accounts”. Is it too old? A key can have an end."
+                "Set AL_API_KEY. You get a key on your profile in the app. Is it too old? A key can have an end."
             )
         if status >= 400:
             try:

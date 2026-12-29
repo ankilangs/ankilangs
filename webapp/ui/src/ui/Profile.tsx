@@ -1,6 +1,6 @@
 import { LanguageSelect } from "./LanguageSelect";
 import { listOf, rich, t } from "../lib/i18n";
-import { useState, type FormEvent } from "react";
+import { lazy, Suspense, useState, type FormEvent } from "react";
 import { api, messageOf, post } from "../lib/api";
 import {
   languageName,
@@ -17,6 +17,8 @@ import { ask } from "./Dialog";
 import { Frame } from "./Frame";
 import { ShortcutSwitch } from "./Shortcuts";
 import { toast } from "./toast";
+
+const ApiKeys = lazy(() => import("../admin/ApiKeys"));
 
 const LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/";
 
@@ -297,6 +299,11 @@ export function ProfilePage() {
           </p>
           <ShortcutSwitch />
         </section>
+        {account.role === "admin" && (
+          <Suspense fallback={null}>
+            <ApiKeys />
+          </Suspense>
+        )}
         {logins?.email && account.role !== "admin" && (
           <section className="panel">
             <h2>{t("Come back later or on another device")}</h2>
