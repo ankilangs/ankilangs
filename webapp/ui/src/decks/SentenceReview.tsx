@@ -39,7 +39,7 @@ import { Key } from "../ui/Shortcuts";
 import { useKeys } from "../ui/keys";
 import { toast } from "../ui/toast";
 import { CardPreview } from "./CardPreview";
-import { PlayAllButton, usePlayAll } from "./PlayAll";
+import { CardSoundButtons, useCardSound } from "./CardSound";
 import {
   AddLabel,
   AnswerSwitch,
@@ -135,15 +135,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
   const list = useCurrentInView(note?.id ?? "");
   const search = useRef<HTMLInputElement>(null);
 
-  const select = (i: number) => {
-    const next = notes[i];
-    if (!next) return;
-    setAdding(false);
-    setCurrent(next.id);
-    setShowList(false);
-    document.querySelector(".cardpage")?.scrollTo(0, 0);
-  };
-  const all = usePlayAll(
+  const sound = useCardSound(
     useMemo(
       () =>
         notes.map((n) => ({
@@ -153,9 +145,17 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
       [notes],
     ),
     index,
-    // Not `select`: on a phone, the open list and the place on the page stay.
-    (i) => notes[i] && setCurrent(notes[i].id),
   );
+  const select = (i: number) => {
+    const next = notes[i];
+    if (!next) return;
+    setAdding(false);
+    setCurrent(next.id);
+    sound.visit(i);
+    setShowList(false);
+    document.querySelector(".cardpage")?.scrollTo(0, 0);
+  };
+
   const send: Send = (title, ops, files, slot) => {
     const id = change(title, ops, { files });
     toast(
@@ -266,14 +266,14 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
           <a {...link("/help#decks")}>{t("More in the help")}</a>
         </HelpTip>
         <span className="grow" />
-        {!adding && <PlayAllButton all={all} />}
+        {!adding && <CardSoundButtons card={sound} />}
         {mayCheck && (
           <button
             type="button"
             className="btn small"
             aria-label={t(ADD[deck.kind])}
             onClick={() => {
-              all.stop();
+              sound.stop();
               setAdding(true);
               setShowList(false);
             }}
@@ -297,7 +297,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
               aria-label={t("Filter")}
               value={filter}
               onChange={(e) => {
-                all.stop();
+                sound.stop();
                 setFilter(e.target.value as Filter);
                 setCurrent("");
               }}
@@ -315,7 +315,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
               aria-label={t("Search")}
               value={query}
               onChange={(e) => {
-                all.stop();
+                sound.stop();
                 setQuery(e.target.value);
               }}
             />
@@ -325,7 +325,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
               <li key={n.id}>
                 <button
                   type="button"
-                  className={`item ${n.subtitle ? "two" : ""} ${n === note && all.playing ? "now" : ""}`}
+                  className={`item ${n.subtitle ? "two" : ""}`}
                   aria-current={(!adding && n === note) || undefined}
                   onClick={() => select(i)}
                 >
@@ -358,8 +358,8 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
               send={send}
               mayEdit={mayCheck}
               onDeleted={() => setCurrent("")}
-              sound={all.sound}
-              onEdit={all.stop}
+              sound={sound.sound}
+              onEdit={sound.stop}
             />
           ) : (
             <p className="empty huge">

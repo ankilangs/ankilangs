@@ -665,13 +665,15 @@ const messages: Messages = {
   "Show or hide the answers": "Mostrar u ocultar las respuestas",
   "It is right. Go to the next card": "Está bien. Pasar a la tarjeta siguiente",
   "Next card, without a check": "Tarjeta siguiente, sin revisar",
-  "Play all": "Reproducir todo",
-  "Speed and pause": "Velocidad y pausa",
-  "These settings are also for “Listen to words”.":
-    "Estos ajustes también valen para «Escuchar palabras».",
-  "Play the audio of all cards": "Reproducir el audio de todas las tarjetas",
-  "Play the audio of all cards in order, or pause":
-    "Reproducir el audio de todas las tarjetas en orden, o pausar",
+  "Play automatically": "Reproducir automáticamente",
+  Auto: "Auto",
+  "Play the audio when you go to a card":
+    "Reproducir el audio al ir a una tarjeta",
+  "Play the audio of this card": "Reproducir el audio de esta tarjeta",
+  "Play the audio of the card, or stop":
+    "Reproducir el audio de la tarjeta, o parar",
+  "This setting is also for “Listen to words”.":
+    "Este ajuste también vale para «Escuchar palabras».",
   "Card before": "Tarjeta anterior",
   "Edit, in a deck with its own notes":
     "Editar, en un mazo con sus propias notas",

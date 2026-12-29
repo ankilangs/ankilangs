@@ -31,6 +31,8 @@ export interface Settings {
   table_locales?: string;
   shortcuts?: boolean;
   show_answers?: boolean;
+  /** Play the audio of a card when somebody goes to it. No, until they switch it on */
+  autoplay?: boolean;
   /** Admins: the number of the last change on the page "Changes" that they read */
   changes_read?: number;
 }

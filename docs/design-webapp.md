@@ -164,8 +164,8 @@ action, not a key, so a page cannot have its own keys. A test refuses a key with
 
 | Key | Meaning | Where |
 |---|---|---|
-| `Space` | Play or pause, or stop a recording | Listen, cards (all in order), table, correction |
-| `G` | Again, the same sound from the start | Listen |
+| `Space` | Play or pause, or stop a recording | Listen, cards (only this card), table, correction |
+| `G` | Again, the same sound from the start | Listen, cards |
 | `+` `−` | Faster, slower | Listen, cards |
 | `→` `J`, `←` `K` | Next, back | Listen, cards. In the table, the arrows move, and `J` goes to the next mark of the to-do list |
 | `C` | It is right, go on | Cards, correction ("nothing is wrong") |

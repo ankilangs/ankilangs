@@ -904,9 +904,6 @@ dialog input[type="range"] {
   background: var(--accent-soft);
   font-weight: 650;
 }
-.item.now {
-  box-shadow: inset 4px 0 var(--accent);
-}
 .cardpage h1 .now,
 h1.now {
   color: var(--accent);
@@ -1798,6 +1795,20 @@ table.example.concepts th:first-child {
   min-height: 38px;
   padding-block: 0.2rem;
   color: var(--text);
+}
+.check.autoplay {
+  min-height: 40px;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+@media (max-width: 1000px) {
+  .autoplay .notphone {
+    display: none;
+  }
+  .autoplay .onlyphone {
+    display: inline-flex;
+  }
 }
 .row.switches {
   gap: 0 1.5rem;

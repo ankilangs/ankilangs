@@ -5,6 +5,11 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 
 ## Unreleased
 
+### Changed
+
+- Cards of a deck: `Space` plays only the audio of this card, and `G` plays it again. "Play all" is gone, because it went to the next card before you could check everything.
+- New switch "Play automatically": you hear the audio when you go to a card. It is off until you switch it on.
+
 ### Fixed
 
 - The answer of a card showed the same hint two times, for example on the Pronunciation card of "How are you?".

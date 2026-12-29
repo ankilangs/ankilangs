@@ -662,13 +662,15 @@ const messages: Messages = {
   "Show or hide the answers": "Montrer ou cacher les réponses",
   "It is right. Go to the next card": "C’est juste. Passer à la carte suivante",
   "Next card, without a check": "Carte suivante, sans vérifier",
-  "Play all": "Tout écouter",
-  "Speed and pause": "Vitesse et pause",
-  "These settings are also for “Listen to words”.":
-    "Ces réglages valent aussi pour « Écouter des mots ».",
-  "Play the audio of all cards": "Écouter l’audio de toutes les cartes",
-  "Play the audio of all cards in order, or pause":
-    "Écouter l’audio de toutes les cartes dans l’ordre, ou mettre en pause",
+  "Play automatically": "Lecture automatique",
+  Auto: "Auto",
+  "Play the audio when you go to a card":
+    "Écouter l’audio en allant à une carte",
+  "Play the audio of this card": "Écouter l’audio de cette carte",
+  "Play the audio of the card, or stop":
+    "Écouter l’audio de la carte, ou arrêter",
+  "This setting is also for “Listen to words”.":
+    "Ce réglage vaut aussi pour « Écouter des mots ».",
   "Card before": "Carte précédente",
   "Edit, in a deck with its own notes":
     "Modifier, dans un paquet avec ses propres notes",

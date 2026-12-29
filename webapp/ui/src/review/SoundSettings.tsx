@@ -38,7 +38,22 @@ export function Slider({
   );
 }
 
-/** The same for all pages that play one word after the other */
+export const SpeedSlider = ({
+  speed,
+  onChange,
+}: {
+  speed: number;
+  onChange: (change: { speed: number }) => void;
+}) => (
+  <Slider
+    label={t("Speed")}
+    text={`${speed.toFixed(1)} ×`}
+    {...SPEED}
+    value={speed}
+    onChange={(speed) => onChange({ speed })}
+  />
+);
+
 export const SoundSliders = ({
   pause,
   speed,
@@ -58,12 +73,6 @@ export const SoundSliders = ({
       value={pause}
       onChange={(pause) => onChange({ pause })}
     />
-    <Slider
-      label={t("Speed")}
-      text={`${speed.toFixed(1)} ×`}
-      {...SPEED}
-      value={speed}
-      onChange={(speed) => onChange({ speed })}
-    />
+    <SpeedSlider speed={speed} onChange={onChange} />
   </>
 );

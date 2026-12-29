@@ -28,7 +28,7 @@ La plupart des mots ont quatre cartes. Voici ce que fait la personne qui apprend
 
 Désactivez **Montrer les réponses** pour ne voir que les questions, comme pendant l’apprentissage.
 
-Cliquez sur **Tout écouter**, en haut, pour entendre toutes les cartes de la liste, l’une après l’autre. Un clic sur une autre carte continue à partir de là. Le bouton à côté change la vitesse et la pause.
+Cliquez sur **Écouter**, en haut, pour entendre la carte. Activez **Lecture automatique** pour entendre chaque carte quand vous y allez. Le bouton à côté change la vitesse.
 
 ## Décider
 

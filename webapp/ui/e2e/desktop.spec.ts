@@ -170,7 +170,7 @@ test("sentence deck: edit, undo, comment, confirm, record", async ({
   await expect(page.getByText("Too easy")).toBeVisible();
 
   await page.getByRole("button", { name: "Add audio" }).click();
-  // The recorder gets the space key, not "Play all".
+  // The recorder gets the space key, not the button of the card.
   await page.keyboard.press("r");
   const live = page.getByRole("button", { name: /Recording/ });
   await expect(live).toBeVisible();
@@ -681,7 +681,7 @@ test("an admin makes a new deck", async ({ page }) => {
   await expect(targets.filter({ hasText: "Spanish" })).toHaveCount(0);
 });
 
-test("play the audio of all cards in order", async ({ page }) => {
+test("play the audio of a card, and stay there", async ({ page }) => {
   await page.addInitScript(() => {
     const log: string[] = [];
     Object.assign(window, { sounds: log });
@@ -689,78 +689,96 @@ test("play the audio of all cards in order", async ({ page }) => {
       constructor() {
         super();
         for (const name of ["pause", "ended"])
-          this.addEventListener(name, () => log.push(name));
+          this.addEventListener(name, () => {
+            // Not the short silence of `unlockSound`.
+            if (this.duration > 0.1) log.push(name);
+          });
       }
     };
   });
   await signIn(page, info().reviewers[7]!, true);
-  await page.request.patch("/api/session", {
-    data: { settings: { pause: 0.25 } },
-  });
   const title = page.getByRole("heading", { level: 1 });
-  const now = page.locator(".list .item.now");
-  const start = page.getByRole("button", { name: "Play the audio of all" });
-  const pause = page.getByRole("button", { name: "Pause", exact: true });
+  const start = page.getByRole("button", {
+    name: "Play the audio of this card",
+  });
+  const stop = page.getByRole("button", { name: "Stop", exact: true });
+  const ended = () =>
+    page.evaluate(
+      () =>
+        (window as unknown as { sounds: string[] }).sounds.filter(
+          (x) => x === "ended",
+        ).length,
+    );
 
+  // Space plays this card, and stays there.
   await page.goto("/decks/en_to_es_625");
   const items = page.locator(".list .item");
   await expect(items.first()).toHaveAttribute("aria-current", "true");
+  const selected = await title.innerText();
   await page.keyboard.press("Space");
-  await expect(items.first()).toHaveClass(/now/);
   await expect(
     page.getByRole("region", { name: "Listening" }).locator(".sound.now"),
   ).toBeVisible();
-  await expect(items.nth(2)).toHaveClass(/now/);
-  await expect(now).toHaveCount(1);
+  await expect.poll(ended).toBe(1);
+  await expect(start).toBeVisible();
+  await page.waitForTimeout(700);
+  await expect(title).toHaveText(selected);
+  await page.keyboard.press("g");
+  await expect.poll(ended).toBe(2);
 
-  // It goes on from another card, and the list follows.
+  // Only with the switch, a card plays when somebody goes to it.
+  const auto = page.getByLabel("Play automatically");
+  await expect(auto).not.toBeChecked();
+  await page.keyboard.press("j");
+  await expect(title).not.toHaveText(selected);
+  await page.waitForTimeout(700);
+  expect(await ended()).toBe(2);
+  await auto.check();
+  await page.keyboard.press("j");
+  await expect.poll(ended).toBe(3);
+  await page.keyboard.press("ArrowLeft");
+  await expect.poll(ended).toBe(4);
   await items.nth(20).click();
-  await expect(items.nth(22)).toHaveClass(/now/);
-  await expect(items.nth(22)).toBeInViewport();
-  await page.keyboard.press("Space");
-  await expect(start).toBeVisible();
-  await expect(now).toHaveCount(0);
+  await expect.poll(ended).toBe(5);
+  await expect(items.nth(20)).toHaveAttribute("aria-current", "true");
 
-  // The settings are the ones of the listening page.
-  await page.keyboard.press("Space");
-  await page.getByRole("button", { name: "Speed and pause" }).click();
-  const dialog = page.getByRole("dialog", { name: "Speed and pause" });
-  await expect(dialog.getByLabel("Pause after a word")).toHaveValue("0.25");
-  await dialog.getByLabel("Pause after a word").fill("0.5");
+  // Not at the start, and not after a search.
+  await page.reload();
+  await expect(auto).toBeChecked();
+  await page.getByLabel("Search").fill("dog");
+  await expect(title).toContainText("dog");
+  await page.waitForTimeout(700);
+  expect(await ended()).toBe(0);
+  await page.getByLabel("Search").fill("");
+  await page.getByLabel("Search").blur();
+
+  // The speed is the one of the listening page.
+  await page.getByRole("button", { name: "Speed" }).click();
+  const dialog = page.getByRole("dialog", { name: "Speed" });
+  await dialog.getByLabel("Speed").fill("1.2");
   await dialog.getByRole("button", { name: "Done" }).click();
-  await expect(start).toBeVisible();
-  await page.keyboard.press("+");
+  await page.keyboard.press("-");
   await expect
     .poll(async () => {
       const answer = await page.request.get("/api/session");
       const { account } = (await answer.json()) as {
-        account: { settings: { pause: number; speed: number } };
+        account: { settings: { autoplay: boolean; speed: number } };
       };
       return account.settings;
     })
-    .toMatchObject({ pause: 0.5, speed: 1.1 });
+    .toMatchObject({ autoplay: true, speed: 1.1 });
 
-  // The next card must not take the form away.
-  await start.click();
-  await page.getByRole("button", { name: /^Comment/ }).click();
-  await expect(start).toBeVisible();
-  const selected = await title.innerText();
-  await page.waitForTimeout(1500);
-  await expect(title).toHaveText(selected);
-
-  // Both words of each pair, until the last one.
+  // Both words of a pair.
   await page.goto("/decks/en_to_de_minimal_pairs");
   const buttons = page.getByRole("button", { name: /^Play “/ });
   await start.click();
   await expect(buttons.nth(0)).toHaveClass(/now/);
   await expect(buttons.nth(1)).toHaveClass(/now/);
-  await expect(items.last()).toHaveClass(/now/);
   await expect(start).toBeVisible();
-  await expect(now).toHaveCount(0);
 
   // Another sound stops it, and is not stopped itself.
   await start.click();
-  await expect(pause).toBeVisible();
+  await expect(stop).toBeVisible();
   await buttons.nth(1).click();
   await expect(start).toBeVisible();
   const log = () =>
@@ -768,6 +786,7 @@ test("play the audio of all cards in order", async ({ page }) => {
   await expect.poll(async () => (await log()).at(-1)).toBe("ended");
 
   // The same key plays on the other pages.
+  const pause = page.getByRole("button", { name: "Pause", exact: true });
   await page.goto("/table");
   await page.getByLabel("Search").fill("the chair");
   await expect(page.getByText(/^1 of \d+$/)).toBeVisible();
@@ -905,9 +924,9 @@ test("the Tab key reaches everything, also with shortcuts", async ({
   await page.keyboard.press("Tab");
   await expect(page.getByRole("button", { name: "Save" })).toBeFocused();
 
-  // Space presses the selected button. It is not "Play all".
+  // Space presses the selected button. It is not the button of the card.
   await page.goto("/decks/en_to_es_625");
-  const settings = page.getByRole("button", { name: "Speed and pause" });
+  const settings = page.getByRole("button", { name: "Speed" });
   await settings.focus();
   await page.keyboard.press("Space");
   await expect(page.getByRole("dialog")).toBeVisible();
@@ -920,6 +939,6 @@ test("the Tab key reaches everything, also with shortcuts", async ({
   await page.keyboard.press("Space");
   await expect(answers).toBeChecked({ checked: !before });
   await expect(
-    page.getByRole("button", { name: "Pause", exact: true }),
+    page.getByRole("button", { name: "Stop", exact: true }),
   ).toHaveCount(0);
 });
