@@ -305,6 +305,16 @@ def test_hint_of_a_note_with_two_concepts_is_what_they_have_in_common():
     assert she.hints == {READING: "one woman", LISTENING: "one woman"}
 
 
+def test_only_similar_explanations_of_a_note_are_put_together():
+    b = Builder("de", "es")
+    b.concept("her", de="ihr", es="su", explain={"de": "eine Besitzerin"})
+    b.concept("their m", de="ihr", es="su", explain={"de": "mehrere, gemischt"})
+    b.concept("their f", de="ihr", es="su", explain={"de": "mehrere, nur weiblich"})
+    b.concept("you", de="ihr", es="vosotros", explain={"de": "Personen"})
+    note = make_notes(b.data, "deck")[0]
+    assert note.hints == {PRONUNCIATION: "eine Besitzerin; mehrere"}
+
+
 def test_two_concepts_that_sound_the_same_need_a_listening_hint():
     b = Builder("en", "fr")
     b.concept("friend m", en="the friend", fr="l'ami /la.mi/", explain={"en": "male"})

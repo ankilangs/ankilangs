@@ -98,10 +98,13 @@ def _joined(parts: Iterable[str], separator: str) -> str:
 
 
 def _common_explanation(explanations: list[str]) -> str:
-    """For `ils` and "sie": "plural, male" and "plural, female" together are only "plural"."""
-    parts = [[p.strip() for p in e.split(",")] for e in explanations if e]
-    common = [p for p in parts[0] if all(p in o for o in parts)] if parts else []
-    return ", ".join(common) or _joined(explanations, "; ")
+    """For `sie` and "they": "plural, male" and "plural, female" together are only "plural"."""
+    groups: dict[str, list[str]] = {}
+    for explanation in filter(None, explanations):
+        parts = [p.strip() for p in explanation.split(",")]
+        common = groups.setdefault(parts[0], parts)
+        groups[parts[0]] = [p for p in common if p in parts]
+    return "; ".join(", ".join(parts) for parts in groups.values())
 
 
 def included_concepts(data: Data, deck: DeckData) -> list[str]:
