@@ -3,14 +3,14 @@
   "source_locale": "en_us",
   "target_locale": "de_de",
   "notes": {
-    "c0630": {"guid": "Iuah!x0)K^"},
-    "c0631": {"guid": "G|~&L#3.[="},
-    "c0632": {"guid": "dy`hc|X>Ni"},
-    "c0633": {"guid": "v2Ils%HyoU"},
-    "c0634": {"guid": "blng4:86L;"},
-    "c0635": {"guid": "JsTJm>kvEt"},
-    "c0636": {"guid": "JIDT}_r}<O"},
-    "c0637": {"guid": "ca_>ACoge}"},
+    "c0630": {"guid": "Iuah!x0)K^", "checked": true},
+    "c0631": {"guid": "G|~&L#3.[=", "checked": true},
+    "c0632": {"guid": "dy`hc|X>Ni", "checked": true},
+    "c0633": {"guid": "v2Ils%HyoU", "checked": true},
+    "c0634": {"guid": "blng4:86L;", "checked": true},
+    "c0635": {"guid": "JsTJm>kvEt", "checked": true},
+    "c0636": {"guid": "JIDT}_r}<O", "checked": true},
+    "c0637": {"guid": "ca_>ACoge}", "checked": true},
     "c0638": {"guid": "boCk]fFV@>"},
     "c0639": {"guid": "b>P~0Pa:;<"},
     "c0640": {"guid": "kFIc+/KWV%"},
@@ -103,6 +103,13 @@
     "c0727": {"guid": "kk(,amM*e<"},
     "c0728": {"guid": "z$?Gnx$s%y"},
     "c0729": {"guid": "i(F?[R:ZT."},
-    "c0949": {"guid": "KWayvU]l@("}
+    "c0949": {"guid": "KWayvU]l@("},
+    "c0979": {"guid": "Kpmj5%BEBN"},
+    "c0980": {"guid": "Qa%:|]3})8"},
+    "c0981": {"guid": "v,lLv&0|yv"},
+    "c0982": {"guid": "I@Zokf*S~h"},
+    "c0983": {"guid": "n[w,/2,yJI"},
+    "c0984": {"guid": "f^E]^6juOW"},
+    "c0985": {"guid": "y[P+Ge@T{#"}
   }
 }
