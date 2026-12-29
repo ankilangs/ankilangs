@@ -55,6 +55,9 @@ class Note:
     hints: dict[str, str] = field(default_factory=dict)
     # Why a card needs a hint: the other notes with the same question
     same_question: dict[str, list["Note"]] = field(default_factory=dict)
+    which: str = (
+        ""  # first line of `notes`: which of the notes with the same source text
+    )
     question: str = ""  # main word in the source language
     listening_keys: tuple[str, ...] = ()
 
@@ -297,7 +300,8 @@ def _explain_answers(notes: list[Note]) -> None:
         by_source[note.source_text].append(note)
     for note in notes:
         if any(not _share_concept(note, o) for o in by_source[note.source_text]):
-            note.notes = _joined((note.explanation, note.notes), "\n")
+            note.which = note.explanation
+            note.notes = _joined((note.which, note.notes), "\n")
 
 
 def _hint(deck: DeckData, note: Note, card: str) -> str:
@@ -314,6 +318,19 @@ def _hint(deck: DeckData, note: Note, card: str) -> str:
     return _joined((explanation, own[0].addition if own else ""), ", ")
 
 
+def _notes_field(note: Note) -> str:
+    """A card whose hint already says which one it is must not say it again (see style.css)."""
+    said = [c for c in note.cards if note.which and note.which in note.hints.get(c, "")]
+    if not said:
+        return line(note.notes)
+    classes = " ".join(f"not-{c.lower()}" for c in said)
+    rest = note.notes.removeprefix(note.which)
+    # The line break is inside, so that no empty line stays.
+    end = "<br>" if rest else ""
+    first = f'<span class="{classes}">{line(note.which)}{end}</span>'
+    return first + line(rest.removeprefix("\n"))
+
+
 def note_fields(note: Note) -> list[str]:
     """The fields of the Anki note, as HTML."""
     return [
@@ -322,7 +339,7 @@ def note_fields(note: Note) -> list[str]:
         line(note.ipa),
         f"[sound:{note.audio}]" if note.audio else "",
         f'<img src="{html.escape(note.picture)}">' if note.picture else "",
-        line(note.notes),
+        _notes_field(note),
         *(line(note.hints.get(card, "")) for card in CARDS[:2]),
         line(note.hints.get(READING, "")),
         line(note.hints.get(LISTENING, "")),

@@ -1,5 +1,7 @@
 """Card rules: one test per row of the tables in ADR-007, then hints and problems."""
 
+from pathlib import Path
+
 import pytest
 
 from al_tools.cards import (
@@ -8,6 +10,7 @@ from al_tools.cards import (
     note_fields,
 )
 from al_tools.model import (
+    CARDS,
     LISTENING,
     PRONUNCIATION,
     RARE,
@@ -285,6 +288,30 @@ def test_the_answer_says_which_of_two_concepts_with_the_same_source_text():
     assert (man.hints, man.notes) == ({PRONUNCIATION: "male"}, "male")
     assert (woman.hints, woman.notes) == ({PRONUNCIATION: "female"}, "female")
     assert (cat.hints, cat.notes) == ({}, "")
+
+
+def test_the_answer_does_not_repeat_the_hint_of_its_card():
+    b = Builder()
+    explain = {"en": "to a <friend>"}
+    b.concept("du", en="you", es=["tú", "vos"], explain=explain)
+    b.concept("usted", en="you", es="usted", explain={"en": "formal"})
+    b.data.decks["deck"].hints["c0002", "", PRONUNCIATION] = Hint(replacement="polite")
+    friend, formal, small = make_notes(b.data, "deck")
+    assert note_fields(friend)[5] == (
+        '<span class="not-pronunciation">to a &lt;friend&gt;<br></span>Also correct: vos'
+    )
+    # Another hint does not say it, and a small note has no Pronunciation card.
+    assert note_fields(formal)[5] == "formal"
+    assert note_fields(small)[5] == "to a &lt;friend&gt;"
+
+
+def test_each_card_hides_what_its_hint_says():
+    folder = Path("src/note_models/vocabulary")
+    css = (folder / "style.css").read_text()
+    for card in (c.lower() for c in CARDS):
+        back = (folder / f"{card}.html").read_text().partition("\n--\n")[2]
+        assert f'notes--{card}">{{{{Notes}}}}' in back
+        assert f".notes--{card} .not-{card}" in css
 
 
 def test_two_concepts_with_one_word_in_both_languages_stay_one_note():

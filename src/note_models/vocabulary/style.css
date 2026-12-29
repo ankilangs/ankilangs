@@ -23,6 +23,14 @@
   font-style: italic;
 }
 
+/* The hint of this card already says it. */
+.notes--pronunciation .not-pronunciation,
+.notes--spelling .not-spelling,
+.notes--listening .not-listening,
+.notes--reading .not-reading {
+  display: none;
+}
+
 .value {
   margin-top: 0.25em;
   font-size: 150%;

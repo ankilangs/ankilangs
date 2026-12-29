@@ -99,6 +99,7 @@ Input: one deck with list L, source language S, target language T.
    - Listening: another note has the same word or the same IPA in T.
    - Spelling: never by rule.
    - If a note of another concept has the same `Source Text`, `Notes` starts with the explanation: the answer says which one it is.
+     A card whose hint already says this hides it (class `not-<card>`, `style.css`).
 6. **Hint text:** `replacement`, or the explanation in S plus `addition`. If the rule needs no hint, only
    `addition` or `replacement` is shown. For a note with several concepts, the explanation is the part that they have in common.
 7. **Problems** of the deck, as in the requirements (§6 Release).

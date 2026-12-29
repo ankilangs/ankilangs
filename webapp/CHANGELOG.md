@@ -5,6 +5,10 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 
 ## Unreleased
 
+### Fixed
+
+- The answer of a card showed the same hint two times, for example on the Pronunciation card of "How are you?".
+
 ## 0.6.0 - 2026-12-29
 
 ### Changed
