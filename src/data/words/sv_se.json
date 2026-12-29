@@ -819,5 +819,6 @@
   "w15340": {"text": "bageriet", "main": ["c0944"], "ipa": "/bɑːɡɛˈrîːɛt/"},
   "w15358": {"text": "fabriken", "main": ["c0945"], "ipa": "/faˈbrîːkɛn/"},
   "w15376": {"text": "gränsen", "main": ["c0946"], "ipa": "/ˈɡrɛ̂nːsɛn/"},
-  "w15394": {"text": "parkeringsplatsen", "main": ["c0947"], "ipa": "/parˈkêːrɪŋsˌplatːsɛn/"}
+  "w15394": {"text": "parkeringsplatsen", "main": ["c0947"], "ipa": "/parˈkêːrɪŋsˌplatːsɛn/"},
+  "w15410": {"text": "kalla på", "main": ["c0948"], "ipa": "/ˈkalːa poː/", "audio": "al_sv_se_to_summon.mp3", "audio_source": "Google gemini-3.8-flash-tts\nVoice: Achird", "sha256": "ca41caae1a0b7c672d204a599d8e3e10a0a87cbc1997d943de6ca41232eb2aa3"}
 }

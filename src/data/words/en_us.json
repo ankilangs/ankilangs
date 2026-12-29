@@ -517,7 +517,7 @@
   "w01749": {"text": "to build", "main": ["c0524"], "ipa": "/tu bɪld/", "audio": "al_en_us_to_build.mp3", "audio_source": "Google Cloud TTS\nVoice: en-US-Studio-Q", "sha256": "3bcc7ae8bd5dcc0c118d28e15433f3226bd008f69cf56c7aa8e66ebb57a1995f"},
   "w01750": {"text": "to burn", "main": ["c0525"], "ipa": "/tu bɜrn/", "audio": "al_en_us_to_burn.mp3", "audio_source": "Google Cloud TTS\nVoice: en-US-Studio-Q", "sha256": "1bbc84d5b4740ae5cb7689e0153705d78467a660104155303d332a0edb8e9cb1"},
   "w01751": {"text": "to buy", "main": ["c0526"], "ipa": "/tu baɪ/", "audio": "al_en_us_to_buy.mp3", "audio_source": "Google Cloud TTS\nVoice: en-US-Studio-O", "sha256": "d99847047f319ff7117e07aa8f9255300c21509f8c1b0185a5a729dc7ef2ec9b"},
-  "w01752": {"text": "to call", "main": ["c0527"], "ipa": "/tu kɔl/", "audio": "al_en_us_to_call.mp3", "audio_source": "Google Cloud TTS\nVoice: en-US-Studio-O", "sha256": "a632eff5c302ff8537d51bc82813884251fdceaaab24cb14b5b8942fe0ffedc2"},
+  "w01752": {"text": "to call", "main": ["c0527", "c0948"], "ipa": "/tu kɔl/", "audio": "al_en_us_to_call.mp3", "audio_source": "Google Cloud TTS\nVoice: en-US-Studio-O", "sha256": "a632eff5c302ff8537d51bc82813884251fdceaaab24cb14b5b8942fe0ffedc2"},
   "w01753": {"text": "to carry", "main": ["c0528"], "ipa": "/tu ˈkæri/", "audio": "al_en_us_to_carry.mp3", "audio_source": "Google Cloud TTS\nVoice: en-US-Studio-Q", "sha256": "d2c274f00c075246aac80e0cad75be024c1c2983a922abc176434bfeb7abaeb2"},
   "w01754": {"text": "to catch", "main": ["c0529"], "ipa": "/tu kætʃ/", "audio": "al_en_us_to_catch.mp3", "audio_source": "Google Cloud TTS\nVoice: en-US-Studio-Q", "sha256": "69215d8e8f0ac771e00df05d3c1be860e0b879c1e152efa75e499311b09685c9"},
   "w01755": {"text": "to clean", "main": ["c0530"], "ipa": "/tu klin/", "audio": "al_en_us_to_clean.mp3", "audio_source": "Google Cloud TTS\nVoice: en-US-Studio-Q", "sha256": "a5095f5144c26ece042708c174366511835348dd94aa51d716e21d43d5fbeab0"},
@@ -933,5 +933,6 @@
   "w15326": {"text": "the bakery", "main": ["c0944"], "ipa": "/ðə ˈbeɪkəri/"},
   "w15344": {"text": "the factory", "main": ["c0945"], "ipa": "/ðə ˈfæktəri/"},
   "w15362": {"text": "the border", "main": ["c0946"], "ipa": "/ðə ˈbɔrdər/"},
-  "w15380": {"text": "the parking lot", "main": ["c0947"], "ipa": "/ðə ˈpɑrkɪŋ lɑt/"}
+  "w15380": {"text": "the parking lot", "main": ["c0947"], "ipa": "/ðə ˈpɑrkɪŋ lɑt/"},
+  "w15411": {"text": "drug", "extra": ["c0103"], "ipa": "/drʌɡ/", "audio": "al_en_us_medicine_2.mp3", "audio_source": "Google gemini-3.8-flash-tts\nVoice: Achird", "sha256": "efbebf9e819252ca36a319a9d5f2678146f0064530187873f616827e24a04556"}
 }

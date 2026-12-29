@@ -812,5 +812,6 @@
   "w15357": {"text": "fabrika", "main": ["c0945"], "ipa": "/faˈbɾika/"},
   "w15375": {"text": "kufiri", "main": ["c0946"], "ipa": "/kuˈfiɾi/"},
   "w15393": {"text": "parkingu", "main": ["c0947"], "ipa": "/paɾˈkiŋɡu/"},
-  "w15396": {"text": "para", "main": ["c0766"], "ipa": "/ˈpaɾa/"}
+  "w15396": {"text": "para", "main": ["c0766"], "ipa": "/ˈpaɾa/"},
+  "w15409": {"text": "të thërrasësh", "main": ["c0948"], "ipa": "/tə θəˈrːasəʃ/", "audio": "al_sq_al_to_summon.mp3", "audio_source": "Google gemini-3.8-flash-tts\nVoice: Achird", "sha256": "631c0addfdd7ad1439dc9c324a9bbd7eb100445c183b39b9e10964b137c7d0a0"}
 }

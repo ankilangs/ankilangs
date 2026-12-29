@@ -825,5 +825,6 @@
   "w15338": {"text": "пекарня", "main": ["c0944"], "ipa": "/pʲɪˈkarnʲə/"},
   "w15356": {"text": "фабрика", "main": ["c0945"], "ipa": "/ˈfabrʲɪkə/"},
   "w15374": {"text": "граница", "main": ["c0946"], "ipa": "/ɡrɐˈnʲit͡sə/"},
-  "w15392": {"text": "парковка", "main": ["c0947"], "ipa": "/pɐrˈkofkə/"}
+  "w15392": {"text": "парковка", "main": ["c0947"], "ipa": "/pɐrˈkofkə/"},
+  "w15408": {"text": "звать", "main": ["c0948"], "ipa": "/zvatʲ/", "audio": "al_ru_ru_to_summon.mp3", "audio_source": "Google gemini-3.8-flash-tts\nVoice: Achird", "sha256": "d646f05d17e49dcafcd10dd5fda1f19c6dc93127b33f2dc56e573371467d2a58"}
 }

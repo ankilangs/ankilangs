@@ -512,7 +512,7 @@
   "w05435": {"text": "ಕಟ್ಟು", "main": ["c0524"], "ipa": "/kɐʈʈu/", "audio": "al_kn_in_to_build.mp3", "audio_source": "Google Cloud TTS\nVoice: kn-IN-Standard-A", "sha256": "bc9311e95034f3018195e25b2628b371ced001744d6b1e503649f8b0cb893144"},
   "w05436": {"text": "ಸುಡು", "main": ["c0525"], "ipa": "/suɖu/", "audio": "al_kn_in_to_burn.mp3", "audio_source": "Google Cloud TTS\nVoice: kn-IN-Standard-A", "sha256": "599319dacdd88af88bdcff9f59e1ea5817216ef937d7eb4bd6f24e4d5ba1c705"},
   "w05437": {"text": "ಖರೀದಿಸು", "main": ["c0526"], "ipa": "/kʰɐriːd̪isu/", "audio": "al_kn_in_to_buy.mp3", "audio_source": "Google Cloud TTS\nVoice: kn-IN-Standard-B", "sha256": "3b3b43966f2d20ce70c2e3fff8ac93951055165ef39adca4b4c7fab8acef36db"},
-  "w05438": {"text": "ಕರೆ", "main": ["c0527"], "ipa": "/kɐre/", "audio": "al_kn_in_to_call.mp3", "audio_source": "Google Cloud TTS\nVoice: kn-IN-Standard-B", "sha256": "da7b57905a47d8359fd43f50209493578988d3e0f54d992c5ca68c3ce8a475ff"},
+  "w05438": {"text": "ಕರೆ", "main": ["c0948"], "ipa": "/kɐre/", "audio": "al_kn_in_to_call.mp3", "audio_source": "Google Cloud TTS\nVoice: kn-IN-Standard-B", "sha256": "da7b57905a47d8359fd43f50209493578988d3e0f54d992c5ca68c3ce8a475ff"},
   "w05439": {"text": "ಹೊತ್ತುಕೊಂಡು ಹೋಗು", "main": ["c0528"], "ipa": "/hot̪t̪ukoɳɖu hoːɡu/", "audio": "al_kn_in_to_carry.mp3", "audio_source": "Google Cloud TTS\nVoice: kn-IN-Standard-A", "sha256": "2a7a974d5ac42255ca103e9125974a78b422346c9e41addab78f86eb571d418f"},
   "w05440": {"text": "ಹಿಡಿ", "main": ["c0529", "c0859"], "ipa": "/hiɖi/", "audio": "al_kn_in_to_catch.mp3", "audio_source": "Google Cloud TTS\nVoice: kn-IN-Standard-B", "sha256": "f3960c1d8ec375c7a1de7260008366aa4b708216cd40bd0a50bc59a99b8c8b9e"},
   "w05441": {"text": "ಸ್ವಚ್ಛಗೊಳಿಸು", "main": ["c0530"], "ipa": "/swɐt͡ʃt͡ʃʰɐɡoɭisu/", "audio": "al_kn_in_to_clean.mp3", "audio_source": "Google Cloud TTS\nVoice: kn-IN-Standard-B", "sha256": "ee4c4e62d7db9a364ecf0e0a39eb8a7afdcdb014a9c1b302c63a34084d73e651"},
@@ -824,5 +824,6 @@
   "w15332": {"text": "ಬೇಕರಿ", "main": ["c0944"], "ipa": "/beːkɐri/"},
   "w15350": {"text": "ಕಾರ್ಖಾನೆ", "main": ["c0945"], "ipa": "/kɑːrkʰɑːne/"},
   "w15368": {"text": "ಗಡಿ", "main": ["c0946"], "ipa": "/ɡɐɖi/"},
-  "w15386": {"text": "ವಾಹನ ನಿಲುಗಡೆ", "main": ["c0947"], "ipa": "/wɑːhɐnɐ niluɡɐɖe/"}
+  "w15386": {"text": "ವಾಹನ ನಿಲುಗಡೆ", "main": ["c0947"], "ipa": "/wɑːhɐnɐ niluɡɐɖe/"},
+  "w15399": {"text": "ಫೋನ್ ಮಾಡು", "main": ["c0527"], "ipa": "/poːn maːɖu/", "audio": "al_kn_in_to_call_2.mp3", "audio_source": "Google gemini-3.8-flash-tts\nVoice: Achird", "sha256": "474043621027075ac0f04f597022bad3ef0b358512001cf3237e9a0fefdbca11"}
 }

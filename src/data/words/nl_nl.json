@@ -513,7 +513,7 @@
   "w07874": {"text": "bouwen", "main": ["c0524"], "ipa": "/ˈbɑuʋə(n)/", "audio": "al_nl_nl_to_build.mp3", "audio_source": "Google Cloud TTS\nVoice: nl-NL-Standard-F", "sha256": "51a7d518b0742f24e913012a2660426694060e0868bbe641454046226748953e"},
   "w07875": {"text": "branden", "main": ["c0525"], "ipa": "/ˈbrɑndə(n)/", "audio": "al_nl_nl_to_burn.mp3", "audio_source": "Google Cloud TTS\nVoice: nl-NL-Standard-F", "sha256": "86ef48064a6793d31e4495aa5f5fd4bfbbd67023d65d0351b0336570a6251e13"},
   "w07876": {"text": "kopen", "main": ["c0526"], "ipa": "/ˈkoːpə(n)/", "audio": "al_nl_nl_to_buy.mp3", "audio_source": "Google Cloud TTS\nVoice: nl-NL-Standard-F", "sha256": "fa618f8b441acc12fd6d0998a09040f7f68ab08fce68b334b2d3ced69c85cd68"},
-  "w07877": {"text": "roepen", "main": ["c0527"], "ipa": "/ˈrupə(n)/", "audio": "al_nl_nl_to_call.mp3", "audio_source": "Google Cloud TTS\nVoice: nl-NL-Standard-F", "sha256": "f073720e053361ebad99935b0a04e95862e38a5899a45b4e420e12ecd8481368"},
+  "w07877": {"text": "roepen", "main": ["c0948"], "ipa": "/ˈrupə(n)/", "audio": "al_nl_nl_to_call.mp3", "audio_source": "Google Cloud TTS\nVoice: nl-NL-Standard-F", "sha256": "f073720e053361ebad99935b0a04e95862e38a5899a45b4e420e12ecd8481368"},
   "w07878": {"text": "dragen", "main": ["c0528", "c0599"], "ipa": "/ˈdraːɣə(n)/", "audio": "al_nl_nl_to_carry.mp3", "audio_source": "Google Cloud TTS\nVoice: nl-NL-Standard-F", "sha256": "c5e29a33e56f55839ca8f42f686a4a777e252cc0fc0b1018cebea7459a174f13"},
   "w07879": {"text": "vangen", "main": ["c0529"], "ipa": "/ˈvɑŋə(n)/", "audio": "al_nl_nl_to_catch.mp3", "audio_source": "Google Cloud TTS\nVoice: nl-NL-Standard-F", "sha256": "d0be6666e0bc0af2b8c8f755316eaed4f8f4ea810bcf8ed067c2b92aa81b83a6"},
   "w07880": {"text": "schoonmaken", "main": ["c0530"], "ipa": "/ˈsxoːnˌmaːkə(n)/", "audio": "al_nl_nl_to_clean.mp3", "audio_source": "Google Cloud TTS\nVoice: nl-NL-Standard-F", "sha256": "64bfea6b5fc501d0c0f53a7887ab86a8333a10919f17a7fd472e4131902f8651"},
@@ -825,5 +825,7 @@
   "w15336": {"text": "de bakkerij", "main": ["c0944"], "ipa": "/də ˌbɑkəˈrɛi/"},
   "w15354": {"text": "de fabriek", "main": ["c0945"], "ipa": "/də faːˈbrik/"},
   "w15372": {"text": "de grens", "main": ["c0946"], "ipa": "/də ɣrɛns/"},
-  "w15390": {"text": "de parkeerplaats", "main": ["c0947"], "ipa": "/də pɑrˈkeːrˌplaːts/"}
+  "w15390": {"text": "de parkeerplaats", "main": ["c0947"], "ipa": "/də pɑrˈkeːrˌplaːts/"},
+  "w15402": {"text": "bellen", "main": ["c0527"], "ipa": "/ˈbɛlə(n)/", "audio": "al_nl_nl_to_call_2.mp3", "audio_source": "Google gemini-3.8-flash-tts\nVoice: Achird", "sha256": "a9f119e41bc18befdbc7f506cc5aa682b0658f7a8d38837459d0552eb3104de3"},
+  "w15403": {"text": "opbellen", "extra": ["c0527"], "ipa": "/ˈɔbɛlə(n)/", "audio": "al_nl_nl_to_call_3.mp3", "audio_source": "Google gemini-3.8-flash-tts\nVoice: Aoede", "sha256": "4981c49fd6007056e0642925dfbb1d117f4049ce367f1954c74b120104ad97d3"}
 }

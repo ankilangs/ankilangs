@@ -509,7 +509,7 @@
   "w04209": {"text": "बनाना", "main": ["c0524", "c0822"], "ipa": "/bənaːnaː/", "audio": "al_hi_in_to_build.mp3", "audio_source": "Google Cloud TTS\nVoice: hi-IN-Standard-A", "sha256": "b1b7c299e4edeb196404408a46caa0dbf123c348465fb64cd6fac6c1c98a05d9"},
   "w04210": {"text": "जलना", "main": ["c0525"], "ipa": "/d͡ʒələnaː/", "audio": "al_hi_in_to_burn.mp3", "audio_source": "Google Cloud TTS\nVoice: hi-IN-Standard-A", "sha256": "40897529d6a7b5c17ec4c83e94b3c56d12014a0452f00e5d8057c22c948dc60f"},
   "w04211": {"text": "ख़रीदना", "main": ["c0526"], "ipa": "/kʰəriːd̪naː/", "audio": "al_hi_in_to_buy.mp3", "audio_source": "Google Cloud TTS\nVoice: hi-IN-Standard-A", "sha256": "6be45c4e329b7e818e03b44b74d42559b65ca4ab045685ceb1f00ac99a54ab88"},
-  "w04212": {"text": "बुलाना", "main": ["c0527"], "ipa": "/bʊlaːnaː/", "audio": "al_hi_in_to_call.mp3", "audio_source": "Google Cloud TTS\nVoice: hi-IN-Standard-A", "sha256": "b814556a217f4c9fb8dd4df4976d31aa974c66551509e3aa4078595134cda537"},
+  "w04212": {"text": "बुलाना", "main": ["c0948"], "ipa": "/bʊlaːnaː/", "audio": "al_hi_in_to_call.mp3", "audio_source": "Google Cloud TTS\nVoice: hi-IN-Standard-A", "sha256": "b814556a217f4c9fb8dd4df4976d31aa974c66551509e3aa4078595134cda537"},
   "w04213": {"text": "ढोना", "main": ["c0528"], "ipa": "/ɖʱoːnaː/"},
   "w04214": {"text": "पकड़ना", "main": ["c0529", "c0859"], "ipa": "/pəkəɽnaː/", "audio": "al_hi_in_to_catch.mp3", "audio_source": "Google Cloud TTS\nVoice: hi-IN-Standard-A", "sha256": "74ec4bea7b13f2e436d89d244193cf148bc43c3f4bed6770fbb8eaaeb8de35da"},
   "w04215": {"text": "साफ़ करना", "main": ["c0530"], "ipa": "/saːf kərnaː/", "audio": "al_hi_in_to_clean.mp3", "audio_source": "Google Cloud TTS\nVoice: hi-IN-Standard-A", "sha256": "2670a0a71e4cd3ca627816e6c3526862fd5566211bf920460fa128a938ca093c"},
@@ -811,5 +811,6 @@
   "w15330": {"text": "बेकरी", "main": ["c0944"], "ipa": "/beːkəriː/"},
   "w15348": {"text": "कारख़ाना", "main": ["c0945"], "ipa": "/kaːrxaːnaː/"},
   "w15366": {"text": "सीमा", "main": ["c0946"], "ipa": "/siːmaː/"},
-  "w15384": {"text": "पार्किंग", "main": ["c0947"], "ipa": "/paːrkɪŋ/"}
+  "w15384": {"text": "पार्किंग", "main": ["c0947"], "ipa": "/paːrkɪŋ/"},
+  "w15398": {"text": "फ़ोन करना", "main": ["c0527"], "ipa": "/foːn kəɾnaː/", "audio": "al_hi_in_to_call_2.mp3", "audio_source": "Google gemini-3.8-flash-tts\nVoice: Achird", "sha256": "6a3f6f7b1d8d2c7444b75eeb2af48a0eb25b266002dff861c534fb5f097679c3"}
 }

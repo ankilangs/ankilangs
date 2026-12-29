@@ -827,5 +827,6 @@
   "w15324": {"text": "الْمَخْبَز", "main": ["c0944"], "ipa": "/almaxbaz/"},
   "w15342": {"text": "الْمَصْنَع", "main": ["c0945"], "ipa": "/almasˤnaʕ/"},
   "w15360": {"text": "الْحُدُود", "main": ["c0946"], "ipa": "/alħuduːd/"},
-  "w15378": {"text": "مَوْقِف السَّيَّارَات", "main": ["c0947"], "ipa": "/mawqif assajjaːraːt/"}
+  "w15378": {"text": "مَوْقِف السَّيَّارَات", "main": ["c0947"], "ipa": "/mawqif assajjaːraːt/"},
+  "w15405": {"text": "يُنَادِي", "main": ["c0948"], "ipa": "/junaːdiː/", "audio": "al_ar_xa_to_summon.mp3", "audio_source": "Google gemini-3.8-flash-tts\nVoice: Achird", "sha256": "2e6d20ef0136f84f2b1d6b56d631b60cce668b81a9a6b2adff235103d5857a8a"}
 }
