@@ -3,13 +3,14 @@
 For users and for the person who hosts the app. Each change that they can notice adds a line to "Unreleased".
 A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use full URLs, because relative links do not work there.
 
-## Unreleased
+## 0.6.0 - 2026-12-29
 
 ### Changed
 
 - If two cards have the same question, "the teacher" for `el profesor` and `la profesora`, the answer now says which one it is: "male".
 - The to-do list "Several words in one text" also shows texts with two genders (`el actor / la actriz`) and without spaces (`ai/ajo`).
 - One card for two meanings, such as "they" for a mixed group and a group of women: the hint says only what the meanings have in common.
+- Because of this, some cards have a new answer or hint. If somebody checked them before, they need a new check.
 - The profile is wider on a desktop.
 - Admins can select all languages with one click, for a new account or API key. In the table, you can go back to one language with one click.
 
