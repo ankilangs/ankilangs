@@ -15,6 +15,9 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 
 ### Changed
 
+- The page "Changes" is a dense table. What one person did without a pause of 30 minutes is one group, and its checks are one line, so that they
+  do not hide the corrections. It has filters for the language, the kind of change, and people or agents. "Older" and "Newer" turn the page.
+- Shortcuts on the page "Changes": `J` and `K` move, `O` opens, `Space` plays, `X` undoes after a question, `C` marks as read up to here.
 - The review shows its three steps: listen, say what is wrong, confirm the rest. If you marked words, the button "Stop" is now "Stop and correct
   3 words", so that you know what comes next.
 - If a checked IPA changes, people who can read IPA get the word again. Before, nobody did.

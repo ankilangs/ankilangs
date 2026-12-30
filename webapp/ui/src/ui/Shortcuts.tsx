@@ -21,7 +21,7 @@ export const Key = ({
 type Level = 0 | 1 | 2;
 type Limits = [from?: Level, to?: Level];
 type Row = [actions: Action | Action[], text: string, ...Limits];
-export type KeyGroup = "cards" | "listen" | "table";
+export type KeyGroup = "cards" | "listen" | "table" | "changes";
 
 const KEY_GROUPS: Record<KeyGroup, [title: string, rows: Row[]]> = {
   cards: [
@@ -65,6 +65,18 @@ const KEY_GROUPS: Record<KeyGroup, [title: string, rows: Row[]]> = {
       ["open", "Open the concept with all languages", 2],
       ["next", "Go to the next mark of the to-do list", 2],
       ["search", msg("Search")],
+      ["undo", msg("Undo your last change"), 1],
+    ],
+  ],
+  changes: [
+    msg("Changes"),
+    [
+      ["next", msg("Next change"), 1],
+      ["back", msg("Change before"), 1],
+      ["open", msg("Open the card or the word"), 1],
+      ["play", msg("Play the audio"), 1],
+      ["wrong", msg("Undo this change, after a question"), 1],
+      ["right", "Mark this and all older changes as read", 2],
       ["undo", msg("Undo your last change"), 1],
     ],
   ],

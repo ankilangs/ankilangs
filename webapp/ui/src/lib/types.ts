@@ -336,6 +336,24 @@ export interface Change {
   about: ChangeAbout[];
 }
 
+/** What one person did without a long pause */
+export interface ChangeGroup {
+  /** Of the newest change */
+  number: number;
+  account_id: string;
+  name: string;
+  by_agent: boolean;
+  from: string;
+  to: string;
+  /** How many older changes are not in `changes` */
+  more: number;
+  changes: (Change & { only_checks: boolean })[];
+}
+export interface ChangePage {
+  groups: ChangeGroup[];
+  next: number | null;
+}
+
 export interface AccountRow extends Account {
   last_visit: string | null;
   created_at: string;

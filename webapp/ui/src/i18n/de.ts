@@ -51,8 +51,6 @@ const messages: Messages = {
   undone: "rückgängig gemacht",
   Undo: "Rückgängig",
   agent: "Agent",
-  "Older changes": "Ältere Änderungen",
-  "{n} value": { one: "{n} Wert", other: "{n} Werte" },
   "{n} deck": { one: "{n} Deck", other: "{n} Decks" },
   "This deck has a card with these words.":
     "Dieses Deck hat schon eine Karte mit diesen Wörtern.",
@@ -896,5 +894,24 @@ const messages: Messages = {
   "Confirm the rest": "Den Rest bestätigen",
   "Steps of the review": "Schritte der Prüfung",
   "Stop and correct {words}": "Stopp und {words} korrigieren",
+  "Next change": "Nächste Änderung",
+  "Change before": "Vorherige Änderung",
+  "Open the card or the word": "Karte oder Wort öffnen",
+  "Undo this change, after a question":
+    "Diese Änderung rückgängig machen, mit Rückfrage",
+  Everything: "Alles",
+  "Corrections and other changes": "Korrekturen und andere Änderungen",
+  "Marks and comments": "Markierungen und Kommentare",
+  "Only checks": "Nur Prüfungen",
+  "Undo this change?": "Diese Änderung rückgängig machen?",
+  "All languages": "Alle Sprachen",
+  Language: "Sprache",
+  What: "Was",
+  "No changes here.": "Hier sind keine Änderungen.",
+  "The oldest {n} are not shown.": "Die ältesten {n} werden nicht angezeigt.",
+  Newer: "Neuere",
+  Older: "Ältere",
+  "Show less": "Weniger anzeigen",
+  "{n} more": "{n} weitere",
 };
 export default messages;

@@ -1043,24 +1043,6 @@ h1.now {
   background: transparent;
   color: inherit;
 }
-.changes {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.3rem;
-}
-.changes > li {
-  padding: 0.6rem 0;
-  border-bottom: 1px solid var(--line);
-}
-.changes .undone > .row b {
-  text-decoration: line-through;
-  color: var(--muted);
-}
-.changes ul {
-  font-size: 0.92rem;
-}
 ins {
   text-decoration: none;
   font-weight: 600;
@@ -2049,5 +2031,143 @@ table.example.concepts th:first-child {
   .top .btn.small {
     max-width: 9.5rem;
     line-height: 1.2;
+  }
+}
+
+/* The history: many short lines */
+.changetools h1 {
+  font-size: 1.1rem;
+}
+.changetools select {
+  width: auto;
+  min-height: 34px;
+  padding-block: 0.2rem;
+  font-size: 0.875rem;
+}
+.changebox {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 0.8rem 1rem;
+}
+.changegroup h2 {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.7rem;
+  align-items: baseline;
+  padding: 0.5rem 0.4rem 0.3rem;
+  font-size: 0.95rem;
+  background: var(--bg);
+}
+.changegroup h2 .muted {
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+.changes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.changes > li {
+  display: grid;
+  grid-template-columns: 4.2rem minmax(0, 1fr) auto;
+  gap: 0 0.6rem;
+  align-items: start;
+  padding: 0.1rem 0.6rem;
+  line-height: 1.9rem;
+}
+.changes > li + li {
+  border-top: 1px solid var(--line);
+}
+.changes > li[aria-current] {
+  background: var(--accent-soft);
+}
+.changes > .undone .changelines {
+  opacity: 0.6;
+}
+.changes time {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.changes .btn.small {
+  min-height: 1.75rem;
+  padding: 0 0.5rem;
+  font-size: 0.8rem;
+}
+.changeline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 2.2fr);
+  gap: 0 0.8rem;
+  overflow-wrap: anywhere;
+}
+.changeline .plaintext {
+  margin-left: 0.5rem;
+}
+.changes del {
+  color: var(--bad);
+}
+.changes ins {
+  color: var(--ok);
+  text-decoration: none;
+  font-weight: 600;
+}
+.changeactions {
+  white-space: nowrap;
+}
+.checksummary {
+  border: 0;
+  padding: 0;
+  width: 100%;
+  text-align: start;
+  background: transparent;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.onecheck {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+@media (max-width: 799px) {
+  .changes > li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    line-height: 1.5rem;
+    padding-block: 0.4rem;
+  }
+  .changes > li > :first-child {
+    display: none;
+  }
+  .changeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .changeactions {
+    display: grid;
+    justify-items: end;
+  }
+}
+@media (min-width: 800px) {
+  /* The same width with and without the keys, so that the columns stay in line */
+  .changeactions {
+    min-width: 15.5rem;
+    text-align: end;
+  }
+}
+@media (max-width: 799px) {
+  .changetools {
+    flex-wrap: wrap;
+  }
+  .changetools h1 {
+    width: 100%;
+  }
+  .changetools select {
+    flex: 1 1 8rem;
+    min-width: 0;
   }
 }

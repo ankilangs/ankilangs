@@ -555,3 +555,64 @@ def test_control_characters_are_removed(server, ana):
     op = {"op": "set_word", "concept": "c0004", "word": word.id, "old": "el gato"}
     ana.send(op | {"text": "el\x00 ga\x1bta"})
     assert server.data.words[word.id].text == "el gata"
+
+
+# --- Groups of changes
+
+
+def _comment(text, **about):
+    return {"op": "open_issue", "kind": "comment", "text": text, **about}
+
+
+def _texts(page):
+    return [[a["text"] for c in g["changes"] for a in c["about"]] for g in page]
+
+
+def test_work_without_a_long_pause_is_one_group(server, admin, ana):
+    ana.send(_comment("1", concept=CAT))
+    server.clock.wait(minutes=20)
+    admin.send(_comment("other person", concept=CAT))
+    ana.send(_comment("2", concept=CAT))
+    server.clock.wait(minutes=31)
+    ana.send(_comment("3", concept=CAT))
+    page = admin.get("changes/groups")
+    assert _texts(page["groups"]) == [["3"], ["2", "1"], ["other person"]]
+    assert page["groups"][1]["name"] == "Ana"
+    assert page["next"] is None
+    # Reviewers see only their own.
+    assert _texts(ana.get("changes/groups")["groups"]) == [["3"], ["2", "1"]]
+
+
+def test_a_page_never_cuts_a_group(server, admin, ana, monkeypatch):
+    monkeypatch.setattr("webapp.server.views.CHANGES", 3)
+    for text in ("1", "2", "3", "4"):
+        ana.send(_comment(text, concept=CAT))
+    server.clock.wait(hours=1)
+    for text in ("5", "6"):
+        ana.send(_comment(text, concept=CAT))
+    first = admin.get("changes/groups")
+    assert _texts(first["groups"]) == [["6", "5"]]
+    second = admin.get(f"changes/groups?before={first['next']}")
+    # Too long for a page: it is alone there.
+    assert _texts(second["groups"]) == [["4", "3", "2", "1"]]
+    assert (second["groups"][0]["more"], second["next"]) == (0, None)
+
+
+def test_filter_the_groups(server, admin, ana):
+    gato = server.word("es_es", "el gato")
+    ana.send(_confirm("word", gato, "el gato", concept=CAT))
+    ana.send(_comment("mark", word=gato.id))
+    ana.send(_set_word(CAT, gato, "la gata"))
+    katze = server.word("de_de", "die Katze")
+    admin.send(_set_word(CAT, katze, "der Kater"))
+
+    def numbers(query):
+        found = admin.get(f"changes/groups?{query}")["groups"]
+        return [c["number"] for g in found for c in g["changes"]]
+
+    assert numbers("kind=checks") == [1]
+    assert numbers("kind=marks") == [2]
+    assert numbers("kind=changes") == [4, 3]
+    assert numbers("locale=de_de") == [4]
+    assert numbers("locale=es_es&after=1") == [3, 2]
+    assert numbers("by=agents") == []

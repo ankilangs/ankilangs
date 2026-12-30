@@ -567,6 +567,24 @@ def create_app(
             account = caller.id
         return views.changes(store, account, about, before)
 
+    @app.get("/api/changes/groups")
+    def get_change_groups(
+        caller: SignedIn,
+        account: str = "",
+        about: str = "",
+        locale: str = "",
+        kind: Literal["", "checks", "marks", "changes"] = "",
+        by: Literal["", "people", "agents"] = "",
+        after: int = 0,
+        before: int | None = None,
+    ) -> Row:
+        """The same as `/api/changes`, but what a person did in one go is together."""
+        if not caller.is_admin and not about:
+            account = caller.id
+        return views.change_groups(
+            store, account, about, locale, kind, by, after, before
+        )
+
     @app.post("/api/changes")
     def change(body: ChangeBody, caller: SignedIn) -> Row:
         accounts.limits.use(f"changes of {caller.id}", 600, 10)

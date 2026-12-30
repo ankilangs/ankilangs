@@ -4,6 +4,7 @@ import json
 import re
 from collections import defaultdict
 from collections.abc import Iterable
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -834,6 +835,10 @@ def changes(
         sql += " AND c.number < ?"
         values.append(before)
     rows = store.rows(f"{sql} ORDER BY c.number DESC LIMIT {HISTORY_LENGTH}", *values)
+    return _with_contents(store, rows)
+
+
+def _with_contents(store: Store, rows: list[Row]) -> list[Row]:
     all_issues = {r["id"]: r for r in store.rows("SELECT * FROM issue")}
     for row in rows:
         row["by_agent"] = bool(row["by_agent"])
@@ -841,6 +846,114 @@ def changes(
         row["details"] = _details(store.data, patches)
         row["about"] = _about(store.data, patches, all_issues)
     return rows
+
+
+# Somebody who did nothing for this time starts a new group. The e-mails use the same time.
+PAUSE = timedelta(minutes=30)
+GROUPS = 20  # per page
+CHANGES = 200  # per page. A longer group is the only one on its page
+LONGEST = 2000  # an agent that worked for hours
+
+_HAS_OP = (
+    "EXISTS (SELECT 1 FROM json_each(c.ops) o "
+    "WHERE json_extract(o.value, '$.op') {test})"
+)
+KINDS = {
+    "checks": "NOT " + _HAS_OP.format(test="<> 'confirm'"),
+    "marks": _HAS_OP.format(test="= 'open_issue'"),
+    "changes": _HAS_OP.format(test="NOT IN ('confirm', 'open_issue', 'close_issue')"),
+}
+
+
+def change_groups(
+    store: Store,
+    account: str = "",
+    about: str = "",
+    locale: str = "",
+    kind: str = "",
+    by: str = "",
+    after: int = 0,
+    before: int | None = None,
+) -> Row:
+    """The history, newest first: what one person did without a long pause is one group.
+
+    `after`: only changes with a higher number. `before`: `next` of the page before.
+    """
+    where, values = ["c.number > ?"], [after]
+    if account:
+        where.append("c.account_id = ?")
+        values.append(account)
+    if about:
+        where.append("c.id IN (SELECT change_id FROM change_about WHERE about = ?)")
+        values.append(about)
+    if locale:
+        where.append(
+            "c.id IN (SELECT x.change_id FROM change_about x "
+            "LEFT JOIN word w ON w.id = x.about "
+            "LEFT JOIN deck d ON d.id = x.about "
+            "LEFT JOIN sentence_note n ON n.id = x.about "
+            "LEFT JOIN sentence_deck s ON s.id = n.deck_id "
+            "WHERE ? IN (w.locale, d.target_locale, s.target_locale))"
+        )
+        values.append(locale)
+    if kind:
+        where.append(KINDS[kind])
+    if by:
+        where.append("c.by_agent = ?")
+        values.append(int(by == "agents"))
+    rows = store.rows(
+        "SELECT c.number, c.account_id, c.by_agent, c.at FROM change c "
+        f"WHERE {' AND '.join(where)} ORDER BY c.number",
+        *values,
+    )
+    groups: list[list[Row]] = []
+    last: dict[tuple[str, int], list[Row]] = {}
+    for row in rows:
+        who = row["account_id"], row["by_agent"]
+        group = last.get(who)
+        if group is None or _time(row["at"]) - _time(group[-1]["at"]) > PAUSE:
+            group = last[who] = []
+            groups.append(group)
+        group.append(row)
+    groups.sort(key=lambda g: g[-1]["number"], reverse=True)
+    if before:
+        groups = [g for g in groups if g[-1]["number"] < before]
+    page: list[list[Row]] = []
+    for group in groups[:GROUPS]:
+        if page and sum(map(len, page)) + len(group) > CHANGES:
+            break
+        page.append(group)
+    out = []
+    for group in page:
+        numbers = [r["number"] for r in group[-LONGEST:]]
+        marks = ", ".join("?" * len(numbers))
+        found = store.rows(
+            "SELECT c.id, c.number, c.account_id, a.name, c.by_agent, c.at, c.title, "
+            f"c.inverse, c.undone_by, {KINDS['checks']} AS only_checks "
+            "FROM change c JOIN account a ON a.id = c.account_id "
+            f"WHERE c.number IN ({marks}) ORDER BY c.number DESC",
+            *numbers,
+        )
+        for row in found:
+            row["only_checks"] = bool(row["only_checks"])
+        out.append(
+            {
+                "number": group[-1]["number"],
+                "account_id": group[-1]["account_id"],
+                "name": found[0]["name"],
+                "by_agent": bool(group[-1]["by_agent"]),
+                "from": group[0]["at"],
+                "to": group[-1]["at"],
+                "more": len(group) - len(numbers),
+                "changes": _with_contents(store, found),
+            }
+        )
+    is_last = len(page) == len(groups)
+    return {"groups": out, "next": None if is_last else page[-1][-1]["number"]}
+
+
+def _time(at: str) -> datetime:
+    return datetime.strptime(at, "%Y-%m-%dT%H:%M:%SZ")
 
 
 def _about(data: Data, patches: list[Row], all_issues: dict[str, Row]) -> list[Row]:

@@ -441,10 +441,9 @@ test("the app in German: help, cards, history", async ({ page }) => {
   await expect(page.locator(".messageline")).toContainText("Geprüft:");
   await saved(page);
   await page.goto("/changes");
-  // The history has English titles, and shows them in the language of the person.
-  await expect(
-    page.locator(".changes li", { hasText: "Geprüft:" }).first(),
-  ).toBeVisible();
+  const checks = page.locator(".changes li", { hasText: "1 Prüfung" }).first();
+  await checks.getByRole("button", { expanded: false }).click();
+  await expect(checks).toContainText("geprüft: Karte");
 
   await page.goto("/profile");
   await page.getByLabel(/ · Language/).selectOption("en");
@@ -688,6 +687,64 @@ test("an admin marks changes as read", async ({ page }) => {
   const comments = page.getByRole("region", { name: "Comments of reviewers" });
   await expect(comments).toContainText("first");
   await comments.screenshot({});
+});
+
+test("changes: checks do not hide a correction, and the keys work", async ({
+  page,
+}) => {
+  await signIn(page, info().reviewers[7]!, true);
+  const { words } = (await (
+    await page.request.get("/api/review/es_es")
+  ).json()) as {
+    words: { id: string; text: string; ipa: string; concepts: string[] }[];
+  };
+  const word = words[29]!;
+  await send(page, {
+    op: "update_word",
+    word: word.id,
+    field: "ipa",
+    value: "/first/",
+    old: word.ipa,
+  });
+  await send(page, {
+    op: "update_word",
+    word: word.id,
+    field: "ipa",
+    value: "/second/",
+    old: "/first/",
+  });
+  for (const w of words.slice(30, 34))
+    await send(page, {
+      op: "confirm",
+      aspect: "word",
+      word: w.id,
+      concept: w.concepts[0],
+      value: w.text,
+    });
+
+  await page.goto("/changes");
+  const items = page.locator(".changes > li");
+  await expect(items).toHaveCount(3);
+  await expect(items.nth(0)).toContainText("/second/");
+  await expect(items.nth(2)).toContainText("4 checks");
+
+  await page.keyboard.press("x"); // nothing is selected
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.keyboard.press("j");
+  await expect(items.nth(0)).toHaveAttribute("aria-current", "true");
+  await page.keyboard.press("j");
+  await page.keyboard.press("k");
+  await page.keyboard.press("x");
+  const question = page.getByRole("dialog", { name: "Undo this change?" });
+  await question.getByRole("button", { name: "Undo" }).click();
+  await expect(page.locator(".messageline")).toContainText("Undone");
+  await expect(items.filter({ hasText: "undone" })).toHaveCount(1);
+
+  await page.getByLabel("What").selectOption("checks");
+  await expect(items).toHaveCount(1);
+  await page.keyboard.press("j");
+  await page.keyboard.press("o");
+  await expect(items.locator(".onecheck")).toHaveCount(4);
 });
 
 test("an admin makes a new deck", async ({ page }) => {

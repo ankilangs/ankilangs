@@ -37,6 +37,7 @@ SIGNED_IN = {
     "GET /api/words",
     "GET /api/issues",
     "GET /api/changes",
+    "GET /api/changes/groups",
     "POST /api/changes",
     "POST /api/changes/{change_id}/undo",
     "POST /api/audio",

@@ -117,6 +117,7 @@ Copy from UH: sets of changes, test run, inverse, error format, version check, `
 POST   /api/changes                {id, title, dry_run, ops: [...]} → result or all errors
 POST   /api/changes/{id}/undo      also: undo all changes of an account
 GET    /api/changes?account=&word=&concept=
+GET    /api/changes/groups?locale=&kind=&by=&after=&before=   the same in groups: one person, no pause over 30 minutes
 GET    /api/review/{locale}?known=en_us       concepts, words, status, position
 GET    /api/concepts?locales=&filter=         table and to-do lists
 GET    /api/decks/{id}/cards, /api/decks/{id}/problems
@@ -169,15 +170,15 @@ action, not a key, so a page cannot have its own keys. A test refuses a key with
 | `Space` | Play or pause, or stop a recording | Listen, cards (only this card), table, correction |
 | `G` | Again, the same sound from the start | Listen, cards |
 | `+` `−` | Faster, slower | Listen, cards |
-| `→` `J`, `←` `K` | Next, back | Listen, cards. In the table, the arrows move, and `J` goes to the next mark of the to-do list |
-| `C` | It is right, go on | Cards, correction ("nothing is wrong") |
-| `X` | Something is wrong | Listen, table |
+| `→` `J`, `←` `K` | Next, back | Listen, cards, changes. In the table, the arrows move, and `J` goes to the next mark of the to-do list |
+| `C` | It is right, go on | Cards, correction ("nothing is wrong"). Changes: this and all older ones are read |
+| `X` | Something is wrong | Listen, table. Changes: undo this one, after a question |
 | `T` `A` `I` `M` | A part of the word: text, audio, IPA, meaning | Table: the text or audio is right, edit the IPA. Correction: this part is wrong |
 | `H` | Show or hide the answers | Cards |
 | `R` `Enter` | Record, use it | Everywhere with a recorder |
 | `E` | Edit | Cards with their own notes |
-| `O` | Open the concept | Table |
-| `U` | Undo your last change on this page. Again: the one before | Listen, cards, correction, table |
+| `O` | Open the concept or card | Table, changes |
+| `U` | Undo your last change on this page. Again: the one before | Listen, cards, correction, table, changes |
 | `/` | Search | Decks, cards, table |
 | `?` `Ctrl+K` `Esc` | List of the keys, go to a page (admins), close | Everywhere |
 
