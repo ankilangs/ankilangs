@@ -16,6 +16,7 @@ import { IconButton } from "../ui/Icon";
 import { HelpTip } from "../ui/HelpTip";
 import { Key, ShortcutsButton } from "../ui/Shortcuts";
 import { useKeys, useShortcuts } from "../ui/keys";
+import { MessageLine, toast } from "../ui/toast";
 import { averageSeconds, currentSeconds, keepAwake } from "./player";
 import { nextSpeed, Slider, SoundSliders } from "./SoundSettings";
 import { secondsLeft, type Options, type ReviewSession } from "./session";
@@ -89,6 +90,8 @@ export function Listen({
     next: session.next,
     faster: () => changeSpeed(1),
     slower: () => changeSpeed(-1),
+    undo: () =>
+      toast(session.undoMark() ? t("Mark undone") : t("No mark to undo here.")),
   });
   const playFrom = useCallback(
     (i: number) => {
@@ -165,6 +168,7 @@ export function Listen({
           </button>
         )}
         <div className="foot">
+          <MessageLine idle={t("Tap a word when something is wrong.")} />
           <TimeBar
             key={`${turn}${phase}`}
             phase={phase}

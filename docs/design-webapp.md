@@ -146,6 +146,8 @@ GET    /api/export                 public: JSON, and names and hashes of the aud
 - Copy from UH: key table, command palette (`Ctrl+K`), help (`?`), undo (`u`), card preview.
 - Shortcuts are off by default (decision 54). `useKeys` checks this, and `<Key>` shows a key on a button. For the
   meaning of each key, see [Keyboard shortcuts](#keyboard-shortcuts).
+- Messages: on pages where people do the same thing many times, `<MessageLine>` has a fixed place and covers nothing, so "Undo" can stay. Other
+  pages show the message at the bottom. Errors stay until the person closes them (`ui/toast.tsx`).
 - Help: the page `/help`, and `<HelpTip>`, a (?) with a short text next to what it explains.
 - Listening screen (stream): tap or click marks a word. `X` wrong, `←` back or move the mark, `Space` pause,
   `G` again. `X` in the first 0.4 s of a word counts for the word before. The next words load in advance.
@@ -175,7 +177,7 @@ action, not a key, so a page cannot have its own keys. A test refuses a key with
 | `R` `Enter` | Record, use it | Everywhere with a recorder |
 | `E` | Edit | Cards with their own notes |
 | `O` | Open the concept | Table |
-| `U` | Undo | Table |
+| `U` | Undo your last change on this page. Again: the one before | Listen, cards, correction, table |
 | `/` | Search | Decks, cards, table |
 | `?` `Ctrl+K` `Esc` | List of the keys, go to a page (admins), close | Everywhere |
 

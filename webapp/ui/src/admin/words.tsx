@@ -1,6 +1,5 @@
 /** Actions with a word, for the table and for the panel of a concept. */
 import { useState, type ReactNode } from "react";
-import { messageOf } from "../lib/api";
 import { languageName, languageOf, textIn } from "../lib/app";
 import { editText, findWord } from "../lib/edit";
 import { t } from "../lib/i18n";
@@ -10,7 +9,7 @@ import { TextForm } from "../review/Repair";
 import { audioPath, playSound } from "../review/player";
 import { SoundPanel } from "../review/SoundPanel";
 import { Dialog } from "../ui/Dialog";
-import { toast } from "../ui/toast";
+import { toast, toastError } from "../ui/toast";
 import { edit } from "./store";
 
 export interface Place {
@@ -23,7 +22,7 @@ export interface Place {
 export function say(word?: TableWord): void {
   if (!word) return;
   if (!word.audio) return toast(t("No audio"));
-  playSound(audioPath(word.audio)).catch((e) => toast(messageOf(e)));
+  playSound(audioPath(word.audio)).catch(toastError);
 }
 
 export async function correctText(

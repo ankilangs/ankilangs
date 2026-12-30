@@ -387,6 +387,34 @@ test("letters: edit an example word, move, and see what does not fit", async ({
   await expect(problems).toHaveText("Problems (0)");
 });
 
+test("cards: undo with the button and the key, step by step", async ({
+  page,
+}) => {
+  await signIn(page, info().reviewers[8]!, true);
+  await page.goto("/decks/en_to_es_625");
+  const title = page.getByRole("heading", { level: 1 });
+  const line = page.locator(".messageline");
+  const items = page.locator(".list .item");
+  await items.nth(20).click();
+  const first = await title.innerText();
+  await page.getByRole("button", { name: "Mark as correct" }).click();
+  await expect(title).not.toHaveText(first);
+  const second = await title.innerText();
+  await page.keyboard.press("c");
+  await expect(line).toContainText(`Checked: ${second}`);
+  await expect(items.nth(21)).toContainText("✓");
+
+  // The person sees again what is open now.
+  await line.getByRole("button", { name: "Undo" }).click();
+  await expect(title).toHaveText(second);
+  await expect(items.nth(21)).not.toContainText("✓");
+  await page.keyboard.press("u");
+  await expect(title).toHaveText(first);
+  await expect(items.nth(20)).not.toContainText("✓");
+  await page.keyboard.press("u");
+  await expect(line).toContainText("Nothing to undo here");
+});
+
 test("a pair has two recordings", async ({ page }) => {
   await signIn(page, info().admins[1]!);
   await page.goto("/decks/en_to_de_minimal_pairs");
@@ -409,8 +437,8 @@ test("the app in German: help, cards, history", async ({ page }) => {
   // Another test changes the first pair at the same time.
   await page.getByRole("button", { name: "bieten / bitten" }).click();
   await expect(page.locator(".cardbox").first()).toContainText("bitten");
-  await page.getByRole("button", { name: "Stimmt" }).click();
-  await expect(page.locator("#toasts")).toContainText("Geprüft:");
+  await page.getByRole("button", { name: "Als richtig markieren" }).click();
+  await expect(page.locator(".messageline")).toContainText("Geprüft:");
   await saved(page);
   await page.goto("/changes");
   // The history has English titles, and shows them in the language of the person.
@@ -570,7 +598,8 @@ test("a reviewer corrects their words in the table, and comments on others", asy
   await page.keyboard.press("?");
   await page.keyboard.press("?");
   await expect(page.getByText("Keyboard shortcuts are off.")).toHaveCount(1);
-  await page.getByRole("button", { name: "Undo" }).first().click();
+  // The message about the shortcuts goes away, and the "Undo" comes back.
+  await page.getByRole("button", { name: "Undo" }).click();
   await expect(page.getByRole("gridcell").nth(2)).toContainText("la lámpara");
 });
 

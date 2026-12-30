@@ -10,6 +10,11 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 - Cards of a deck: `Space` plays only the audio of this card, and `G` plays it again. "Play all" is gone, because it went to the next card before you could check everything.
 - New switch "Play automatically": you hear the audio when you go to a card. It is off until you switch it on.
 
+- Messages have a fixed place at the bottom and do not cover the words any more. "Undo" stays there until your next change. On other pages,
+  messages have an X. Errors stay until you close them.
+- The key `U` takes back your last change on all pages where you check words or cards. Press it again for the change before. After a check of a
+  card, you can undo it too.
+- "It is clear" and "It is right" are now "Mark as correct".
 - "Leave it to the admin" asks for a note about what is wrong. The note is optional.
 - The page after the review lists the marked words with what happened to them, and you can undo each one.
 

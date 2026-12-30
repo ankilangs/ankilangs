@@ -195,9 +195,9 @@ dialog {
 dialog::backdrop {
   background: rgb(5 20 25 / 0.5);
 }
-#toasts {
+#toasts,
+#problems {
   position: fixed;
-  top: 72px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 60;
@@ -207,6 +207,12 @@ dialog::backdrop {
   justify-items: center;
   gap: 0.4rem;
   pointer-events: none;
+}
+#toasts {
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+}
+#problems {
+  top: 72px;
 }
 .toast {
   pointer-events: auto;
@@ -220,6 +226,10 @@ dialog::backdrop {
   box-shadow: var(--shadow);
   min-height: 44px;
 }
+.toast.bad {
+  background: var(--bad);
+  color: var(--on-bad);
+}
 .toast button {
   background: transparent;
   border: 1px solid currentColor;
@@ -227,6 +237,55 @@ dialog::backdrop {
   min-height: 36px;
   padding: 0 0.7rem;
   font-weight: 600;
+  color: inherit;
+}
+.toast .close {
+  border-color: transparent;
+  padding: 0 0.4rem;
+}
+/* A fixed height: the page must not move when a message comes. */
+.messageline {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-width: 0;
+  font-size: 0.9rem;
+}
+.messageline .btn {
+  flex: none;
+}
+.messagetext {
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.25;
+}
+.messages {
+  flex: none;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  padding: 0.2rem 0.8rem;
+}
+.bottom .middle {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+}
+.bottom .middle .muted {
+  font-size: 0.85rem;
+}
+.bottom .middle .messageline {
+  height: 36px;
+  max-width: 100%;
+}
+.inspect .messageline {
+  justify-content: flex-start;
+  height: 34px;
 }
 .icon {
   width: 1.5em;
@@ -1904,4 +1963,23 @@ table.example.concepts th:first-child {
 .messages .hint {
   margin: 0;
   padding: 0.6rem 1rem;
+}
+/* A phone has no room for a message between the buttons. */
+@media (max-width: 600px) {
+  .bottom:has(.middle) {
+    flex-wrap: wrap;
+    row-gap: 0.2rem;
+  }
+  .bottom .middle {
+    order: -1;
+    flex: 0 0 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    height: 36px;
+  }
+  .bottom .middle .muted {
+    flex: none;
+  }
 }

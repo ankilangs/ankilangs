@@ -16,7 +16,7 @@ import type { Session } from "../lib/types";
 import { ask } from "./Dialog";
 import { Frame } from "./Frame";
 import { ShortcutSwitch } from "./Shortcuts";
-import { toast } from "./toast";
+import { toast, toastError } from "./toast";
 
 const ApiKeys = lazy(() => import("../admin/ApiKeys"));
 
@@ -198,7 +198,7 @@ export function ProfilePage() {
       await action;
       toast(success);
     } catch (e) {
-      toast(messageOf(e));
+      toastError(e);
     }
   };
   const signOut = async () => {
@@ -229,7 +229,7 @@ export function ProfilePage() {
       );
       location.assign("/login");
     } catch (e) {
-      toast(messageOf(e));
+      toastError(e);
     }
   };
   return (

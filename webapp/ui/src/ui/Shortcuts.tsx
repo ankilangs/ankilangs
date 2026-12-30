@@ -37,6 +37,7 @@ const KEY_GROUPS: Record<KeyGroup, [title: string, rows: Row[]]> = {
       [["faster", "slower"], msg("Faster, slower"), 1],
       ["edit", msg("Edit, in a deck with its own notes"), 1],
       ["search", msg("Search")],
+      ["undo", msg("Undo your last change"), 1],
     ],
   ],
   listen: [
@@ -48,6 +49,7 @@ const KEY_GROUPS: Record<KeyGroup, [title: string, rows: Row[]]> = {
       ["back", msg("Back, or move the mark to the word before"), 1],
       ["next", msg("Next word"), 1],
       [["faster", "slower"], msg("Faster, slower"), 1],
+      ["undo", msg("Undo your last mark or change"), 1],
     ],
   ],
   // The texts of keys for admins are in English, like their pages.

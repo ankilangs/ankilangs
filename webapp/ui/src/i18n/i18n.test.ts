@@ -60,6 +60,9 @@ test.each(Object.entries(LANGUAGES))("%s keeps the values", (_, messages) => {
       expect([key, partsOf(form)]).toEqual([key, partsOf(key)]);
 });
 
+/** Titles of older changes: the history still has them. */
+const OLD = ["Card is clear: {word}"];
+
 test("texts from the server still exist there", () => {
   const code = [
     ...filesIn(`${ROOT}/../../server`, /\.py$/),
@@ -71,7 +74,9 @@ test("texts from the server still exist there", () => {
   const longest = (text: string) =>
     text.split(/\{\w+\}/).sort((a, b) => b.length - a.length)[0] ?? "";
   expect(
-    KNOWN.filter((k) => !code.includes(longest(k).replace(/^\W+/, "").trim())),
+    KNOWN.filter((k) => !OLD.includes(k)).filter(
+      (k) => !code.includes(longest(k).replace(/^\W+/, "").trim()),
+    ),
   ).toEqual([]);
 });
 

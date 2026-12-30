@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
-import { messageOf } from "../lib/api";
 import type { NoteModel } from "../lib/types";
 import { audioPath, playSound } from "../review/player";
-import { toast } from "../ui/toast";
+import { toastError } from "../ui/toast";
 import { render, showOne, withMedia, withoutIpa } from "./template";
 
 const EXTRA_CSS = `
@@ -76,7 +75,7 @@ export function CardPreview({
       const button =
         event.target instanceof Element && event.target.closest(".sound");
       const file = button && button.getAttribute("data-sound");
-      if (file) playSound(audioPath(file)).catch((e) => toast(messageOf(e)));
+      if (file) playSound(audioPath(file)).catch(toastError);
     };
     root.addEventListener("click", play);
     return () => root.removeEventListener("click", play);

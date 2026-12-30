@@ -18,7 +18,7 @@ import type { Change, ChangeAbout, ChangeDetail } from "../lib/types";
 import { audioPath, playSound } from "../review/player";
 import { ask } from "../ui/Dialog";
 import { Frame } from "../ui/Frame";
-import { toast } from "../ui/toast";
+import { toast, toastError } from "../ui/toast";
 
 const PAGE = 200;
 const NAMES: Record<string, string> = {
@@ -95,7 +95,7 @@ export default function ChangesPage() {
             )}
           </p>,
         );
-      } else toast(messageOf(error));
+      } else toastError(error);
     }
   };
   const name = list?.[0]?.name ?? "";
@@ -130,7 +130,7 @@ export default function ChangesPage() {
       else
         toast(t("{count} undone", { count: plural(undone.length, "change") }));
     } catch (error) {
-      toast(messageOf(error));
+      toastError(error);
     }
   };
 
@@ -324,7 +324,7 @@ const Play = ({ name }: { name: string }) => (
     className="btn small quiet"
     aria-label={t("Play")}
     title={name}
-    onClick={() => playSound(audioPath(name)).catch((e) => toast(messageOf(e)))}
+    onClick={() => playSound(audioPath(name)).catch(toastError)}
   >
     ▶
   </button>

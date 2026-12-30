@@ -4,7 +4,7 @@ import { messageOf, post } from "../lib/api";
 import { Icon } from "../ui/Icon";
 import { Key } from "../ui/Shortcuts";
 import { useKeys } from "../ui/keys";
-import { toast } from "../ui/toast";
+import { toastError } from "../ui/toast";
 import { playSound, stopSound } from "./player";
 
 const MAX_MS = 10_000;
@@ -72,7 +72,7 @@ export function SoundPanel({
     if (!next.problem) listen(next.url);
   };
   const listen = (url: string) => {
-    playSound(url).catch((e) => toast(messageOf(e)));
+    playSound(url).catch(toastError);
   };
 
   const record = async () => {
@@ -80,12 +80,14 @@ export function SoundPanel({
     // Without HTTPS, the browser has no `mediaDevices`.
     const devices = navigator.mediaDevices as MediaDevices | undefined;
     if (!devices || !("MediaRecorder" in window))
-      return toast(t("This browser cannot record. Upload a file."));
+      return toastError(t("This browser cannot record. Upload a file."));
     let stream: MediaStream;
     try {
       stream = await devices.getUserMedia({ audio: true });
     } catch {
-      return toast(t("No access to the microphone. Allow it in the browser."));
+      return toastError(
+        t("No access to the microphone. Allow it in the browser."),
+      );
     }
     const parts: Blob[] = [];
     const media = new MediaRecorder(stream);

@@ -3,7 +3,7 @@ import { api, get, messageOf, post } from "../lib/api";
 import { languageName } from "../lib/app";
 import { when } from "../lib/text";
 import { Dialog } from "../ui/Dialog";
-import { toast } from "../ui/toast";
+import { toastError } from "../ui/toast";
 import { copy, LanguageChips } from "./parts";
 
 interface Key {
@@ -23,10 +23,7 @@ export default function ApiKeys() {
   const [adding, setAdding] = useState(false);
   const [secret, setSecret] = useState("");
   const load = useCallback(
-    () =>
-      get<Key[]>("/api/keys")
-        .then(setKeys)
-        .catch((e) => toast(messageOf(e))),
+    () => get<Key[]>("/api/keys").then(setKeys).catch(toastError),
     [],
   );
   useEffect(() => {
@@ -61,7 +58,7 @@ export default function ApiKeys() {
               className="btn small"
               onClick={() =>
                 void api("DELETE", `/api/keys/${k.id}`)
-                  .catch((e) => toast(messageOf(e)))
+                  .catch(toastError)
                   .then(load)
               }
             >

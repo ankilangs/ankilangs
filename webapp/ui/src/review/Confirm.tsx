@@ -3,6 +3,7 @@ import { useState } from "react";
 import { change, textIn, useAccount } from "../lib/app";
 import { useStore } from "../lib/store";
 import type { Op, Review } from "../lib/types";
+import { toastError } from "../ui/toast";
 import { undoHandled } from "./handled";
 import {
   confirmOps,
@@ -180,7 +181,9 @@ function Finished({
               type="button"
               className="btn small"
               aria-label={t("Undo: {change}", { change: word.text })}
-              onClick={() => void undoHandled(session, changes)}
+              onClick={() =>
+                void undoHandled(session, changes).catch(toastError)
+              }
             >
               {t("Undo")}
             </button>

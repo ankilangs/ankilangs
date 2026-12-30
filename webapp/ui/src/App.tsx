@@ -12,7 +12,7 @@ import { LoginPage } from "./ui/Login";
 import { Privacy } from "./ui/Privacy";
 import { ConfirmAgain, ProfilePage, Welcome } from "./ui/Profile";
 import { useKeys } from "./ui/keys";
-import { Toasts } from "./ui/toast";
+import { clearMessages, Toasts } from "./ui/toast";
 
 // A reviewer on a phone does not load these.
 const DeckList = lazy(() => import("./decks/DeckList"));
@@ -34,6 +34,8 @@ export function App() {
   // All texts are new after a change of the language.
   const { language } = useStore(ui);
   const [problem, setProblem] = useState("");
+  const { pathname } = new URL(usePath(), location.origin);
+  useEffect(() => clearMessages, [pathname]);
   useEffect(() => {
     const load = () =>
       loadSession()

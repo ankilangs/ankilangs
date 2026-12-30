@@ -126,7 +126,7 @@ export default function HelpPage() {
         <ul>
           <li>
             {rich(
-              "<b>It is clear, It is right:</b> you checked the card. If somebody changes it later, it must be checked again.",
+              "<b>Mark as correct:</b> you checked the card. If somebody changes it later, it must be checked again.",
             )}
           </li>
           <li>

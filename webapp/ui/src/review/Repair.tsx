@@ -14,7 +14,6 @@ import {
   useAccount,
   useConceptDecks,
 } from "../lib/app";
-import { messageOf } from "../lib/api";
 import { editText } from "../lib/edit";
 import { useStore } from "../lib/store";
 import { pair } from "../lib/text";
@@ -24,7 +23,13 @@ import { IpaKeys } from "../ui/IpaKeys";
 import { HelpTip } from "../ui/HelpTip";
 import { Key } from "../ui/Shortcuts";
 import { useKeys, type Action } from "../ui/keys";
-import { toast } from "../ui/toast";
+import {
+  clearMessages,
+  MessageLine,
+  toastError,
+  toastUndo,
+  undoLast,
+} from "../ui/toast";
 import { undoHandled } from "./handled";
 import { knownText } from "./Listen";
 import { audioPath, playSound } from "./player";
@@ -50,6 +55,9 @@ export function Repair({
   useEffect(() => {
     if (nothingLeft) onFinish();
   }, [nothingLeft, onFinish]);
+  // The next page has its own list to undo this.
+  useEffect(() => clearMessages, []);
+  useKeys({ undo: undoLast });
   if (!word) return null;
   const done = total - marks.size;
   return (
@@ -70,6 +78,9 @@ export function Repair({
         </button>
       </header>
       <RepairWord key={word.id} word={word} review={review} session={session} />
+      <footer className="messages">
+        <MessageLine />
+      </footer>
     </div>
   );
 }
@@ -99,8 +110,7 @@ function RepairWord({
   const known = knownText(review, word);
 
   const say = () => {
-    if (word.audio)
-      playSound(audioPath(word.audio)).catch((e) => toast(messageOf(e)));
+    if (word.audio) playSound(audioPath(word.audio)).catch(toastError);
   };
   const played = useRef(false);
   useEffect(() => {
@@ -117,7 +127,7 @@ function RepairWord({
   const finish = (text: string, result: Handled["result"] = "corrected") => {
     const ids = [...changes.current];
     session.handle([original], result, ids);
-    toast(text, [t("Undo"), () => void undoHandled(session, ids)]);
+    toastUndo(`${original.text}: ${text}`, () => undoHandled(session, ids));
   };
   /** `title` is for the history, `answer` is for the person now. */
   const report = (

@@ -77,6 +77,8 @@ export class ReviewSession {
   private automatic = false;
   /** The first word that the reviewer did not want to confirm. The next visit starts there. */
   private dismissed = "";
+  /** The marks before each change of a mark, for undo */
+  private marksBefore: ReadonlySet<string>[] = [];
   private lastMark: { index: number; at: number } | null = null;
 
   constructor(
@@ -206,7 +208,20 @@ export class ReviewSession {
     const on = !marks.has(word.id);
     this.setMark(index, on);
     this.lastMark = null;
-    if (!on) this.notice({ kind: "unmarked", word });
+    this.notice(
+      on
+        ? { kind: "marked", word, before: false, canMove: false }
+        : { kind: "unmarked", word },
+    );
+  };
+
+  /** False if there is nothing to undo. */
+  undoMark = (): boolean => {
+    const marks = this.marksBefore.pop();
+    if (!marks) return false;
+    this.lastMark = null;
+    this.patch({ marks });
+    return true;
   };
 
   moveMark = (step: 1 | -1): void => {
@@ -215,6 +230,7 @@ export class ReviewSession {
     if (!last || !word) return;
     this.setMark(last.index, false);
     this.setMark(last.index + step, true);
+    this.marksBefore.pop(); // one step for a person
     this.lastMark = { index: last.index + step, at: this.clock.now() };
     this.notice({ kind: "marked", word, before: false, canMove: false });
   };
@@ -229,6 +245,7 @@ export class ReviewSession {
   done = (ids: Iterable<string>): void => {
     const gone = new Set(ids);
     const { heard, marks } = this.state.get();
+    this.marksBefore = []; // they could bring back a mark that is finished
     this.patch({
       heard: new Set([...heard].filter((id) => !gone.has(id))),
       marks: new Set([...marks].filter((id) => !gone.has(id))),
@@ -300,6 +317,7 @@ export class ReviewSession {
   private setMark(index: number, on: boolean): void {
     const word = this.state.get().words[index];
     if (!word) return;
+    this.marksBefore.push(this.state.get().marks);
     const marks = new Set(this.state.get().marks);
     if (on) marks.add(word.id);
     else marks.delete(word.id);

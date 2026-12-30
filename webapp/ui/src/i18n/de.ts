@@ -91,8 +91,8 @@ const messages: Messages = {
   All: "Alle",
   "All decks": "Alle Decks",
   "how to check cards": "wie man Karten prüft",
-  "Is the question clear, so that a learner can only mean this answer? Then say “It is clear”.":
-    "Ist die Frage so klar, dass Lernende nur diese Antwort meinen können? Dann sag „Ist klar“.",
+  "Is the question clear, so that a learner can only mean this answer? Then say “Mark as correct”.":
+    "Ist die Frage so klar, dass Lernende nur diese Antwort meinen können? Dann sag „Als richtig markieren“.",
   "If not, add a hint: a short text that says which meaning you want, without the answer.":
     "Wenn nicht, füge einen Hinweis hinzu: einen kurzen Text, der sagt, welche Bedeutung gemeint ist, ohne die Antwort.",
   List: "Liste",
@@ -105,7 +105,7 @@ const messages: Messages = {
   Back: "Zurück",
   "{count} left": "Noch {count}",
   Next: "Weiter",
-  "It is clear": "Ist klar",
+  "Mark as correct": "Als richtig markieren",
   "Correct the word: {language}": "Wort korrigieren: {language}",
   checked: "geprüft",
   "extra word: 2 cards": "Zusatzwort: 2 Karten",
@@ -135,8 +135,8 @@ const messages: Messages = {
   "Add a sound": "Laut hinzufügen",
   "Add a pair": "Paar hinzufügen",
   "how to check notes": "wie man Notizen prüft",
-  "Read the cards of a note, with the answers. Is everything right and natural? Then say “It is right”.":
-    "Lies die Karten einer Notiz, mit den Antworten. Ist alles richtig und natürlich? Dann sag „Stimmt“.",
+  "Read the cards of a note, with the answers. Is everything right and natural? Then say “Mark as correct”.":
+    "Lies die Karten einer Notiz, mit den Antworten. Ist alles richtig und natürlich? Dann sag „Als richtig markieren“.",
   "If not, correct it, or write a comment for the admin.":
     "Wenn nicht, korrigiere sie, oder schreib einen Kommentar für den Admin.",
   "The example words come from the words of the app. If you correct a word there, it changes here too.":
@@ -145,7 +145,6 @@ const messages: Messages = {
   "All notes are checked. Thank you!": "Alle Notizen sind geprüft. Danke!",
   "No notes here.": "Hier sind keine Notizen.",
   "{n} note": { one: "{n} Notiz", other: "{n} Notizen" },
-  "It is right": "Stimmt",
   "Delete this note?": "Diese Notiz löschen?",
   Delete: "Löschen",
   "Anki shows another sentence from day to day. Show day":
@@ -540,8 +539,8 @@ const messages: Messages = {
   "Check the cards of a deck": "Die Karten eines Decks prüfen",
   "A learner must be able to know which answer the card wants. Many words have more than one meaning: “the bank” is for money, or next to a river. A <b>hint</b> on the card says which one.":
     "Lernende müssen wissen können, welche Antwort die Karte will. Viele Wörter haben mehr als eine Bedeutung: „the bank“ ist für Geld, oder an einem Fluss. Ein <b>Hinweis</b> auf der Karte sagt, welche gemeint ist.",
-  "<b>It is clear, It is right:</b> you checked the card. If somebody changes it later, it must be checked again.":
-    "<b>Ist klar, Stimmt:</b> Du hast die Karte geprüft. Wenn jemand sie später ändert, muss sie noch einmal geprüft werden.",
+  "<b>Mark as correct:</b> you checked the card. If somebody changes it later, it must be checked again.":
+    "<b>Als richtig markieren:</b> Du hast die Karte geprüft. Wenn jemand sie später ändert, muss sie noch einmal geprüft werden.",
   "<b>A good hint</b> is short, and does not give the answer away: “for money”, not “where you keep your savings”.":
     "<b>Ein guter Hinweis</b> ist kurz und verrät die Antwort nicht: „für Geld“, nicht „wo man sein Erspartes aufbewahrt“.",
   "<b>Comment:</b> for everything that you cannot correct yourself. The admin reads it.":
@@ -838,7 +837,6 @@ const messages: Messages = {
   "Cancel, or close": "Abbrechen oder schließen",
   "No audio": "Kein Audio",
   "Audio of {word}": "Audio von {word}",
-  Undone: "Rückgängig gemacht",
   "Nothing to undo here. Older changes: page “Changes”":
     "Hier gibt es nichts rückgängig zu machen. Ältere Änderungen: „Deine Änderungen“ im Profil",
   "You can correct the words of the languages that you check: double-click a word. For all others, write a comment.":
@@ -876,5 +874,12 @@ const messages: Messages = {
   "Your marked words": "Deine markierten Wörter",
   "sent to the admin": "an den Admin geschickt",
   corrected: "korrigiert",
+  "Mark undone": "Markierung rückgängig gemacht",
+  "No mark to undo here.":
+    "Hier gibt es keine Markierung zum Rückgängigmachen.",
+  "Tap a word when something is wrong.":
+    "Tippe auf ein Wort, wenn etwas falsch ist.",
+  "Undo your last mark or change":
+    "Letzte Markierung oder Änderung rückgängig machen",
 };
 export default messages;

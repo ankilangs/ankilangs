@@ -1,27 +1,94 @@
-import { beforeEach, expect, test } from "vitest";
-import { messages, toast } from "./toast";
+import { beforeEach, expect, test, vi } from "vitest";
+import { OfflineError } from "../lib/api";
+import {
+  clearMessages,
+  message,
+  problems,
+  toast,
+  toastError,
+  toastUndo,
+  undoLast,
+} from "./toast";
 
-const texts = () => messages.get().map((m) => m.text);
-const undo: [string, () => void] = ["Undo", () => undefined];
+const text = () => message.get()?.text;
+const done = () => new Promise((r) => setTimeout(r));
+let undone: string[];
+const change = (name: string) =>
+  toastUndo(name, () => Promise.resolve(undone.push(name)));
 
-beforeEach(() => messages.set([]));
-
-test("messages stack, the newest first, and never more than three", () => {
-  for (const text of ["a", "b", "c", "d"]) toast(text);
-  expect(texts()).toEqual(["d", "c", "b"]);
+beforeEach(() => {
+  clearMessages();
+  problems.set([]);
+  undone = [];
 });
 
-test("the same message shows once, but each action stays", () => {
-  toast("saved", undo);
-  toast("off");
-  toast("saved", undo);
-  toast("off");
-  expect(texts()).toEqual(["off", "saved", "saved"]);
+test("only the last message shows", () => {
+  toast("a");
+  toast("b");
+  expect(text()).toBe("b");
 });
 
-test("a message replaces the one in its slot", () => {
-  toast("marked: a", undo, "listen");
+test("undo goes back step by step, also after another message", async () => {
+  change("a");
+  change("b");
+  toast("speed");
+  undoLast();
+  await done();
+  expect(text()).toBe("Undone: b");
+  undoLast();
+  await done();
+  expect(undone).toEqual(["b", "a"]);
+  undoLast();
+  expect(text()).toMatch(/^Nothing to undo/);
+});
+
+test("after a short message, the last undo is there again", () => {
+  vi.useFakeTimers();
+  change("a");
+  toast("speed");
+  expect(text()).toBe("speed");
+  vi.advanceTimersByTime(5000);
+  expect(text()).toBe("a");
+  vi.advanceTimersByTime(60_000);
+  expect(text()).toBe("a");
+  vi.useRealTimers();
+});
+
+test("two clicks on the button undo only one change", async () => {
+  change("a");
+  change("b");
+  const press = message.get()!.action![1];
+  press();
+  press();
+  await done();
+  expect(undone).toEqual(["b"]);
+});
+
+test("after another page, there is nothing to undo", () => {
+  change("a");
+  clearMessages();
+  undoLast();
+  expect(undone).toEqual([]);
+});
+
+test("without a connection, the undo is still possible", async () => {
+  let online = false;
+  toastUndo("a", () => {
+    if (!online) return Promise.reject(new OfflineError());
+    return Promise.resolve(undone.push("a"));
+  });
+  undoLast();
+  await done();
+  expect(problems.get()).toHaveLength(1);
+  online = true;
+  undoLast();
+  await done();
+  expect(undone).toEqual(["a"]);
+});
+
+test("a problem shows once and stays", () => {
+  toastError(new Error("broken"));
+  toastError(new Error("broken"));
   toast("other");
-  toast("marked: b", undo, "listen");
-  expect(texts()).toEqual(["marked: b", "other"]);
+  expect(problems.get()).toEqual(["broken"]);
 });

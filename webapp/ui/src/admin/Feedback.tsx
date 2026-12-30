@@ -5,7 +5,7 @@ import { link } from "../lib/router";
 import { plain, when } from "../lib/text";
 import { ask } from "../ui/Dialog";
 import { Frame } from "../ui/Frame";
-import { toast } from "../ui/toast";
+import { toast, toastError } from "../ui/toast";
 
 interface Message {
   id: number;
@@ -79,7 +79,7 @@ export default function FeedbackPage() {
       select(list, false);
       toast(`Deleted: ${count}`);
     } catch (e) {
-      toast(messageOf(e));
+      toastError(e);
     }
     await load();
   };

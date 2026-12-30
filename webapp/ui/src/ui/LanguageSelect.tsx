@@ -6,8 +6,7 @@ import {
   uiLanguage,
   type UiLanguage,
 } from "../lib/i18n";
-import { messageOf } from "../lib/api";
-import { toast } from "./toast";
+import { toastError } from "./toast";
 
 /** The languages have their own names, so that everybody finds theirs. */
 export const LanguageSelect = () => (
@@ -20,7 +19,7 @@ export const LanguageSelect = () => (
         const language = e.target.value as UiLanguage;
         setLanguage(language, true)
           .then(() => saveSettings({ language }))
-          .catch((error) => toast(messageOf(error)));
+          .catch(toastError);
       }}
     >
       {Object.entries(UI_LANGUAGES).map(([code, name]) => (

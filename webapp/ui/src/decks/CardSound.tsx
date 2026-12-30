@@ -1,6 +1,5 @@
 import { t } from "../lib/i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { messageOf } from "../lib/api";
 import { saveSettings, useSettings } from "../lib/app";
 import {
   audioPath,
@@ -16,7 +15,7 @@ import { Dialog } from "../ui/Dialog";
 import { Icon, IconButton } from "../ui/Icon";
 import { useKeys } from "../ui/keys";
 import { Key } from "../ui/Shortcuts";
-import { toast } from "../ui/toast";
+import { toastError } from "../ui/toast";
 
 /** Between the recordings of one card, such as the two words of a pair */
 const GAP_MS = 500;
@@ -80,7 +79,7 @@ export function useCardSound(lines: Line[], index: number): CardSound {
         setSound("");
       }
     } catch (error) {
-      if (isCurrent()) toast(messageOf(error));
+      if (isCurrent()) toastError(error);
     }
     if (isCurrent()) end();
   };

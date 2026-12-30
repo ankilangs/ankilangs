@@ -8,7 +8,7 @@ import { useStore } from "../lib/store";
 import { minutes } from "../lib/text";
 import type { Review, Settings } from "../lib/types";
 import { Frame, Loading } from "../ui/Frame";
-import { dropToast, toast } from "../ui/toast";
+import { clearMessages, toast } from "../ui/toast";
 import { Choose } from "./Choose";
 import { Confirm } from "./Confirm";
 import { Listen } from "./Listen";
@@ -188,7 +188,7 @@ function LoadedReview({
   }, [session]);
   const finish = useCallback(() => {
     session.pause();
-    dropToast("listen"); // its button would change a mark of another page
+    clearMessages(); // its button would change a mark of another page
     setStage(session.state.get().marks.size ? "repair" : "confirm");
   }, [session]);
   const toConfirm = useCallback(() => setStage("confirm"), []);
@@ -278,24 +278,21 @@ function makeSession(
 }
 
 function announce(session: ReviewSession, notice: Notice): void {
-  // The actions change the last mark, so an older message must not stay.
-  const show = (text: string, action?: [string, () => void]) =>
-    toast(text, action, "listen");
   if (notice.kind === "offline")
-    return show(t("No connection. The review waits here."), [
+    return toast(t("No connection. The review waits here."), [
       t("Try again"),
       () => session.play(),
     ]);
   if (notice.kind === "unmarked")
-    return show(t("Not marked any more: {text}", { text: notice.word.text }));
+    return toast(t("Not marked any more: {text}", { text: notice.word.text }));
   const { word, before, canMove } = notice;
   if (before)
-    show(t("Marked the word before: {text}", { text: word.text }), [
+    toast(t("Marked the word before: {text}", { text: word.text }), [
       t("No, this one"),
       () => session.moveMark(1),
     ]);
   else
-    show(
+    toast(
       t("Marked: {text}", { text: word.text }),
       canMove
         ? [t("No, the one before"), () => session.moveMark(-1)]

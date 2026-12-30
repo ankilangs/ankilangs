@@ -28,6 +28,7 @@ import { Dialog } from "../ui/Dialog";
 import { Frame } from "../ui/Frame";
 import { Key } from "../ui/Shortcuts";
 import { HelpTip } from "../ui/HelpTip";
+import { MessageLine, undoLast } from "../ui/toast";
 import {
   useGridKeys,
   useKeys,
@@ -36,7 +37,7 @@ import {
   type Shortcuts,
 } from "../ui/keys";
 import { ConceptPanel, NewConcept } from "./Concept";
-import { columns, problem, rows, todo, undo, useTableData } from "./store";
+import { columns, problem, rows, todo, useTableData } from "./store";
 import {
   countUses,
   FILTERS,
@@ -141,11 +142,11 @@ export default function TablePage() {
   useKeys(
     {
       search: () => search.current?.select(),
-      ...(account && { undo: () => void undo() }),
+      ...(account && { undo: undoLast }),
     },
     !concept,
   );
-  useKeys({ close, undo: () => void undo() }, !!concept);
+  useKeys({ close, undo: undoLast }, !!concept);
 
   return (
     <Page full keys="table">
@@ -808,6 +809,7 @@ function Inspector({
   const extra = concept.cells[locale]?.slice(1) ?? [];
   return (
     <section className="inspect" aria-label={t("Selected word")}>
+      <MessageLine />
       <div className="line">
         {word ? (
           <>

@@ -22,7 +22,7 @@ import { HelpTip } from "../ui/HelpTip";
 import { Icon } from "../ui/Icon";
 import { Key } from "../ui/Shortcuts";
 import { useKeys } from "../ui/keys";
-import { toast } from "../ui/toast";
+import { MessageLine, toastError, toastUndo, undoLast } from "../ui/toast";
 import { AddWord } from "./AddWord";
 import { CardPreview } from "./CardPreview";
 import { CardSoundButtons, useCardSound } from "./CardSound";
@@ -139,14 +139,7 @@ export default function DeckReview({ deckId }: { deckId: string }) {
   };
   const send = (title: string, ops: Op[]) => {
     const id = change(title, ops);
-    toast(tx(title), [
-      t("Undo"),
-      () => {
-        undoChange(id)
-          .then(load)
-          .catch((e) => toast(messageOf(e)));
-      },
-    ]);
+    toastUndo(tx(title), () => undoChange(id).then(load));
     void load();
     return id;
   };
@@ -154,7 +147,8 @@ export default function DeckReview({ deckId }: { deckId: string }) {
     if (!cards || !note) return;
     if (!note.checked) {
       const { concept, word, content } = note;
-      change(`Card is clear: ${note.source_text} ↔ ${note.target_text}`, [
+      const title = `Checked: ${note.source_text} ↔ ${note.target_text}`;
+      const id = change(title, [
         {
           op: "confirm",
           aspect: "card",
@@ -164,7 +158,14 @@ export default function DeckReview({ deckId }: { deckId: string }) {
           value: content,
         },
       ]);
-      setConfirmed(new Set([...confirmed, content]));
+      setConfirmed((all) => new Set([...all, content]));
+      const back = keyOf(note);
+      toastUndo(tx(title), async () => {
+        await undoChange(id);
+        setConfirmed((all) => new Set([...all].filter((c) => c !== content)));
+        setCurrent(back);
+        await load();
+      });
     }
     // At the end, go back to the cards that are still open.
     const next =
@@ -195,6 +196,7 @@ export default function DeckReview({ deckId }: { deckId: string }) {
     next: () => select(index + 1),
     back: () => select(index - 1),
     search: () => search.current?.select(),
+    undo: undoLast,
   });
 
   if (problem && !cards)
@@ -222,7 +224,7 @@ export default function DeckReview({ deckId }: { deckId: string }) {
         <HelpTip about={t("how to check cards")}>
           <p>
             {t(
-              "Is the question clear, so that a learner can only mean this answer? Then say “It is clear”.",
+              "Is the question clear, so that a learner can only mean this answer? Then say “Mark as correct”.",
             )}
           </p>
           <p>
@@ -341,11 +343,14 @@ export default function DeckReview({ deckId }: { deckId: string }) {
           >
             {t("Back")} <Key action="back" />
           </button>
-          <span className="muted">
-            {t("{count} left", { count: plural(open, "card") })}
-          </span>
+          <div className="middle">
+            <span className="muted">
+              {t("{count} left", { count: plural(open, "card") })}
+            </span>
+            <MessageLine />
+          </div>
           <button type="button" className="btn primary" onClick={confirm}>
-            {note.checked ? t("Next") : t("It is clear")}{" "}
+            {note.checked ? t("Next") : t("Mark as correct")}{" "}
             <Key action={note.checked ? "next" : "right"} />
           </button>
         </footer>
@@ -399,7 +404,7 @@ function NoteReview({
       }[];
       label: string;
     }>(`/api/concepts/${note.concept}`).catch((e) => {
-      toast(messageOf(e));
+      toastError(e);
       return null;
     });
     const word = details?.words.find((w) => w.id === id);

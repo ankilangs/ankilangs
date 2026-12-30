@@ -37,7 +37,7 @@ import { Icon } from "../ui/Icon";
 import { IpaKeys } from "../ui/IpaKeys";
 import { Key } from "../ui/Shortcuts";
 import { useKeys } from "../ui/keys";
-import { toast } from "../ui/toast";
+import { MessageLine, toastError, toastUndo, undoLast } from "../ui/toast";
 import { CardPreview } from "./CardPreview";
 import { CardSoundButtons, useCardSound } from "./CardSound";
 import {
@@ -69,13 +69,7 @@ const ADD = {
   pair: msg("Add a pair"),
 };
 
-type Send = (
-  title: string,
-  ops: Op[],
-  files?: Record<number, Blob>,
-  /** The message replaces the one before in this slot */
-  slot?: string,
-) => string;
+type Send = (title: string, ops: Op[], files?: Record<number, Blob>) => string;
 
 /** A deck without concepts: read the cards, correct them, confirm them. */
 export default function SentenceReview({ deckId }: { deckId: string }) {
@@ -120,7 +114,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
     const q = plain(query.trim());
     return (cards?.notes ?? []).filter(
       (n) =>
-        // The current note stays in the list after a click on "It is right".
+        // The current note stays in the list after a click on "Mark as correct".
         (FILTERS[filter][1](n) || n.id === current) &&
         (!q || plain(Object.values(n.values).join(" ")).includes(q)),
     );
@@ -156,44 +150,30 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
     document.querySelector(".cardpage")?.scrollTo(0, 0);
   };
 
-  const send: Send = (title, ops, files, slot) => {
+  const send: Send = (title, ops, files) => {
     const id = change(title, ops, { files });
-    toast(
-      tx(title),
-      [
-        t("Undo"),
-        () => {
-          undoChange(id)
-            .then(() => {
-              setConfirmed(new Set());
-              return load();
-            })
-            .catch((e) => toast(messageOf(e)));
-        },
-      ],
-      slot,
-    );
+    const back = note?.id;
+    toastUndo(tx(title), async () => {
+      await undoChange(id);
+      setConfirmed(new Set());
+      if (back) setCurrent(back);
+      await load();
+    });
     void load();
     return id;
   };
   const confirm = () => {
     if (!note || adding) return;
     if (!note.checked) {
-      send(
-        `Checked: ${note.title}`,
-        [
-          {
-            op: "confirm",
-            aspect: "card",
-            deck: deckId,
-            concept: note.id,
-            value: note.content,
-          },
-        ],
-        undefined,
-        // With many quick confirmations, a stack would always cover the next note.
-        "checked",
-      );
+      send(`Checked: ${note.title}`, [
+        {
+          op: "confirm",
+          aspect: "card",
+          deck: deckId,
+          concept: note.id,
+          value: note.content,
+        },
+      ]);
       setConfirmed(new Set([...confirmed, note.id + note.content]));
     }
     // At the end, go back to the notes that are still open.
@@ -207,6 +187,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
     next: () => select(index + 1),
     back: () => select(index - 1),
     search: () => search.current?.select(),
+    undo: undoLast,
   });
 
   if (problem && !cards)
@@ -252,7 +233,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
         <HelpTip about={t("how to check notes")}>
           <p>
             {t(
-              "Read the cards of a note, with the answers. Is everything right and natural? Then say “It is right”.",
+              "Read the cards of a note, with the answers. Is everything right and natural? Then say “Mark as correct”.",
             )}
           </p>
           <p>{t("If not, correct it, or write a comment for the admin.")}</p>
@@ -380,12 +361,15 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
           >
             {t("Back")} <Key action="back" />
           </button>
-          <span className="muted">
-            {t("{count} left", { count: plural(open, "note") })}
-          </span>
+          <div className="middle">
+            <span className="muted">
+              {t("{count} left", { count: plural(open, "note") })}
+            </span>
+            <MessageLine />
+          </div>
           {mayCheck ? (
             <button type="button" className="btn primary" onClick={confirm}>
-              {note.checked ? t("Next") : t("It is right")}{" "}
+              {note.checked ? t("Next") : t("Mark as correct")}{" "}
               <Key action={note.checked ? "next" : "right"} />
             </button>
           ) : (
@@ -621,9 +605,7 @@ function NoteReview({
                   type="button"
                   className={`btn ${sound === r.audio ? "now" : ""}`}
                   onClick={() => {
-                    playSound(audioPath(r.audio)).catch((e) =>
-                      toast(messageOf(e)),
-                    );
+                    playSound(audioPath(r.audio)).catch(toastError);
                   }}
                 >
                   <Icon name="play" /> {t("Play")}

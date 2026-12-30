@@ -7,7 +7,7 @@ import { when } from "../lib/text";
 import type { AccountRow } from "../lib/types";
 import { ask, Dialog } from "../ui/Dialog";
 import { Frame } from "../ui/Frame";
-import { toast } from "../ui/toast";
+import { toast, toastError } from "../ui/toast";
 import { copy, LanguageChips } from "./parts";
 
 const DAYS = 14;
@@ -33,7 +33,7 @@ export default function AccountsPage() {
     try {
       await action();
     } catch (error) {
-      toast(messageOf(error));
+      toastError(error);
     }
     await load();
   };

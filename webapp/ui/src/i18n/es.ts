@@ -90,8 +90,8 @@ const messages: Messages = {
   All: "Todo",
   "All decks": "Todos los mazos",
   "how to check cards": "cómo revisar tarjetas",
-  "Is the question clear, so that a learner can only mean this answer? Then say “It is clear”.":
-    "¿La pregunta es tan clara que solo se puede pensar en esta respuesta? Entonces di «Está clara».",
+  "Is the question clear, so that a learner can only mean this answer? Then say “Mark as correct”.":
+    "¿La pregunta es tan clara que solo se puede pensar en esta respuesta? Entonces di «Marcar como correcta».",
   "If not, add a hint: a short text that says which meaning you want, without the answer.":
     "Si no, añade una pista: un texto corto que dice qué significado quieres, sin la respuesta.",
   List: "Lista",
@@ -104,7 +104,7 @@ const messages: Messages = {
   Back: "Atrás",
   "{count} left": "Quedan: {count}",
   Next: "Siguiente",
-  "It is clear": "Está clara",
+  "Mark as correct": "Marcar como correcta",
   "Correct the word: {language}": "Corregir la palabra: {language}",
   checked: "revisada",
   "extra word: 2 cards": "palabra extra: 2 tarjetas",
@@ -134,8 +134,8 @@ const messages: Messages = {
   "Add a sound": "Añadir un sonido",
   "Add a pair": "Añadir un par",
   "how to check notes": "cómo revisar notas",
-  "Read the cards of a note, with the answers. Is everything right and natural? Then say “It is right”.":
-    "Lee las tarjetas de una nota, con las respuestas. ¿Todo es correcto y natural? Entonces di «Está bien».",
+  "Read the cards of a note, with the answers. Is everything right and natural? Then say “Mark as correct”.":
+    "Lee las tarjetas de una nota, con las respuestas. ¿Todo es correcto y natural? Entonces di «Marcar como correcta».",
   "If not, correct it, or write a comment for the admin.":
     "Si no, corrígela, o escribe un comentario para el administrador.",
   "The example words come from the words of the app. If you correct a word there, it changes here too.":
@@ -145,7 +145,6 @@ const messages: Messages = {
     "Todas las notas están revisadas. ¡Gracias!",
   "No notes here.": "Aquí no hay notas.",
   "{n} note": { one: "{n} nota", other: "{n} notas" },
-  "It is right": "Está bien",
   "Delete this note?": "¿Borrar esta nota?",
   Delete: "Borrar",
   "Anki shows another sentence from day to day. Show day":
@@ -542,8 +541,8 @@ const messages: Messages = {
   "Check the cards of a deck": "Revisar las tarjetas de un mazo",
   "A learner must be able to know which answer the card wants. Many words have more than one meaning: “the bank” is for money, or next to a river. A <b>hint</b> on the card says which one.":
     "Un estudiante debe poder saber qué respuesta quiere la tarjeta. Muchas palabras tienen más de un significado: «the bank» es para el dinero, o está junto a un río. Una <b>pista</b> en la tarjeta dice cuál.",
-  "<b>It is clear, It is right:</b> you checked the card. If somebody changes it later, it must be checked again.":
-    "<b>Está clara, Está bien:</b> revisaste la tarjeta. Si alguien la cambia después, hay que revisarla otra vez.",
+  "<b>Mark as correct:</b> you checked the card. If somebody changes it later, it must be checked again.":
+    "<b>Marcar como correcta:</b> revisaste la tarjeta. Si alguien la cambia después, hay que revisarla otra vez.",
   "<b>A good hint</b> is short, and does not give the answer away: “for money”, not “where you keep your savings”.":
     "<b>Una buena pista</b> es corta y no revela la respuesta: «para el dinero», no «donde guardas tus ahorros».",
   "<b>Comment:</b> for everything that you cannot correct yourself. The admin reads it.":
@@ -837,7 +836,6 @@ const messages: Messages = {
   "Cancel, or close": "Cancelar o cerrar",
   "No audio": "Sin audio",
   "Audio of {word}": "Audio de {word}",
-  Undone: "Deshecho",
   "Nothing to undo here. Older changes: page “Changes”":
     "No hay nada que deshacer aquí. Cambios anteriores: «Tus cambios» en el perfil",
   "You can correct the words of the languages that you check: double-click a word. For all others, write a comment.":
@@ -875,5 +873,9 @@ const messages: Messages = {
   "Your marked words": "Tus palabras marcadas",
   "sent to the admin": "enviada al administrador",
   corrected: "corregida",
+  "Mark undone": "Marca deshecha",
+  "No mark to undo here.": "No hay ninguna marca que deshacer.",
+  "Tap a word when something is wrong.": "Toca una palabra si algo está mal.",
+  "Undo your last mark or change": "Deshacer tu última marca o cambio",
 };
 export default messages;
