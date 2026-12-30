@@ -1081,7 +1081,7 @@ def credits(store: Store) -> dict[str, Any]:
         "WHERE a.credit_name <> '' AND c.undone_by = ''"
         "UNION SELECT DISTINCT a.credit_name, c.concept_id FROM checked c "
         "JOIN account a ON a.id = c.account_id WHERE a.credit_name <> '' "
-        "AND c.concept_id GLOB 's[0-9]*'"
+        "AND c.concept_id GLOB 's*'"
     )
     sentence_notes = _sentence_notes(data)
     for row in rows:

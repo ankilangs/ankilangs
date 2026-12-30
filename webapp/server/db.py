@@ -1,7 +1,6 @@
 """The database of the web app: schema, loading, and writes that can be undone."""
 
 import json
-import re
 import sqlite3
 from contextlib import suppress
 from functools import partial
@@ -24,6 +23,7 @@ from al_tools.model import (
     SentenceNote,
     Word,
 )
+from webapp.server import ids
 
 # Decks with their own sentences. An empty field is the same as no row.
 SENTENCE_TABLES = """
@@ -487,24 +487,22 @@ def _insert_own_notes(insert: Insert, s: SentenceDeck) -> None:
     )
 
 
-def add_missing_decks(conn: sqlite3.Connection, data: Data) -> dict[str, str]:
+def add_missing_decks(conn: sqlite3.Connection, data: Data, now: str) -> dict[str, str]:
     """Decks that the database does not have. Returns the audio files of their own notes."""
     _add_word_decks(conn, data)
     known = {r[0] for r in conn.execute("SELECT id FROM sentence_deck")}
     used = {r[0] for r in conn.execute("SELECT id FROM sentence_note")}
     used |= {r[0] for r in conn.execute("SELECT about FROM change_about")}
+    taken = used | _ids_of(data)
     files = {r[0] for r in conn.execute("SELECT name FROM media")}
-    number = max([int(i[1:]) for i in used if re.fullmatch(r"s\d+", i)], default=0)
     media: dict[str, str] = {}
     for id_, deck in data.sentence_decks.items():
         if id_ in known:
             continue
         for note in deck.notes.values():
             if note.id in used:  # by another note of the app
-                number += 1
-                while f"s{number:04}" in _ids_of(data):
-                    number += 1
-                note.id = f"s{number:04}"
+                note.id = ids.new_id("sentence_note", now, taken.__contains__)
+                taken.add(note.id)
             for r in (note.recording(), *note.more_audio.values()):
                 if r.audio:
                     media[r.audio] = data.media[r.audio]

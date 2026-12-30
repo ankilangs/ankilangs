@@ -180,7 +180,7 @@ class Store:
 
     def add_missing_decks(self, data: Data) -> dict[str, str]:
         with self.writing() as conn:
-            media = db.add_missing_decks(conn, data)
+            media = db.add_missing_decks(conn, data, self.now)
         self.forget()
         return media
 

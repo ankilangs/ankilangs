@@ -203,11 +203,14 @@ def test_split_moves_a_word_to_the_new_concept(server, admin):
     assert bote.id not in server.data.links[SHIP]
 
 
-def test_an_id_of_a_deleted_concept_is_not_used_again(server, admin):
-    admin.send({"op": "delete_concept", "concept": CAT})
+def test_an_id_of_a_deleted_concept_is_not_used_again(server, admin, monkeypatch):
+    chance = iter("aaaaaaaabbbb")  # the second concept gets the same one first
+    monkeypatch.setattr("webapp.server.ids.secrets.choice", lambda _: next(chance))
     op = {"op": "create_concept", "label": "dog", "lists": ["words"]}
-    assert admin.send(op)["results"][0]["concept"] == "c0005"
-    assert admin.fails(op)["code"] == "exists"
+    first = admin.send(op)["results"][0]["concept"]
+    admin.send({"op": "delete_concept", "concept": first})
+    second = admin.send(op)["results"][0]["concept"]
+    assert (first[-4:], second[-4:]) == ("aaaa", "bbbb")
 
 
 def test_a_reviewer_adds_a_concept_to_a_deck(server, ana):

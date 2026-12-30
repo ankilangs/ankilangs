@@ -20,10 +20,15 @@ Two groups need more: contributors who work with files, and people who host thei
 | changed | same | Send it |
 | same | changed | Keep the app |
 | changed | changed, same value | Nothing to do |
-| changed | changed, other value | Conflict: keep the app, and list it |
+| changed | changed, other value | Conflict: an admin decides |
 
 - **The comparison is per field** (text, IPA, hint), not per file or word.
-- **A conflict never stops the rest.** The app wins, and the value from Git becomes a comment on the word, so that a reviewer decides.
+- **A conflict is saved in the app, with all three values.** It is its own kind of open work, not a comment, and it has its own to-do list. An
+  admin takes the value of the app, the value of Git, or writes another one. Many conflicts can get the same answer at once.
+- **A conflict does not stop the rest.** Until an admin decides, the app keeps its value, and a release says that conflicts are open.
+- **In the end, Git and the app agree.** The decision is a normal change, so the next data pull brings it to Git. Base moves on for each decided
+  field, so the same conflict never comes back.
+- **An own instance can decide to stay different.** This is also a decision: the app asks again only if upstream changes the field again.
 - **`--dry-run` is the default.** `--send` writes.
 - **Base** is the commit of the last data pull that both sides have. A person with their own app keeps it in a file next to the database.
 - A deletion in Git is only listed. A person deletes in the app.
@@ -40,18 +45,15 @@ Today Git has `checked: true`. For a second review, one check and three checks a
 New: `checked: 2`, the number of people whose check is still valid. No names and no dates: the data is public, and reviewers did not agree to
 that. An own correction counts as one.
 
-### 4. Random IDs for new items
+### 4. IDs of new items: time and chance (in use since 2026-12-30)
 
-Today a new ID is the highest number plus one. Two instances both make `c0949` for different concepts.
+A new ID was the highest number plus one. Two instances both made `c0949` for different concepts.
 
-- **New items:** the prefix, one letter, and 6 random characters from `a-z2-9` without `l` and `o`: `cx7k2m9q`, `wq4hn83t`.
-  1,000 new items have a chance of about 1 in 50,000 for a double. The server also refuses an ID that exists.
-- **Old IDs stay.** They are in the links on the cards.
-- **The letter comes first,** so that new IDs sort after the old ones. The oldest concept still gives the GUID when two share a card.
-- **What must change:** `new_id` (`ops.py`), the number of the next sentence (`db.py`), and `GLOB 's[0-9]*'` for notes of sentences
-  (`views.py`), because these expect digits.
-
-This is cheap now, and expensive when a second instance has data. It does not need the rest of this ADR.
+- **New items:** the prefix, 7 characters for the time in seconds, and 4 random ones: `c3mq7x2k9abd`. Two instances get the same ID only if they
+  make an item in the same second, and then with a chance of 1 in a million. See `webapp/server/ids.py`.
+- **The time is first because the lowest ID gives the GUID** when two concepts share a card. With only random characters, a new concept could
+  sort before an old one. The card would get another GUID, and learners would lose their progress.
+- **Old IDs stay.** They are in the links on the cards, and sort before all new ones.
 
 ### 5. IDs and GUIDs come with the data
 
@@ -67,19 +69,16 @@ with it. Without a credit, the file is refused.
 
 - **Git as the source, the app writes commits:** each correction needs a merge, and two reviewers often change the same file.
 - **Import into the database without the API:** no undo, no rights, no history.
-- **UUIDs:** too long for the links on the cards, and hard to read in a diff.
+- **UUIDs:** version 4 has no order (see 4). Version 7 has one, but 36 characters are too long for the links on the cards and hard to read in a diff.
 - **Names of the people in Git:** private, and nobody needs them for a merge.
 
 ## Order of work
 
-1. Random IDs
+1. IDs with time and chance: done
 2. Number of people in `checked` (format of the data, `al-tools pull`, import)
 3. ID and GUID in operations
-4. `al-tools push` with texts, then with media
-5. CI permits pull requests with data, and an admin sends them after the merge
-6. `push` from upstream to an own instance
-
-## Open Questions
-
-1. A conflict becomes a comment on the word. Is this too much noise if there are hundreds? Alternative: only a list in the terminal.
-2. Who sends a merged pull request to the app: an admin by hand (proposed), or a GitHub job with a key?
+4. Conflicts: table, to-do list, and the page to decide
+5. `al-tools push` with texts, then with media
+6. CI permits pull requests with data. After the merge, an admin runs `al-tools push` by hand: other people sent only about 6 pull requests with
+   data in 14 months. If this grows, a GitHub job with a limited key can do it
+7. `push` from upstream to an own instance

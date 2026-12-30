@@ -109,12 +109,12 @@ def test_second_editor_does_not_overwrite_the_first(ana, admin):
 def test_new_note_and_its_undo(server, admin):
     change = admin.send(NEW)
     id_ = change["results"][0]["note"]
-    assert id_ == "s0003"
+    assert id_ > "s0002"
     assert notes(admin)[id_]["values"] == NEW["fields"]
     admin.undo(change["id"])
     assert id_ not in notes(admin)
     # An ID is never used for another note.
-    assert admin.send(NEW)["results"][0]["note"] == "s0004"
+    assert admin.send(NEW)["results"][0]["note"] != id_
 
 
 def test_deleted_note_comes_back_with_everything(server, admin, ana):

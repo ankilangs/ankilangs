@@ -17,6 +17,7 @@ from al_tools import alphabet, deck_creator, sentences
 from al_tools.cards import Note
 from al_tools.crowdanki import new_guid
 from al_tools.model import EXTRA, MAIN, PRIORITIES, Data, SentenceNote
+from webapp.server import ids
 from webapp.server.db import (
     Row,
     Transaction,
@@ -121,23 +122,14 @@ class Context:
         )
 
     def new_id(self, table: str) -> str:
-        prefix, width = {
-            "concept": ("c", 4),
-            "word": ("w", 5),
-            "sentence_note": ("s", 4),
-        }[table]
-        # Also the IDs of what is deleted now, so an ID is never used again.
-        queries = [
-            f"SELECT max(CAST(substr(id, 2) AS INTEGER)) n FROM {table}",
-            "SELECT max(CAST(substr(about, 2) AS INTEGER)) n FROM change_about "
-            f"WHERE about GLOB '{prefix}[0-9]*'",
-        ]
-        if table != "sentence_note":
-            queries.append(
-                f"SELECT max(CAST(substr({table}_id, 2) AS INTEGER)) n FROM note"
+        def is_used(id_: str) -> bool:
+            # Also by what is deleted now, so an ID is never used again.
+            return bool(
+                self.tx.rows(f"SELECT 1 FROM {table} WHERE id = ?", id_)
+                or self.tx.rows("SELECT 1 FROM change_about WHERE about = ?", id_)
             )
-        used = [r["n"] for sql in queries for r in self.tx.rows(sql)]
-        return f"{prefix}{max(n or 0 for n in used) + 1:0{width}}"
+
+        return ids.new_id(table, self.now, is_used)
 
 
 def expect(op: Any, field: str, current: Any, old: Any) -> None:
