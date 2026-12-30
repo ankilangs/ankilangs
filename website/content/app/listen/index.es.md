@@ -22,7 +22,7 @@ Abre **Revisar**, arriba. Si revisas varios idiomas, elige uno. Después toca **
 No tienes que hacerlo todo de una vez. Toca **Parar** cuando quieras: la próxima vez sigues en el mismo punto.
 
 > [!TIP]
-> Normalmente oyes todas las palabras que nadie ha revisado. En **Elegir las palabras** puedes limitarlo a un mazo, a las palabras más importantes o a las palabras que busques.
+> Normalmente oyes todas las palabras que nadie ha revisado. En **Elegir las palabras** puedes limitarlo a un mazo, a las palabras más importantes, a las que tienen audio o a las palabras que busques.
 
 ## 2. Escuchar y marcar
 

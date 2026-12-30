@@ -22,7 +22,7 @@ Open **Review** at the top. If you check more than one language, select one. The
 You do not have to do everything at once. Tap **Stop** when you want: next time, you go on at the same place.
 
 > [!TIP]
-> By default, you hear all words that nobody checked. To hear only some, open **Choose the words**: one deck, only the essential words, or
+> By default, you hear all words that nobody checked. To hear only some, open **Choose the words**: one deck, only the essential words, only words with audio, or
 > words that you search for.
 
 ## 2. Listen and mark

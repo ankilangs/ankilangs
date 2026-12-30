@@ -22,7 +22,7 @@ Du kannst nichts kaputt machen. Jede Änderung lässt sich rückgängig machen, 
 Du musst nicht alles auf einmal machen. Tippe auf **Stopp**, wann du willst: Beim nächsten Mal geht es an derselben Stelle weiter.
 
 > [!TIP]
-> Normalerweise hörst du alle Wörter, die noch niemand geprüft hat. Unter **Wörter auswählen** kannst du dich beschränken: auf einen Stapel, auf die wichtigsten Wörter oder
+> Normalerweise hörst du alle Wörter, die noch niemand geprüft hat. Unter **Wörter auswählen** kannst du dich beschränken: auf einen Stapel, auf die wichtigsten Wörter, auf Wörter mit Audio oder
 > auf Wörter, die du suchst.
 
 ## 2. Anhören und markieren

@@ -22,7 +22,7 @@ Ouvrez **Vérifier**, en haut. Si vous vérifiez plusieurs langues, choisissez-e
 Vous n’avez pas à tout faire d’un coup. Touchez **Arrêter** quand vous voulez : la prochaine fois, vous continuez au même endroit.
 
 > [!TIP]
-> Normalement, vous entendez tous les mots que personne n’a encore vérifiés. Avec **Choisir les mots**, vous pouvez vous limiter à un paquet, aux mots les plus importants ou aux mots que vous cherchez.
+> Normalement, vous entendez tous les mots que personne n’a encore vérifiés. Avec **Choisir les mots**, vous pouvez vous limiter à un paquet, aux mots les plus importants, à ceux qui ont un audio ou aux mots que vous cherchez.
 
 ## 2. Écouter et marquer
 

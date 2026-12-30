@@ -394,15 +394,21 @@ export interface Filter {
   deck: string;
   priority: Priority;
   query: string;
+  sound: "" | "with" | "without";
 }
-export const NO_FILTER: Filter = { deck: "", priority: "", query: "" };
-export const isFiltered = ({ deck, priority, query }: Filter): boolean =>
-  !!(deck || priority || query.trim());
+export const NO_FILTER: Filter = {
+  deck: "",
+  priority: "",
+  query: "",
+  sound: "",
+};
+export const isFiltered = (filter: Filter): boolean =>
+  !!(filter.deck || filter.priority || filter.query.trim() || filter.sound);
 
 export function filterWords(
   words: ReviewWord[],
   review: Review,
-  { deck, priority, query }: Filter,
+  { deck, priority, query, sound }: Filter,
 ): ReviewWord[] {
   const inDeck = deck && new Set(review.decks[deck]);
   const q = plain(query.trim());
@@ -410,6 +416,7 @@ export function filterWords(
     const concepts = w.concepts.map((id) => review.concepts[id]);
     return (
       (!inDeck || inDeck.has(w.id)) &&
+      (!sound || (sound === "with") === !!w.audio) &&
       (!priority || concepts.some((c) => c?.priority === priority)) &&
       (!q ||
         [w.text, ...concepts.map((c) => c?.text ?? "")].some((x) =>
@@ -418,6 +425,10 @@ export function filterWords(
     );
   });
 }
+
+/** False if all words have audio, or none, as in Latin. Then nobody has to choose. */
+export const isSoundMixed = ({ words }: Review): boolean =>
+  words.some((w) => w.audio) && words.some((w) => !w.audio);
 
 /** With a filter, the review starts at the first word that did not play yet. */
 export const startOf = (

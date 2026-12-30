@@ -3,7 +3,9 @@ import { deckName, useAccount, useConceptDecks } from "../lib/app";
 import { msg, number, plural, t } from "../lib/i18n";
 import type { Priority, Review } from "../lib/types";
 import {
+  filterWords,
   isFiltered,
+  isSoundMixed,
   NO_FILTER,
   selectWords,
   type Filter,
@@ -39,6 +41,13 @@ export function Choose({
   const [open, setOpen] = useState(isChanged);
   // A filter is for the review. "Hear again" has only a few words.
   const base = selection === "again" ? "open" : selection;
+  const withSound = (sound: Filter["sound"]): string =>
+    number(
+      filterWords(selectWords(review, base, undefined, can_read_ipa), review, {
+        ...filter,
+        sound,
+      }).length,
+    );
   const set = (change: Partial<Filter>) =>
     onChoose(base, { ...filter, ...change });
   return (
@@ -85,6 +94,25 @@ export function Choose({
             ))}
           </select>
         </label>
+        {isSoundMixed(review) && (
+          <label>
+            {t("Audio")}
+            <select
+              value={filter.sound}
+              onChange={(e) =>
+                set({ sound: e.target.value as Filter["sound"] })
+              }
+            >
+              <option value="">{t("With and without audio")}</option>
+              <option value="with">
+                {t("Only with audio")} ({withSound("with")})
+              </option>
+              <option value="without">
+                {t("Only without audio")} ({withSound("without")})
+              </option>
+            </select>
+          </label>
+        )}
         <label>
           {t("How important for beginners")}
           <select

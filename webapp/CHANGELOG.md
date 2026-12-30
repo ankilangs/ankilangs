@@ -28,6 +28,7 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 - Cards of a deck: `Space` plays only the audio of this card, and `G` plays it again. "Play all" is gone, because it went to the next card before you could check everything.
 - New switch "Play automatically": you hear the audio when you go to a card. It is off until you switch it on.
 
+- "Choose the words" can show only words with audio, or only words without. The start page says how many words have no audio, and can leave them out.
 - Words without audio say "no audio" in the review, and their row is aligned with the others. Before, the silence looked like a fault of the app.
 - Messages have a fixed place at the bottom and do not cover the words any more. "Undo" stays there until your next change. On other pages,
   messages have an X. Errors stay until you close them.

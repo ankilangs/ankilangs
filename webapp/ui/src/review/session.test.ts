@@ -4,6 +4,7 @@ import {
   confirmOps,
   filterWords,
   groups,
+  isSoundMixed,
   mergeProgress,
   NO_FILTER,
   ReviewSession,
@@ -229,6 +230,10 @@ describe("selection", () => {
     expect(found({ deck: "en_es" })).toEqual(["w1", "w3"]);
     expect(found({ deck: "gone" })).toEqual([]);
     expect(found({ priority: "1" })).toEqual(["w1"]);
+    expect(found({ sound: "with" })).toEqual(["w1", "w2", "w3", "w4"]);
+    expect(found({ sound: "without" })).toEqual(["w5"]);
+    expect(isSoundMixed(review)).toBe(true);
+    expect(isSoundMixed({ ...review, words: [word(1)] })).toBe(false);
     expect(found({ query: " cafe " })).toEqual(["w2"]);
     expect(found({ query: "WORD 4" })).toEqual(["w4"]);
     expect(found({ query: "first", deck: "en_es" })).toEqual(["w1"]);

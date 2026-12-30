@@ -336,6 +336,7 @@ function Start({
   const withoutAudio = review.words.every((w) => !w.audio);
   const time = minutes(secondsLeft(state, session.options));
   const goesOn = !!saved && state.index > 0 && selection !== "again";
+  const silent = withoutAudio ? 0 : state.words.filter((w) => !w.audio).length;
   const waiting = [...state.heard].filter((id) => !state.marks.has(id)).length;
   return (
     <Frame>
@@ -372,10 +373,34 @@ function Start({
                 ? t(
                     "This language has no audio. Read the words, and tap a word when something is wrong.",
                   )
-                : t(
-                    "The words play one after the other. Tap a word when something is wrong. You can stop at any time.",
-                  )}
+                : silent === state.words.length
+                  ? t(
+                      "These words have no audio. Read them, and tap a word when something is wrong.",
+                    )
+                  : t(
+                      "The words play one after the other. Tap a word when something is wrong. You can stop at any time.",
+                    )}
             </p>
+            {silent > 0 && silent < state.words.length && (
+              <div className="row middle silent">
+                <span className="muted">
+                  {t("{count} without audio, only to read", {
+                    count: plural(silent, "word"),
+                  })}
+                </span>
+                {selection !== "again" && (
+                  <button
+                    type="button"
+                    className="btn small"
+                    onClick={() =>
+                      onChoose(selection, { ...filter, sound: "with" })
+                    }
+                  >
+                    {t("Leave them out")}
+                  </button>
+                )}
+              </div>
+            )}
             <Steps now={0} />
             <button
               type="button"

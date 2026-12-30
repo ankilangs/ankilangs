@@ -2183,3 +2183,6 @@ table.example.concepts th:first-child {
   background: var(--surface-2);
   color: var(--muted);
 }
+.setup .row.silent {
+  justify-content: flex-start;
+}

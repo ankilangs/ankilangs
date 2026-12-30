@@ -222,6 +222,7 @@ test("a word without audio says so, and its row stays aligned", async ({
     await route.fulfill({ response, json: review });
   });
   await page.goto("/review/es_es");
+  await expect(page.getByText(/without audio, only to read/)).toBeVisible();
   await page.getByRole("button", { name: /^Start/ }).click();
   const lines = page.locator(".stream li");
   const silent = lines.filter({ hasText: "no audio" }).first();
@@ -240,5 +241,20 @@ test("a word without audio says so, and its row stays aligned", async ({
       all.map((e) => Math.round(e.getBoundingClientRect().right)),
     );
   expect(new Set(ends).size).toBe(1);
-  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
+
+  // Or only the words with audio, or only those without
+  await page.reload();
+  await page.getByRole("button", { name: "Leave them out" }).click();
+  await expect(page.getByText(/without audio, only to read/)).toBeHidden();
+  const start = page.getByRole("button", { name: /^(Start|Go on)/ });
+  await start.click();
+  await expect(lines.first()).toBeVisible();
+  await expect(lines.filter({ hasText: "no audio" })).toHaveCount(0);
+  await page.reload();
+  await page.getByText("Choose the words").click();
+  await page.getByLabel(/^Audio/).selectOption("without");
+  await expect(page.getByText(/^These words have no audio/)).toBeVisible();
+  await start.click();
+  await expect(lines.first()).toBeVisible();
+  await expect(lines.filter({ hasNotText: "no audio" })).toHaveCount(0);
 });
