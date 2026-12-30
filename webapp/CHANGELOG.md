@@ -3,7 +3,7 @@
 For users and for the person who hosts the app. Each change that they can notice adds a line to "Unreleased".
 A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use full URLs, because relative links do not work there.
 
-## Unreleased
+## 0.7.0 - 2026-12-30
 
 ### New
 
@@ -12,6 +12,7 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
   is for a second check.
 - The table has the filters "Checked by only one person" and "IPA not checked". The green dot says how many people checked a word. Admins see on
   the page of a concept who checked a word and when, and what is only the own change of a person.
+- "Choose the words" can show only words with audio, or only words without. The start page says how many words have no audio, and can leave them out.
 
 ### Changed
 
@@ -21,15 +22,12 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 - The review shows its three steps: listen, say what is wrong, confirm the rest. If you marked words, the button "Stop" is now "Stop and correct
   3 words", so that you know what comes next.
 - After a split, a merge or with another main word, learners keep the progress of each word. Before, the progress could go to another word. For
-  the person who hosts the app: after the update, run `al-tools check-guids --fix` once. It corrects 10 cards in 8 decks of ankilangs.org.
+  the person who hosts the app: see "Update from 0.6.0". It corrects 10 cards in 8 decks of ankilangs.org.
 - New concepts, words and notes have longer IDs, for example `c3mq7x2k9abd` and not `c0950`, so that two apps never use the same one. IDs that
   exist do not change. An update needs no steps.
 - If a checked IPA changes, people who can read IPA get the word again. Before, nobody did.
 - Cards of a deck: `Space` plays only the audio of this card, and `G` plays it again. "Play all" is gone, because it went to the next card before you could check everything.
 - New switch "Play automatically": you hear the audio when you go to a card. It is off until you switch it on.
-
-- "Choose the words" can show only words with audio, or only words without. The start page says how many words have no audio, and can leave them out.
-- Words without audio say "no audio" in the review, and their row is aligned with the others. Before, the silence looked like a fault of the app.
 - Messages have a fixed place at the bottom and do not cover the words any more. "Undo" stays there until your next change. On other pages,
   messages have an X. Errors stay until you close them.
 - The key `U` takes back your last change on all pages where you check words or cards. Press it again for the change before. After a check of a
@@ -40,9 +38,15 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 
 ### Fixed
 
+- Words without audio say "no audio" in the review, and their row is aligned with the others. Before, the silence looked like a fault of the app.
 - After the review, the app said "0 marked" for words that you had marked and then corrected or sent to the admin. No mark was lost.
 - The message about the last marked word stayed after "Stop". Its button could then move the mark to a different word.
 - The answer of a card showed the same hint two times, for example on the Pronunciation card of "How are you?".
+
+### Update from 0.6.0
+
+- The database does not change. No new settings.
+- Run `al-tools check-guids --fix` once after the update, from a copy of the repository with the newest data (`make pull`). It needs `AL_API_KEY` of an admin. Then run `make pull` again.
 
 ## 0.6.0 - 2026-12-29
 
