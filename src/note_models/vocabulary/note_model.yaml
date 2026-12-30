@@ -11,6 +11,7 @@ fields:
 - {name: Reading Hint, font: Arial, font_size: 15}
 - {name: Listening Hint, font: Arial, font_size: 15}
 - {name: Source & License, font: Arial, font_size: 15}
+- {name: Extra Word}  # filled: only the cards Listening and Reading
 - {name: ID}  # for the link to the app, always the last one
 templates:
 - {name: Pronunciation, file: pronunciation.html}

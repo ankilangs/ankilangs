@@ -118,7 +118,9 @@ gives one concept with several words.**
   updates create duplicates or are ignored (tested in Ultimate History, `docs/deck-updates.md`). New HTML or CSS is no problem.
 - **One exception, with the next release of each deck:** the new field `ID`, for the link to the app. Learners follow
   [special steps](../website/content/one-time-update.md) one time (decision 60 in [webapp-decisions.md](webapp-decisions.md)).
-- So small notes get a **second note type** per deck, with the same fields and only two cards.
+- **A GUID cannot move to another note type.** Anki ignores the update, or mixes up the cards (tested with `check-apkg`). So main and extra words
+  have one note type. Its field `Extra Word` hides the cards Pronunciation and Spelling.
+- **A GUID belongs to a word with a meaning in a deck** (decision 71 in [webapp-decisions.md](webapp-decisions.md)).
 - An update cannot delete notes. Learners keep the merged notes (22 in the 12 published 625-word decks). The
   release notes list them.
 

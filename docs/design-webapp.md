@@ -50,7 +50,7 @@ deck(id, list_id, source_locale, target_locale,           -- id as in decks.yaml
      builds_on TEXT NULL)                                 -- deck with the same languages, used by the hints
 deck_concept(deck_id, concept_id, excluded_reason TEXT, keep_separate BOOLEAN, notes TEXT)
 
-note(guid TEXT PRIMARY KEY, deck_id, concept_id, word_id)  -- word_id only for small notes
+note(guid TEXT PRIMARY KEY, deck_id, concept_id, word_id)  -- word_id only for small notes. `~…`: not in use now
 hint(deck_id, concept_id, word_id, card TEXT, addition TEXT, replacement TEXT)
 
 -- Decks with their own notes: sentences, letters, sounds, pairs. In `checked`, `issue`: concept_id is the ID of the note.
@@ -77,6 +77,7 @@ change(id TEXT PRIMARY KEY, account_id, at TEXT, title TEXT, ops JSON, inverse J
   valid again. Aspects: `word` (right word for this concept), `audio`, `ipa`, `card`.
 - **`issue`** has comments and marks: `text`, `audio`, `concept`, `comment`. States: `open`, `replaced` ("hear
   again"), `closed`.
+- **GUIDs go with the word** after a split, a merge or with another main word (decision 71).
 - **GUIDs stay forever,** also for a note that is merged into another. If the notes separate again, the old GUID
   comes back.
 - **All texts are plain text.** `al_tools/markup.py` escapes them for Anki and the preview. (No text, hint or note has HTML today.)
@@ -88,7 +89,7 @@ Input: one deck with list L, source language S, target language T.
 
 1. Take the concepts of L. Leave out the excluded ones, and those with `no_own_word` in S and T.
 2. Group concepts with the same main word in S and the same main word in T, except `keep_separate`.
-3. Each group is one **full note**: GUID of the concept with the lowest ID.
+3. Each group is one **full note**: the GUID that is released, or else the one of the concept with the lowest ID.
    - `Source Text`: main word of S, then its `extra` words ("big / large"), not the `rare` ones.
    - `Target Text`: only the main word of T. All its other words are in `Notes` ("Also correct: …", translated
      for S).
@@ -104,7 +105,7 @@ Input: one deck with list L, source language S, target language T.
    `addition` or `replacement` is shown. For a note with several concepts, the explanation is the part that they have in common.
 7. **Problems** of the deck, as in the requirements (§6 Release).
 
-A small note uses a second note type of the deck: same fields and CSS, only Reading and Listening.
+A small note has the same note type. Its field `Extra Word` hides Pronunciation and Spelling.
 
 All 22 template sets are equal except for the label (`Spanish | Reading`), so one set in `src/note_models/` with
 placeholders replaces them. The strings come from the i18n files. IDs and names of the published note types stay.
@@ -254,7 +255,7 @@ Rules of [ADR-005](adr-005-testing-strategy.md): public interface, real SQLite, 
 - **Decks:** the output of our writer is equal to the output of brain-brew (step 1). After step 2, a report
   explains each difference with a rule.
 - **Release file:** copy `check-apkg` from UH. It tests an update from the published version and that no
-  learning progress is lost, also with the second note type.
+  learning progress is lost, also with the field for extra words.
 - **Export and import:** a database restored from the export makes the same decks.
 - **E2E (few):** login link → listen → mark → record → confirm, on a phone-size screen.
 
@@ -267,7 +268,7 @@ Each step is usable alone. The work of reviewers continues with Excel until step
 
 1. **Own deck writer.** `deck.json` from today's data for all 23 decks, one shared template set. Remove
    brain-brew, `recipes/` and `src/data/generated/`. *Done when:* same content as before (#105).
-2. **Concept model.** Schema, `import-csv`, card rules, hints, second note type. *Done when:* the report of
+2. **Concept model.** Schema, `import-csv`, card rules, hints, field for extra words. *Done when:* the report of
    differences is accepted and a test update of a published deck keeps the learning progress.
 3. **Prototypes** of the listening screen and the table. *Decided:* stream and spreadsheet.
    *Open:* test on real phones ([list](webapp-hosting.md#before-reviewers-use-it)).

@@ -76,12 +76,8 @@ def test_ids_for_anki_are_unique(folder):
     _in_app("es_es", "fr_fr")
     add_new_decks()
     decks = [d for d in DeckRegistry() if d.deck_id != "old"]
-    ids = [
-        x
-        for d in decks
-        for x in (d.crowdanki_uuid, d.note_model_uuid, d.small_note_model_uuid)
-    ]
-    assert len(set(ids)) == 6
+    ids = [x for d in decks for x in (d.crowdanki_uuid, d.note_model_uuid)]
+    assert len(set(ids)) == 4
 
 
 def test_decks_of_other_lists_are_made_by_hand(folder):

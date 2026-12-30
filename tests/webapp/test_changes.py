@@ -114,22 +114,74 @@ def test_new_extra_word_gets_a_small_note(server, admin):
     assert admin.fails(op)["code"] == "exists"
 
 
-def test_other_main_word_keeps_the_guids(server, admin):
-    op = {"op": "add_word", "concept": SHIP, "locale": "es_es", "text": "el buque"}
-    buque = admin.send(op)["results"][0]["word"]
-    before = _guids(server)
-    admin.send(
-        {
-            "op": "set_role",
-            "concept": SHIP,
-            "word": buque,
-            "role": "main",
-            "old": "extra",
-        }
-    )
+def _by_word(server):
+    """Text of the word → GUID: what a learner knows"""
+    return {n.target_text: n.guid for n in server.store.notes("deck")}
+
+
+def _add(admin, text, role="extra", concept=SHIP):
+    op = {"op": "add_word", "concept": concept, "locale": "es_es", "text": text}
+    return admin.send(op | {"role": role})["results"][0]["word"]
+
+
+def test_with_another_main_word_the_progress_stays_with_the_word(server, admin):
+    buque = _add(admin, "el buque")
+    before = _by_word(server)
+    op = {"op": "set_role", "concept": SHIP, "word": buque, "role": "main"}
+    change = admin.send(op | {"old": "extra"})
     assert server.data.links[SHIP][buque] == MAIN
     assert server.data.links[SHIP][server.word("es_es", "el barco").id] == EXTRA
-    assert _guids(server)[SHIP, ""] == before[SHIP, ""]
+    assert _by_word(server) == before
+    admin.undo(change["id"])
+    assert _by_word(server) == before
+    assert server.data.links[SHIP][buque] == EXTRA
+
+
+def test_a_new_main_word_does_not_get_the_progress_of_the_old_one(server, admin):
+    before = _by_word(server)
+    rare = _add(admin, "la nave", "rare")
+    op = {"op": "set_role", "concept": SHIP, "word": rare, "role": "main"}
+    change = admin.send(op | {"old": "rare"})
+    after = _by_word(server)
+    assert after["el barco"] == before["el barco"]
+    assert after["la nave"] not in before.values()
+    admin.undo(change["id"])
+    assert _by_word(server) == before
+
+
+def test_merge_keeps_the_progress_of_both_words(server, admin):
+    _add(admin, "el minino", concept=CAT)
+    before = _by_word(server)
+    change = admin.send({"op": "merge_concepts", "concept": SHIP, "other": CAT})
+    assert _by_word(server) == before
+    admin.undo(change["id"])
+    assert _by_word(server) == before
+
+
+def test_split_takes_the_progress_with_the_word(server, admin):
+    buque = _add(admin, "el buque")
+    barco = server.word("es_es", "el barco").id
+    before = _by_word(server)
+    op = {"op": "split_concept", "concept": SHIP, "label": "the boat"}
+    # The main word goes to the new concept.
+    change = admin.send(op | {"new_only": [barco], "old_only": [buque]})
+    assert server.data.main_word(SHIP, "es_es").text == "el buque"
+    assert _by_word(server) == before
+    admin.undo(change["id"])
+    assert _by_word(server) == before
+
+
+def test_swap_guids(server, admin):
+    before = _by_word(server)
+    op = {"op": "swap_guids", "deck": "deck", "note": SHIP, "other": CAT}
+    change = admin.send(op)
+    after = _by_word(server)
+    assert after["el barco"] == before["el gato"]
+    assert after["el gato"] == before["el barco"]
+    assert admin.get("changes/groups")["groups"]
+    admin.undo(change["id"])
+    assert _by_word(server) == before
+    assert admin.fails(op | {"other": "c9999"})["code"] == "not_found"
 
 
 def test_guid_comes_back_when_the_word_comes_back(server, admin):

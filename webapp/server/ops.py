@@ -7,7 +7,8 @@ was faster: the operation fails with the current value.
 import re
 import secrets
 import unicodedata
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Annotated, Any, ClassVar, Literal, Union
 
@@ -223,6 +224,75 @@ def _link(ctx: Context, concept: str, word: str, role: str) -> None:
     ctx.tx.set("concept_word", {"concept_id": concept, "word_id": word}, role=role)
 
 
+def _put_note(ctx: Context, guid: str, concept: str, word: str) -> None:
+    """Give a GUID a new place. What is there now goes aside, because a GUID stays forever."""
+    note = ctx.row("note", "note", guid=guid)
+    place = {"concept_id": concept, "word_id": word}
+    if all(note[k] == v for k, v in place.items()):
+        return
+    there = ctx.tx.get("note", deck_id=note["deck_id"], **place)
+    if there:
+        ctx.tx.set("note", {"guid": there["guid"]}, word_id=f"~{secrets.token_hex(4)}")
+    ctx.tx.set("note", {"guid": guid}, **place)
+
+
+@contextmanager
+def _guids_follow_words(ctx: Context, concepts: list[str]) -> Iterator[None]:
+    """A learner knows a word, not a concept. So after a split, a merge or with another main word, the
+    progress goes with the word. The first concept in the list comes first if both have the word.
+
+    A correction does not need this: there, the GUID stays and gets the right word.
+    """
+
+    def places() -> dict[tuple[str, str, str], str]:
+        """(deck, concept, word) → "" for the main word, or the word"""
+        marks = ", ".join("?" * len(concepts))
+        rows = ctx.tx.rows(
+            "SELECT d.id AS deck, cw.concept_id AS concept, w.id AS word, cw.role "
+            "FROM concept_word cw JOIN word w ON w.id = cw.word_id "
+            "JOIN deck d ON d.target_locale = w.locale "
+            f"WHERE cw.concept_id IN ({marks}) AND cw.role IN ('{MAIN}', '{EXTRA}')",
+            *concepts,
+        )
+        rows.sort(key=lambda r: concepts.index(r["concept"]))
+        return {
+            (r["deck"], r["concept"], r["word"]): "" if r["role"] == MAIN else r["word"]
+            for r in rows
+        }
+
+    def guid_at(deck: str, concept: str, place: str) -> str | None:
+        note = ctx.tx.get("note", deck_id=deck, concept_id=concept, word_id=place)
+        return note["guid"] if note else None
+
+    before = {
+        key: guid
+        for key, place in places().items()
+        if (guid := guid_at(key[0], key[1], place))
+    }
+    yield
+    after = places()
+    free = {k: g for k, g in before.items() if k not in after}
+    wanted: dict[tuple[str, str, str], str] = {}
+    for key in after:
+        deck, _, word = key
+        if key in before:
+            wanted[key] = before[key]
+        elif lost := next((k for k in free if (k[0], k[2]) == (deck, word)), None):
+            wanted[key] = free.pop(lost)
+        elif known := guid_at(*key):  # it was an extra word before
+            wanted[key] = known
+    left = set()
+    for (deck, concept, word), guid in wanted.items():
+        old = ctx.row("note", "note", guid=guid)
+        left.add((deck, old["concept_id"], old["word_id"]))
+        _put_note(ctx, guid, concept, after[deck, concept, word])
+    # Here and not in `ensure_guids`, so that an undo can put the old GUID back.
+    for (deck, concept, _), place in after.items():
+        if (deck, concept, place) in left and guid_at(deck, concept, place) is None:
+            key = {"deck_id": deck, "concept_id": concept, "word_id": place}
+            ctx.tx.set("note", {"guid": new_guid()}, **key)
+
+
 def _relink(ctx: Context, concept: str, old: str, new: str) -> None:
     """The concept uses another word. Its small notes and hints go with it."""
     key = {"concept_id": concept, "word_id": old}
@@ -425,7 +495,8 @@ class AddWord(Op):
         if ctx.tx.get("concept_word", concept_id=self.concept, word_id=word):
             raise OpError("exists", "the concept has this word already", "text")
         role = self.role if ctx.words_of(self.concept, self.locale) else MAIN
-        _link(ctx, self.concept, word, role)
+        with _guids_follow_words(ctx, [self.concept]):
+            _link(ctx, self.concept, word, role)
         if ctx.knows(self.locale):
             ctx.check("word", word_value(text), concept_id=self.concept, word_id=word)
         return {"word": word}
@@ -445,7 +516,8 @@ class SetRole(Op):
         expect(self, "role", ctx.row("concept_word", "word", **key)["role"], self.old)
         locale = ctx.word(self.word)["locale"]
         if self.role == MAIN:
-            _link(ctx, self.concept, self.word, MAIN)
+            with _guids_follow_words(ctx, [self.concept]):
+                _link(ctx, self.concept, self.word, MAIN)
             return {}
         others = [w for w in ctx.words_of(self.concept, locale) if w["id"] != self.word]
         if self.old == MAIN and others:
@@ -619,22 +691,23 @@ class SplitConcept(Op):
             ],
         ).apply(ctx)
         new = created["concept"]
-        for x in links:
-            if x["word_id"] not in kept:
-                key = {"concept_id": new, "word_id": x["word_id"]}
-                ctx.tx.set("concept_word", key, role=x["role"])
-            if x["word_id"] in moved:
-                ctx.tx.delete(
-                    "concept_word", concept_id=self.concept, word_id=x["word_id"]
-                )
-        for x in ctx.tx.rows(
-            "SELECT * FROM concept_locale WHERE concept_id = ? AND no_own_word",
-            self.concept,
-        ):
-            key = {"concept_id": new, "locale": x["locale"]}
-            ctx.tx.set("concept_locale", key, no_own_word=1)
-        for concept in (self.concept, new):
-            _ensure_main_words(ctx, concept)
+        with _guids_follow_words(ctx, [self.concept, new]):
+            for x in links:
+                if x["word_id"] not in kept:
+                    key = {"concept_id": new, "word_id": x["word_id"]}
+                    ctx.tx.set("concept_word", key, role=x["role"])
+                if x["word_id"] in moved:
+                    ctx.tx.delete(
+                        "concept_word", concept_id=self.concept, word_id=x["word_id"]
+                    )
+            for x in ctx.tx.rows(
+                "SELECT * FROM concept_locale WHERE concept_id = ? AND no_own_word",
+                self.concept,
+            ):
+                key = {"concept_id": new, "locale": x["locale"]}
+                ctx.tx.set("concept_locale", key, no_own_word=1)
+            for concept in (self.concept, new):
+                _ensure_main_words(ctx, concept)
         return {"concept": new, "label": old["label"]}
 
 
@@ -664,38 +737,39 @@ class MergeConcepts(Op):
         if self.concept == self.other:
             raise OpError("invalid", "a concept cannot merge with itself", "other")
         _rename_examples(ctx, other, label)
-        for x in ctx.tx.rows(
-            "SELECT cw.*, w.locale FROM concept_word cw JOIN word w ON w.id = cw.word_id "
-            "WHERE cw.concept_id = ? ORDER BY cw.word_id",
-            self.other,
-        ):
-            key = {"concept_id": self.concept, "word_id": x["word_id"]}
-            if ctx.tx.get("concept_word", **key):
-                continue
-            has_words = ctx.words_of(self.concept, x["locale"])
-            role = EXTRA if x["role"] == MAIN and has_words else x["role"]
-            ctx.tx.set("concept_word", key, role=role)
-        for x in ctx.tx.rows(
-            "SELECT * FROM concept_locale WHERE concept_id = ?", self.other
-        ):
-            key = {"concept_id": self.concept, "locale": x["locale"]}
-            current = ctx.tx.get("concept_locale", **key)
-            if x["explanation"] and not (current and current["explanation"]):
-                ctx.tx.set("concept_locale", key, explanation=x["explanation"])
-        for x in ctx.tx.rows(
-            "SELECT * FROM deck_concept WHERE concept_id = ? AND notes <> ''",
-            self.other,
-        ):
-            key = {"deck_id": x["deck_id"], "concept_id": self.concept}
-            current = ctx.tx.get("deck_concept", **key)
-            notes = [n for n in (current and current["notes"], x["notes"]) if n]
-            ctx.tx.set("deck_concept", key, notes="\n".join(dict.fromkeys(notes)))
-        for x in ctx.tx.rows(
-            "SELECT * FROM list_concept WHERE concept_id = ?", self.other
-        ):
-            _add_to_list(ctx, x["list_id"], self.concept)
-        _ensure_main_words(ctx, self.concept)
-        _delete_concept(ctx, self.other)
+        with _guids_follow_words(ctx, [self.concept, self.other]):
+            for x in ctx.tx.rows(
+                "SELECT cw.*, w.locale FROM concept_word cw JOIN word w ON w.id = cw.word_id "
+                "WHERE cw.concept_id = ? ORDER BY cw.word_id",
+                self.other,
+            ):
+                key = {"concept_id": self.concept, "word_id": x["word_id"]}
+                if ctx.tx.get("concept_word", **key):
+                    continue
+                has_words = ctx.words_of(self.concept, x["locale"])
+                role = EXTRA if x["role"] == MAIN and has_words else x["role"]
+                ctx.tx.set("concept_word", key, role=role)
+            for x in ctx.tx.rows(
+                "SELECT * FROM concept_locale WHERE concept_id = ?", self.other
+            ):
+                key = {"concept_id": self.concept, "locale": x["locale"]}
+                current = ctx.tx.get("concept_locale", **key)
+                if x["explanation"] and not (current and current["explanation"]):
+                    ctx.tx.set("concept_locale", key, explanation=x["explanation"])
+            for x in ctx.tx.rows(
+                "SELECT * FROM deck_concept WHERE concept_id = ? AND notes <> ''",
+                self.other,
+            ):
+                key = {"deck_id": x["deck_id"], "concept_id": self.concept}
+                current = ctx.tx.get("deck_concept", **key)
+                notes = [n for n in (current and current["notes"], x["notes"]) if n]
+                ctx.tx.set("deck_concept", key, notes="\n".join(dict.fromkeys(notes)))
+            for x in ctx.tx.rows(
+                "SELECT * FROM list_concept WHERE concept_id = ?", self.other
+            ):
+                _add_to_list(ctx, x["list_id"], self.concept)
+            _ensure_main_words(ctx, self.concept)
+            _delete_concept(ctx, self.other)
         return {}
 
 
@@ -837,6 +911,29 @@ class KeepSeparate(Op):
         row = ctx.tx.get("deck_concept", **key)
         expect(self, "keep_separate", bool(row and row["keep_separate"]), self.old)
         ctx.tx.set("deck_concept", key, keep_separate=int(self.value))
+        return {}
+
+
+class SwapGuids(Op):
+    """Two notes of a deck change their GUIDs, and with them the progress of the learners.
+
+    To repair what was split before the GUIDs went with the words.
+    """
+
+    op: Literal["swap_guids"]
+    deck: Id
+    note: Id  # as in the address of a card: "c0527" or "c0527-w15403"
+    other: Id
+
+    def apply(self, ctx: Context) -> Row:
+        ctx.deck(self.deck)
+        first, second = (
+            ctx.row("note", field, deck_id=self.deck, concept_id=concept, word_id=word)
+            for field, id_ in (("note", self.note), ("other", self.other))
+            for concept, _, word in [id_.partition("-")]
+        )
+        _put_note(ctx, first["guid"], second["concept_id"], second["word_id"])
+        _put_note(ctx, second["guid"], first["concept_id"], first["word_id"])
         return {}
 
 
@@ -1307,6 +1404,7 @@ ALL_OPS: tuple[type[Op], ...] = (
     SetNotes,
     Exclude,
     KeepSeparate,
+    SwapGuids,
     CreateList,
     SetInList,
     CreateDeck,

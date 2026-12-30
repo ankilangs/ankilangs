@@ -1,4 +1,7 @@
 import argparse
+import contextlib
+import io
+import tempfile
 from pathlib import Path
 
 from al_tools.registry import Deck, DeckRegistry
@@ -9,7 +12,7 @@ from al_tools.content import (
     website_file,
 )
 from al_tools.deck_creator import WORD_LIST, add_new_decks, deck_id_of
-from al_tools import data_files
+from al_tools import data_files, guids
 from al_tools.app_client import (
     SOURCE,
     AppClient,
@@ -243,6 +246,18 @@ def cli():
     )
     apkg_parser.add_argument("old", type=str, nargs="+", help="Published .apkg files")
 
+    guids_parser = subparsers.add_parser(
+        "check-guids",
+        help="Compare the decks with the last release: who loses progress?",
+        description="Lists the cards of learners that a release would change to another word, merge or leave behind.",
+    )
+    guids_parser.add_argument("deck_ids", nargs="*", help="Deck IDs. Default: all")
+    guids_parser.add_argument(
+        "--fix",
+        action="store_true",
+        help="Give the old GUID back to the old word, in the app (AL_API_KEY of an admin)",
+    )
+
     pull_parser = subparsers.add_parser(
         "pull",
         help="Get the newest data and audio from the web app",
@@ -307,6 +322,10 @@ def cli():
             pull_all(AppClient.from_env(), Path(args.source_dir))
         except (AppError, ValueError) as e:
             raise SystemExit(f"❌ {e}") from e
+    elif args.command == "check-guids":
+        for deck in DeckRegistry().all():
+            if not args.deck_ids or deck.deck_id in args.deck_ids:
+                check_guids(deck, fix=args.fix)
     elif args.command == "check-apkg":
         from al_tools.check_apkg import check_apkg
 
@@ -439,6 +458,34 @@ def make_audio_for_app(
     if errors:
         raise SystemExit("\n".join(errors))
     return count
+
+
+def check_guids(deck: Deck, fix: bool = False) -> guids.Comparison | None:
+    """Prints what the next release does to the cards of learners. None: no release yet."""
+    old = guids.released_deck(deck.build_folder)
+    if old is None:
+        return None
+    with tempfile.TemporaryDirectory(prefix="al-guids-") as folder:
+        with contextlib.redirect_stdout(io.StringIO()):
+            build_decks(output_dir=Path(folder), deck_ids=[deck.deck_id])
+        new = guids.released_deck(Path(folder) / deck.tag_name)
+    assert new is not None
+    found = guids.compare(old, new)
+    if text := guids.report(found):
+        print(f"{deck.deck_id}\n{text}\n")
+    if fix and found.moved:
+        ops = [
+            {
+                "op": "swap_guids",
+                "deck": deck.deck_id,
+                "note": m.now.id,
+                "other": m.other.id,
+            }
+            for m in found.moved
+        ]
+        AppClient.from_env().change(f"GUIDs go with their words: {deck.deck_id}", *ops)
+        print(f"Corrected: {len(ops)}. Get the data with `make pull`.\n")
+    return found
 
 
 def _newest_data(deck_id: str) -> str | None:
@@ -666,6 +713,16 @@ def run_release(
     try:
         problems = _newest_data(deck_id)
         if problems is None:
+            print("❌ Aborted.")
+            return
+
+        print("Comparing with the cards of the last release...\n")
+        compared = check_guids(deck)
+        if compared and compared.moved:
+            print("❌ Learners would lose progress. Correct this first.")
+            return
+        answer = input("Release with these changes for learners? [y/N] ")
+        if answer.strip().lower() not in ("y", "yes"):
             print("❌ Aborted.")
             return
 

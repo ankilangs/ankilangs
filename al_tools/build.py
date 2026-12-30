@@ -5,8 +5,8 @@ from typing import Any
 
 import yaml
 
-from al_tools import data_files, note_decks, sentences
-from al_tools.cards import SMALL_NOTE_CARDS, deck_notes, note_fields
+from al_tools import data_files, guids, note_decks, sentences
+from al_tools.cards import deck_notes, note_fields
 from al_tools.crowdanki import (
     CrowdAnkiNote,
     deck_json,
@@ -59,8 +59,13 @@ def _tags(deck: Deck, priority: str) -> list[str]:
     return tags
 
 
-def _from_concepts(data: Data, deck: Deck, source_dir: Path) -> Content:
+def _from_concepts(
+    data: Data, deck: Deck, source_dir: Path, released_dir: Path
+) -> Content:
     notes = deck_notes(data, deck.deck_id)
+    if released := guids.released_deck(released_dir / deck.tag_name):
+        known = [n["guid"] for n in released["notes"]]
+        guids.prefer_released(data, deck.deck_id, notes, known)
     if missing := [n.target_text for n in notes if not n.guid]:
         raise ValueError(f"{deck.deck_id}: no GUID for {', '.join(missing)}")
     labels = card_labels(deck.source_locale, deck.target_locale)
@@ -71,18 +76,6 @@ def _from_concepts(data: Data, deck: Deck, source_dir: Path) -> Content:
             templates, deck.note_model_uuid, deck.note_model_name, labels, link=link
         )
     ]
-    # Learners without extra words do not need to see a second note type.
-    if any(n.small for n in notes):
-        name = deck.small_note_model_name
-        small = load_note_model(
-            templates,
-            deck.small_note_model_uuid,
-            name,
-            labels,
-            SMALL_NOTE_CARDS,
-            link=link,
-        )
-        models.append(small)
     audio = source_dir / "media/audio" / locale_folder(deck.target_locale)
     media = {n.audio: audio / n.audio for n in notes if n.audio}
     media |= {
@@ -95,9 +88,7 @@ def _from_concepts(data: Data, deck: Deck, source_dir: Path) -> Content:
             CrowdAnkiNote(
                 guid=n.guid,
                 fields=note_fields(n),
-                note_model_uuid=(
-                    deck.small_note_model_uuid if n.small else deck.note_model_uuid
-                ),
+                note_model_uuid=deck.note_model_uuid,
                 tags=_tags(deck, n.priority),
             )
             for n in notes
@@ -137,8 +128,9 @@ def build_decks(
     output_dir: Path = Path("build"),
     registry_path: Path = Path("decks.yaml"),
     deck_ids: list[str] | None = None,
+    released_dir: Path = Path("build"),
 ) -> None:
-    """Build all decks, or only some."""
+    """Build all decks, or only some. `released_dir`: the decks of the last releases."""
     decks = [
         d
         for d in DeckRegistry(registry_path).all()
@@ -150,7 +142,7 @@ def build_decks(
         if deck.deck_id in data.sentence_decks:
             content = _own_notes(data, deck, source_dir)
         else:
-            content = _from_concepts(data, deck, source_dir)
+            content = _from_concepts(data, deck, source_dir, released_dir)
         models, notes, media = content
         folder = output_dir / deck.tag_name
         deck_content = deck_json(

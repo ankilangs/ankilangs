@@ -397,6 +397,7 @@ Releases are mostly automated using `al-tools release` commands.
       counts as checked at once, so this is the second look.
 - [ ] All words have audio: `uv run al-tools audio -l <locale>` makes only what is missing.
 - [ ] The first line of the changelog says if the update replaces all notes. Learners then lose their own tags, also "marked".
+- [ ] `uv run al-tools check-guids <deck>`: no card of a learner asks another word now. Copy its searches into the release notes. `release` runs it again.
 - [ ] If notes were merged: the searches for the old notes are in the release notes. They are under "Old notes" in
       [concept-model-differences.md](concept-model-differences.md). Learners can delete these notes.
 

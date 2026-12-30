@@ -91,6 +91,7 @@ OPS = {
     "set_no_own_word": {"concept": CAT, "locale": "es_es", "value": True, "old": False},
     "exclude": {"deck": "deck", "concept": CAT, "reason": "x", "old": ""},
     "keep_separate": {"deck": "deck", "concept": CAT, "value": True, "old": False},
+    "swap_guids": {"deck": "deck", "note": CAT, "other": "c0003"},
     "create_list": {"id": "x", "name": "x"},
     "set_in_list": {"list": "words", "concept": CAT, "value": True},
     "create_deck": {

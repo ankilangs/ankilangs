@@ -149,3 +149,21 @@ def test_every_published_deck_has_its_own_ids():
     ids = [i for d in decks for i in (d.crowdanki_uuid, d.note_model_uuid)]
     assert all(re.fullmatch(r"[0-9a-f-]{36}", i) for i in ids)
     assert len(set(ids)) == len(ids)
+
+
+def test_an_extra_word_has_only_two_cards(project):
+    """Main and extra words have one note type, because Anki ignores an update to another type."""
+    path = project / "src/data"
+    data = data_files.read(path)
+    (cat,) = (c for c in data.concepts.values() if c.label == "the cat")
+    dog = next(w for w in data.words.values() if w.text == "el perro")
+    data.links[cat.id][dog.id] = "extra"
+    data.decks[DECK].guids[cat.id, dog.id] = "a3"
+    data_files.write(path, data_files.to_files(data))
+    deck = _build(project)
+    (model,) = deck["note_models"]
+    names = [f["name"] for f in model["flds"]]
+    extra = {n["guid"]: n["fields"][names.index("Extra Word")] for n in deck["notes"]}
+    assert extra == {"a1": "", "a2": "", "a3": "1"}
+    hidden = [t["name"] for t in model["tmpls"] if "{{^Extra Word}}" in t["qfmt"]]
+    assert hidden == ["Pronunciation", "Spelling"]

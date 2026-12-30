@@ -20,6 +20,8 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 - Shortcuts on the page "Changes": `J` and `K` move, `O` opens, `Space` plays, `X` undoes after a question, `C` marks as read up to here.
 - The review shows its three steps: listen, say what is wrong, confirm the rest. If you marked words, the button "Stop" is now "Stop and correct
   3 words", so that you know what comes next.
+- After a split, a merge or with another main word, learners keep the progress of each word. Before, the progress could go to another word. For
+  the person who hosts the app: after the update, run `al-tools check-guids --fix` once. It corrects 10 cards in 8 decks of ankilangs.org.
 - New concepts, words and notes have longer IDs, for example `c3mq7x2k9abd` and not `c0950`, so that two apps never use the same one. IDs that
   exist do not change. An update needs no steps.
 - If a checked IPA changes, people who can read IPA get the word again. Before, nobody did.

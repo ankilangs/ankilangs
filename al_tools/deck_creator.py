@@ -68,7 +68,6 @@ def new_deck(source_locale: str, target_locale: str) -> Deck:
         crowdanki_uuid=_uuid(deck_id, "deck"),
         note_model_uuid=_uuid(deck_id, "note-model"),
         note_model_name=f"{source} to {target} | Basic | AnkiLangs.org",
-        small_note_model_uuid=_uuid(deck_id, "small-note-model"),
     )
 
 

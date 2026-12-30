@@ -45,9 +45,10 @@ nobody can answer.
 If a correct explanation exists, it replaces them. Otherwise the English hint stays on the card, and the to-do list
 "hints that differ from the explanation" shows it.
 
-### 6. The second note type is only in decks that need it
+### 6. One note type for main and extra words
 
-Its name is "EN to ES | Extra word | AnkiLangs.org". Without extra words, learners do not get an empty note type.
+A second note type for extra words was planned, but never released. Replaced on 2026-12-30: with it, a GUID could not go with its word when an extra word
+becomes the main word. The field `Extra Word` comes in the same release as the field `ID` (decision 60), so learners do the special steps only once.
 
 ### 7. Two cards with the same question *and* the same hint are a serious problem too
 
@@ -596,3 +597,17 @@ From Ultimate History, with other limits.
 - **Checks are one line, corrections are not.** A correction needs a second look, a check does not.
 - **`X` asks before it undoes.** `U` is for the own last action, `X` for the selected change of somebody else.
 - **A note for a marked word is optional.** If it were necessary, people would mark fewer words. But the app asks for it.
+
+### 71. The progress goes with the word
+
+Anki finds the card of a learner only by its GUID. A learner knows a word, not a concept.
+
+- **A GUID belongs to "this word, for this meaning, in this deck".** After a split, a merge or with another main word, the GUID goes with the word.
+  Before, it stayed with the concept: after the split of "to call", the card of `roepen` asked for `bellen`, with the progress of `roepen`.
+- **A correction keeps the GUID,** also if the wrong word is replaced by another word. With a new GUID, the wrong card would stay in the
+  collection of the learner, because an update cannot delete notes. The release notes have a search to learn these cards again.
+- **If two concepts share a card, the released GUID wins.** The oldest concept decides only without a release, or if both are released. Then
+  one GUID must end.
+- **`al-tools check-guids` compares with the last release,** and `release` asks a person. It stops if progress goes to another word.
+- **Rejected:** a separate table of cards that people maintain. It would be a second truth next to the concepts.
+- **Rejected:** a new GUID for each correction, with a search to delete the old card. Who does not read the release notes keeps a wrong card.

@@ -344,6 +344,7 @@ def note_fields(note: Note) -> list[str]:
         line(note.hints.get(READING, "")),
         line(note.hints.get(LISTENING, "")),
         with_links(note.source),
+        "1" if note.small else "",  # hides the cards that a small note does not have
         note.link_id,
     ]
 
