@@ -209,3 +209,36 @@ test("Persian is from right to left", async ({ page }) => {
     "rtl",
   );
 });
+
+test("a word without audio says so, and its row stays aligned", async ({
+  page,
+}) => {
+  await signIn(page, info().reviewers[2]!);
+  await page.route("**/api/review/es_es*", async (route) => {
+    const response = await route.fetch();
+    const review = (await response.json()) as { words: { audio?: string }[] };
+    // The page has another order, so this makes some of its first words silent.
+    review.words.forEach((word, i) => i % 2 && delete word.audio);
+    await route.fulfill({ response, json: review });
+  });
+  await page.goto("/review/es_es");
+  await page.getByRole("button", { name: /^Start/ }).click();
+  const lines = page.locator(".stream li");
+  const silent = lines.filter({ hasText: "no audio" }).first();
+  const withSound = lines.filter({ hasNotText: "no audio" }).first();
+  await expect(
+    withSound.getByRole("button", { name: /^Play from/ }),
+  ).toHaveCount(1);
+  await expect(silent).toHaveClass(/now/, { timeout: 15_000 });
+  await expect(
+    page.getByText("This word has no audio. Read it."),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Pause" }).click();
+  const ends = await lines
+    .locator(".line")
+    .evaluateAll((all) =>
+      all.map((e) => Math.round(e.getBoundingClientRect().right)),
+    );
+  expect(new Set(ends).size).toBe(1);
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
+});

@@ -4,6 +4,7 @@ import {
   useCallback,
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
@@ -12,12 +13,12 @@ import { useStore } from "../lib/store";
 import { minutes } from "../lib/text";
 import type { Changed, Review, ReviewWord } from "../lib/types";
 import { Dialog } from "../ui/Dialog";
-import { IconButton } from "../ui/Icon";
+import { Icon, IconButton } from "../ui/Icon";
 import { HelpTip } from "../ui/HelpTip";
 import { Key, ShortcutsButton } from "../ui/Shortcuts";
 import { useKeys, useShortcuts } from "../ui/keys";
 import { MessageLine, toast } from "../ui/toast";
-import { averageSeconds, currentSeconds, keepAwake } from "./player";
+import { averageSeconds, currentSeconds, keepAwake, READ_MS } from "./player";
 import { Steps } from "./Steps";
 import { nextSpeed, Slider, SoundSliders } from "./SoundSettings";
 import { secondsLeft, type Options, type ReviewSession } from "./session";
@@ -45,6 +46,10 @@ export function Listen({
   const [settings, setSettings] = useState(false);
   const list = useRef<HTMLOListElement>(null);
   const running = phase === "playing" || phase === "gap";
+  // A language without any audio says so once, at the start.
+  const hasSound = useMemo(() => review.words.some((w) => w.audio), [review]);
+  const current = words[index];
+  const silent = !!current && !current.audio;
 
   const center = useCallback((smooth: boolean) => {
     const row = list.current?.querySelector<HTMLElement>("li.now");
@@ -156,6 +161,7 @@ export function Listen({
               known={knownText(review, word)}
               knownLocale={review.concepts[word.concepts[0] ?? ""]?.locale}
               showIpa={showIpa}
+              silent={hasSound && !word.audio}
               now={i === index}
               marked={marks.has(word.id)}
               heard={heard.has(word.id)}
@@ -174,12 +180,19 @@ export function Listen({
           </button>
         )}
         <div className="foot">
-          <MessageLine idle={t("Tap a word when something is wrong.")} />
+          <MessageLine
+            idle={
+              hasSound && silent
+                ? t("This word has no audio. Read it.")
+                : t("Tap a word when something is wrong.")
+            }
+          />
           <TimeBar
             key={`${turn}${phase}`}
             phase={phase}
             pause={session.options.pause}
             speed={session.options.speed}
+            silent={silent}
           />
           <div className="transport">
             <IconButton
@@ -278,6 +291,8 @@ const Line = memo(function Line(props: {
   known: string;
   knownLocale: string | undefined;
   showIpa: boolean;
+  /** Without audio, in a language with audio */
+  silent: boolean;
   now: boolean;
   marked: boolean;
   heard: boolean;
@@ -306,6 +321,11 @@ const Line = memo(function Line(props: {
               {word.ipa}
             </span>
           )}
+          {props.silent && (
+            <span className="why silent" lang={uiLanguage()} dir="ltr">
+              {t("no audio")}
+            </span>
+          )}
           <WhyAgain word={word} />
         </span>
         <span
@@ -315,6 +335,11 @@ const Line = memo(function Line(props: {
           {props.known}
         </span>
       </button>
+      {props.silent && (
+        <span className="nosound" title={t("no audio")}>
+          <Icon name="noSound" />
+        </span>
+      )}
       {word.audio && (
         <IconButton
           icon="play"
@@ -332,22 +357,29 @@ function TimeBar({
   phase,
   pause,
   speed,
+  silent,
 }: {
   phase: string;
   pause: number;
   speed: number;
+  silent: boolean;
 }) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     if (phase !== "playing" && phase !== "gap") return;
-    const seconds = phase === "gap" ? pause : currentSeconds() / speed;
+    const seconds =
+      phase === "gap"
+        ? pause
+        : silent
+          ? READ_MS / 1000
+          : currentSeconds() / speed;
     const frames = [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }];
     const animation = ref.current?.animate(
       phase === "gap" ? frames.reverse() : frames,
       { duration: calm() ? 0 : seconds * 1000, fill: "forwards" },
     );
     return () => animation?.cancel();
-  }, [phase, pause, speed]);
+  }, [phase, pause, speed, silent]);
   return (
     <div className={`time ${phase}`} aria-hidden="true">
       <i ref={ref} />

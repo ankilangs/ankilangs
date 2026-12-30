@@ -9,6 +9,7 @@ const PATHS = {
   x: "M6 6l12 12M18 6L6 18",
   mic: "M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3",
   sound: "M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19.5 6a9 9 0 0 1 0 12",
+  noSound: "M4 9v6h4l5 4V5L8 9zM16.5 9.5l5 5M21.5 9.5l-5 5",
   text: "M4 6h16M12 6v13",
   notEqual: "M5 9h14M5 15h14M16 4L8 20",
   check: "M5 13l4 4L19 7",

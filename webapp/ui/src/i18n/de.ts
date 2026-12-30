@@ -888,6 +888,8 @@ const messages: Messages = {
   "text changed": "Text geändert",
   "new meaning": "neue Bedeutung",
   "audio not checked, text is checked": "Audio nicht geprüft, Text ist geprüft",
+  "no audio": "kein Audio",
+  "This word has no audio. Read it.": "Dieses Wort hat kein Audio. Lies es.",
   "new IPA": "neues IPA",
   "checked by {people}": "von {people} geprüft",
   "{n} person": { one: "{n} Person", other: "{n} Personen" },

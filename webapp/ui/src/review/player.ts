@@ -6,8 +6,8 @@ import type { Player } from "./session";
  * The files are loaded before, so that a word starts at once and a bad connection is no problem.
  */
 const element = typeof Audio === "undefined" ? null : new Audio();
-/** Without audio (Latin), the person needs time to read. */
-const READ_MS = 2000;
+/** Without audio, the person needs time to read. */
+export const READ_MS = 2000;
 const KEEP = 60;
 
 const files = new Map<string, Promise<string>>();

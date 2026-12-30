@@ -2171,3 +2171,15 @@ table.example.concepts th:first-child {
     min-width: 0;
   }
 }
+/* As wide as the play button, so that the columns stay aligned */
+.stream .nosound {
+  flex: none;
+  width: 48px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.stream .why.silent {
+  background: var(--surface-2);
+  color: var(--muted);
+}
