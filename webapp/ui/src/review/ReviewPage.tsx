@@ -8,7 +8,7 @@ import { useStore } from "../lib/store";
 import { minutes } from "../lib/text";
 import type { Review, Settings } from "../lib/types";
 import { Frame, Loading } from "../ui/Frame";
-import { toast } from "../ui/toast";
+import { dropToast, toast } from "../ui/toast";
 import { Choose } from "./Choose";
 import { Confirm } from "./Confirm";
 import { Listen } from "./Listen";
@@ -188,11 +188,13 @@ function LoadedReview({
   }, [session]);
   const finish = useCallback(() => {
     session.pause();
+    dropToast("listen"); // its button would change a mark of another page
     setStage(session.state.get().marks.size ? "repair" : "confirm");
   }, [session]);
   const toConfirm = useCallback(() => setStage("confirm"), []);
   const more = () => {
     const { words, index } = session.state.get();
+    session.forgetHandled();
     setStage("listen");
     if (session.state.get().phase === "end") {
       // After the last word: is there one that did not play?

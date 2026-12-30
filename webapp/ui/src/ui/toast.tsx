@@ -32,6 +32,9 @@ export const toast = (
     ].slice(0, MOST),
   );
 };
+/** For a message about something that the person cannot see any more */
+export const dropToast = (slot: string): void =>
+  messages.set((all) => all.filter((m) => m.slot !== slot));
 const close = (id: number): void =>
   messages.set((all) => all.filter((m) => m.id !== id));
 

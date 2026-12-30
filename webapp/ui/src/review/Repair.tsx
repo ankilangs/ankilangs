@@ -11,7 +11,6 @@ import {
   change,
   languageName,
   textIn,
-  undoChange,
   useAccount,
   useConceptDecks,
 } from "../lib/app";
@@ -26,9 +25,10 @@ import { HelpTip } from "../ui/HelpTip";
 import { Key } from "../ui/Shortcuts";
 import { useKeys, type Action } from "../ui/keys";
 import { toast } from "../ui/toast";
+import { undoHandled } from "./handled";
 import { knownText } from "./Listen";
 import { audioPath, playSound } from "./player";
-import type { ReviewSession } from "./session";
+import type { Handled, ReviewSession } from "./session";
 import { SoundPanel, type Sound } from "./SoundPanel";
 
 /** The marked words, one after the other. */
@@ -74,7 +74,10 @@ export function Repair({
   );
 }
 
-type Panel = "choices" | "text" | "ipa" | "meaning" | "sound" | "new sound";
+type Panel =
+  "choices" | "text" | "ipa" | "meaning" | "sound" | "new sound" | IssueNote;
+/** Leave it to the admin, and say why. The names are kinds of issues. */
+type IssueNote = "unclear" | "audio";
 
 function RepairWord({
   word: original,
@@ -111,22 +114,10 @@ function RepairWord({
     const after = changes.current[0];
     changes.current.push(change(title, ops, { after, files }));
   };
-  const finish = (text: string) => {
-    const ids = [...changes.current].reverse();
-    session.done([word.id]);
-    toast(text, [
-      t("Undo"),
-      () => {
-        void (async () => {
-          try {
-            for (const id of ids) await undoChange(id);
-            session.restore(original);
-          } catch (error) {
-            toast(messageOf(error));
-          }
-        })();
-      },
-    ]);
+  const finish = (text: string, result: Handled["result"] = "corrected") => {
+    const ids = [...changes.current];
+    session.handle([original], result, ids);
+    toast(text, [t("Undo"), () => void undoHandled(session, ids)]);
   };
   /** `title` is for the history, `answer` is for the person now. */
   const report = (
@@ -137,7 +128,7 @@ function RepairWord({
   ) => {
     const concept = word.concepts.length === 1 ? word.concepts[0] : "";
     send(title, [{ op: "open_issue", kind, word: word.id, concept, text }]);
-    finish(tx(answer));
+    finish(tx(answer), "sent");
   };
 
   const saveText = async (text: string) => {
@@ -267,14 +258,7 @@ function RepairWord({
           <button
             type="button"
             className="btn quiet"
-            onClick={() =>
-              report(
-                "unclear",
-                `Something is wrong: ${word.text}`,
-                "",
-                "Left to the admin",
-              )
-            }
+            onClick={() => setPanel("unclear")}
           >
             {t("I do not know, leave it to the admin")}
           </button>
@@ -332,6 +316,35 @@ function RepairWord({
           onCancel={() => setPanel("choices")}
         />
       )}
+      {(panel === "unclear" || panel === "audio") && (
+        <TextForm
+          label={t("What should the admin know? (optional)")}
+          value=""
+          long
+          optional
+          placeholder={
+            panel === "audio"
+              ? t("For example: the stress is on the wrong syllable.")
+              : t("For example: nobody says this in my region.")
+          }
+          onSave={(text) =>
+            panel === "audio"
+              ? report(
+                  "audio",
+                  `Audio is wrong: ${word.text}`,
+                  text,
+                  "The admin will make new audio",
+                )
+              : report(
+                  "unclear",
+                  `Something is wrong: ${word.text}`,
+                  text,
+                  "Left to the admin",
+                )
+          }
+          onCancel={() => setPanel("choices")}
+        />
+      )}
       {(panel === "sound" || panel === "new sound") && (
         <SoundPanel
           onUse={saveSound}
@@ -375,12 +388,7 @@ function RepairWord({
             className="btn"
             onClick={() =>
               panel === "sound"
-                ? report(
-                    "audio",
-                    `Audio is wrong: ${word.text}`,
-                    "",
-                    "The admin will make new audio",
-                  )
+                ? setPanel("audio")
                 : finish(t("Text corrected. The admin will make new audio."))
             }
           >
@@ -399,6 +407,7 @@ export function TextForm({
   onCancel,
   attributes,
   long,
+  optional,
   ipa,
   placeholder,
   children,
@@ -409,6 +418,8 @@ export function TextForm({
   onCancel: () => void;
   attributes?: ReturnType<typeof textIn>;
   long?: boolean;
+  /** It can be sent without a text */
+  optional?: boolean;
   ipa?: boolean;
   placeholder?: string;
   children?: ReactNode;
@@ -418,8 +429,9 @@ export function TextForm({
   useEffect(() => input.current?.select(), []);
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    if (!text.trim() || text.trim() === value) return onCancel();
-    onSave(text.trim());
+    const next = text.trim();
+    if (!optional && (!next || next === value)) return onCancel();
+    onSave(next);
   };
   const shared = {
     placeholder,

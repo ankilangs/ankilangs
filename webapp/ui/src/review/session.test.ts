@@ -275,3 +275,27 @@ it("confirms the word for all concepts, the audio, and the IPA only on request",
 it("makes groups", () => {
   expect(groups([1, 2, 3], 2)).toEqual([[1, 2], [3]]);
 });
+
+describe("the summary at the end", () => {
+  it("still counts the marked words that are finished, and undo marks them again", async () => {
+    session.play();
+    await player.end();
+    session.markCurrent();
+    const changes = ["change 1"];
+    session.handle([word(1)], "sent", changes);
+    expect(marks()).toEqual([]);
+    expect(heard()).toEqual([]);
+    expect(session.state.get().handled).toHaveLength(1);
+
+    session.restore(changes);
+    expect(marks()).toEqual(["w1"]);
+    expect(heard()).toEqual(["w1"]);
+    expect(session.state.get().handled).toEqual([]);
+  });
+
+  it("starts again when the review goes on", () => {
+    session.handle([word(1)], "corrected", ["change 1"]);
+    session.forgetHandled();
+    expect(session.state.get().handled).toEqual([]);
+  });
+});

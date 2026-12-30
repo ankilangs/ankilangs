@@ -862,5 +862,16 @@ const messages: Messages = {
   "Create the deck": "Créer le paquet",
   "The deck has the list of 625 words, with all words and audio that the app has already. It comes to the website with the next update of the data.":
     "Le paquet contient la liste de 625 mots, avec tous les mots et l’audio que l’application a déjà. Il arrive sur le site avec la prochaine mise à jour des données.",
+  "What should the admin know? (optional)":
+    "Que devrait savoir l’administrateur ? (facultatif)",
+  "For example: the stress is on the wrong syllable.":
+    "Par exemple : l’accent est sur la mauvaise syllabe.",
+  "For example: nobody says this in my region.":
+    "Par exemple : personne ne dit cela dans ma région.",
+  "Thank you! No other words to confirm.":
+    "Merci ! Il n’y a pas d’autres mots à confirmer.",
+  "Your marked words": "Vos mots marqués",
+  "sent to the admin": "envoyé à l’administrateur",
+  corrected: "corrigé",
 };
 export default messages;

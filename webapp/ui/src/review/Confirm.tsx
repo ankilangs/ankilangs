@@ -3,7 +3,13 @@ import { useState } from "react";
 import { change, textIn, useAccount } from "../lib/app";
 import { useStore } from "../lib/store";
 import type { Op, Review } from "../lib/types";
-import { confirmOps, groups, type ReviewSession } from "./session";
+import { undoHandled } from "./handled";
+import {
+  confirmOps,
+  groups,
+  type Handled,
+  type ReviewSession,
+} from "./session";
 
 const WORDS_PER_CHANGE = 40;
 // The titles of changes are in English, see `KNOWN`.
@@ -24,7 +30,7 @@ export function Confirm({
   onMore: () => void;
   onEnd: () => void;
 }) {
-  const { words, heard, marks } = useStore(session.state);
+  const { words, heard, marks, handled } = useStore(session.state);
   const account = useAccount();
   const asksIpa = account.can_read_ipa && showIpa;
   const [ipa, setIpa] = useState(false);
@@ -50,12 +56,12 @@ export function Confirm({
       kind: "unclear",
       word: w.id,
     }));
-    change(
+    const id = change(
       marked.length === 1 ? "1 word marked" : `${marked.length} words marked`,
       ops,
       { partial: true },
     );
-    session.done(marked.map((w) => w.id));
+    session.handle(marked, "sent", [id]);
   };
 
   const dismiss = () => session.dismiss(open.map((w) => w.id));
@@ -66,8 +72,11 @@ export function Confirm({
         <>
           <p className="huge">
             {t("{count} heard, {n} marked.", {
-              count: plural(open.length + marked.length, "word"),
-              n: marked.length,
+              count: plural(
+                open.length + marked.length + handled.length,
+                "word",
+              ),
+              n: marked.length + handled.length,
             })}
           </p>
           <p>
@@ -86,7 +95,7 @@ export function Confirm({
             </label>
           )}
           <button type="button" className="btn primary rec" onClick={confirm}>
-            {marked.length
+            {marked.length + handled.length
               ? t("Yes, confirm the other {n}", { n: open.length })
               : t("Yes, confirm the {n}", { n: open.length })}
           </button>
@@ -100,7 +109,9 @@ export function Confirm({
             ? t("Thank you! {count} confirmed.", {
                 count: plural(confirmed, "word"),
               })
-            : t("Nothing to confirm.")}
+            : handled.length
+              ? t("Thank you! No other words to confirm.")
+              : t("Nothing to confirm.")}
         </p>
       )}
       {marked.length > 0 && (
@@ -130,6 +141,9 @@ export function Confirm({
           </div>
         </section>
       )}
+      {handled.length > 0 && (
+        <Finished session={session} handled={handled} locale={review.locale} />
+      )}
       <button type="button" className="btn" onClick={onMore}>
         {t("Continue with review")}
       </button>
@@ -139,5 +153,40 @@ export function Confirm({
         </button>
       )}
     </main>
+  );
+}
+
+/** What happened with the marked words, so that nobody thinks that they are lost */
+function Finished({
+  session,
+  handled,
+  locale,
+}: {
+  session: ReviewSession;
+  handled: readonly Handled[];
+  locale: string;
+}) {
+  return (
+    <section className="panel" aria-label={t("Your marked words")}>
+      <h2>{t("Your marked words")}</h2>
+      <ul className="finished">
+        {handled.map(({ word, result, changes }) => (
+          <li key={word.id}>
+            <b {...textIn(locale)}>{word.text}</b>
+            <span className="muted">
+              {result === "sent" ? t("sent to the admin") : t("corrected")}
+            </span>
+            <button
+              type="button"
+              className="btn small"
+              aria-label={t("Undo: {change}", { change: word.text })}
+              onClick={() => void undoHandled(session, changes)}
+            >
+              {t("Undo")}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

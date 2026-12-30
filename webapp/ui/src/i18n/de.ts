@@ -865,5 +865,16 @@ const messages: Messages = {
   "Create the deck": "Den Stapel erstellen",
   "The deck has the list of 625 words, with all words and audio that the app has already. It comes to the website with the next update of the data.":
     "Der Stapel hat die Liste mit 625 Wörtern, mit allen Wörtern und Aufnahmen, die es in der App schon gibt. Auf die Website kommt er mit der nächsten Aktualisierung der Daten.",
+  "What should the admin know? (optional)":
+    "Was sollte der Admin wissen? (optional)",
+  "For example: the stress is on the wrong syllable.":
+    "Zum Beispiel: Die Betonung liegt auf der falschen Silbe.",
+  "For example: nobody says this in my region.":
+    "Zum Beispiel: Das sagt in meiner Gegend niemand.",
+  "Thank you! No other words to confirm.":
+    "Danke! Es gibt keine weiteren Wörter zu bestätigen.",
+  "Your marked words": "Deine markierten Wörter",
+  "sent to the admin": "an den Admin geschickt",
+  corrected: "korrigiert",
 };
 export default messages;

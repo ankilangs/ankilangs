@@ -39,7 +39,10 @@ test("login link → listen → mark → record → confirm", async ({ page }) =
   await page.getByRole("button", { name: /Recording/ }).click();
   await page.getByRole("button", { name: "Use it" }).click();
 
-  await expect(page.getByText("heard, 0 marked")).toBeVisible();
+  await expect(page.getByText("heard, 1 marked")).toBeVisible();
+  await expect(
+    page.getByRole("region", { name: "Your marked words" }),
+  ).toContainText(`${text}corrected`);
   await page.getByRole("button", { name: /Yes, confirm/ }).click();
   await expect(page.getByText(/Thank you! \d+ words confirmed/)).toBeVisible();
   await saved(page);
@@ -95,7 +98,7 @@ test("a corrected text asks for which meaning", async ({ page }) => {
   await page.getByRole("button", { name: /Only for/ }).click();
   await expect(page.getByText(/Saved: el paraíso/)).toBeVisible();
   await page.getByRole("button", { name: "Leave it to the admin" }).click();
-  await page.getByRole("button", { name: "Undo" }).click();
+  await page.getByRole("button", { name: "Undo: el cielo" }).click();
   await expect(page.getByText("1 marked word")).toBeVisible();
   await saved(page);
   const words = await page.request.get(
@@ -105,6 +108,34 @@ test("a corrected text asks for which meaning", async ({ page }) => {
     "heaven",
     "the sky",
   ]);
+});
+
+test("leave marked words to the admin, with a note", async ({ page }) => {
+  await signIn(page, info().reviewers[8]!);
+  await page.goto("/review/es_es");
+  await page.getByRole("button", { name: /^Start/ }).click();
+  const lines = page.locator(".stream li");
+  await expect(lines.nth(2)).toHaveClass(/now/, { timeout: 15_000 });
+  await page.waitForTimeout(500);
+  await page.getByRole("button", { name: "Wrong", exact: true }).click();
+  await lines.nth(0).locator(".line").tap();
+  await page.getByRole("button", { name: "Stop", exact: true }).click();
+
+  // The message about the last mark would change it here.
+  await expect(page.getByRole("button", { name: /No, th/ })).toHaveCount(0);
+  const leave = page.getByRole("button", { name: /^I do not know/ });
+  await leave.click();
+  await page.getByLabel(/What should the admin know/).fill("sounds odd");
+  await page.getByRole("button", { name: "Send" }).click();
+  await leave.click();
+  await page.getByRole("button", { name: "Send" }).click(); // without a note
+  await expect(page.getByText(/heard, 2 marked/)).toBeVisible();
+  await expect(page.getByText("sent to the admin")).toHaveCount(2);
+  await saved(page);
+  const issues = (await (await page.request.get("/api/issues")).json()) as {
+    text: string;
+  }[];
+  expect(issues.map((i) => i.text).sort()).toEqual(["", "sounds odd"]);
 });
 
 test("only listen, and choose the words", async ({ page }) => {

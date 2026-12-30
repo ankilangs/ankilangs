@@ -553,6 +553,20 @@ dialog::backdrop {
   display: grid;
   gap: 0.3rem;
 }
+.finished {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.finished li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0;
+}
+.finished .muted {
+  flex: 1;
+}
 .summary li {
   display: flex;
   gap: 0.6rem;

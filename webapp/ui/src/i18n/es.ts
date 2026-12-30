@@ -864,5 +864,16 @@ const messages: Messages = {
   "Create the deck": "Crear el mazo",
   "The deck has the list of 625 words, with all words and audio that the app has already. It comes to the website with the next update of the data.":
     "El mazo tiene la lista de 625 palabras, con todas las palabras y el audio que ya hay en la app. Llega al sitio web con la próxima actualización de los datos.",
+  "What should the admin know? (optional)":
+    "¿Qué debería saber el administrador? (opcional)",
+  "For example: the stress is on the wrong syllable.":
+    "Por ejemplo: el acento está en la sílaba equivocada.",
+  "For example: nobody says this in my region.":
+    "Por ejemplo: nadie dice esto en mi región.",
+  "Thank you! No other words to confirm.":
+    "¡Gracias! No hay más palabras que confirmar.",
+  "Your marked words": "Tus palabras marcadas",
+  "sent to the admin": "enviada al administrador",
+  corrected: "corregida",
 };
 export default messages;

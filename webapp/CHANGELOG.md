@@ -10,8 +10,13 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 - Cards of a deck: `Space` plays only the audio of this card, and `G` plays it again. "Play all" is gone, because it went to the next card before you could check everything.
 - New switch "Play automatically": you hear the audio when you go to a card. It is off until you switch it on.
 
+- "Leave it to the admin" asks for a note about what is wrong. The note is optional.
+- The page after the review lists the marked words with what happened to them, and you can undo each one.
+
 ### Fixed
 
+- After the review, the app said "0 marked" for words that you had marked and then corrected or sent to the admin. No mark was lost.
+- The message about the last marked word stayed after "Stop". Its button could then move the mark to a different word.
 - The answer of a card showed the same hint two times, for example on the Pronunciation card of "How are you?".
 
 ## 0.6.0 - 2026-12-29

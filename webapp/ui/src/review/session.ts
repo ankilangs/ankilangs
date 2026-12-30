@@ -21,6 +21,17 @@ export interface State {
   heard: ReadonlySet<string>;
   /** Changes when the current word starts, for the bar of the time */
   turn: number;
+  /** Since the review started or went on, for the summary at the end */
+  handled: readonly Handled[];
+}
+
+/** A marked word that the person finished: corrected, or sent to the admin */
+export interface Handled {
+  word: ReviewWord;
+  result: "corrected" | "sent";
+  /** The changes for it, to undo them. Several words can share one. */
+  changes: string[];
+  heard: boolean;
 }
 
 /** What stays on the device between two visits. */
@@ -87,6 +98,7 @@ export class ReviewSession {
       marks: known(saved?.marks),
       heard: known(saved?.heard),
       turn: 0,
+      handled: [],
     });
     player.prepare(words.slice(Math.max(0, at), Math.max(0, at) + 4));
   }
@@ -223,6 +235,26 @@ export class ReviewSession {
     });
   };
 
+  /** The marked words are corrected or sent. The summary still counts them. */
+  handle = (
+    words: ReviewWord[],
+    result: Handled["result"],
+    changes: string[],
+  ): void => {
+    const { heard, handled } = this.state.get();
+    const now = words.map((word) => ({
+      word,
+      result,
+      changes,
+      heard: heard.has(word.id),
+    }));
+    this.patch({ handled: [...handled, ...now] });
+    this.done(words.map((w) => w.id));
+  };
+
+  /** The summary was shown, and the review goes on. */
+  forgetHandled = (): void => this.patch({ handled: [] });
+
   /** The person only wanted to listen. The words stay open, as if they did not play. */
   dismiss = (ids: Iterable<string>): void => {
     const gone = new Set(ids);
@@ -243,9 +275,17 @@ export class ReviewSession {
   };
 
   /** After the undo of a repair, the word is marked again. */
-  restore = (word: ReviewWord): void => {
-    this.update(word.id, word);
-    this.patch({ marks: new Set([...this.state.get().marks, word.id]) });
+  restore = (changes: string[]): void => {
+    const all = this.state.get().handled;
+    const back = all.filter((h) => h.changes === changes);
+    for (const { word } of back) this.update(word.id, word);
+    const { marks, heard } = this.state.get();
+    const wasHeard = back.filter((h) => h.heard);
+    this.patch({
+      handled: all.filter((h) => h.changes !== changes),
+      marks: new Set([...marks, ...back.map((h) => h.word.id)]),
+      heard: new Set([...heard, ...wasHeard.map((h) => h.word.id)]),
+    });
   };
 
   get progress(): Progress {
