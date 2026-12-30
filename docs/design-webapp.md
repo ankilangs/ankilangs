@@ -174,7 +174,7 @@ action, not a key, so a page cannot have its own keys. A test refuses a key with
 | `→` `J`, `←` `K` | Next, back | Listen, cards, changes. In the table, the arrows move, and `J` goes to the next mark of the to-do list |
 | `C` | It is right, go on | Cards, correction ("nothing is wrong"). Changes: this and all older ones are read |
 | `X` | Something is wrong | Listen, table. Changes: undo this one, after a question |
-| `T` `A` `I` `M` | A part of the word: text, audio, IPA, meaning | Table: the text or audio is right, edit the IPA. Correction: this part is wrong |
+| `T` `A` `I` `M` | A part of the word: text, audio, IPA, meaning | Table: the text or audio is right, edit the IPA. Correction: text and IPA open the form, audio and meaning go to the admin at once |
 | `H` | Show or hide the answers | Cards |
 | `R` `Enter` | Record, use it | Everywhere with a recorder |
 | `E` | Edit | Cards with their own notes |

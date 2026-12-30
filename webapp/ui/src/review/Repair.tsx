@@ -1,10 +1,10 @@
-import { tx } from "../i18n/known";
 import { plural, rich, t } from "../lib/i18n";
 import {
   useEffect,
   useRef,
   useState,
   type FormEvent,
+  type KeyboardEvent,
   type ReactNode,
 } from "react";
 import {
@@ -17,7 +17,7 @@ import {
 import { editText } from "../lib/edit";
 import { useStore } from "../lib/store";
 import { pair } from "../lib/text";
-import type { IssueKind, Op, Review, ReviewWord } from "../lib/types";
+import type { Op, Review, ReviewWord } from "../lib/types";
 import { Icon, IconButton, type IconName } from "../ui/Icon";
 import { IpaKeys } from "../ui/IpaKeys";
 import { HelpTip } from "../ui/HelpTip";
@@ -87,10 +87,10 @@ export function Repair({
   );
 }
 
-type Panel =
-  "choices" | "text" | "ipa" | "meaning" | "sound" | "new sound" | IssueNote;
-/** Leave it to the admin, and say why. The names are kinds of issues. */
-type IssueNote = "unclear" | "audio";
+type Panel = "choices" | "text" | "ipa" | "sound" | "new sound" | IssueNote;
+/** What goes to the admin, with or without a comment. The names are kinds of issues. */
+type IssueNote = "unclear" | "audio" | "concept";
+type Target = IssueNote | "text" | "ipa" | "sound" | "right";
 
 function RepairWord({
   word: original,
@@ -107,6 +107,7 @@ function RepairWord({
   const [word, setWord] = useState(original);
   const [panel, setPanel] = useState<Panel>("choices");
   const [inPlace, setInPlace] = useState(true);
+  const [audioFits, setAudioFits] = useState(false);
   // All changes of this repair, so that one undo takes back everything.
   const changes = useRef<string[]>([]);
   const known = knownText(review, word);
@@ -131,19 +132,25 @@ function RepairWord({
     session.handle([original], result, ids);
     toastUndo(`${original.text}: ${text}`, () => undoHandled(session, ids));
   };
-  /** `title` is for the history, `answer` is for the person now. */
-  const report = (
-    kind: IssueKind,
-    title: string,
-    text = "",
-    answer = title,
-  ) => {
+  /** One tap is enough: the text is optional. */
+  const report = (kind: IssueNote, text = "") => {
     const concept = word.concepts.length === 1 ? word.concepts[0] : "";
+    const title =
+      kind === "audio"
+        ? `Audio is wrong: ${word.text}`
+        : kind === "concept" && text
+          ? `Comment on ${word.text}`
+          : `Something is wrong: ${word.text}`;
     send(title, [{ op: "open_issue", kind, word: word.id, concept, text }]);
-    finish(tx(answer), "sent");
+    finish(
+      kind === "audio"
+        ? t("The admin will make new audio")
+        : t("Left to the admin"),
+      "sent",
+    );
   };
 
-  const saveText = async (text: string) => {
+  const saveText = async (text: string, record = false) => {
     const concepts = word.concepts.map((id) => ({
       id,
       label: review.concepts[id]?.text ?? id,
@@ -153,7 +160,7 @@ function RepairWord({
       word.concepts[0] ?? "",
       text,
     );
-    if (!edit) return setPanel("choices");
+    if (!edit) return; // the form still has the text
     send(`${word.text} → ${String(edit.op.text)}`, [edit.op]);
     const next = { ...word, text: String(edit.op.text), audio_old: true };
     if (edit.inPlace) session.update(word.id, next);
@@ -163,9 +170,25 @@ function RepairWord({
         t("Corrected. “{text}” has audio already.", { text: next.text }),
       );
     }
-    setInPlace(edit.inPlace);
-    setWord(next);
-    setPanel("new sound");
+    if (record) {
+      setInPlace(edit.inPlace);
+      setWord(next);
+      return setPanel("new sound");
+    }
+    // Another word for one meaning does not have this audio.
+    if (audioFits && edit.inPlace && word.audio) {
+      send(`Audio of ${next.text} is right`, [
+        {
+          op: "confirm",
+          aspect: "audio",
+          word: word.id,
+          value: pair(next.text, word.audio),
+          still_right: true,
+        },
+      ]);
+      return finish(t("Text corrected."));
+    }
+    finish(t("Text corrected. The admin will make new audio."));
   };
 
   const saveSound = ({ blob, upload }: Sound) => {
@@ -179,24 +202,12 @@ function RepairWord({
     finish(t("Recording saved. Thank you!"));
   };
 
-  const choices: [Action, IconName, string, () => void][] = [
-    ["audio", "sound", t("The sound"), () => setPanel("sound")],
-    ["text", "text", t("The text"), () => setPanel("text")],
-    [
-      "meaning",
-      "notEqual",
-      t("It does not fit the meaning"),
-      () => setPanel("meaning"),
-    ],
-  ];
-  if (account.can_read_ipa)
-    choices.push(["ipa", "text", t("The IPA"), () => setPanel("ipa")]);
-  choices.push([
-    "right",
-    "check",
-    t("Nothing, it is right"),
-    () => session.unmark(word.id),
-  ]);
+  const choose = (target: Target) => {
+    if (target === "right") session.unmark(word.id);
+    else if (target === "text" || target === "ipa" || target === "sound")
+      setPanel(target);
+    else report(target);
+  };
   const count = decks.filter(
     (d) => d.source === locale || d.target === locale,
   ).length;
@@ -204,7 +215,14 @@ function RepairWord({
   useKeys({
     play: say,
     ...(panel === "choices"
-      ? Object.fromEntries(choices.map(([key, , , action]) => [key, action]))
+      ? {
+          audio: () => word.audio && choose("audio"),
+          meaning: () => choose("concept"),
+          text: () => choose("text"),
+          record: () => choose("sound"),
+          ipa: () => account.can_read_ipa && choose("ipa"),
+          right: () => choose("right"),
+        }
       : { close: () => setPanel("choices") }),
   });
 
@@ -245,7 +263,7 @@ function RepairWord({
             <HelpTip about={t("what is wrong")}>
               <p>
                 {rich(
-                  "<b>The sound:</b> record the word, or leave it to the admin.",
+                  "<b>The sound:</b> the voice says the word wrong, or it sounds bad.",
                 )}
               </p>
               <p>
@@ -260,20 +278,59 @@ function RepairWord({
               </p>
             </HelpTip>
           </h2>
-          {choices.map(([key, icon, label, action]) => (
-            <button key={key} type="button" className="choice" onClick={action}>
-              <Icon name={icon} />
-              <b>{label}</b>
-              <Key action={key} />
-            </button>
-          ))}
-          <button
-            type="button"
-            className="btn quiet"
-            onClick={() => setPanel("unclear")}
-          >
-            {t("I do not know, leave it to the admin")}
-          </button>
+          <h3>{t("Tell the admin")}</h3>
+          <p className="muted">
+            {t("One tap sends it. A comment is optional.")}
+          </p>
+          {word.audio && (
+            <Choice
+              icon="sound"
+              label={t("The sound")}
+              shortcut="audio"
+              onChoose={() => choose("audio")}
+              onNote={() => setPanel("audio")}
+            />
+          )}
+          <Choice
+            icon="notEqual"
+            label={t("It does not fit the meaning")}
+            shortcut="meaning"
+            onChoose={() => choose("concept")}
+            onNote={() => setPanel("concept")}
+          />
+          <Choice
+            icon="question"
+            label={t("I do not know")}
+            onChoose={() => choose("unclear")}
+            onNote={() => setPanel("unclear")}
+          />
+          <h3>{t("Correct it yourself")}</h3>
+          <Choice
+            icon="text"
+            label={t("The text")}
+            shortcut="text"
+            onChoose={() => choose("text")}
+          />
+          <Choice
+            icon="mic"
+            label={t("Record the word")}
+            shortcut="record"
+            onChoose={() => choose("sound")}
+          />
+          {account.can_read_ipa && (
+            <Choice
+              icon="text"
+              label={t("The IPA")}
+              shortcut="ipa"
+              onChoose={() => choose("ipa")}
+            />
+          )}
+          <Choice
+            icon="check"
+            label={t("Nothing, it is right")}
+            shortcut="right"
+            onChoose={() => choose("right")}
+          />
         </div>
       )}
       {panel === "text" && (
@@ -282,8 +339,22 @@ function RepairWord({
           value={word.text}
           attributes={textIn(locale)}
           onSave={(text) => void saveText(text)}
+          second={{
+            label: t("Save and record"),
+            onSave: (text) => void saveText(text, true),
+          }}
           onCancel={() => setPanel("choices")}
         >
+          {word.audio && (
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={audioFits}
+                onChange={(e) => setAudioFits(e.target.checked)}
+              />
+              {t("The audio is right for the new text")}
+            </label>
+          )}
           <p className="muted">
             {t(
               "{count} with this language: {language}. The correction is for all of them.",
@@ -311,49 +382,24 @@ function RepairWord({
           onCancel={() => setPanel("choices")}
         />
       )}
-      {panel === "meaning" && (
+      {(panel === "unclear" || panel === "audio" || panel === "concept") && (
         <TextForm
-          label={t("Why does it not fit “{known}”?", { known })}
-          value=""
-          long
-          placeholder={t("For example: this word is only for animals.")}
-          onSave={(text) =>
-            report(
-              "concept",
-              `Comment on ${word.text}`,
-              text,
-              "Comment sent. Thank you!",
-            )
+          label={
+            panel === "concept"
+              ? t("Why does it not fit “{known}”?", { known })
+              : t("What should the admin know?")
           }
-          onCancel={() => setPanel("choices")}
-        />
-      )}
-      {(panel === "unclear" || panel === "audio") && (
-        <TextForm
-          label={t("What should the admin know? (optional)")}
           value=""
           long
           optional
           placeholder={
-            panel === "audio"
-              ? t("For example: the stress is on the wrong syllable.")
-              : t("For example: nobody says this in my region.")
+            panel === "concept"
+              ? t("For example: this word is only for animals.")
+              : panel === "audio"
+                ? t("For example: the stress is on the wrong syllable.")
+                : t("For example: nobody says this in my region.")
           }
-          onSave={(text) =>
-            panel === "audio"
-              ? report(
-                  "audio",
-                  `Audio is wrong: ${word.text}`,
-                  text,
-                  "The admin will make new audio",
-                )
-              : report(
-                  "unclear",
-                  `Something is wrong: ${word.text}`,
-                  text,
-                  "Left to the admin",
-                )
-          }
+          onSave={(text) => report(panel, text)}
           onCancel={() => setPanel("choices")}
         />
       )}
@@ -363,7 +409,7 @@ function RepairWord({
           onCancel={() =>
             panel === "sound"
               ? setPanel("choices")
-              : finish(t("Text corrected."))
+              : finish(t("Text corrected. The admin will make new audio."))
           }
           note={
             panel === "new sound" &&
@@ -373,42 +419,51 @@ function RepairWord({
                 })
               : t("Saved: {text}. It has no audio yet.", { text: word.text }))
           }
-        >
-          {panel === "new sound" && inPlace && word.audio && (
-            <button
-              type="button"
-              className="btn"
-              onClick={() => {
-                const value = pair(word.text, word.audio ?? "");
-                send(`Audio of ${word.text} is right`, [
-                  {
-                    op: "confirm",
-                    aspect: "audio",
-                    word: word.id,
-                    value,
-                    still_right: true,
-                  },
-                ]);
-                finish(t("Text corrected."));
-              }}
-            >
-              {t("The audio is right for the new text")}
-            </button>
-          )}
-          <button
-            type="button"
-            className="btn"
-            onClick={() =>
-              panel === "sound"
-                ? setPanel("audio")
-                : finish(t("Text corrected. The admin will make new audio."))
-            }
-          >
-            {t("Leave it to the admin")}
-          </button>
-        </SoundPanel>
+        />
       )}
     </main>
+  );
+}
+
+function Choice({
+  icon,
+  label,
+  shortcut,
+  onChoose,
+  onNote,
+}: {
+  icon: IconName;
+  label: string;
+  shortcut?: Action;
+  onChoose: () => void;
+  /** The same, but with a comment */
+  onNote?: () => void;
+}) {
+  return (
+    <div className="choiceline">
+      <button
+        type="button"
+        className="choice"
+        onClick={(e) => {
+          // The next word is in the same place, so a double tap would answer for it too.
+          if (e.detail < 2) onChoose();
+        }}
+      >
+        <Icon name={icon} />
+        <b>{label}</b>
+        {shortcut && <Key action={shortcut} />}
+      </button>
+      {onNote && (
+        <button
+          type="button"
+          className="btn"
+          aria-label={`${t("With a comment")}: ${label}`}
+          onClick={onNote}
+        >
+          {t("With a comment")}
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -420,6 +475,7 @@ export function TextForm({
   attributes,
   long,
   optional,
+  second,
   ipa,
   placeholder,
   children,
@@ -430,8 +486,10 @@ export function TextForm({
   onCancel: () => void;
   attributes?: ReturnType<typeof textIn>;
   long?: boolean;
-  /** It can be sent without a text */
+  /** A comment: it can be sent without a text, and Enter sends it */
   optional?: boolean;
+  /** Another way to save */
+  second?: { label: string; onSave: (value: string) => void };
   ipa?: boolean;
   placeholder?: string;
   children?: ReactNode;
@@ -439,16 +497,29 @@ export function TextForm({
   const [text, setText] = useState(value);
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => input.current?.select(), []);
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
+  const save = (how: (value: string) => void) => {
     const next = text.trim();
     if (!optional && (!next || next === value)) return onCancel();
-    onSave(next);
+    how(next);
+  };
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    save(onSave);
   };
   const shared = {
     placeholder,
-    onKeyDown: (e: { key: string }) => {
+    onKeyDown: (e: KeyboardEvent) => {
       if (e.key === "Escape") onCancel();
+      // Not the Enter that ends a word in an input method, as for Hindi or Japanese
+      if (
+        optional &&
+        e.key === "Enter" &&
+        !e.shiftKey &&
+        !e.nativeEvent.isComposing
+      ) {
+        e.preventDefault();
+        save(onSave);
+      }
     },
     ...attributes,
   };
@@ -462,6 +533,7 @@ export function TextForm({
             autoFocus
             value={text}
             onChange={(e) => setText(e.target.value)}
+            enterKeyHint={optional ? "send" : undefined}
             {...shared}
           />
         ) : (
@@ -484,8 +556,17 @@ export function TextForm({
       {children}
       <div className="row">
         <button className="btn primary">{long ? t("Send") : t("Save")}</button>
+        {second && (
+          <button
+            type="button"
+            className="btn"
+            onClick={() => save(second.onSave)}
+          >
+            {second.label}
+          </button>
+        )}
         <button type="button" className="btn quiet" onClick={onCancel}>
-          {t("Cancel")}
+          {optional ? t("Back") : t("Cancel")}
         </button>
       </div>
     </form>

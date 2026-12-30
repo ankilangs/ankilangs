@@ -134,7 +134,8 @@ person entered for this. It disappears if they delete their account with the nam
 ### 20. Marked words stay on the device until the reviewer says what is wrong
 
 The mark alone does not tell the admin much, and most marks are repaired some minutes later. They survive a reload. With
-"Leave it to the admin", they go to the server and appear in the to-do list.
+one tap below "Tell the admin", they go to the server and appear in the to-do list. A comment is optional and has its own button, so that it
+slows down nobody.
 
 ### 21. The confirmation is one tap at the end, sent in groups of 40
 

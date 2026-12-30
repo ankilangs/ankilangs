@@ -50,13 +50,21 @@ Si vous avez marqué des mots, le bouton du haut s’appelle **Arrêter et corri
 
 ![La question sur ce qui est faux dans un mot](wrong.png)
 
-- **Le son :** enregistrez le mot ou laissez-le à l’administrateur. Une courte note sur ce qui est faux aide beaucoup, par exemple « l’accent est sur la mauvaise syllabe ».
-- **Le texte :** corrigez une faute de frappe ou écrivez un meilleur mot. Si le mot a plusieurs sens, l’application demande pour lesquels votre correction est valable.
-- **Il ne correspond pas au sens :** le mot existe, mais il veut dire autre chose. Expliquez-le en une phrase.
-- **L’API :** vous ne la voyez que si vous avez dit que vous savez la lire.
-- **Rien, il est juste :** vous l’avez touché par erreur.
+**Le dire à l’administrateur.** Un seul appui lui envoie le mot, et le mot suivant arrive :
 
-Vous n’êtes pas sûr ? **Je ne sais pas, laisser à l’administrateur** est aussi une bonne réponse.
+- **Le son :** la voix dit mal le mot, ou le son est mauvais.
+- **Il ne correspond pas au sens :** le mot existe, mais il veut dire autre chose.
+- **Je ne sais pas :** c’est aussi une bonne réponse.
+
+Vous en savez plus ? Touchez **Commenter** à côté. Une phrase aide beaucoup, par exemple « l’accent est sur la mauvaise syllabe ».
+
+**Corriger vous-même :**
+
+- **Le texte :** corrigez une faute de frappe ou écrivez un meilleur mot. Si le mot a plusieurs sens, l’application demande pour lesquels votre correction est valable. L’administrateur fait ensuite un nouvel audio, mais vous pouvez aussi enregistrer le mot, ou dire que l’audio est juste pour le nouveau texte.
+- **Enregistrer le mot :** voir plus bas.
+- **L’API :** vous ne la voyez que si vous avez dit que vous savez la lire.
+
+**Rien, il est juste :** vous l’avez touché par erreur.
 
 ### Enregistrer un mot
 

@@ -52,13 +52,21 @@ Hast du Wörter markiert, heißt der Knopf oben **Stopp und 3 Wörter korrigiere
 
 ![Die Frage, was an einem Wort falsch ist](wrong.png)
 
-- **Der Klang:** Nimm das Wort auf oder überlass es dem Admin. Eine kurze Notiz, was falsch ist, hilft sehr, zum Beispiel „die falsche Silbe ist betont“.
-- **Der Text:** Korrigiere einen Tippfehler oder schreibe ein besseres Wort. Hat das Wort mehrere Bedeutungen, fragt die App, für welche deine Korrektur gilt.
-- **Es passt nicht zur Bedeutung:** Das Wort gibt es, aber es bedeutet etwas anderes. Schreibe einen Satz dazu.
-- **Die IPA:** Das siehst du nur, wenn du gesagt hast, dass du IPA lesen kannst.
-- **Nichts, es stimmt:** Du hast aus Versehen getippt.
+**Dem Admin melden.** Ein Tippen schickt das Wort an den Admin, und das nächste Wort kommt:
 
-Du weißt es nicht genau? **Ich weiß es nicht, dem Admin überlassen** ist auch eine gute Antwort.
+- **Der Klang:** Die Stimme sagt das Wort falsch, oder es klingt schlecht.
+- **Es passt nicht zur Bedeutung:** Das Wort gibt es, aber es bedeutet etwas anderes.
+- **Ich weiß es nicht:** Auch das ist eine gute Antwort.
+
+Weißt du mehr? Tippe daneben auf **Mit Kommentar**. Ein Satz hilft sehr, zum Beispiel „die falsche Silbe ist betont“.
+
+**Selbst korrigieren:**
+
+- **Der Text:** Korrigiere einen Tippfehler oder schreibe ein besseres Wort. Hat das Wort mehrere Bedeutungen, fragt die App, für welche deine Korrektur gilt. Der Admin macht dann ein neues Audio. Du kannst das Wort aber auch aufnehmen oder angeben, dass das Audio auch für den neuen Text stimmt.
+- **Wort aufnehmen:** siehe unten.
+- **Die IPA:** Das siehst du nur, wenn du gesagt hast, dass du IPA lesen kannst.
+
+**Nichts, es stimmt:** Du hast aus Versehen getippt.
 
 ### Ein Wort aufnehmen
 

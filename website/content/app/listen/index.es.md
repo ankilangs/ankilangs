@@ -50,13 +50,21 @@ Si has marcado palabras, el botón de arriba se llama **Parar y corregir 3 palab
 
 ![La pregunta sobre qué está mal en una palabra](wrong.png)
 
-- **El sonido:** graba la palabra o déjasela al administrador. Una nota corta sobre lo que está mal ayuda mucho, por ejemplo «el acento está en otra sílaba».
-- **El texto:** corrige una errata o escribe una palabra mejor. Si la palabra tiene varios significados, la app pregunta para cuáles vale tu corrección.
-- **No corresponde al significado:** la palabra existe, pero significa otra cosa. Explícalo en una frase.
-- **El AFI:** solo lo ves si dijiste que sabes leerlo.
-- **Nada, está bien:** la tocaste sin querer.
+**Avisar al administrador.** Un toque le envía la palabra, y aparece la siguiente:
 
-¿No lo tienes claro? **No lo sé, dejarlo al administrador** también es una buena respuesta.
+- **El sonido:** la voz dice mal la palabra, o suena mal.
+- **No corresponde al significado:** la palabra existe, pero significa otra cosa.
+- **No lo sé:** también es una buena respuesta.
+
+¿Sabes algo más? Toca **Con comentario** al lado. Una frase ayuda mucho, por ejemplo «el acento está en otra sílaba».
+
+**Corregirlo tú:**
+
+- **El texto:** corrige una errata o escribe una palabra mejor. Si la palabra tiene varios significados, la app pregunta para cuáles vale tu corrección. Después el administrador hace un audio nuevo, pero también puedes grabar la palabra o indicar que el audio vale para el texto nuevo.
+- **Grabar la palabra:** mira más abajo.
+- **El AFI:** solo lo ves si dijiste que sabes leerlo.
+
+**Nada, está bien:** la tocaste sin querer.
 
 ### Grabar una palabra
 

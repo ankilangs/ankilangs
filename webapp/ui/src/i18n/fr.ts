@@ -406,14 +406,13 @@ const messages: Messages = {
   "Your comment: {text}": "Votre commentaire : {text}",
   "What is wrong?": "Qu’est-ce qui est faux ?",
   "what is wrong": "ce qui est faux",
-  "<b>The sound:</b> record the word, or leave it to the admin.":
-    "<b>Le son :</b> enregistrez le mot, ou laissez-le à l’administrateur.",
+  "<b>The sound:</b> the voice says the word wrong, or it sounds bad.":
+    "<b>Le son :</b> la voix dit mal le mot, ou le son est mauvais.",
   "<b>The text:</b> a typing error, or another word is better.":
     "<b>Le texte :</b> une faute de frappe, ou un autre mot est meilleur.",
   "<b>The meaning:</b> the word is right, but not for this translation.":
     "<b>Le sens :</b> le mot est juste, mais pas pour cette traduction.",
-  "I do not know, leave it to the admin":
-    "Je ne sais pas, laisser à l’administrateur",
+  "I do not know": "Je ne sais pas",
   "Correct text": "Texte juste",
   "{count} with this language: {language}. The correction is for all of them.":
     "{count} avec cette langue : {language}. La correction vaut pour tous.",
@@ -432,7 +431,13 @@ const messages: Messages = {
     "L’audio est juste aussi pour le nouveau texte",
   "Text corrected. The admin will make new audio.":
     "Texte corrigé. L’administrateur fera un nouvel audio.",
-  "Leave it to the admin": "Le laisser à l’administrateur",
+  "Record the word": "Enregistrer le mot",
+  "With a comment": "Commenter",
+  "Tell the admin": "Le dire à l’administrateur",
+  "One tap sends it. A comment is optional.":
+    "Un seul appui suffit. Le commentaire est facultatif.",
+  "Correct it yourself": "Corriger vous-même",
+  "Save and record": "Sauver et enregistrer la voix",
   Send: "Envoyer",
   "No connection. The review waits here.":
     "Pas de connexion. La vérification attend ici.",
@@ -856,8 +861,7 @@ const messages: Messages = {
   "Create the deck": "Créer le paquet",
   "The deck has the list of 625 words, with all words and audio that the app has already. It comes to the website with the next update of the data.":
     "Le paquet contient la liste de 625 mots, avec tous les mots et l’audio que l’application a déjà. Il arrive sur le site avec la prochaine mise à jour des données.",
-  "What should the admin know? (optional)":
-    "Que devrait savoir l’administrateur ? (facultatif)",
+  "What should the admin know?": "Que devrait savoir l’administrateur ?",
   "For example: the stress is on the wrong syllable.":
     "Par exemple : l’accent est sur la mauvaise syllabe.",
   "For example: nobody says this in my region.":

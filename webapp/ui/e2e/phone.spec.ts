@@ -33,7 +33,7 @@ test("login link → listen → mark → record → confirm", async ({ page }) =
   await page.getByRole("button", { name: /^Stop/ }).click();
 
   await expect(page.locator(".head .word")).toHaveText(text);
-  await page.getByRole("button", { name: "The sound" }).click();
+  await page.getByRole("button", { name: "Record the word" }).click();
   await page.getByRole("button", { name: "Record it" }).click();
   await page.waitForTimeout(1500);
   await page.getByRole("button", { name: /Recording/ }).click();
@@ -71,7 +71,9 @@ test("corrections survive a lost connection and a reload", async ({
   const old = await wordOf(line);
   await page.getByRole("button", { name: /^Stop/ }).click();
   await context.setOffline(true);
-  await page.getByRole("button", { name: "It does not fit" }).click();
+  await page
+    .getByRole("button", { name: "With a comment: It does not fit" })
+    .click();
   await page.getByLabel(/Why does it not fit/).fill("only for animals");
   await page.getByRole("button", { name: "Send" }).click();
   await expect(page.getByText("1 change waiting")).toBeVisible();
@@ -94,10 +96,17 @@ test("a corrected text asks for which meaning", async ({ page }) => {
   await page.getByRole("button", { name: /^Stop/ }).click();
   await page.getByRole("button", { name: "The text" }).click();
   await page.getByLabel("Correct text").fill("el paraíso");
-  await page.getByRole("button", { name: "Save" }).click();
+  const save = page.getByRole("button", { name: "Save", exact: true });
+  await save.click();
+  // "Cancel" keeps what the person wrote.
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Cancel" })
+    .click();
+  await expect(page.getByLabel("Correct text")).toHaveValue("el paraíso");
+  await save.click();
   await page.getByRole("button", { name: /Only for/ }).click();
-  await expect(page.getByText(/Saved: el paraíso/)).toBeVisible();
-  await page.getByRole("button", { name: "Leave it to the admin" }).click();
+  // No question about the audio: the next step comes at once.
   await page.getByRole("button", { name: "Undo: el cielo" }).click();
   await expect(page.getByText("1 marked word")).toBeVisible();
   await saved(page);
@@ -110,7 +119,37 @@ test("a corrected text asks for which meaning", async ({ page }) => {
   ]);
 });
 
-test("leave marked words to the admin, with a note", async ({ page }) => {
+test("a typing error keeps its audio, in one step", async ({ page }) => {
+  await signIn(page, info().reviewers[9]!);
+  await page.goto("/review/es_es");
+  await page.getByRole("button", { name: /^Start/ }).click();
+  const line = page.locator(".stream li", { hasText: "the chair" });
+  await line.locator(".line").tap();
+  await page.getByRole("button", { name: /^Stop/ }).click();
+  await page.getByRole("button", { name: "The text" }).click();
+  const input = page.getByLabel("Correct text");
+  const old = await input.inputValue();
+  await input.fill(`${old}x`);
+  await page.getByLabel("The audio is right for the new text").check();
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(
+    page.getByRole("region", { name: "Your marked words" }),
+  ).toContainText("corrected");
+  await saved(page);
+  const titles = async () => {
+    const answer = await page.request.get("/api/changes");
+    return ((await answer.json()) as { title: string }[]).map((c) => c.title);
+  };
+  expect(await titles()).toEqual([
+    `Audio of ${old}x is right`,
+    `${old} → ${old}x`,
+  ]);
+  await page.getByRole("button", { name: `Undo: ${old}` }).click();
+  await expect(page.getByText("1 marked word")).toBeVisible();
+  await saved(page);
+});
+
+test("leave marked words to the admin, with a comment", async ({ page }) => {
   await signIn(page, info().reviewers[8]!);
   await page.goto("/review/es_es");
   await page.getByRole("button", { name: /^Start/ }).click();
@@ -123,12 +162,16 @@ test("leave marked words to the admin, with a note", async ({ page }) => {
 
   // The message about the last mark would change it here.
   await expect(page.getByRole("button", { name: /No, th/ })).toHaveCount(0);
-  const leave = page.getByRole("button", { name: /^I do not know/ });
-  await leave.click();
-  await page.getByLabel(/What should the admin know/).fill("sounds odd");
-  await page.getByRole("button", { name: "Send" }).click();
-  await leave.click();
-  await page.getByRole("button", { name: "Send" }).click(); // without a note
+  await page.getByRole("button", { name: "With a comment: I do not" }).click();
+  const note = page.getByLabel(/What should the admin know/);
+  await note.fill("sounds odd");
+  await note.press("Enter");
+  // A double tap must not answer for the next word too. One tap sends it.
+  await expect(page.getByText("Marked word 2 of 2")).toBeVisible();
+  const sound = page.getByRole("button", { name: "The sound", exact: true });
+  await sound.dispatchEvent("click", { detail: 2 });
+  await expect(page.getByText("Marked word 2 of 2")).toBeVisible();
+  await sound.click();
   await expect(page.getByText(/heard, 2 marked/)).toBeVisible();
   await expect(page.getByText("sent to the admin")).toHaveCount(2);
   await saved(page);

@@ -408,13 +408,13 @@ const messages: Messages = {
   "Your comment: {text}": "Tu comentario: {text}",
   "What is wrong?": "¿Qué está mal?",
   "what is wrong": "qué está mal",
-  "<b>The sound:</b> record the word, or leave it to the admin.":
-    "<b>El sonido:</b> graba la palabra, o déjala al administrador.",
+  "<b>The sound:</b> the voice says the word wrong, or it sounds bad.":
+    "<b>El sonido:</b> la voz dice mal la palabra, o suena mal.",
   "<b>The text:</b> a typing error, or another word is better.":
     "<b>El texto:</b> un error de escritura, u otra palabra es mejor.",
   "<b>The meaning:</b> the word is right, but not for this translation.":
     "<b>El significado:</b> la palabra es correcta, pero no para esta traducción.",
-  "I do not know, leave it to the admin": "No lo sé, dejarlo al administrador",
+  "I do not know": "No lo sé",
   "Correct text": "Texto correcto",
   "{count} with this language: {language}. The correction is for all of them.":
     "{count} con este idioma: {language}. La corrección vale para todos.",
@@ -432,7 +432,13 @@ const messages: Messages = {
     "El audio también vale para el texto nuevo",
   "Text corrected. The admin will make new audio.":
     "Texto corregido. El administrador hará un audio nuevo.",
-  "Leave it to the admin": "Dejarlo al administrador",
+  "Record the word": "Grabar la palabra",
+  "With a comment": "Con comentario",
+  "Tell the admin": "Avisar al administrador",
+  "One tap sends it. A comment is optional.":
+    "Basta con un toque. El comentario es opcional.",
+  "Correct it yourself": "Corregirlo tú",
+  "Save and record": "Guardar y grabar",
   Send: "Enviar",
   "No connection. The review waits here.":
     "Sin conexión. La revisión espera aquí.",
@@ -857,8 +863,7 @@ const messages: Messages = {
   "Create the deck": "Crear el mazo",
   "The deck has the list of 625 words, with all words and audio that the app has already. It comes to the website with the next update of the data.":
     "El mazo tiene la lista de 625 palabras, con todas las palabras y el audio que ya hay en la app. Llega al sitio web con la próxima actualización de los datos.",
-  "What should the admin know? (optional)":
-    "¿Qué debería saber el administrador? (opcional)",
+  "What should the admin know?": "¿Qué debería saber el administrador?",
   "For example: the stress is on the wrong syllable.":
     "Por ejemplo: el acento está en la sílaba equivocada.",
   "For example: nobody says this in my region.":

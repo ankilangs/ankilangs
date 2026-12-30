@@ -38,7 +38,7 @@ for (const language of LANGUAGES) {
       .click();
     await expect(button("The sound")).toBeVisible();
     await shoot(page, "app/listen/wrong", language);
-    await button("The sound").click();
+    await button("Record the word").click();
     await button("Record it").click();
     await page.waitForTimeout(1500);
     await button("Recording. Say the word, then tap here").click();

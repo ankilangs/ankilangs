@@ -409,14 +409,13 @@ const messages: Messages = {
   "Your comment: {text}": "Dein Kommentar: {text}",
   "What is wrong?": "Was ist falsch?",
   "what is wrong": "was falsch ist",
-  "<b>The sound:</b> record the word, or leave it to the admin.":
-    "<b>Der Klang:</b> Nimm das Wort auf, oder überlass es dem Admin.",
+  "<b>The sound:</b> the voice says the word wrong, or it sounds bad.":
+    "<b>Der Klang:</b> Die Stimme sagt das Wort falsch, oder es klingt schlecht.",
   "<b>The text:</b> a typing error, or another word is better.":
     "<b>Der Text:</b> ein Tippfehler, oder ein anderes Wort ist besser.",
   "<b>The meaning:</b> the word is right, but not for this translation.":
     "<b>Die Bedeutung:</b> Das Wort ist richtig, aber nicht für diese Übersetzung.",
-  "I do not know, leave it to the admin":
-    "Ich weiß es nicht, dem Admin überlassen",
+  "I do not know": "Ich weiß es nicht",
   "Correct text": "Richtiger Text",
   "{count} with this language: {language}. The correction is for all of them.":
     "{count} mit dieser Sprache: {language}. Die Korrektur gilt für alle.",
@@ -434,7 +433,13 @@ const messages: Messages = {
     "Das Audio stimmt auch für den neuen Text",
   "Text corrected. The admin will make new audio.":
     "Text korrigiert. Der Admin macht ein neues Audio.",
-  "Leave it to the admin": "Dem Admin überlassen",
+  "Record the word": "Wort aufnehmen",
+  "With a comment": "Mit Kommentar",
+  "Tell the admin": "Dem Admin melden",
+  "One tap sends it. A comment is optional.":
+    "Ein Tippen genügt. Ein Kommentar ist freiwillig.",
+  "Correct it yourself": "Selbst korrigieren",
+  "Save and record": "Speichern und aufnehmen",
   Send: "Senden",
   "No connection. The review waits here.":
     "Keine Verbindung. Die Prüfung wartet hier.",
@@ -858,8 +863,7 @@ const messages: Messages = {
   "Create the deck": "Den Stapel erstellen",
   "The deck has the list of 625 words, with all words and audio that the app has already. It comes to the website with the next update of the data.":
     "Der Stapel hat die Liste mit 625 Wörtern, mit allen Wörtern und Aufnahmen, die es in der App schon gibt. Auf die Website kommt er mit der nächsten Aktualisierung der Daten.",
-  "What should the admin know? (optional)":
-    "Was sollte der Admin wissen? (optional)",
+  "What should the admin know?": "Was sollte der Admin wissen?",
   "For example: the stress is on the wrong syllable.":
     "Zum Beispiel: Die Betonung liegt auf der falschen Silbe.",
   "For example: nobody says this in my region.":

@@ -5,6 +5,13 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 
 ## Unreleased
 
+### Changed
+
+- "What is wrong?" in the review needs fewer clicks. One tap on the sound, the meaning or "I do not know" sends the word to the admin, and the next
+  word comes. "With a comment" next to it opens a form, and `Enter` sends it. To record a word is its own button.
+- After a corrected text, the review does not ask about the audio any more: the admin makes new audio. In the form you can say that the audio is
+  right for the new text, or record the word.
+
 ### Fixed
 
 - In the review, `←` and the button "Back" always go to the word before. For 5 seconds after a mark, they moved the mark to another word. To move

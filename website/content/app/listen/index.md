@@ -52,13 +52,21 @@ If you marked words, the button at the top is **Stop and correct 3 words**. The 
 
 ![The question what is wrong with a word](wrong.png)
 
-- **The sound:** record the word, or leave it to the admin. A short note about what is wrong helps a lot, for example "the stress is on the wrong syllable".
-- **The text:** correct a typing error, or write a better word. If the word has more than one meaning, the app asks for which one your correction is.
-- **It does not fit the meaning:** the word exists, but means something else. Write one sentence about it.
-- **The IPA:** you see this only if you said that you can read IPA.
-- **Nothing, it is right:** you tapped by mistake.
+**Tell the admin.** One tap sends the word to the admin, and the next word comes:
 
-You do not know exactly? **I do not know, leave it to the admin** is also a good answer.
+- **The sound:** the voice says the word wrong, or it sounds bad.
+- **It does not fit the meaning:** the word exists, but means something else.
+- **I do not know:** this is also a good answer.
+
+Do you know more? Tap **With a comment** next to it. One sentence helps a lot, for example "the stress is on the wrong syllable".
+
+**Correct it yourself:**
+
+- **The text:** correct a typing error, or write a better word. If the word has more than one meaning, the app asks for which one your correction is. The admin then makes new audio, but you can also record the word, or say that the audio is right for the new text.
+- **Record the word:** see below.
+- **The IPA:** you see this only if you said that you can read IPA.
+
+**Nothing, it is right:** you tapped by mistake.
 
 ### Record a word
 
