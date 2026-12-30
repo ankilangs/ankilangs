@@ -34,7 +34,7 @@ Klicke oben auf **Abspielen**, um die Karte zu hören. Schalte **Automatisch abs
 
 Frage dich: **Kann jemand, der dieses Wort kennt, nur diese Antwort geben?**
 
-- Ja: Klicke auf **Ist klar**. Die App geht zur nächsten Karte.
+- Ja: Klicke auf **Als richtig markieren**. Die App geht zur nächsten Karte.
 - Nein: Füge einen Hinweis hinzu oder korrigiere das Wort.
 
 Mit dem Filter über der Liste siehst du nur bestimmte Karten. Fang mit **Mehr als eine Bedeutung** an: Diese Karten brauchen deine Hilfe am meisten.
@@ -65,7 +65,7 @@ Wenn die App fragt, entscheide, wo der Hinweis gilt: in allen Stapeln von dieser
 
 ![Das Formular, um ein Wort hinzuzufügen](add.png)
 
-**Rückgängig** in der Meldung unten nimmt deine letzte Änderung zurück.
+**Rückgängig** in der Meldung unten nimmt deine letzte Änderung zurück. Die Taste `U` macht dasselbe.
 
 ## Wörter und Begriffe
 
@@ -82,6 +82,6 @@ Bedeutungen, wie „das Schloss“, sind zwei Begriffe. Dann braucht jede Karte 
 
 ## Stapel mit Sätzen, Buchstaben, Lauten oder Paaren
 
-Diese Stapel haben eigene Notizen. Auf der Seite des Stapels kannst du die Texte bearbeiten, den Klang aufnehmen und Kommentare schreiben. Klicke auf **Stimmt**, wenn eine Notiz richtig ist.
+Diese Stapel haben eigene Notizen. Auf der Seite des Stapels kannst du die Texte bearbeiten, den Klang aufnehmen und Kommentare schreiben. Klicke auf **Als richtig markieren**, wenn eine Notiz richtig ist.
 
 Bei einem Stapel mit einem Alphabet ist die Reihenfolge wichtig: Ein Beispielwort darf nur Buchstaben haben, die der Lernende schon kennt.

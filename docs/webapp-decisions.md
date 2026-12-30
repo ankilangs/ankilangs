@@ -573,3 +573,26 @@ From Ultimate History, with other limits.
 - **Each admin has their own,** in their settings. It hides older changes there, and changes no data: they are still in the
   history, and undo still works.
 - **It does not follow the pull request.** The app does not know what is on `main`. After the merge, the admin marks the changes as read.
+
+### 68. One line for messages, and `U` for undo
+
+- **Messages have a fixed place** that covers nothing: in the bar at the bottom, or in the table next to the selected word. Only the last
+  one is visible. With "Undo" it stays until the next action, so nobody must hurry.
+- **`U` undoes on all pages,** several steps. Problems stay until somebody closes them.
+
+### 69. The app says why a word comes back
+
+- **"Audio not checked, text is checked"** tells the reviewer where to look. Nothing new is saved: old checks were never deleted, and the app
+  compares them with the word of today.
+- **No names and no numbers in the review.** Who sees "3 people checked this" listens less well. The table shows the number, and the concept
+  page shows admins the names.
+- **A changed IPA brings the word back only for people who can read IPA.** The others cannot decide it.
+- **A second check is offered, not demanded.** Most languages do not have a first check yet. An own correction counts as checked, but the concept page
+  says that it is the person's own change.
+
+### 70. "Changes" shows groups
+
+- **One person without a pause of 30 minutes is one group,** the same time as for the e-mails. It is calculated, not saved.
+- **Checks are one line, corrections are not.** A correction needs a second look, a check does not.
+- **`X` asks before it undoes.** `U` is for the own last action, `X` for the selected change of somebody else.
+- **A note for a marked word is optional.** If it were necessary, people would mark fewer words. But the app asks for it.

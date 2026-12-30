@@ -34,7 +34,7 @@ Haz clic en **Reproducir**, arriba, para oír la tarjeta. Activa **Reproducir au
 
 Pregúntate: **¿alguien que sabe esta palabra solo puede dar esta respuesta?**
 
-- Sí: haz clic en **Está clara**. La app pasa a la siguiente tarjeta.
+- Sí: haz clic en **Marcar como correcta**. La app pasa a la siguiente tarjeta.
 - No: añade una pista o corrige la palabra.
 
 Con el filtro que hay encima de la lista ves solo algunas tarjetas. Empieza por **Más de un significado**: son las que más te necesitan.
@@ -65,7 +65,7 @@ Si la app lo pregunta, elige dónde vale la pista: en todos los mazos desde ese 
 
 ![El formulario para añadir una palabra](add.png)
 
-**Deshacer**, en el mensaje de abajo, anula tu último cambio.
+**Deshacer**, en el mensaje de abajo, anula tu último cambio. La tecla `U` hace lo mismo.
 
 ## Palabras y conceptos
 
@@ -82,6 +82,6 @@ significados, como «el banco», son dos conceptos, y cada tarjeta necesita una 
 
 ## Mazos con frases, letras, sonidos o pares
 
-Estos mazos tienen sus propias notas. En la página del mazo puedes editar los textos, grabar el sonido y escribir comentarios. Haz clic en **Está bien** cuando una nota sea correcta.
+Estos mazos tienen sus propias notas. En la página del mazo puedes editar los textos, grabar el sonido y escribir comentarios. Haz clic en **Marcar como correcta** cuando una nota sea correcta.
 
 En un mazo con un alfabeto, el orden importa: una palabra de ejemplo solo puede tener letras que quien aprende ya conoce.

@@ -34,7 +34,7 @@ Click **Play** at the top to hear the card. Switch on **Play automatically** to 
 
 Ask yourself: **can a learner who knows this word only give this answer?**
 
-- Yes: click **It is clear**. The app goes to the next card.
+- Yes: click **Mark as correct**. The app goes to the next card.
 - No: add a hint, or correct the word.
 
 The filter above the list shows only some cards. Start with **More than one meaning**: these need your help most.
@@ -65,7 +65,7 @@ If the app asks, decide where the hint is used: in all decks from this language 
 
 ![The form to add a word](add.png)
 
-**Undo** in the message at the bottom takes back your last change.
+**Undo** in the message at the bottom takes back your last change. The key `U` does the same.
 
 ## Words and concepts
 
@@ -82,6 +82,6 @@ and need only one card.
 
 ## Decks with sentences, letters, sounds or pairs
 
-These decks have their own notes. On the page of the deck, you can edit the texts, record the sound and write comments. Click **It is right** when a note is right.
+These decks have their own notes. On the page of the deck, you can edit the texts, record the sound and write comments. Click **Mark as correct** when a note is right.
 
 In a deck with an alphabet, the order is important: an example word can only have letters that the learner already knows.

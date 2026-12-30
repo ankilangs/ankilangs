@@ -34,7 +34,7 @@ Cliquez sur **Écouter**, en haut, pour entendre la carte. Activez **Lecture aut
 
 Demandez-vous : **quelqu’un qui connaît ce mot ne peut-il donner que cette réponse ?**
 
-- Oui : cliquez sur **C’est clair**. L’application passe à la carte suivante.
+- Oui : cliquez sur **Marquer comme correct**. L’application passe à la carte suivante.
 - Non : ajoutez un indice ou corrigez le mot.
 
 Le filtre au-dessus de la liste ne montre que certaines cartes. Commencez par **Plus d’un sens** : ce sont elles qui ont le plus besoin de vous.
@@ -65,7 +65,7 @@ Si l’application le demande, choisissez où l’indice est valable : dans tous
 
 ![Le formulaire pour ajouter un mot](add.png)
 
-**Annuler**, dans le message du bas, annule votre dernière modification.
+**Annuler**, dans le message du bas, annule votre dernière modification. La touche `U` fait la même chose.
 
 ## Mots et concepts
 
@@ -81,6 +81,6 @@ Une carte demande un concept. Deux mots de même sens, comme « la voiture » et
 
 ## Paquets de phrases, de lettres, de sons ou de paires
 
-Ces paquets ont leurs propres notes. Sur la page du paquet, vous pouvez modifier les textes, enregistrer le son et écrire des commentaires. Cliquez sur **C’est juste** quand une note est correcte.
+Ces paquets ont leurs propres notes. Sur la page du paquet, vous pouvez modifier les textes, enregistrer le son et écrire des commentaires. Cliquez sur **Marquer comme correct** quand une note est correcte.
 
 Dans un paquet avec un alphabet, l’ordre compte : un mot d’exemple ne peut avoir que des lettres déjà connues.

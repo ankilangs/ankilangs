@@ -44,7 +44,7 @@ En las palabras de otros idiomas puedes **Comentar**. Sin cuenta aparece ahí **
 
 ![La lista de tus cambios](history.png "Tus cambios, el más reciente primero")
 
-Después de cada cambio, un mensaje muestra **Deshacer** durante unos segundos. Más tarde, abre tu perfil y haz clic en **Tus cambios**. Cada cambio tiene ahí su propio **Deshacer**.
+Después de cada cambio, un mensaje muestra **Deshacer** abajo, sin tapar tu trabajo. Más tarde, abre tu perfil y haz clic en **Tus cambios**. Cada cambio tiene ahí su propio **Deshacer**.
 
 Si alguien cambió la misma palabra después de ti, la app no deshace tu cambio, sino que te muestra el valor actual.
 
@@ -56,8 +56,9 @@ Si alguien cambió la misma palabra después de ti, la app no deshace tu cambio,
 |---|---|---|
 | Escuchar | `X` | Esta palabra está mal |
 | Escuchar | `Espacio` | Pausa, continuar |
-| Tarjetas | `C` | Está bien, siguiente tarjeta |
+| Tarjetas | `C` | Marcar como correcta, siguiente tarjeta |
 | Tarjetas | `H` | Mostrar u ocultar las respuestas |
 | Tarjetas | `Espacio` | Reproducir el audio de todas las tarjetas, o pausar |
 | Tabla | Flechas, `Intro` | Moverse, editar (también sin atajos) |
 | Tabla | `T`, `A`, `X` | El texto está bien, el audio está bien, algo está mal |
+| Todas las páginas | `U` | Deshacer tu última acción |

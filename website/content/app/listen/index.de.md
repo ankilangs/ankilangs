@@ -48,11 +48,11 @@ Der Knopf oben rechts öffnet die **Einstellungen**: eine längere Pause zwische
 
 ## 3. Sagen, was falsch ist
 
-Nach **Stopp** zeigt die App jedes markierte Wort, eins nach dem anderen.
+Hast du Wörter markiert, heißt der Knopf oben **Stopp und 3 Wörter korrigieren**. Die App zeigt sie dir dann eins nach dem anderen. Die Zeile ganz oben zeigt immer, bei welchem der drei Schritte du bist.
 
 ![Die Frage, was an einem Wort falsch ist](wrong.png)
 
-- **Der Klang:** Nimm das Wort auf oder überlass es dem Admin.
+- **Der Klang:** Nimm das Wort auf oder überlass es dem Admin. Eine kurze Notiz, was falsch ist, hilft sehr, zum Beispiel „die falsche Silbe ist betont“.
 - **Der Text:** Korrigiere einen Tippfehler oder schreibe ein besseres Wort. Hat das Wort mehrere Bedeutungen, fragt die App, für welche deine Korrektur gilt.
 - **Es passt nicht zur Bedeutung:** Das Wort gibt es, aber es bedeutet etwas anderes. Schreibe einen Satz dazu.
 - **Die IPA:** Das siehst du nur, wenn du gesagt hast, dass du IPA lesen kannst.
@@ -79,6 +79,11 @@ Am Ende fragt die App, ob alle Wörter stimmen, die du **ohne** Markierung gehö
 geprüft, und niemand muss sie noch einmal prüfen.
 
 Die Wörter liefen nur im Hintergrund? Dann tippe auf **Nein, nicht bestätigen**. Nichts geht verloren, und die Wörter kommen beim nächsten Mal wieder.
+
+## Wörter, die wiederkommen
+
+Ein Wort kommt wieder, wenn sich nach der Prüfung etwas geändert hat oder ein Teil noch nicht geprüft ist. Die App sagt, was: **Text geändert**, **neue Bedeutung** oder **Audio nicht geprüft, Text ist geprüft**. Beim letzten
+kommt es vor allem auf das Hören an. Du kannst auch eine zweite Meinung geben: Öffne **Wörter auswählen** und wähle **Von einer anderen Person geprüft**.
 
 ## Markierte Wörter noch einmal hören
 

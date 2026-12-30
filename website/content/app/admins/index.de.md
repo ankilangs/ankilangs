@@ -39,6 +39,9 @@ Der Link ist verloren oder zu alt? **New login link** macht einen neuen. **Cance
 
 - **Undo** nimmt eine Änderung zurück.
 - Klicke auf den Namen einer Person, um nur ihre Änderungen zu sehen. Dort nimmt **Undo all** alle zurück.
+- Änderungen einer Person ohne lange Pause stehen zusammen. Ihre Prüfungen sind eine Zeile, damit du die Korrekturen siehst. Klicke auf die Zeile, um sie zu öffnen.
+- Mit den Listen oben siehst du nur eine Sprache, nur Korrekturen, nur Markierungen und Kommentare oder nur die Arbeit von Agenten.
+- Mit Tastenkürzeln: `J` und `K` bewegen, `Leertaste` spielt das Audio ab, `O` öffnet die Karte, `X` macht die Änderung nach einer Rückfrage rückgängig, und `C` markiert alles bis hier als gelesen.
 - **Mark all as read** blendet aus, was du schon gesehen hast. Nichts wird gelöscht.
 
 ## Offene Aufgaben finden

@@ -39,6 +39,9 @@ The link is lost or too old? **New login link** makes another one. **Cancel acce
 
 - **Undo** takes back one change.
 - Click the name of a person to see only their changes. There, **Undo all** takes back all of them.
+- Changes of one person without a long pause are together. Their checks are one line, so that you see the corrections. Click the line to open it.
+- The lists at the top show only one language, only corrections, only marks and comments, or only the work of agents.
+- With shortcuts: `J` and `K` move, `Space` plays the audio, `O` opens the card, `X` undoes the change after a question, and `C` marks everything up to here as read.
 - **Mark all as read** hides the changes that you have seen. Nothing is deleted.
 
 ## Find open work

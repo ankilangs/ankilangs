@@ -39,6 +39,9 @@ Mucha gente no sabe para qué sirve la app y piensa en Anki. Por eso, añade una
 
 - **Undo** anula un cambio.
 - Haz clic en el nombre de una persona para ver solo sus cambios. Ahí, **Undo all** los anula todos.
+- Los cambios de una persona sin una pausa larga van juntos. Sus revisiones ocupan una sola línea, para que veas las correcciones. Haz clic en la línea para abrirla.
+- Con las listas de arriba ves solo un idioma, solo las correcciones, solo las marcas y los comentarios o solo el trabajo de los agentes.
+- Con atajos: `J` y `K` mueven, `Espacio` reproduce el audio, `O` abre la tarjeta, `X` deshace el cambio tras una pregunta y `C` marca como leído todo hasta aquí.
 - **Mark all as read** oculta los cambios que ya has visto. No se borra nada.
 
 ## Encontrar tareas pendientes

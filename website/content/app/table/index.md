@@ -44,7 +44,7 @@ For the words of all other languages, write a **Comment**. Without an account, u
 
 ![The list of your changes](history.png "Your changes, the newest first.")
 
-After each change, a message shows **Undo** for some seconds. Later, open your profile and click **Your changes**. Each change has its own **Undo**.
+After each change, a message at the bottom shows **Undo**. It is not in the way of your work. Later, open your profile and click **Your changes**. Each change has its own **Undo**.
 
 If somebody changed the same word after you, the app does not undo your change, and tells you the current value.
 
@@ -57,8 +57,9 @@ each page. Some examples:
 |---|---|---|
 | Listen | `X` | This word is wrong |
 | Listen | `Space` | Pause, go on |
-| Cards | `C` | It is right, go to the next card |
+| Cards | `C` | Mark as correct, go to the next card |
 | Cards | `H` | Show or hide the answers |
 | Cards | `Space` | Play the audio of all cards, or pause |
 | Table | arrow keys, `Enter` | Move, edit (also without shortcuts) |
 | Table | `T`, `A`, `X` | The text is right, the audio is right, something is wrong |
+| All pages | `U` | Undo your last action |

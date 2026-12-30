@@ -48,11 +48,11 @@ The button at the top right opens the **Settings**: a longer pause between words
 
 ## 3. Say what is wrong
 
-After **Stop**, the app shows each word that you marked, one after the other.
+If you marked words, the button at the top is **Stop and correct 3 words**. The app then shows them to you one after the other. The line at the top always shows which of the three steps you are at.
 
 ![The question what is wrong with a word](wrong.png)
 
-- **The sound:** record the word, or leave it to the admin.
+- **The sound:** record the word, or leave it to the admin. A short note about what is wrong helps a lot, for example "the stress is on the wrong syllable".
 - **The text:** correct a typing error, or write a better word. If the word has more than one meaning, the app asks for which one your correction is.
 - **It does not fit the meaning:** the word exists, but means something else. Write one sentence about it.
 - **The IPA:** you see this only if you said that you can read IPA.
@@ -79,6 +79,11 @@ At the end, the app asks if all words that you heard **without** a mark are righ
 nobody has to check them again.
 
 Did the words only play in the background? Then tap **No, don't confirm**. Nothing is lost, and the words come again next time.
+
+## Words that come back
+
+A word comes back if something changed after the check, or if one part is not checked. The app says what: **text changed**, **new meaning**, or **audio not checked, text is checked**. In the last case, listen well: the
+text needs less attention. You can also give a second opinion: open **Choose the words** and select **Checked by one other person**.
 
 ## Hear again what you marked
 

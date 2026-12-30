@@ -46,11 +46,11 @@ Le bouton en haut à droite ouvre les **Réglages** : une pause plus longue entr
 
 ## 3. Dire ce qui est faux
 
-Après **Arrêter**, l’application vous montre les mots marqués, l’un après l’autre.
+Si vous avez marqué des mots, le bouton du haut s’appelle **Arrêter et corriger 3 mots**. L’application vous les montre alors l’un après l’autre. La ligne du haut indique toujours à laquelle des trois étapes vous êtes.
 
 ![La question sur ce qui est faux dans un mot](wrong.png)
 
-- **Le son :** enregistrez le mot ou laissez-le à l’administrateur.
+- **Le son :** enregistrez le mot ou laissez-le à l’administrateur. Une courte note sur ce qui est faux aide beaucoup, par exemple « l’accent est sur la mauvaise syllabe ».
 - **Le texte :** corrigez une faute de frappe ou écrivez un meilleur mot. Si le mot a plusieurs sens, l’application demande pour lesquels votre correction est valable.
 - **Il ne correspond pas au sens :** le mot existe, mais il veut dire autre chose. Expliquez-le en une phrase.
 - **L’API :** vous ne la voyez que si vous avez dit que vous savez la lire.
@@ -77,6 +77,11 @@ Votre voix remplace celle de l’ordinateur dans tous les paquets qui ont ce mot
 alors comme vérifiés, et personne n’a besoin de les vérifier à nouveau.
 
 Les mots passaient seulement en fond ? Touchez **Non, ne pas confirmer**. Rien n’est perdu, et les mots reviennent la prochaine fois.
+
+## Les mots qui reviennent
+
+Un mot revient si quelque chose a changé après la vérification ou si une partie n’est pas vérifiée. L’application dit quoi : **texte modifié**, **nouveau sens** ou **audio non vérifié, texte vérifié**. Dans le dernier cas,
+c’est surtout l’écoute qui compte. Vous pouvez aussi donner un deuxième avis : ouvrez **Choisir les mots** et choisissez **Vérifiés par une autre personne**.
 
 ## Réécouter les mots marqués
 

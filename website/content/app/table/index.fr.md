@@ -44,7 +44,7 @@ Pour les mots des autres langues, vous pouvez **Commenter**. Sans compte, vous y
 
 ![La liste de vos modifications](history.png "Vos modifications, la plus récente en premier")
 
-Après chaque modification, un message montre **Annuler** pendant quelques secondes. Plus tard, ouvrez votre profil et cliquez sur **Vos modifications**. Chaque modification y a son propre **Annuler**.
+Après chaque modification, un message montre **Annuler** en bas, sans cacher votre travail. Plus tard, ouvrez votre profil et cliquez sur **Vos modifications**. Chaque modification y a son propre **Annuler**.
 
 Si quelqu’un a modifié le même mot après vous, l’application n’annule pas votre modification, mais vous montre la valeur actuelle.
 
@@ -56,8 +56,9 @@ Vous vérifiez beaucoup de mots sur un ordinateur ? Cliquez en haut sur **Raccou
 |---|---|---|
 | Écoute | `X` | Ce mot est faux |
 | Écoute | `Espace` | Pause, continuer |
-| Cartes | `C` | C’est juste, carte suivante |
+| Cartes | `C` | Marquer comme correct, carte suivante |
 | Cartes | `H` | Montrer ou cacher les réponses |
 | Cartes | `Espace` | Écouter l’audio de toutes les cartes, ou mettre en pause |
 | Tableau | Flèches, `Entrée` | Se déplacer, modifier (aussi sans raccourcis) |
 | Tableau | `T`, `A`, `X` | Le texte est correct, l’audio est correct, quelque chose ne va pas |
+| Toutes les pages | `U` | Annuler votre dernière action |

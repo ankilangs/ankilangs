@@ -44,7 +44,7 @@ Bei Wörtern in anderen Sprachen kannst du **Kommentieren**. Ohne Konto gibt es 
 
 ![Die Liste deiner Änderungen](history.png "Deine Änderungen, die neueste zuerst")
 
-Nach jeder Änderung zeigt eine Meldung einige Sekunden lang **Rückgängig**. Später öffnest du dein Profil und klickst auf **Deine Änderungen**. Dort hat jede Änderung ihr eigenes **Rückgängig**.
+Nach jeder Änderung zeigt eine Meldung unten **Rückgängig**. Sie verdeckt deine Arbeit nicht. Später öffnest du dein Profil und klickst auf **Deine Änderungen**. Dort hat jede Änderung ihr eigenes **Rückgängig**.
 
 Hat jemand dasselbe Wort nach dir geändert, macht die App deine Änderung nicht rückgängig, sondern zeigt dir den aktuellen Wert.
 
@@ -56,8 +56,9 @@ Du prüfst viele Wörter am Computer? Klicke oben auf **Tastenkürzel: aus** und
 |---|---|---|
 | Anhören | `X` | Dieses Wort ist falsch |
 | Anhören | `Leertaste` | Pause, weiter |
-| Karten | `C` | Stimmt, zur nächsten Karte |
+| Karten | `C` | Als richtig markieren, zur nächsten Karte |
 | Karten | `H` | Antworten zeigen oder verstecken |
 | Karten | `Leertaste` | Das Audio aller Karten abspielen, oder Pause |
 | Tabelle | Pfeiltasten, `Enter` | Bewegen, bearbeiten (auch ohne Tastenkürzel) |
 | Tabelle | `T`, `A`, `X` | Der Text stimmt, das Audio stimmt, etwas stimmt nicht |
+| Alle Seiten | `U` | Deine letzte Aktion rückgängig machen |

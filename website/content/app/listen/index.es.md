@@ -46,11 +46,11 @@ El botón de arriba a la derecha abre los **Ajustes**: una pausa más larga entr
 
 ## 3. Decir qué está mal
 
-Después de **Parar**, la app te muestra las palabras marcadas, una a una.
+Si has marcado palabras, el botón de arriba se llama **Parar y corregir 3 palabras**. La app te las muestra entonces una a una. La línea de arriba indica siempre en cuál de los tres pasos estás.
 
 ![La pregunta sobre qué está mal en una palabra](wrong.png)
 
-- **El sonido:** graba la palabra o déjasela al administrador.
+- **El sonido:** graba la palabra o déjasela al administrador. Una nota corta sobre lo que está mal ayuda mucho, por ejemplo «el acento está en otra sílaba».
 - **El texto:** corrige una errata o escribe una palabra mejor. Si la palabra tiene varios significados, la app pregunta para cuáles vale tu corrección.
 - **No corresponde al significado:** la palabra existe, pero significa otra cosa. Explícalo en una frase.
 - **El AFI:** solo lo ves si dijiste que sabes leerlo.
@@ -77,6 +77,11 @@ Al final, la app pregunta si están bien todas las palabras que has oído y **no
 revisadas, y nadie tiene que revisarlas otra vez.
 
 ¿Las palabras solo sonaban de fondo? Toca **No, no confirmar**. No se pierde nada, y las palabras vuelven la próxima vez.
+
+## Palabras que vuelven
+
+Una palabra vuelve si algo cambió después de la revisión o si falta revisar una parte. La app dice qué: **texto cambiado**, **significado nuevo** o **audio sin revisar, texto revisado**. En el último caso, lo importante
+es escuchar. También puedes dar una segunda opinión: abre **Elegir las palabras** y elige **Revisadas por otra persona**.
 
 ## Escuchar otra vez lo que marcaste
 

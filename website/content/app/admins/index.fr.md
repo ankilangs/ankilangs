@@ -39,6 +39,9 @@ Le lien est perdu ou trop vieux ? **New login link** en crée un nouveau. **Canc
 
 - **Undo** annule une modification.
 - Cliquez sur le nom d’une personne pour ne voir que ses modifications. **Undo all** y annule tout.
+- Les modifications d’une personne sans longue pause sont ensemble. Ses vérifications tiennent en une ligne, pour que vous voyiez les corrections. Cliquez sur la ligne pour l’ouvrir.
+- Les listes du haut ne montrent qu’une langue, que les corrections, que les marques et commentaires ou que le travail des agents.
+- Avec les raccourcis : `J` et `K` déplacent, `Espace` joue l’audio, `O` ouvre la carte, `X` annule la modification après une question et `C` marque tout comme lu jusqu’ici.
 - **Mark all as read** cache les modifications que vous avez vues. Rien n’est supprimé.
 
 ## Trouver les tâches ouvertes
