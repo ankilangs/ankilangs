@@ -1,4 +1,4 @@
-import { rich, t } from "../lib/i18n";
+import { msg, rich, t, uiLanguage } from "../lib/i18n";
 import {
   memo,
   useCallback,
@@ -10,7 +10,7 @@ import {
 import { textIn } from "../lib/app";
 import { useStore } from "../lib/store";
 import { minutes } from "../lib/text";
-import type { Review, ReviewWord } from "../lib/types";
+import type { Changed, Review, ReviewWord } from "../lib/types";
 import { Dialog } from "../ui/Dialog";
 import { IconButton } from "../ui/Icon";
 import { HelpTip } from "../ui/HelpTip";
@@ -239,6 +239,23 @@ export function Listen({
   );
 }
 
+const CHANGED: Record<Changed, string> = {
+  text: msg("text changed"),
+  meaning: msg("new meaning"),
+  audio: msg("audio not checked, text is checked"),
+  ipa: msg("new IPA"),
+};
+
+/** Where to look and listen more closely. It does not say who checked the word. */
+function WhyAgain({ word }: { word: ReviewWord }) {
+  if (!word.changed?.length) return null;
+  return (
+    <span className="why" lang={uiLanguage()} dir="ltr">
+      {word.changed.map((c) => t(CHANGED[c])).join(", ")}
+    </span>
+  );
+}
+
 export const knownText = (review: Review, word: ReviewWord): string =>
   word.concepts
     .map((id) => {
@@ -283,6 +300,7 @@ const Line = memo(function Line(props: {
               {word.ipa}
             </span>
           )}
+          <WhyAgain word={word} />
         </span>
         <span
           className="known"

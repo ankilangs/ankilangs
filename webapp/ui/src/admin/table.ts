@@ -45,6 +45,11 @@ const OTHER: Record<
     (w, uses) => (uses.get(w.id) ?? 0) > 1,
   ],
   unchecked: [msg("Text not checked"), (w) => !w.checked?.includes("word")],
+  once: [msg("Checked by only one person"), (w) => w.people === 1],
+  ipa_unchecked: [
+    msg("IPA not checked"),
+    (w) => !!w.ipa && !w.checked?.includes("ipa"),
+  ],
   unheard: [
     msg("Audio not checked"),
     (w) => !!w.audio && !w.checked?.includes("audio"),
@@ -140,6 +145,7 @@ export function applyLocally(rows: TableConcept[], op: Op): TableConcept[] {
       ...w,
       text: String(op.text),
       checked: [],
+      people: 0,
       audio_old: !!w.audio,
       ipa_old: !!w.ipa,
     }));

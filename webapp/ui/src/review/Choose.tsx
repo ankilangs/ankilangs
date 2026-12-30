@@ -1,8 +1,22 @@
 import { useState } from "react";
-import { deckName, useConceptDecks } from "../lib/app";
-import { plural, t } from "../lib/i18n";
+import { deckName, useAccount, useConceptDecks } from "../lib/app";
+import { msg, number, plural, t } from "../lib/i18n";
 import type { Priority, Review } from "../lib/types";
-import { isFiltered, NO_FILTER, type Filter, type Selection } from "./session";
+import {
+  isFiltered,
+  NO_FILTER,
+  selectWords,
+  type Filter,
+  type Selection,
+} from "./session";
+
+const WHICH: [Selection, string][] = [
+  ["open", msg("New or changed")],
+  ["audio", msg("Only the audio is not checked")],
+  ["ipa", msg("The IPA is not checked")],
+  ["second", msg("Checked by one other person")],
+  ["all", msg("All, also those that are checked")],
+];
 
 /** Which words to hear. Closed at first: most people take all words that nobody checked. */
 export function Choose({
@@ -19,7 +33,9 @@ export function Choose({
   onChoose: (selection: Selection, filter?: Filter) => void;
 }) {
   const decks = useConceptDecks().filter((d) => review.decks[d.id]);
-  const isChanged = isFiltered(filter) || selection === "all";
+  const isChanged =
+    isFiltered(filter) || !["open", "again"].includes(selection);
+  const { can_read_ipa } = useAccount();
   const [open, setOpen] = useState(isChanged);
   // A filter is for the review. "Hear again" has only a few words.
   const base = selection === "again" ? "open" : selection;
@@ -36,6 +52,25 @@ export function Choose({
         {isChanged && <span className="badge">{plural(count, "word")}</span>}
       </summary>
       <div className="stack">
+        <label>
+          {t("Which words")}
+          <select
+            value={base}
+            onChange={(e) => onChoose(e.target.value as Selection, filter)}
+          >
+            {WHICH.filter(([key]) => key !== "ipa" || can_read_ipa).map(
+              ([key, label]) => (
+                <option key={key} value={key}>
+                  {t(label)} (
+                  {number(
+                    selectWords(review, key, undefined, can_read_ipa).length,
+                  )}
+                  )
+                </option>
+              ),
+            )}
+          </select>
+        </label>
         <label>
           {t("Deck")}
           <select
@@ -69,14 +104,6 @@ export function Choose({
             value={filter.query}
             onChange={(e) => set({ query: e.target.value })}
           />
-        </label>
-        <label className="check">
-          <input
-            type="checkbox"
-            checked={selection === "all"}
-            onChange={(e) => onChoose(e.target.checked ? "all" : "open")}
-          />
-          {t("Also the words that are checked already")}
         </label>
         {isChanged && (
           <button

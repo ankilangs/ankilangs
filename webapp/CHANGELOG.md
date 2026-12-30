@@ -5,8 +5,17 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 
 ## Unreleased
 
+### New
+
+- The review says why a word that somebody checked before comes back: "text changed", "new meaning", "audio not checked, text is checked" or "new IPA".
+- "Choose the words" can show only words where only the audio is not checked, words with an IPA that nobody checked, or words that one other person checked. The last one
+  is for a second check.
+- The table has the filters "Checked by only one person" and "IPA not checked". The green dot says how many people checked a word. Admins see on
+  the page of a concept who checked a word and when, and what is only the own change of a person.
+
 ### Changed
 
+- If a checked IPA changes, people who can read IPA get the word again. Before, nobody did.
 - Cards of a deck: `Space` plays only the audio of this card, and `G` plays it again. "Play all" is gone, because it went to the next card before you could check everything.
 - New switch "Play automatically": you hear the audio when you go to a card. It is off until you switch it on.
 

@@ -407,6 +407,30 @@ def load(conn: sqlite3.Connection) -> Data:
     return data
 
 
+def _word_now(data: Data, aspect: str, concept: str, word_id: str) -> str | None:
+    """The value that a check of this word needs to be valid now"""
+    word = data.words.get(word_id)
+    if word is None:
+        return None
+    if aspect == "word" and word_id in data.links.get(concept, {}):
+        return word_value(word.text)
+    if aspect == "audio" and word.audio and not word.audio_outdated:
+        return audio_value(word.text, word.audio)
+    if aspect == "ipa" and word.valid_ipa:
+        return ipa_value(word.text, word.ipa)
+    return None
+
+
+def word_checks(conn: sqlite3.Connection, data: Data) -> dict[str, list[Row]]:
+    """All checks of each word, with `valid`. The others were right before a later change."""
+    out: dict[str, list[Row]] = {}
+    for row in conn.execute("SELECT * FROM checked WHERE aspect <> 'card'"):
+        now = _word_now(data, row["aspect"], row["concept_id"], row["word_id"])
+        valid = now is not None and now == row["value"]
+        out.setdefault(row["word_id"], []).append({**dict(row), "valid": valid})
+    return out
+
+
 def load_checked(
     conn: sqlite3.Connection,
     data: Data,
@@ -420,19 +444,14 @@ def load_checked(
         "SELECT aspect, concept_id, word_id, deck_id, value FROM checked"
     ):
         current = None
-        word = data.words.get(word_id)
         if aspect == "card" and deck in data.sentence_decks:
             current = own_contents(deck).get(concept)
         elif aspect == "card" and deck in data.decks:
             if deck not in contents:
                 contents[deck] = {n.key: n.content for n in notes_of(deck)}
             current = contents[deck].get((concept, word_id))
-        elif word and aspect == "word" and word_id in data.links.get(concept, {}):
-            current = word_value(word.text)
-        elif word and aspect == "audio" and word.audio and not word.audio_outdated:
-            current = audio_value(word.text, word.audio)
-        elif word and aspect == "ipa" and word.valid_ipa:
-            current = ipa_value(word.text, word.ipa)
+        elif aspect != "card":
+            current = _word_now(data, aspect, concept, word_id)
         if current is not None and current == value:
             out.add(Check(aspect, concept, word_id, deck))
     return out

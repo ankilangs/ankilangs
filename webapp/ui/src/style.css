@@ -1983,3 +1983,17 @@ table.example.concepts th:first-child {
     flex: none;
   }
 }
+.stream .why {
+  display: table;
+  margin-top: 0.15rem;
+  padding: 0 0.4rem;
+  border-radius: 4px;
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.checks {
+  grid-column: 1 / -1;
+  font-size: 0.85rem;
+}

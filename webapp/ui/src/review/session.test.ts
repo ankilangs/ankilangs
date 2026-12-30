@@ -299,3 +299,28 @@ describe("the summary at the end", () => {
     expect(session.state.get().handled).toEqual([]);
   });
 });
+
+describe("which words", () => {
+  const ipa = { ipa: "/x/" };
+  const words = [
+    word(1),
+    word(2, { checked: ["word"], changed: ["audio"] }),
+    word(3, { checked: ["word", "audio"], people: 1, ...ipa }),
+    word(4, { checked: ["word", "audio"], people: 1, mine: true }),
+    word(5, { checked: ["word", "audio"], people: 2 }),
+    word(6, { checked: ["word", "audio"], changed: ["ipa"], ...ipa }),
+  ];
+  const review: Review = { locale: "es_es", words, concepts: {}, decks: {} };
+  const ids = (...args: [Parameters<typeof selectWords>[1], boolean?]) =>
+    selectWords(review, args[0], undefined, args[1]).map((w) => w.id);
+
+  it("a new IPA comes back only for people who can read it", () => {
+    expect(ids("open")).toEqual(["w1", "w2"]);
+    expect(ids("open", true)).toEqual(["w1", "w2", "w6"]);
+  });
+  it("only the audio, only the IPA, or a second check", () => {
+    expect(ids("audio")).toEqual(["w2"]);
+    expect(ids("ipa")).toEqual(["w3", "w6"]);
+    expect(ids("second")).toEqual(["w3"]);
+  });
+});

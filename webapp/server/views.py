@@ -28,6 +28,7 @@ from al_tools.model import (
     SentenceNote,
     Word,
 )
+from webapp.server import db
 from webapp.server.db import Row
 from webapp.server.store import Store
 
@@ -100,6 +101,43 @@ def _word(word: Word) -> Row:
     return {k: v for k, v in row.items() if v}
 
 
+# ---------------------------------------------------------------- Checks
+
+
+def _checks(store: Store) -> dict[str, list[Row]]:
+    with store.lock:
+        return db.word_checks(store.conn, store.data)
+
+
+def _people(word: Word, concepts: list[str], checks: list[Row]) -> set[str]:
+    """The accounts that checked the text for all these concepts, and the audio."""
+    wanted = [("word", c) for c in concepts] + [("audio", "")] * bool(word.audio)
+    found: dict[tuple[str, str], set[str]] = defaultdict(set)
+    for c in checks:
+        if c["valid"]:
+            found[c["aspect"], c["concept_id"]].add(c["account_id"])
+    return set.intersection(*(found[w] for w in wanted))
+
+
+def _changed(word: Word, concepts: list[str], checks: list[Row]) -> list[str]:
+    """What is different since somebody checked the word. Empty: nobody ever did."""
+    seen: dict[tuple[str, str], bool] = {}  # is one of the checks valid?
+    for c in checks:
+        key = c["aspect"], c["concept_id"]
+        seen[key] = seen.get(key, False) or c["valid"]
+    texts = [seen.get(("word", c)) for c in concepts]
+    out = []
+    if False in texts:
+        out.append("text")
+    elif True in texts and None in texts:
+        out.append("meaning")
+    if all(texts) and word.audio and not seen.get(("audio", "")):
+        out.append("audio")
+    if word.valid_ipa and seen.get(("ipa", "")) is False:
+        out.append("ipa")
+    return out
+
+
 # ---------------------------------------------------------------- Language review
 
 
@@ -115,6 +153,7 @@ def review(store: Store, account: Row, locale: str, known: list[str]) -> Row:
     ):
         issues[issue.pop("word_id")].append(issue)
     concepts_of = data.concepts_by_word()
+    checks = _checks(store)
     words, concepts = [], {}
     for word in data.words.values():
         if word.locale != locale or not concepts_of[word.id]:
@@ -128,6 +167,11 @@ def review(store: Store, account: Row, locale: str, known: list[str]) -> Row:
             checked.append("word")
         if checked:
             row["checked"] = checked
+        if changed := _changed(word, ids, checks.get(word.id, [])):
+            row["changed"] = changed
+        if people := _people(word, ids, checks.get(word.id, [])):
+            row["people"] = len(people)
+            row["mine"] = account["id"] in people
         if word.id in issues:
             row["issues"] = issues[word.id]
         if any(data.links[c][word.id] != MAIN for c in ids):
@@ -197,6 +241,7 @@ def table(store: Store, locales: list[str]) -> Row:
         for id_ in list_.concepts:
             lists_of[id_].append(list_.id)
     wanted = set(locales)
+    checks = _checks(store)
     rows = []
     for concept in data.concepts.values():
         cells: dict[str, list[Row]] = {}
@@ -214,6 +259,8 @@ def table(store: Store, locales: list[str]) -> Row:
             }
             if names := [k for k, c in checked.items() if c in data.checked]:
                 row["checked"] = names
+            if people := _people(word, [concept.id], checks.get(word_id, [])):
+                row["people"] = len(people)
             cells.setdefault(word.locale, []).append(row)
         for words in cells.values():
             words.sort(key=lambda w: (w.get("role", MAIN) != MAIN, w["id"]))
@@ -241,6 +288,7 @@ def concept_details(store: Store, id_: str) -> Row | None:
     if concept is None:
         return None
     concepts_of = data.concepts_by_word()
+    checks = _checks(store)
     words = []
     for word_id, role in data.links[id_].items():
         word = data.words[word_id]
@@ -255,6 +303,7 @@ def concept_details(store: Store, id_: str) -> Row | None:
                 "locale": word.locale,
                 "role": role,
                 "checked": [k for k, c in checked.items() if c in data.checked],
+                "checks": _who(store, id_, checks.get(word_id, [])),
                 "audio_source": word.audio_source,
                 "tts_text": word.tts_text,
                 "tts_is_ssml": word.tts_is_ssml,
@@ -293,6 +342,34 @@ def concept_details(store: Store, id_: str) -> Row | None:
         "decks": decks,
         "issues": issues(store, concept=id_, words=[w["id"] for w in words]),
     }
+
+
+_AUTHOR_OPS = {"set_word", "add_word", "update_word", "set_audio", "create_concept"}
+
+
+def _who(store: Store, concept: str, checks: list[Row]) -> list[Row]:
+    """Who checked the word, and when. `author`: only because it is their own change."""
+    valid = [c for c in checks if c["valid"] and c["concept_id"] in ("", concept)]
+    if not valid:
+        return []
+    names = {r["id"]: r["name"] for r in store.rows("SELECT id, name FROM account")}
+    changes = store.rows(
+        "SELECT c.account_id, c.at, c.ops FROM change c "
+        "JOIN change_about x ON x.change_id = c.id WHERE x.about = ?",
+        valid[0]["word_id"],
+    )
+    own = {
+        (c["account_id"], c["at"])
+        for c in changes
+        if any(op.get("op") in _AUTHOR_OPS for op in json.loads(c["ops"]))
+    }
+    out: dict[tuple[str, str, bool], Row] = {}
+    for c in sorted(valid, key=lambda c: c["at"]):
+        author = (c["account_id"], c["at"]) in own
+        key = c["account_id"], c["at"][:10], author
+        row = {"name": names[c["account_id"]], "at": c["at"], "author": author}
+        out.setdefault(key, row | {"aspects": []})["aspects"].append(c["aspect"])
+    return list(out.values())
 
 
 def _hints(data: Data, deck: str, *concepts: str) -> list[Row]:

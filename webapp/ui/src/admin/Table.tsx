@@ -727,8 +727,11 @@ export function Dot({ word }: { word?: TableWord }) {
   const checked = word?.checked ?? [];
   const complete =
     checked.includes("word") && (!word?.audio || checked.includes("audio"));
+  const people = word?.people ?? 0;
   const text = complete
-    ? t("checked")
+    ? people > 1
+      ? t("checked by {people}", { people: plural(people, "person") })
+      : t("checked")
     : checked.length
       ? t("partly checked")
       : t("not checked");

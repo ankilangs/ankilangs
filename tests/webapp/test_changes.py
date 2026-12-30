@@ -425,6 +425,75 @@ def test_review_has_what_its_filters_need(server, admin, ana):
     assert {"de_es", "en_de"} <= ana.get("review/de_de")["decks"].keys()
 
 
+def _reviewed(person, word):
+    words = person.get("review/es_es")["words"]
+    return next(w for w in words if w["id"] == word.id)
+
+
+def _check_all(person, word, *concepts):
+    ops = [_confirm("word", word, word.text, concept=c) for c in concepts]
+    person.send(*ops, _confirm("audio", word, _pair(word.text, word.audio)))
+
+
+def test_review_says_what_changed_since_the_last_check(server, admin, ana):
+    gato = server.word("es_es", "el gato")
+    assert "changed" not in _reviewed(ana, gato)  # nobody checked it
+    _check_all(ana, gato, CAT)
+    assert "changed" not in _reviewed(ana, gato)
+
+    server.store.conn.execute(
+        "UPDATE word SET audio = 'new.mp3' WHERE id = ?", [gato.id]
+    )
+    server.store._data = None
+    assert _reviewed(ana, gato)["changed"] == ["audio"]
+    admin.send(_set_word(CAT, gato, "la gata"))
+    assert _reviewed(ana, gato)["changed"] == ["text"]
+
+
+def test_review_says_that_a_checked_ipa_changed(server, admin, ana):
+    cielo = server.word("es_es", "el cielo")
+    ana.send(_confirm("ipa", cielo, _pair(cielo.text, cielo.ipa)))
+    op = {"op": "update_word", "word": cielo.id, "field": "ipa", "old": cielo.ipa}
+    admin.send(op | {"value": "/new/"})
+    assert _reviewed(ana, cielo)["changed"] == ["ipa"]
+
+
+def test_a_new_concept_of_a_checked_word_needs_a_check(server, admin, ana):
+    cielo = server.word("es_es", "el cielo")
+    ana.send(_confirm("word", cielo, cielo.text, concept=SKY))
+    assert _reviewed(ana, cielo)["changed"] == ["meaning"]
+
+
+def test_review_and_table_count_the_people_who_checked(server, admin, ana):
+    gato = server.word("es_es", "el gato")
+    other = server.person("Bea", "es_es")
+    _check_all(ana, gato, CAT)
+    assert (_reviewed(other, gato)["people"], _reviewed(other, gato)["mine"]) == (
+        1,
+        False,
+    )
+    assert _reviewed(ana, gato)["mine"]
+    _check_all(other, gato, CAT)
+    assert _reviewed(other, gato)["people"] == 2
+    rows = ana.get("concepts?locales=es_es")["concepts"]
+    (cell,) = next(r for r in rows if r["id"] == CAT)["cells"]["es_es"]
+    assert cell["people"] == 2
+
+
+def test_admin_sees_who_checked_and_who_is_the_author(server, admin, ana):
+    gato = server.word("es_es", "el gato")
+    ana.send(_set_word(CAT, gato, "la gata"))
+    server.clock.wait(days=1)
+    other = server.person("Bea", "es_es")
+    other.send(_confirm("word", gato, "la gata", concept=CAT))
+    words = admin.get(f"concepts/{CAT}")["words"]
+    checks = next(w for w in words if w["id"] == gato.id)["checks"]
+    assert [(c["name"], c["author"], c["aspects"]) for c in checks] == [
+        ("Ana", True, ["word"]),
+        ("Bea", False, ["word"]),
+    ]
+
+
 def test_history_of_a_word_shows_old_and_new_values(server, admin, ana):
     gato = server.word("es_es", "el gato")
     admin.send(_set_word(CAT, gato, "la gata"))

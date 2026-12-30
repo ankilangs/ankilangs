@@ -18,6 +18,7 @@ import {
   DEFAULTS,
   filterWords,
   isFiltered,
+  isPart,
   mergeProgress,
   NO_FILTER,
   ReviewSession,
@@ -132,17 +133,18 @@ function LoadedReview({
   const [selection, setSelection] = useState<Selection>(wanted);
   const [options, setOptions] = useState(() => optionsOf(account.settings));
   const showIpa = account.settings.show_ipa ?? true;
+  const readsIpa = account.can_read_ipa;
 
   const [saved, setSaved] = useState(loaded);
   const [session, setLocalSession] = useState(() =>
-    makeSession(review, selection, filter, options, saved),
+    makeSession(review, selection, filter, options, saved, readsIpa),
   );
   /** What stays on the device. "Hear again" is short: it must not replace the position. */
   const progressNow = useCallback(
     () =>
       selection === "again"
         ? saved
-        : isFiltered(filter)
+        : isFiltered(filter) || isPart(selection)
           ? mergeProgress(saved, session.state.get().words, session.progress)
           : session.progress,
     [selection, saved, filter, session],
@@ -152,7 +154,9 @@ function LoadedReview({
     setSaved(progress);
     setSelection(next);
     onFilter(nextFilter);
-    setLocalSession(makeSession(review, next, nextFilter, options, progress));
+    setLocalSession(
+      makeSession(review, next, nextFilter, options, progress, readsIpa),
+    );
   };
 
   useEffect(() => {
@@ -259,9 +263,11 @@ function makeSession(
   filter: Filter,
   options: Options,
   saved: Progress | undefined,
+  readsIpa: boolean,
 ): ReviewSession {
-  const filtered = selection !== "again" && isFiltered(filter);
-  const all = selectWords(review, selection, saved);
+  const filtered =
+    selection !== "again" && (isFiltered(filter) || isPart(selection));
+  const all = selectWords(review, selection, saved, readsIpa);
   const words = filtered ? filterWords(all, review, filter) : all;
   const made: ReviewSession = new ReviewSession(
     words,

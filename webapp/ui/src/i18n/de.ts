@@ -790,8 +790,6 @@ const messages: Messages = {
   "Essential words": "Unverzichtbare Wörter",
   "Useful words": "Nützliche Wörter",
   "Words for later": "Wörter für später",
-  "Also the words that are checked already":
-    "Auch die Wörter, die schon geprüft sind",
   Reset: "Zurücksetzen",
   "No, don't confirm": "Nein, nicht bestätigen",
   "Remove the marks": "Markierungen entfernen",
@@ -881,5 +879,19 @@ const messages: Messages = {
     "Tippe auf ein Wort, wenn etwas falsch ist.",
   "Undo your last mark or change":
     "Letzte Markierung oder Änderung rückgängig machen",
+  "Which words": "Welche Wörter",
+  "New or changed": "Neu oder geändert",
+  "Only the audio is not checked": "Nur das Audio ist nicht geprüft",
+  "The IPA is not checked": "Das IPA ist nicht geprüft",
+  "IPA not checked": "IPA nicht geprüft",
+  "Checked by one other person": "Von einer anderen Person geprüft",
+  "Checked by only one person": "Nur von einer Person geprüft",
+  "All, also those that are checked": "Alle, auch die geprüften",
+  "text changed": "Text geändert",
+  "new meaning": "neue Bedeutung",
+  "audio not checked, text is checked": "Audio nicht geprüft, Text ist geprüft",
+  "new IPA": "neues IPA",
+  "checked by {people}": "von {people} geprüft",
+  "{n} person": { one: "{n} Person", other: "{n} Personen" },
 };
 export default messages;

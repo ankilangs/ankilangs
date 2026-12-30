@@ -473,6 +473,25 @@ const ROLES: Record<Role, string> = {
   rare: "Rare, no cards",
 };
 
+const ASPECTS: Record<string, string> = {
+  word: "text",
+  audio: "audio",
+  ipa: "IPA",
+};
+
+/** An own correction counts as checked, but nobody else looked at it yet. */
+const Checks = ({ checks }: { checks: ConceptWord["checks"] }) =>
+  checks.length > 0 && (
+    <p className="muted checks">
+      {checks
+        .map(
+          (c) =>
+            `${c.author ? "Own change of" : "Checked by"} ${c.name}, ${when(c.at)}: ${c.aspects.map((a) => ASPECTS[a]).join(", ")}`,
+        )
+        .join(" · ")}
+    </p>
+  );
+
 function WordRow({
   details: d,
   word: w,
@@ -589,6 +608,7 @@ function WordRow({
           </button>
         )}
       </div>
+      <Checks checks={w.checks} />
     </div>
   );
 }

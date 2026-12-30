@@ -337,17 +337,45 @@ const isChecked = (word: ReviewWord): boolean =>
   !!word.checked?.includes("word") &&
   (!word.audio || word.checked.includes("audio"));
 
-export type Selection = "open" | "all" | "again";
+/**
+ * `open`: what nobody checked, or what changed since then. `audio`, `ipa`: only these are not checked.
+ * `second`: one other person checked it. `again`: marked by this person, and corrected now.
+ */
+export type Selection = "open" | "audio" | "ipa" | "second" | "all" | "again";
+
+/** These words are only a part, so they must not change the place of the normal review. */
+export const isPart = (selection: Selection): boolean =>
+  selection !== "open" && selection !== "all";
+
+const isIpaOpen = (w: ReviewWord): boolean =>
+  !!w.ipa && !w.ipa_old && !w.checked?.includes("ipa");
 
 export function selectWords(
   review: Review,
   selection: Selection,
   progress?: Progress,
+  readsIpa = false,
 ): ReviewWord[] {
   const again = (w: ReviewWord) =>
     !!w.issues?.some((i) => i.state === "replaced");
   if (selection === "again") return review.words.filter(again);
   if (selection === "all") return review.words;
+  const isMarked = (w: ReviewWord) =>
+    !!w.issues?.some((i) => i.state === "open");
+  if (selection === "audio")
+    return review.words.filter(
+      (w) =>
+        !!w.audio &&
+        !!w.checked?.includes("word") &&
+        !w.checked.includes("audio") &&
+        !isMarked(w),
+    );
+  if (selection === "ipa")
+    return review.words.filter((w) => isIpaOpen(w) && !isMarked(w));
+  if (selection === "second")
+    return review.words.filter(
+      (w) => w.people === 1 && !w.mine && !isMarked(w),
+    );
   // Words of the last visit stay in the list until they are confirmed.
   const last = new Set([
     ...(progress?.heard ?? []),
@@ -356,7 +384,8 @@ export function selectWords(
   return review.words.filter(
     (w) =>
       last.has(w.id) ||
-      (!isChecked(w) && !w.issues?.some((i) => i.state === "open")),
+      ((!isChecked(w) || (readsIpa && !!w.changed?.includes("ipa"))) &&
+        !isMarked(w)),
   );
 }
 

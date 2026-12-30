@@ -64,6 +64,9 @@ export interface Session {
 export type Aspect = "word" | "audio" | "ipa";
 export type IssueKind = "text" | "audio" | "concept" | "comment" | "unclear";
 
+/** Why a word that somebody checked needs a new check */
+export type Changed = "text" | "meaning" | "audio" | "ipa";
+
 export interface MyIssue {
   id: string;
   kind: IssueKind;
@@ -79,9 +82,15 @@ export interface BaseWord {
   ipa_old?: boolean;
   audio_old?: boolean;
   checked?: Aspect[];
+  /** How many people checked the text and the audio */
+  people?: number;
 }
 
 export interface ReviewWord extends BaseWord {
+  /** Missing: nobody checked it before */
+  changed?: Changed[];
+  /** I am one of the `people` */
+  mine?: boolean;
   concepts: string[];
   issues?: MyIssue[];
   extra?: boolean;
@@ -134,6 +143,7 @@ export interface ConceptWord extends BaseWord {
   locale: string;
   role: Role;
   checked: Aspect[];
+  checks: { name: string; at: string; aspects: Aspect[]; author: boolean }[];
   audio_source: string;
   tts_text: string;
   tts_is_ssml: boolean;

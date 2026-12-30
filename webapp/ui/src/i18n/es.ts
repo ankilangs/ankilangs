@@ -790,8 +790,6 @@ const messages: Messages = {
   "Essential words": "Palabras esenciales",
   "Useful words": "Palabras útiles",
   "Words for later": "Palabras para más tarde",
-  "Also the words that are checked already":
-    "También las palabras ya revisadas",
   Reset: "Restablecer",
   "No, don't confirm": "No, no confirmar",
   "Remove the marks": "Quitar las marcas",
@@ -877,5 +875,19 @@ const messages: Messages = {
   "No mark to undo here.": "No hay ninguna marca que deshacer.",
   "Tap a word when something is wrong.": "Toca una palabra si algo está mal.",
   "Undo your last mark or change": "Deshacer tu última marca o cambio",
+  "Which words": "Qué palabras",
+  "New or changed": "Nuevas o cambiadas",
+  "Only the audio is not checked": "Solo falta revisar el audio",
+  "The IPA is not checked": "El AFI no está revisado",
+  "IPA not checked": "AFI sin revisar",
+  "Checked by one other person": "Revisadas por otra persona",
+  "Checked by only one person": "Revisadas por una sola persona",
+  "All, also those that are checked": "Todas, también las revisadas",
+  "text changed": "texto cambiado",
+  "new meaning": "significado nuevo",
+  "audio not checked, text is checked": "audio sin revisar, texto revisado",
+  "new IPA": "AFI nuevo",
+  "checked by {people}": "revisado por {people}",
+  "{n} person": { one: "{n} persona", other: "{n} personas" },
 };
 export default messages;

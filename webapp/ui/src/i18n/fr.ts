@@ -788,7 +788,6 @@ const messages: Messages = {
   "Essential words": "Mots essentiels",
   "Useful words": "Mots utiles",
   "Words for later": "Mots pour plus tard",
-  "Also the words that are checked already": "Aussi les mots déjà vérifiés",
   Reset: "Réinitialiser",
   "No, don't confirm": "Non, ne pas confirmer",
   "Remove the marks": "Enlever les marques",
@@ -877,5 +876,19 @@ const messages: Messages = {
     "Touchez un mot si quelque chose est faux.",
   "Undo your last mark or change":
     "Annuler votre dernière marque ou modification",
+  "Which words": "Quels mots",
+  "New or changed": "Nouveaux ou modifiés",
+  "Only the audio is not checked": "Seul l’audio n’est pas vérifié",
+  "The IPA is not checked": "L’API n’est pas vérifié",
+  "IPA not checked": "API non vérifié",
+  "Checked by one other person": "Vérifiés par une autre personne",
+  "Checked by only one person": "Vérifiés par une seule personne",
+  "All, also those that are checked": "Tous, même ceux qui sont vérifiés",
+  "text changed": "texte modifié",
+  "new meaning": "nouveau sens",
+  "audio not checked, text is checked": "audio non vérifié, texte vérifié",
+  "new IPA": "nouvel API",
+  "checked by {people}": "vérifié par {people}",
+  "{n} person": { one: "{n} personne", other: "{n} personnes" },
 };
 export default messages;
