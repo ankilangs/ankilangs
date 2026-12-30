@@ -5,6 +5,11 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 
 ## Unreleased
 
+### Fixed
+
+- In the review, `←` and the button "Back" always go to the word before. For 5 seconds after a mark, they moved the mark to another word. To move
+  it, use the button "No, the one before" in the message.
+
 ## 0.7.0 - 2026-12-30
 
 ### New

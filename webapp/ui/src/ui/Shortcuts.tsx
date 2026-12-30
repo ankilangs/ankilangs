@@ -46,7 +46,7 @@ const KEY_GROUPS: Record<KeyGroup, [title: string, rows: Row[]]> = {
       ["wrong", msg("This word is wrong"), 1],
       ["play", msg("Pause, go on"), 1],
       ["again", msg("Repeat"), 1],
-      ["back", msg("Back, or move the mark to the word before"), 1],
+      ["back", msg("Word before"), 1],
       ["next", msg("Next word"), 1],
       [["faster", "slower"], msg("Faster, slower"), 1],
       ["undo", msg("Undo your last mark or change"), 1],

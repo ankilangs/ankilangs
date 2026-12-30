@@ -98,7 +98,7 @@ export default function HelpPage() {
         <li>{t("The words play one after the other.")}</li>
         <li>
           {t(
-            "Tap a word if the text, the sound or the meaning is wrong. You do not have to be fast: the app can move the mark to the word before.",
+            "Tap a word if the text, the sound or the meaning is wrong. You do not have to be fast: you can also tap a word that played before.",
           )}
         </li>
         <li>

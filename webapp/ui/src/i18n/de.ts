@@ -372,7 +372,7 @@ const messages: Messages = {
   Repeat: "Wiederholen",
   Wrong: "Falsch",
   "{key} wrong": "{key} falsch",
-  "{key} back, or move the mark": "{key} zurück, oder Markierung verschieben",
+  "{key} back": "{key} zurück",
   "{key} pause": "{key} Pause",
   "{key} repeat": "{key} wiederholen",
   "{key} {key2} speed": "{key} {key2} Tempo",
@@ -527,8 +527,8 @@ const messages: Messages = {
     "Du kannst nichts kaputt machen. Jede Änderung lässt sich rückgängig machen, und du kannst jederzeit aufhören.",
   "Listen to words": "Wörter anhören",
   "The words play one after the other.": "Die Wörter laufen nacheinander ab.",
-  "Tap a word if the text, the sound or the meaning is wrong. You do not have to be fast: the app can move the mark to the word before.":
-    "Tippe auf ein Wort, wenn Text, Klang oder Bedeutung falsch ist. Du musst nicht schnell sein: Die App kann die Markierung auf das Wort davor verschieben.",
+  "Tap a word if the text, the sound or the meaning is wrong. You do not have to be fast: you can also tap a word that played before.":
+    "Tippe auf ein Wort, wenn Text, Klang oder Bedeutung falsch ist. Du musst nicht schnell sein: Du kannst auch auf ein Wort tippen, das schon gelaufen ist.",
   "Tap “Stop” when you want. Then say what is wrong with each marked word. You can correct the text, record the word, or leave it to the admin.":
     "Tippe auf „Stopp“, wann du willst. Dann sag bei jedem markierten Wort, was falsch ist. Du kannst den Text korrigieren, das Wort aufnehmen oder es dem Admin überlassen.",
   "At the end, confirm the other words that you heard. Only then they count as checked.":
@@ -674,8 +674,7 @@ const messages: Messages = {
     "Bearbeiten, in einem Deck mit eigenen Notizen",
   "This word is wrong": "Dieses Wort ist falsch",
   "Pause, go on": "Pause, weiter",
-  "Back, or move the mark to the word before":
-    "Zurück, oder die Markierung auf das Wort davor verschieben",
+  "Word before": "Wort davor",
   "Next word": "Nächstes Wort",
   "Faster, slower": "Schneller, langsamer",
   "Always, also without shortcuts:": "Immer, auch ohne Tastenkürzel:",

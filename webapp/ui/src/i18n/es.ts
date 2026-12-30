@@ -371,7 +371,7 @@ const messages: Messages = {
   Repeat: "Repetir",
   Wrong: "Mal",
   "{key} wrong": "{key} mal",
-  "{key} back, or move the mark": "{key} atrás, o mover la marca",
+  "{key} back": "{key} atrás",
   "{key} pause": "{key} pausa",
   "{key} repeat": "{key} repetir",
   "{key} {key2} speed": "{key} {key2} velocidad",
@@ -529,8 +529,8 @@ const messages: Messages = {
     "No puedes romper nada. Cada cambio se puede deshacer, y puedes parar en cualquier momento.",
   "Listen to words": "Escuchar palabras",
   "The words play one after the other.": "Las palabras suenan una tras otra.",
-  "Tap a word if the text, the sound or the meaning is wrong. You do not have to be fast: the app can move the mark to the word before.":
-    "Toca una palabra si el texto, el sonido o el significado está mal. No hace falta ser rápido: la aplicación puede mover la marca a la palabra anterior.",
+  "Tap a word if the text, the sound or the meaning is wrong. You do not have to be fast: you can also tap a word that played before.":
+    "Toca una palabra si el texto, el sonido o el significado está mal. No hace falta ser rápido: también puedes tocar una palabra que ya ha sonado.",
   "Tap “Stop” when you want. Then say what is wrong with each marked word. You can correct the text, record the word, or leave it to the admin.":
     "Toca «Parar» cuando quieras. Luego di qué está mal en cada palabra marcada. Puedes corregir el texto, grabar la palabra o dejarla al administrador.",
   "At the end, confirm the other words that you heard. Only then they count as checked.":
@@ -676,8 +676,7 @@ const messages: Messages = {
     "Editar, en un mazo con sus propias notas",
   "This word is wrong": "Esta palabra está mal",
   "Pause, go on": "Pausa, continuar",
-  "Back, or move the mark to the word before":
-    "Atrás, o mover la marca a la palabra anterior",
+  "Word before": "Palabra anterior",
   "Next word": "Palabra siguiente",
   "Faster, slower": "Más rápido, más lento",
   "Always, also without shortcuts:": "Siempre, también sin atajos:",

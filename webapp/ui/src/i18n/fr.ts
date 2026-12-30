@@ -369,7 +369,7 @@ const messages: Messages = {
   Repeat: "Répéter",
   Wrong: "Faux",
   "{key} wrong": "{key} faux",
-  "{key} back, or move the mark": "{key} retour, ou déplacer la marque",
+  "{key} back": "{key} retour",
   "{key} pause": "{key} pause",
   "{key} repeat": "{key} répéter",
   "{key} {key2} speed": "{key} {key2} vitesse",
@@ -525,8 +525,8 @@ const messages: Messages = {
     "Vous ne pouvez rien casser. Chaque modification peut être annulée, et vous pouvez arrêter à tout moment.",
   "Listen to words": "Écouter des mots",
   "The words play one after the other.": "Les mots jouent l’un après l’autre.",
-  "Tap a word if the text, the sound or the meaning is wrong. You do not have to be fast: the app can move the mark to the word before.":
-    "Touchez un mot si le texte, le son ou le sens est faux. Pas besoin d’être rapide : l’application peut déplacer la marque sur le mot d’avant.",
+  "Tap a word if the text, the sound or the meaning is wrong. You do not have to be fast: you can also tap a word that played before.":
+    "Touchez un mot si le texte, le son ou le sens est faux. Pas besoin d’être rapide : vous pouvez aussi toucher un mot déjà joué.",
   "Tap “Stop” when you want. Then say what is wrong with each marked word. You can correct the text, record the word, or leave it to the admin.":
     "Touchez « Arrêter » quand vous voulez. Puis dites ce qui est faux pour chaque mot marqué. Vous pouvez corriger le texte, enregistrer le mot, ou le laisser à l’administrateur.",
   "At the end, confirm the other words that you heard. Only then they count as checked.":
@@ -673,8 +673,7 @@ const messages: Messages = {
     "Modifier, dans un paquet avec ses propres notes",
   "This word is wrong": "Ce mot est faux",
   "Pause, go on": "Pause, continuer",
-  "Back, or move the mark to the word before":
-    "Retour, ou déplacer la marque sur le mot d’avant",
+  "Word before": "Mot d’avant",
   "Next word": "Mot suivant",
   "Faster, slower": "Plus vite, plus lentement",
   "Always, also without shortcuts:": "Toujours, même sans raccourcis :",

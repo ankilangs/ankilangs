@@ -227,11 +227,7 @@ export function Listen({
       {shortcuts && (
         <div className="keys">
           <span>{rich("{key} wrong", { key: <Key action="wrong" /> })}</span>
-          <span>
-            {rich("{key} back, or move the mark", {
-              key: <Key action="back" />,
-            })}
-          </span>
+          <span>{rich("{key} back", { key: <Key action="back" /> })}</span>
           <span>{rich("{key} pause", { key: <Key action="play" /> })}</span>
           <span>{rich("{key} repeat", { key: <Key action="again" /> })}</span>
           <span>

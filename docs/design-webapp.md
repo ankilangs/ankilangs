@@ -151,7 +151,7 @@ GET    /api/export                 public: JSON, and names and hashes of the aud
 - Messages: on pages where people do the same thing many times, `<MessageLine>` has a fixed place and covers nothing, so "Undo" can stay. Other
   pages show the message at the bottom. Errors stay until the person closes them (`ui/toast.tsx`).
 - Help: the page `/help`, and `<HelpTip>`, a (?) with a short text next to what it explains.
-- Listening screen (stream): tap or click marks a word. `X` wrong, `←` back or move the mark, `Space` pause,
+- Listening screen (stream): tap or click marks a word. `X` wrong, `←` back (it never changes a mark), `Space` pause,
   `G` again. `X` in the first 0.4 s of a word counts for the word before. The next words load in advance.
 - Table (spreadsheet): draw only the visible rows. A move of the cursor redraws two cells, so it stays under 50 ms
   with 18 languages.

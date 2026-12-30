@@ -164,16 +164,21 @@ describe("marks", () => {
     expect(marks()).toEqual(["w2"]);
   });
 
-  it("back moves a new mark, and plays the word before otherwise", async () => {
+  it("back plays the word before and keeps the mark, also just after it", async () => {
     await second();
     time.wait(500);
     session.markCurrent();
     session.back();
-    expect(marks()).toEqual(["w1"]);
-    expect(player.played).toEqual(["w1", "w2"]);
-    time.wait(6000);
-    session.back();
+    expect(marks()).toEqual(["w2"]);
     expect(player.played).toEqual(["w1", "w2", "w1"]);
+  });
+
+  it("moves the mark to the word before only when the person asks", async () => {
+    await second();
+    time.wait(500);
+    session.markCurrent();
+    session.moveMark(-1); // "No, the one before"
+    expect(marks()).toEqual(["w1"]);
   });
 
   it("goes on with the same state after a reload", () => {

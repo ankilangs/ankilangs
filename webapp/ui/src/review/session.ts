@@ -62,8 +62,6 @@ const realClock: Clock = {
 };
 
 const PRELOAD = 8;
-/** "Back" moves a mark only if the mark is this new. */
-const MOVE_MS = 5000;
 
 export type Notice =
   | { kind: "marked"; word: ReviewWord; before: boolean; canMove: boolean }
@@ -79,7 +77,7 @@ export class ReviewSession {
   private dismissed = "";
   /** The marks before each change of a mark, for undo */
   private marksBefore: ReadonlySet<string>[] = [];
-  private lastMark: { index: number; at: number } | null = null;
+  private lastMark: { index: number } | null = null;
 
   constructor(
     words: ReviewWord[],
@@ -175,13 +173,8 @@ export class ReviewSession {
   repeat = (): void => this.play();
   next = (): void => this.play(this.state.get().index + 1);
 
-  /** Just after a mark, "back" moves the mark. Otherwise it plays the word before. */
-  back = (): void => {
-    const last = this.lastMark;
-    if (last && this.clock.now() - last.at < MOVE_MS && last.index > 0)
-      this.moveMark(-1);
-    else this.play(Math.max(0, this.state.get().index - 1));
-  };
+  /** Never changes a mark. Only the button in the message moves one. */
+  back = (): void => this.play(Math.max(0, this.state.get().index - 1));
 
   /** The key or button "wrong", for the word that plays. */
   markCurrent = (): void => {
@@ -196,7 +189,7 @@ export class ReviewSession {
     if (!word) return;
     if (!late && marks.has(word.id)) return this.toggleMark(target);
     this.setMark(target, true);
-    this.lastMark = { index: target, at: this.clock.now() };
+    this.lastMark = { index: target };
     this.notice({ kind: "marked", word, before: late, canMove: target > 0 });
   };
 
@@ -231,7 +224,7 @@ export class ReviewSession {
     this.setMark(last.index, false);
     this.setMark(last.index + step, true);
     this.marksBefore.pop(); // one step for a person
-    this.lastMark = { index: last.index + step, at: this.clock.now() };
+    this.lastMark = { index: last.index + step };
     this.notice({ kind: "marked", word, before: false, canMove: false });
   };
 
