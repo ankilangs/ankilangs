@@ -889,5 +889,8 @@ const messages: Messages = {
   "new IPA": "AFI nuevo",
   "checked by {people}": "revisado por {people}",
   "{n} person": { one: "{n} persona", other: "{n} personas" },
+  "Confirm the rest": "Confirmar el resto",
+  "Steps of the review": "Pasos de la revisión",
+  "Stop and correct {words}": "Parar y corregir {words}",
 };
 export default messages;

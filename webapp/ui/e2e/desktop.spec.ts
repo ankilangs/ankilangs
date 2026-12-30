@@ -832,7 +832,7 @@ test("play the audio of a card, and stay there", async ({ page }) => {
 
   // What is wrong? A is the audio, as in the table, and C says that it is right.
   await page.keyboard.press("x");
-  await page.getByRole("button", { name: "Stop", exact: true }).click();
+  await page.getByRole("button", { name: /^Stop/ }).click();
   await expect(page.getByText("What is wrong?")).toBeVisible();
   await page.keyboard.press("a");
   await expect(page.getByRole("button", { name: "Record it" })).toBeVisible();

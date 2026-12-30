@@ -30,7 +30,7 @@ test("login link → listen → mark → record → confirm", async ({ page }) =
   await second.locator(".line").tap();
   await expect(second).toHaveClass(/marked/);
   await expect(lines.nth(3)).toHaveClass(/now/, { timeout: 15_000 });
-  await page.getByRole("button", { name: "Stop", exact: true }).click();
+  await page.getByRole("button", { name: /^Stop/ }).click();
 
   await expect(page.locator(".head .word")).toHaveText(text);
   await page.getByRole("button", { name: "The sound" }).click();
@@ -69,7 +69,7 @@ test("corrections survive a lost connection and a reload", async ({
   const line = page.locator(".stream li").nth(3);
   await line.locator(".line").tap();
   const old = await wordOf(line);
-  await page.getByRole("button", { name: "Stop", exact: true }).click();
+  await page.getByRole("button", { name: /^Stop/ }).click();
   await context.setOffline(true);
   await page.getByRole("button", { name: "It does not fit" }).click();
   await page.getByLabel(/Why does it not fit/).fill("only for animals");
@@ -91,7 +91,7 @@ test("a corrected text asks for which meaning", async ({ page }) => {
   await page.getByRole("button", { name: /^Start/ }).click();
   const cielo = page.locator(".stream li", { hasText: "el cielo" });
   await cielo.locator(".line").tap();
-  await page.getByRole("button", { name: "Stop", exact: true }).click();
+  await page.getByRole("button", { name: /^Stop/ }).click();
   await page.getByRole("button", { name: "The text" }).click();
   await page.getByLabel("Correct text").fill("el paraíso");
   await page.getByRole("button", { name: "Save" }).click();
@@ -119,7 +119,7 @@ test("leave marked words to the admin, with a note", async ({ page }) => {
   await page.waitForTimeout(500);
   await page.getByRole("button", { name: "Wrong", exact: true }).click();
   await lines.nth(0).locator(".line").tap();
-  await page.getByRole("button", { name: "Stop", exact: true }).click();
+  await page.getByRole("button", { name: /^Stop/ }).click();
 
   // The message about the last mark would change it here.
   await expect(page.getByRole("button", { name: /No, th/ })).toHaveCount(0);
@@ -145,7 +145,7 @@ test("only listen, and choose the words", async ({ page }) => {
   const lines = page.locator(".stream li");
   await expect(lines.first().locator(".ipa")).toBeVisible();
   await expect(lines.nth(2)).toHaveClass(/now/, { timeout: 15_000 });
-  await page.getByRole("button", { name: "Stop", exact: true }).click();
+  await page.getByRole("button", { name: /^Stop/ }).click();
   await page.getByRole("button", { name: "No, don't confirm" }).click();
   await expect(page.getByText("Nothing to confirm.")).toBeVisible();
   await page.getByRole("button", { name: "Finish" }).click();

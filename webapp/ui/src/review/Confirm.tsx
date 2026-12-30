@@ -5,6 +5,7 @@ import { useStore } from "../lib/store";
 import type { Op, Review } from "../lib/types";
 import { toastError } from "../ui/toast";
 import { undoHandled } from "./handled";
+import { Steps } from "./Steps";
 import {
   confirmOps,
   groups,
@@ -69,6 +70,7 @@ export function Confirm({
 
   return (
     <main className="page">
+      <Steps now={3} />
       {open.length > 0 ? (
         <>
           <p className="huge">

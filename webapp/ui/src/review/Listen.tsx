@@ -1,4 +1,4 @@
-import { msg, rich, t, uiLanguage } from "../lib/i18n";
+import { msg, plural, rich, t, uiLanguage } from "../lib/i18n";
 import {
   memo,
   useCallback,
@@ -18,6 +18,7 @@ import { Key, ShortcutsButton } from "../ui/Shortcuts";
 import { useKeys, useShortcuts } from "../ui/keys";
 import { MessageLine, toast } from "../ui/toast";
 import { averageSeconds, currentSeconds, keepAwake } from "./player";
+import { Steps } from "./Steps";
 import { nextSpeed, Slider, SoundSliders } from "./SoundSettings";
 import { secondsLeft, type Options, type ReviewSession } from "./session";
 
@@ -104,9 +105,14 @@ export function Listen({
   const left = secondsLeft(state, session.options, averageSeconds());
   return (
     <div className="full">
+      <Steps now={1} />
       <header className="top">
         <button type="button" className="btn small" onClick={onFinish}>
-          {t("Stop")}
+          {marks.size
+            ? t("Stop and correct {words}", {
+                words: plural(marks.size, "word"),
+              })
+            : t("Stop")}
         </button>
         <div className="info">
           <span>

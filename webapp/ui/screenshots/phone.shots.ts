@@ -29,11 +29,13 @@ for (const language of LANGUAGES) {
     await lines.nth(3).locator(".line").tap();
     await expect(lines.nth(3)).toHaveClass(/marked/);
     await button("Pause").click();
-    // The message about the mark would cover the words.
-    await expect(page.locator(".toast")).toHaveCount(0, { timeout: 20_000 });
     await shoot(page, "app/listen/listen", language);
 
-    await button("Stop").click();
+    await page
+      .getByRole("button", {
+        name: start(language, "Stop and correct {words}"),
+      })
+      .click();
     await expect(button("The sound")).toBeVisible();
     await shoot(page, "app/listen/wrong", language);
     await button("The sound").click();

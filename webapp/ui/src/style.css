@@ -1997,3 +1997,57 @@ table.example.concepts th:first-child {
   grid-column: 1 / -1;
   font-size: 0.85rem;
 }
+/* The steps of the review */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem 0.6rem;
+  display: flex;
+  flex: none;
+  justify-content: center;
+  gap: 0.4rem 1.2rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.full > .steps {
+  background: var(--surface);
+}
+.page > .steps {
+  padding-inline: 0;
+  justify-content: flex-start;
+}
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.steps .number {
+  width: 1.4em;
+  height: 1.4em;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  font-size: 0.75rem;
+}
+.steps [aria-current] {
+  color: var(--text);
+  font-weight: 650;
+}
+.steps [aria-current] .number,
+.steps .finishedstep .number {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+@media (max-width: 480px) {
+  .steps {
+    gap: 0.7rem;
+    font-size: 0.75rem;
+  }
+  .top .btn.small {
+    max-width: 9.5rem;
+    line-height: 1.2;
+  }
+}

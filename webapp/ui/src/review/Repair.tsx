@@ -34,6 +34,7 @@ import { undoHandled } from "./handled";
 import { knownText } from "./Listen";
 import { audioPath, playSound } from "./player";
 import type { Handled, ReviewSession } from "./session";
+import { Steps } from "./Steps";
 import { SoundPanel, type Sound } from "./SoundPanel";
 
 /** The marked words, one after the other. */
@@ -62,6 +63,7 @@ export function Repair({
   const done = total - marks.size;
   return (
     <div className="full">
+      <Steps now={2} />
       <header className="top">
         <button type="button" className="btn small" onClick={onBack}>
           {t("Listen")}

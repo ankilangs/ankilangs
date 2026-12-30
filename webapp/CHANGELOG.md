@@ -15,6 +15,8 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 
 ### Changed
 
+- The review shows its three steps: listen, say what is wrong, confirm the rest. If you marked words, the button "Stop" is now "Stop and correct
+  3 words", so that you know what comes next.
 - If a checked IPA changes, people who can read IPA get the word again. Before, nobody did.
 - Cards of a deck: `Space` plays only the audio of this card, and `G` plays it again. "Play all" is gone, because it went to the next card before you could check everything.
 - New switch "Play automatically": you hear the audio when you go to a card. It is off until you switch it on.

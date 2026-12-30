@@ -890,5 +890,8 @@ const messages: Messages = {
   "new IPA": "nouvel API",
   "checked by {people}": "vérifié par {people}",
   "{n} person": { one: "{n} personne", other: "{n} personnes" },
+  "Confirm the rest": "Confirmer le reste",
+  "Steps of the review": "Étapes de la vérification",
+  "Stop and correct {words}": "Arrêter et corriger {words}",
 };
 export default messages;

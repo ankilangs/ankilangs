@@ -14,6 +14,7 @@ import { Confirm } from "./Confirm";
 import { Listen } from "./Listen";
 import { player, stopSound, unlockSound } from "./player";
 import { Repair } from "./Repair";
+import { Steps } from "./Steps";
 import {
   DEFAULTS,
   filterWords,
@@ -375,6 +376,7 @@ function Start({
                     "The words play one after the other. Tap a word when something is wrong. You can stop at any time.",
                   )}
             </p>
+            <Steps now={0} />
             <button
               type="button"
               className="btn primary large"

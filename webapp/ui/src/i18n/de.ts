@@ -893,5 +893,8 @@ const messages: Messages = {
   "new IPA": "neues IPA",
   "checked by {people}": "von {people} geprüft",
   "{n} person": { one: "{n} Person", other: "{n} Personen" },
+  "Confirm the rest": "Den Rest bestätigen",
+  "Steps of the review": "Schritte der Prüfung",
+  "Stop and correct {words}": "Stopp und {words} korrigieren",
 };
 export default messages;
