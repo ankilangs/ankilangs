@@ -294,16 +294,18 @@ function announce(session: ReviewSession, notice: Notice): void {
     return toast(t("Not marked any more: {text}", { text: notice.word.text }));
   const { word, before, canMove } = notice;
   if (before)
-    toast(t("Marked the word before: {text}", { text: word.text }), [
-      t("No, this one"),
-      () => session.moveMark(1),
-    ]);
+    toast(
+      t("Marked the word before: {text}", { text: word.text }),
+      [t("No, this one"), () => session.moveMark(1)],
+      false,
+    );
   else
     toast(
       t("Marked: {text}", { text: word.text }),
       canMove
         ? [t("No, the one before"), () => session.moveMark(-1)]
         : undefined,
+      false,
     );
 }
 

@@ -110,7 +110,7 @@ export function Listen({
     toast(session.redoMark() ? t("Mark is back") : t("Nothing to redo here."));
   const undo = () =>
     session.undoMark()
-      ? toast(t("Mark undone"), [t("Redo"), redo])
+      ? toast(t("Mark undone"), [t("Redo"), redo], false)
       : toast(t("No mark to undo here."));
   useKeys({
     wrong: session.markCurrent,

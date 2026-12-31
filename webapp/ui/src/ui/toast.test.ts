@@ -61,6 +61,16 @@ test("after a short message, the last undo is there again", () => {
   vi.useRealTimers();
 });
 
+test("a button for the next moment goes away too", () => {
+  vi.useFakeTimers();
+  toast("Marked: a", ["No, the one before", () => undefined], false);
+  vi.advanceTimersByTime(4900);
+  expect(text()).toBe("Marked: a");
+  vi.advanceTimersByTime(200);
+  expect(message.get()).toBeNull();
+  vi.useRealTimers();
+});
+
 test("two clicks on the button undo only one change", async () => {
   change("a");
   change("b");

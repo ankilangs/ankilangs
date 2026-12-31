@@ -28,11 +28,18 @@ const lines = new Store(0);
 const SHOWN_MS = 5000;
 let timer: ReturnType<typeof setTimeout> | undefined;
 
-/** Says what happened. After a message without a button, the last "Undo" comes back. */
-export function toast(text: string, action?: Message["action"]): void {
+/**
+ * Says what happened. Without a button it goes away soon, and the last "Undo" comes back.
+ * `stays`: false, if the button is only for the next moment.
+ */
+export function toast(
+  text: string,
+  action?: Message["action"],
+  stays = !!action,
+): void {
   clearTimeout(timer);
   message.set({ text, action });
-  if (!action) timer = setTimeout(showLast, SHOWN_MS);
+  if (!stays) timer = setTimeout(showLast, SHOWN_MS);
 }
 function showLast(): void {
   const last = undoable.at(-1);
