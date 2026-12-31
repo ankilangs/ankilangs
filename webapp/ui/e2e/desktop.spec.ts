@@ -1146,3 +1146,22 @@ test("the way back to the current word", async ({ page }) => {
   await expect(button).toBeHidden();
   await expect(now).toBeInViewport();
 });
+
+test("a dropdown works with the keyboard", async ({ page }) => {
+  await signIn(page, info().reviewers[8]!, true);
+  await page.goto("/changes");
+  const what = page.getByRole("combobox", { name: "What" });
+  await what.focus();
+  await page.keyboard.press("Space");
+  const options = what.getByRole("option");
+  await expect(options.first()).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(options.nth(1)).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(what).toHaveValue("changes");
+  await expect(what).toBeFocused();
+  await page.keyboard.press("Space");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Escape"); // no change
+  await expect(what).toHaveValue("changes");
+});
