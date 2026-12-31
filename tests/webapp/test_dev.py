@@ -1,11 +1,13 @@
 """`make dev`: data and users for tests on one computer."""
 
+import sqlite3
+
 import pytest
 from fastapi.testclient import TestClient
 
 from al_tools import data_files
 from tests.webapp.conftest import URL, small_data, token_of
-from webapp.dev import prepare
+from webapp.dev import FEEDBACK, prepare
 from webapp.server.app import create_app
 from webapp.server.config import Config
 
@@ -61,6 +63,24 @@ def test_second_start_keeps_data_and_warns_about_new_source(tmp_path, source):
 def test_other_data_gets_no_test_users(tmp_path, server, admin):
     server.store.conn.close()
     assert _links(prepare(server.config.data_dir)).keys() == {"Ada"}
+
+
+def test_feedback_examples_come_once(tmp_path, source):
+    folder = tmp_path / "dev"
+    http = _browser(folder, _links(prepare(folder, source=source))["Ada"])
+    messages = http.get("/api/feedback").json()
+    assert len(messages) == len(FEEDBACK)
+    assert [m["at"] for m in messages] == sorted((m["at"] for m in messages))[::-1]
+    http.post("/api/feedback/delete", json={"ids": [m["id"] for m in messages]})
+    http = _browser(folder, _links(prepare(folder, source=source))["Ada"])
+    assert http.get("/api/feedback").json() == []
+
+
+def test_other_data_gets_no_feedback(server):
+    server.store.conn.close()
+    prepare(server.config.data_dir)
+    rows = sqlite3.connect(server.config.data_dir / "ankilangs.sqlite")
+    assert rows.execute("SELECT count(*) FROM feedback").fetchone() == (0,)
 
 
 def test_never_deletes_a_folder_with_other_files(tmp_path, source):
