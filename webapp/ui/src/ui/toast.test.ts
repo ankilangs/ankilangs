@@ -4,6 +4,7 @@ import {
   clearMessages,
   message,
   problems,
+  redoLast,
   toast,
   toastError,
   toastUndo,
@@ -13,13 +14,19 @@ import {
 const text = () => message.get()?.text;
 const done = () => new Promise((r) => setTimeout(r));
 let undone: string[];
+let redone: string[];
 const change = (name: string) =>
-  toastUndo(name, () => Promise.resolve(undone.push(name)));
+  toastUndo(
+    name,
+    () => Promise.resolve(undone.push(name)),
+    () => Promise.resolve(redone.push(name)),
+  );
 
 beforeEach(() => {
   clearMessages();
   problems.set([]);
   undone = [];
+  redone = [];
 });
 
 test("only the last message shows", () => {
@@ -64,6 +71,31 @@ test("two clicks on the button undo only one change", async () => {
   expect(undone).toEqual(["b"]);
 });
 
+test("redo goes forward step by step, until there is a new change", async () => {
+  change("a");
+  change("b");
+  undoLast();
+  await done();
+  message.get()!.action![1](); // the button "Redo"
+  await done();
+  expect(redone).toEqual(["b"]);
+  expect(text()).toBe("b");
+  undoLast();
+  await done();
+  undoLast();
+  await done();
+  redoLast();
+  await done();
+  redoLast();
+  await done();
+  expect(redone).toEqual(["b", "a", "b"]);
+  undoLast();
+  await done();
+  change("c");
+  redoLast();
+  expect(text()).toMatch(/^Nothing to redo/);
+});
+
 test("after another page, there is nothing to undo", () => {
   change("a");
   clearMessages();
@@ -73,10 +105,14 @@ test("after another page, there is nothing to undo", () => {
 
 test("without a connection, the undo is still possible", async () => {
   let online = false;
-  toastUndo("a", () => {
-    if (!online) return Promise.reject(new OfflineError());
-    return Promise.resolve(undone.push("a"));
-  });
+  toastUndo(
+    "a",
+    () => {
+      if (!online) return Promise.reject(new OfflineError());
+      return Promise.resolve(undone.push("a"));
+    },
+    () => Promise.resolve(),
+  );
   undoLast();
   await done();
   expect(problems.get()).toHaveLength(1);

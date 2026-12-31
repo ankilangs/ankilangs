@@ -28,7 +28,7 @@ import { Dialog } from "../ui/Dialog";
 import { Frame } from "../ui/Frame";
 import { Key } from "../ui/Shortcuts";
 import { HelpTip } from "../ui/HelpTip";
-import { MessageLine, undoLast } from "../ui/toast";
+import { MessageLine, redoLast, undoLast } from "../ui/toast";
 import {
   useGridKeys,
   useKeys,
@@ -142,11 +142,11 @@ export default function TablePage() {
   useKeys(
     {
       search: () => search.current?.select(),
-      ...(account && { undo: undoLast }),
+      ...(account && { undo: undoLast, redo: redoLast }),
     },
     !concept,
   );
-  useKeys({ close, undo: undoLast }, !!concept);
+  useKeys({ close, undo: undoLast, redo: redoLast }, !!concept);
 
   return (
     <Page full keys="table">

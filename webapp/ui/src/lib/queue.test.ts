@@ -160,8 +160,8 @@ describe("queue", () => {
     queue.add(change("one"));
     queue.add(change("two"));
     await queue.flush();
-    expect(queue.takeBack("two")).toBe(true);
-    expect(queue.takeBack("two")).toBe(false);
+    expect(queue.takeBack("two")?.id).toBe("two");
+    expect(queue.takeBack("two")).toBeNull();
     expect(queue.state.get().waiting.map((c) => c.id)).toEqual(["one"]);
   });
 });

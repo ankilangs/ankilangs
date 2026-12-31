@@ -94,14 +94,14 @@ export class Queue {
     void this.storage.remove(id).catch(() => undefined);
   }
 
-  /** Takes back a change that is not sent yet. */
-  takeBack(id: string): boolean {
+  /** Takes back a change that is not sent yet, and gives it back. */
+  takeBack(id: string): Change | null {
     const { waiting } = this.state.get();
     const index = waiting.findIndex((c) => c.id === id);
-    if (index < 0 || (index === 0 && this.running)) return false;
+    if (index < 0 || (index === 0 && this.running)) return null;
     this.patch(() => ({ waiting: waiting.filter((c) => c.id !== id) }));
     void this.storage.remove(id).catch(() => undefined);
-    return true;
+    return waiting[index] ?? null;
   }
 
   /** Resolves when everything is sent, refused, or there is no connection. */

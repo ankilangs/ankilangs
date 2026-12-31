@@ -297,10 +297,31 @@ describe("the summary at the end", () => {
     expect(heard()).toEqual([]);
     expect(session.state.get().handled).toHaveLength(1);
 
-    session.restore(changes);
+    const again = session.restore(changes);
     expect(marks()).toEqual(["w1"]);
     expect(heard()).toEqual(["w1"]);
     expect(session.state.get().handled).toEqual([]);
+
+    again();
+    expect(marks()).toEqual([]);
+    expect(heard()).toEqual([]);
+    expect(session.state.get().handled).toMatchObject([{ result: "sent" }]);
+    session.restore(changes); // and back once more
+    expect(marks()).toEqual(["w1"]);
+  });
+
+  it("brings back a mark that somebody took back, until there is a new mark", () => {
+    session.toggleMark(0);
+    session.toggleMark(1);
+    session.undoMark();
+    session.undoMark();
+    expect(marks()).toEqual([]);
+    expect(session.redoMark()).toBe(true);
+    expect(marks()).toEqual(["w1"]);
+    session.toggleMark(2);
+    expect(session.redoMark()).toBe(false);
+    session.undoMark();
+    expect(marks()).toEqual(["w1"]);
   });
 
   it("brings back a mark that was a mistake", async () => {

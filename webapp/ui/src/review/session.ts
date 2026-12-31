@@ -77,6 +77,8 @@ export class ReviewSession {
   private dismissed = "";
   /** The marks before each change of a mark, for undo */
   private marksBefore: ReadonlySet<string>[] = [];
+  /** The marks that somebody took back, for redo */
+  private marksAfter: ReadonlySet<string>[] = [];
   private lastMark: { index: number } | null = null;
 
   constructor(
@@ -216,6 +218,21 @@ export class ReviewSession {
   undoMark = (): boolean => {
     const marks = this.marksBefore.pop();
     if (!marks) return false;
+    this.marksAfter.push(this.state.get().marks);
+    this.lastMark = null;
+    this.patch({ marks });
+    return true;
+  };
+
+  get canRedoMark(): boolean {
+    return this.marksAfter.length > 0;
+  }
+
+  /** False if there is nothing to redo. */
+  redoMark = (): boolean => {
+    const marks = this.marksAfter.pop();
+    if (!marks) return false;
+    this.marksBefore.push(this.state.get().marks);
     this.lastMark = null;
     this.patch({ marks });
     return true;
@@ -238,6 +255,7 @@ export class ReviewSession {
     const marks = new Set(this.state.get().marks);
     marks.delete(word.id);
     this.marksBefore = []; // as in `done`
+    this.marksAfter = [];
     this.patch({
       marks,
       handled: [
@@ -262,6 +280,7 @@ export class ReviewSession {
     const gone = new Set(ids);
     const { heard, marks, handled } = this.state.get();
     this.marksBefore = []; // they could bring back a mark that is finished
+    this.marksAfter = [];
     this.patch({
       heard: new Set([...heard].filter((id) => !gone.has(id))),
       marks: new Set([...marks].filter((id) => !gone.has(id))),
@@ -310,10 +329,12 @@ export class ReviewSession {
     });
   };
 
-  /** After the undo of a repair, the word is marked again. */
-  restore = (changes: string[]): void => {
+  /** After the undo of a repair, the word is marked again. The result does the repair again. */
+  restore = (changes: string[]): (() => void) => {
     const all = this.state.get().handled;
     const back = all.filter((h) => h.changes === changes);
+    const ids = new Set(back.map((h) => h.word.id));
+    const corrected = this.state.get().words.filter((w) => ids.has(w.id));
     for (const { word } of back) this.update(word.id, word);
     const { marks, heard } = this.state.get();
     const wasHeard = back.filter((h) => h.heard);
@@ -322,6 +343,12 @@ export class ReviewSession {
       marks: new Set([...marks, ...back.map((h) => h.word.id)]),
       heard: new Set([...heard, ...wasHeard.map((h) => h.word.id)]),
     });
+    return () => {
+      for (const word of corrected) this.update(word.id, word);
+      for (const h of back)
+        if (h.result === "right") this.right(h.word, changes);
+        else this.handle([h.word], h.result, changes);
+    };
   };
 
   get progress(): Progress {
@@ -337,6 +364,7 @@ export class ReviewSession {
     const word = this.state.get().words[index];
     if (!word) return;
     this.marksBefore.push(this.state.get().marks);
+    this.marksAfter = [];
     const marks = new Set(this.state.get().marks);
     if (on) marks.add(word.id);
     else marks.delete(word.id);

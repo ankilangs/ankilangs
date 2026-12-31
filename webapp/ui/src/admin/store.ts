@@ -6,6 +6,7 @@ import {
   currentSettings,
   queue,
   session,
+  redoChange,
   undoChange,
 } from "../lib/app";
 import { Store } from "../lib/store";
@@ -85,5 +86,9 @@ export function useTableData(): void {
 export function edit(title: string, ops: Op[], files?: Record<number, Blob>) {
   for (const op of ops) rows.set((old) => old && applyLocally(old, op));
   const id = change(title, ops, { files });
-  toastUndo(tx(title), () => undoChange(id).finally(() => void loadTable()));
+  toastUndo(
+    tx(title),
+    () => undoChange(id).finally(() => void loadTable()),
+    () => redoChange(id).finally(() => void loadTable()),
+  );
 }

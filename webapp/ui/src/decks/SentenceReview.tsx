@@ -16,6 +16,7 @@ import {
   languageName,
   queue,
   textIn,
+  redoChange,
   undoChange,
   useAccount,
 } from "../lib/app";
@@ -38,7 +39,13 @@ import { Icon } from "../ui/Icon";
 import { IpaKeys } from "../ui/IpaKeys";
 import { Key } from "../ui/Shortcuts";
 import { useKeys } from "../ui/keys";
-import { MessageLine, toastError, toastUndo, undoLast } from "../ui/toast";
+import {
+  MessageLine,
+  toastError,
+  redoLast,
+  toastUndo,
+  undoLast,
+} from "../ui/toast";
 import { CardPreview } from "./CardPreview";
 import { CardSoundButtons, useCardSound } from "./CardSound";
 import {
@@ -154,12 +161,16 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
   const send: Send = (title, ops, files) => {
     const id = change(title, ops, { files });
     const back = note?.id;
-    toastUndo(tx(title), async () => {
-      await undoChange(id);
-      setConfirmed(new Set());
-      if (back) setCurrent(back);
-      await load();
-    });
+    toastUndo(
+      tx(title),
+      async () => {
+        await undoChange(id);
+        setConfirmed(new Set());
+        if (back) setCurrent(back);
+        await load();
+      },
+      () => redoChange(id).then(load),
+    );
     void load();
     return id;
   };
@@ -189,6 +200,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
     back: () => select(index - 1),
     search: () => search.current?.select(),
     undo: undoLast,
+    redo: redoLast,
   });
 
   if (problem && !cards)

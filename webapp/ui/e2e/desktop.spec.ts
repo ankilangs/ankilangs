@@ -1047,6 +1047,16 @@ test("the review: undo at each step, and two columns", async ({ page }) => {
   await undo.click();
   await expect(line).not.toHaveClass(/marked/);
   await expect(undo).toBeDisabled();
+  await page
+    .locator(".transport")
+    .getByRole("button", { name: "Redo" })
+    .click();
+  await expect(line).toHaveClass(/marked/);
+  await page.keyboard.press("Control+z"); // also without shortcuts
+  await expect(line).not.toHaveClass(/marked/);
+  await page.keyboard.press("Control+Shift+z");
+  await expect(line).toHaveClass(/marked/);
+  await page.keyboard.press("Control+z");
   await line.locator(".line").click();
   await expect(page.locator(".stream li").nth(1)).toHaveClass(/now/, {
     timeout: 15_000,
@@ -1070,6 +1080,10 @@ test("the review: undo at each step, and two columns", async ({ page }) => {
   await expect(page.getByText(/^Thank you!/)).toBeVisible();
   await saved(page);
   await undo.click();
+  await expect(confirm).toBeVisible();
+  await page.getByRole("button", { name: "Redo" }).click();
+  await expect(page.getByText(/^Thank you!/)).toBeVisible();
+  await undo.click(); // the server can undo it a second time
   await expect(confirm).toBeVisible();
   await saved(page);
   const words = await page.request.get("/api/changes");

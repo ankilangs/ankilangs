@@ -974,5 +974,9 @@ const messages: Messages = {
   "Drag to change the width. Double-click to reset it.":
     "Faites glisser pour changer la largeur. Double-cliquez pour la réinitialiser.",
   "Card size": "Taille des cartes",
+  Redo: "Rétablir",
+  "Nothing to redo here.": "Rien à rétablir ici.",
+  "Mark is back": "La marque est de retour",
+  "Redo what you took back": "Rétablir ce que vous avez annulé",
 };
 export default messages;

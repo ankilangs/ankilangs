@@ -11,6 +11,7 @@ interface Message {
 interface Undoable {
   text: string;
   undo: () => Promise<unknown>;
+  redo: () => Promise<unknown>;
 }
 
 /** Only what happened last. It has a fixed place on the page, so it can stay and covers nothing. */
@@ -19,6 +20,8 @@ export const message = new Store<Message | null>(null);
 export const problems = new Store<string[]>([]);
 /** What the key U takes back, the newest is last. Only for this page. */
 const undoable: Undoable[] = [];
+/** What somebody took back, the newest is last. A new change makes it empty. */
+const redoable: Undoable[] = [];
 /** How many `MessageLine` are on the page now */
 const lines = new Store(0);
 
@@ -44,10 +47,15 @@ export const toastError = (error: unknown): void => {
   problems.set((all) => [...all.filter((x) => x !== text), text]);
 };
 
-/** Says what happened. The button and the key U take it back. */
-export function toastUndo(text: string, undo: Undoable["undo"]): void {
-  const entry = { text, undo };
+/** Says what happened. The button and the key U take it back, and `redo` does it again. */
+export function toastUndo(
+  text: string,
+  undo: Undoable["undo"],
+  redo: Undoable["redo"],
+): void {
+  const entry = { text, undo, redo };
   undoable.push(entry);
+  redoable.length = 0;
   offer(entry);
 }
 
@@ -57,11 +65,35 @@ async function takeBack(entry: Undoable): Promise<void> {
   undoable.splice(index, 1);
   try {
     await entry.undo();
-    toast(t("Undone: {title}", { title: entry.text }));
+    redoable.push(entry);
+    toast(t("Undone: {title}", { title: entry.text }), [
+      t("Redo"),
+      () => void doAgain(entry),
+    ]);
   } catch (error) {
     if (error instanceof OfflineError) undoable.splice(index, 0, entry);
     toastError(error);
   }
+}
+
+async function doAgain(entry: Undoable): Promise<void> {
+  const index = redoable.indexOf(entry);
+  if (index < 0) return; // a second click
+  redoable.splice(index, 1);
+  try {
+    await entry.redo();
+    undoable.push(entry);
+    offer(entry);
+  } catch (error) {
+    if (error instanceof OfflineError) redoable.splice(index, 0, entry);
+    toastError(error);
+  }
+}
+
+export function redoLast(): void {
+  const last = redoable.at(-1);
+  if (last) void doAgain(last);
+  else toast(t("Nothing to redo here."));
 }
 
 /** For the key U. Again: the change before it. */
@@ -76,6 +108,7 @@ export function clearMessages(): void {
   clearTimeout(timer);
   message.set(null);
   undoable.length = 0;
+  redoable.length = 0;
 }
 
 function MessageText({ text, action }: Message) {

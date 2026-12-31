@@ -106,8 +106,12 @@ export function Listen({
   };
   const changeSpeed = (direction: 1 | -1) =>
     onOptions({ speed: nextSpeed(session.options.speed, direction) });
+  const redo = () =>
+    toast(session.redoMark() ? t("Mark is back") : t("Nothing to redo here."));
   const undo = () =>
-    toast(session.undoMark() ? t("Mark undone") : t("No mark to undo here."));
+    session.undoMark()
+      ? toast(t("Mark undone"), [t("Redo"), redo])
+      : toast(t("No mark to undo here."));
   useKeys({
     wrong: session.markCurrent,
     play: session.toggle,
@@ -117,6 +121,7 @@ export function Listen({
     faster: () => changeSpeed(1),
     slower: () => changeSpeed(-1),
     undo,
+    redo,
   });
   const playFrom = useCallback(
     (i: number) => {
@@ -228,6 +233,14 @@ export function Listen({
               shortcut="undo"
               disabled={!session.canUndoMark}
               onClick={undo}
+            />
+            <IconButton
+              icon="redo"
+              label={t("Redo")}
+              shortcut="redo"
+              className="notphone"
+              disabled={!session.canRedoMark}
+              onClick={redo}
             />
             <IconButton
               icon="back"

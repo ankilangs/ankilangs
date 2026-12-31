@@ -38,6 +38,7 @@ const KEY_GROUPS: Record<KeyGroup, [title: string, rows: Row[]]> = {
       ["edit", msg("Edit, in a deck with its own notes"), 1],
       ["search", msg("Search")],
       ["undo", msg("Undo your last change"), 1],
+      ["redo", msg("Redo what you took back"), 1],
     ],
   ],
   listen: [
@@ -50,6 +51,7 @@ const KEY_GROUPS: Record<KeyGroup, [title: string, rows: Row[]]> = {
       ["next", msg("Next word"), 1],
       [["faster", "slower"], msg("Faster, slower"), 1],
       ["undo", msg("Undo your last mark or change"), 1],
+      ["redo", msg("Redo what you took back"), 1],
     ],
   ],
   // The texts of keys for admins are in English, like their pages.
@@ -66,6 +68,7 @@ const KEY_GROUPS: Record<KeyGroup, [title: string, rows: Row[]]> = {
       ["next", "Go to the next mark of the to-do list", 2],
       ["search", msg("Search")],
       ["undo", msg("Undo your last change"), 1],
+      ["redo", msg("Redo what you took back"), 1],
     ],
   ],
   changes: [
@@ -78,6 +81,7 @@ const KEY_GROUPS: Record<KeyGroup, [title: string, rows: Row[]]> = {
       ["wrong", msg("Undo this change, after a question"), 1],
       ["right", "Mark this and all older changes as read", 2],
       ["undo", msg("Undo your last change"), 1],
+      ["redo", msg("Redo what you took back"), 1],
     ],
   ],
 };

@@ -27,10 +27,10 @@ import {
   clearMessages,
   MessageLine,
   toastError,
-  toastUndo,
+  redoLast,
   undoLast,
 } from "../ui/toast";
-import { undoHandled } from "./handled";
+import { offerUndo } from "./handled";
 import { knownText } from "./Listen";
 import { audioPath, playSound } from "./player";
 import type { Handled, ReviewSession } from "./session";
@@ -58,7 +58,7 @@ export function Repair({
   }, [nothingLeft, onFinish]);
   // The next page has its own list to undo this.
   useEffect(() => clearMessages, []);
-  useKeys({ undo: undoLast });
+  useKeys({ undo: undoLast, redo: redoLast });
   if (!word) return null;
   const done = total - marks.size;
   return (
@@ -130,7 +130,7 @@ function RepairWord({
   const finish = (text: string, result: Handled["result"] = "corrected") => {
     const ids = [...changes.current];
     session.handle([original], result, ids);
-    toastUndo(`${original.text}: ${text}`, () => undoHandled(session, ids));
+    offerUndo(session, `${original.text}: ${text}`, ids);
   };
   /** One tap is enough: the text is optional. */
   const report = (kind: IssueNote, text = "") => {
@@ -206,8 +206,10 @@ function RepairWord({
     if (target === "right") {
       const none: string[] = [];
       session.right(original, none);
-      toastUndo(t("Not marked any more: {text}", { text: original.text }), () =>
-        undoHandled(session, none),
+      offerUndo(
+        session,
+        t("Not marked any more: {text}", { text: original.text }),
+        none,
       );
     } else if (target === "text" || target === "ipa" || target === "sound")
       setPanel(target);

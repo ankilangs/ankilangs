@@ -181,9 +181,12 @@ action, not a key, so a page cannot have its own keys. A test refuses a key with
 | `R` `Enter` | Record, use it | Everywhere with a recorder |
 | `E` | Edit | Cards with their own notes |
 | `O` | Open the concept or card | Table, changes |
-| `U` | Undo your last change on this page. Again: the one before | Listen, cards, correction, table, changes |
+| `U` `Ctrl+Z` | Undo your last change on this page. Again: the one before | Listen, cards, correction, table, changes |
+| `Y` `Ctrl+Shift+Z` `Ctrl+Y` | Redo what you took back | The same |
 | `/` | Search | Decks, cards, table |
 | `?` `Ctrl+K` `Esc` | List of the keys, go to a page (admins), close | Everywhere |
+
+`Esc` and the keys with `Ctrl` for undo and redo work also if the shortcuts are off: they are usual, and nobody presses them by accident.
 
 For a new shortcut:
 

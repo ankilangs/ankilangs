@@ -9,6 +9,7 @@ import {
   languageName,
   queue,
   textIn,
+  redoChange,
   undoChange,
   useAccount,
   useConceptDecks,
@@ -23,7 +24,13 @@ import { HelpTip } from "../ui/HelpTip";
 import { Icon } from "../ui/Icon";
 import { Key } from "../ui/Shortcuts";
 import { useKeys } from "../ui/keys";
-import { MessageLine, toastError, toastUndo, undoLast } from "../ui/toast";
+import {
+  MessageLine,
+  toastError,
+  redoLast,
+  toastUndo,
+  undoLast,
+} from "../ui/toast";
 import { AddWord } from "./AddWord";
 import { CardPreview } from "./CardPreview";
 import { CardSoundButtons, useCardSound } from "./CardSound";
@@ -140,7 +147,11 @@ export default function DeckReview({ deckId }: { deckId: string }) {
   };
   const send = (title: string, ops: Op[]) => {
     const id = change(title, ops);
-    toastUndo(tx(title), () => undoChange(id).then(load));
+    toastUndo(
+      tx(title),
+      () => undoChange(id).then(load),
+      () => redoChange(id).then(load),
+    );
     void load();
     return id;
   };
@@ -161,12 +172,20 @@ export default function DeckReview({ deckId }: { deckId: string }) {
       ]);
       setConfirmed((all) => new Set([...all, content]));
       const back = keyOf(note);
-      toastUndo(tx(title), async () => {
-        await undoChange(id);
-        setConfirmed((all) => new Set([...all].filter((c) => c !== content)));
-        setCurrent(back);
-        await load();
-      });
+      toastUndo(
+        tx(title),
+        async () => {
+          await undoChange(id);
+          setConfirmed((all) => new Set([...all].filter((c) => c !== content)));
+          setCurrent(back);
+          await load();
+        },
+        async () => {
+          await redoChange(id);
+          setConfirmed((all) => new Set([...all, content]));
+          await load();
+        },
+      );
     }
     // At the end, go back to the cards that are still open.
     const next =
@@ -198,6 +217,7 @@ export default function DeckReview({ deckId }: { deckId: string }) {
     back: () => select(index - 1),
     search: () => search.current?.select(),
     undo: undoLast,
+    redo: redoLast,
   });
 
   if (problem && !cards)

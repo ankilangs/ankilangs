@@ -93,11 +93,28 @@ export function change(
   return id;
 }
 
+/** For `redoChange`: a change that was never sent, or the ID of its undo on the server */
+const undone = new Map<string, Change | string>();
+
 /** Takes the change back if it still waits, or undoes it on the server. */
 export async function undoChange(id: string): Promise<void> {
-  if (queue.takeBack(id)) return;
+  const waiting = queue.takeBack(id);
+  if (waiting) return void undone.set(id, waiting);
   await queue.flush();
-  await post(`/api/changes/${id}/undo`, { id: newId() });
+  const undo = newId();
+  await post(`/api/changes/${id}/undo`, { id: undo });
+  undone.set(id, undo);
+}
+
+/** After `undoChange`. The change counts again, so another undo with the same ID works. */
+export async function redoChange(id: string): Promise<void> {
+  const found = undone.get(id);
+  if (!found) return;
+  if (typeof found === "string") {
+    await queue.flush();
+    await post(`/api/changes/${found}/undo`, { id: newId() });
+  } else queue.add(found);
+  undone.delete(id);
 }
 
 const DEVICE = "settings";

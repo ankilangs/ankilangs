@@ -30,7 +30,8 @@ export const KEYS = {
   accept: ["Enter"],
   edit: ["e"],
   open: ["o"],
-  undo: ["u"],
+  undo: ["u", "Ctrl+z"],
+  redo: ["y", "Ctrl+Shift+z", "Ctrl+y"],
   search: ["/"],
   help: ["?"],
   palette: ["Ctrl+k"],
@@ -49,6 +50,9 @@ const NAMES: Record<string, string> = {
   ArrowLeft: "←",
   "-": "−",
   "Ctrl+k": "Ctrl K",
+  "Ctrl+z": "Ctrl Z",
+  "Ctrl+Shift+z": "Ctrl Shift Z",
+  "Ctrl+y": "Ctrl Y",
   Escape: "Esc",
 };
 /** What a person reads. `inTable`: the arrows move there, and are no shortcuts. */
@@ -78,6 +82,8 @@ interface Layer {
   find: (key: string) => Handler | undefined;
   always: boolean;
 }
+/** Usual in all programs, and nobody presses them by accident. So they work also without shortcuts. */
+const USUAL = new Set(["Escape", "Ctrl+z", "Ctrl+Shift+z", "Ctrl+y"]);
 /** The newest is last, and comes first: a recorder that opens on a card gets the key, not the card. */
 const layers: Layer[] = [];
 
@@ -91,14 +97,16 @@ function onKey(event: KeyboardEvent): void {
     return;
   let key = event.key === " " ? "Space" : event.key;
   if (key.length === 1) key = key.toLowerCase();
-  if (control) key = `Ctrl+${key}`;
+  if (control) key = `Ctrl+${event.shiftKey ? "Shift+" : ""}${key}`;
+  // In a field, these keys are for its text.
+  if (isTyping(event.target) && USUAL.has(key)) return;
   const hasFocus =
     event.target instanceof HTMLElement &&
     event.target.matches("button, a, summary, input, [role=button]");
   // These keys belong to the button that has the focus.
   if (hasFocus && (key === "Space" || key === "Enter")) return;
   if (event.repeat && !/^Arrow|^[jk]$/.test(key)) return;
-  const on = areOn() || key === "Escape";
+  const on = areOn() || USUAL.has(key);
   const handler = layers
     .filter((layer) => on || layer.always)
     .map((layer) => layer.find(key))

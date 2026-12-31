@@ -1,6 +1,6 @@
 import { plural, rich, t } from "../lib/i18n";
 import { useEffect, useState } from "react";
-import { change, textIn, undoChange, useAccount } from "../lib/app";
+import { change, textIn, redoChange, undoChange, useAccount } from "../lib/app";
 import { useStore } from "../lib/store";
 import type { Op, Review } from "../lib/types";
 import { HelpTip } from "../ui/HelpTip";
@@ -8,11 +8,11 @@ import { useKeys } from "../ui/keys";
 import {
   clearMessages,
   MessageLine,
-  toastError,
+  redoLast,
   toastUndo,
   undoLast,
 } from "../ui/toast";
-import { undoHandled } from "./handled";
+import { offerUndo } from "./handled";
 import { Steps } from "./Steps";
 import {
   confirmOps,
@@ -50,7 +50,7 @@ export function Confirm({
 
   const fixed = handled.filter((h) => h.result !== "right");
   useEffect(() => clearMessages, []);
-  useKeys({ undo: undoLast });
+  useKeys({ undo: undoLast, redo: redoLast });
 
   const confirm = () => {
     const changes: string[] = [];
@@ -66,9 +66,14 @@ export function Confirm({
     toastUndo(
       t("{count} confirmed", { count: plural(ids.length, "word") }),
       async () => {
-        for (const id of changes.reverse()) await undoChange(id);
+        for (const id of [...changes].reverse()) await undoChange(id);
         session.bringBack(ids);
         setConfirmed((n) => n - ids.length);
+      },
+      async () => {
+        for (const id of changes) await redoChange(id);
+        session.done(ids);
+        setConfirmed((n) => n + ids.length);
       },
     );
   };
@@ -92,14 +97,17 @@ export function Confirm({
     toastUndo(
       t("{count} not confirmed", { count: plural(ids.length, "word") }),
       () => Promise.resolve(session.bringBack(ids)),
+      () => Promise.resolve(session.dismiss(ids)),
     );
   };
   const removeMarks = () => {
     const ids = marked.map((w) => w.id);
     const wasHeard = ids.filter((id) => heard.has(id));
     session.dismiss(ids);
-    toastUndo(t("Marks removed"), () =>
-      Promise.resolve(session.bringBack(wasHeard, ids)),
+    toastUndo(
+      t("Marks removed"),
+      () => Promise.resolve(session.bringBack(wasHeard, ids)),
+      () => Promise.resolve(session.dismiss(ids)),
     );
   };
 
@@ -257,9 +265,10 @@ function Finished({
               type="button"
               className="btn small"
               aria-label={t("Undo: {change}", { change: word.text })}
-              onClick={() =>
-                void undoHandled(session, changes).catch(toastError)
-              }
+              onClick={() => {
+                offerUndo(session, word.text, changes);
+                undoLast();
+              }}
             >
               {t("Undo")}
             </button>

@@ -32,6 +32,7 @@ import {
   MessageLine,
   toast,
   toastError,
+  redoLast,
   toastUndo,
   undoLast,
 } from "../ui/toast";
@@ -321,10 +322,17 @@ export default function ChangesPage() {
   const markRead = (upTo: number) => {
     saveSettings({ changes_read: upTo });
     turn([0]);
-    toastUndo("Marked as read", () => {
-      saveSettings({ changes_read: read });
-      return Promise.resolve();
-    });
+    toastUndo(
+      "Marked as read",
+      () => {
+        saveSettings({ changes_read: read });
+        return Promise.resolve();
+      },
+      () => {
+        saveSettings({ changes_read: upTo });
+        return Promise.resolve();
+      },
+    );
   };
   const askUndo = async (c: Listed) => {
     const answer = await ask(
@@ -342,6 +350,7 @@ export default function ChangesPage() {
     next: () => select(index + (current ? 1 : 0)),
     back: () => select(index - 1),
     undo: undoLast,
+    redo: redoLast,
     open: () => {
       if (item?.kind === "checks") return toggle(item.key);
       const to = item?.lines.find((l) => l.to)?.to;
