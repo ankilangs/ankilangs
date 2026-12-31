@@ -277,6 +277,18 @@ test("Persian is from right to left", async ({ page }) => {
     "dir",
     "rtl",
   );
+  // The word starts where its IPA starts, not at the other side next to the meaning.
+  const [word, ipa] = await page
+    .locator(".stream .text")
+    .first()
+    .evaluate((text) => {
+      const range = document.createRange();
+      range.selectNodeContents(text.firstChild!);
+      const inside = document.createRange();
+      inside.selectNodeContents(text.querySelector(".ipa")!);
+      return [range, inside].map((r) => r.getBoundingClientRect().left);
+    });
+  expect(Math.abs(word! - ipa!)).toBeLessThan(6);
 });
 
 test("a word without audio says so, and its row stays aligned", async ({

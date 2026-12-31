@@ -140,6 +140,11 @@ a {
   align-items: center;
   flex-wrap: wrap;
 }
+/* Arabic or Persian in our page: the letters go from right to left, but the text stays in its column. */
+:where([dir="rtl"]:not(input, textarea)) {
+  text-align: -webkit-match-parent; /* Chrome, Safari */
+  text-align: match-parent;
+}
 kbd {
   white-space: nowrap;
   font:
@@ -458,7 +463,7 @@ dialog::backdrop {
 }
 .stream .line .known {
   color: var(--muted);
-  text-align: end;
+  text-align: right; /* also for a language from right to left */
   max-width: 38vw;
 }
 .stream .line .ipa {
