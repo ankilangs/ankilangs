@@ -17,7 +17,7 @@ Needs `uv`, `make`, Node.js 22 or later, and `ffmpeg`.
 make dev
 ```
 
-This installs the UI packages, imports the data from `src/` and makes an admin, reviewers and example feedback. Then it starts the server and the
+This installs the UI packages, imports the data from `src/` and makes an admin, reviewers, and examples of feedback and changes. Then it starts the server and the
 UI with live reload, and prints a login link for each user. Your test changes stay in `webapp-data-dev/` until `make clean`.
 
 - `make dev EMPTY=1`: users, but no data. It has its own database.

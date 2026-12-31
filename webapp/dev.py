@@ -11,10 +11,10 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from datetime import timedelta
 from pathlib import Path
 
 from al_tools import data_files
+from webapp.dev_examples import add_changes, add_feedback
 from webapp.server.__main__ import _import
 from webapp.server.accounts import Accounts
 from webapp.server.audio import MediaStore
@@ -34,45 +34,9 @@ USERS = (
     ("Pari", "reviewer", ["fa_ir"]),
 )
 IMPORTED = "imported.sha256"  # which data the database was made from
-WITH_FEEDBACK = "feedback.added"  # so that deleted examples do not come back
-# Days ago, deck, note, text, contact. As from visitors: about a card, a deck, the table or the app.
-FEEDBACK = (
-    (0, "en_to_es_625", "c0217", 'In Mexico we also say "la banca" for this.', ""),
-    (0, "en_to_es_625", "c0361", "The audio is very quiet.", "eve@example.org"),
-    (0, "", "", "I love it! Will there be a deck for Japanese?", "Kenji, @kenji"),
-    (
-        1,
-        "en_to_de_625",
-        "c0248",
-        'Ist der Hinweis hier nötig? "Die Katze" hat doch nur eine Bedeutung.\n\n'
-        "Bei den anderen Tieren gibt es auch keinen.",
-        "",
-    ),
-    (1, "", "c0574", "The Italian word is missing in the table.", "Luca"),
-    (
-        2,
-        "en_to_fr_625",
-        "",
-        "Which app do I need to open this file?",
-        "sam@example.org",
-    ),
-    (2, "", "", "BUY CHEAP WATCHES http://spam.example", "win@spam.example"),
-    (2, "", "", "BUY CHEAP WATCHES http://spam.example", "win@spam.example"),
-    (2, "", "", "best casino bonus http://spam.example/casino", ""),
-    (
-        9,
-        "en_to_es_625",
-        "",
-        "Thank you for this deck, I use it every day. Some wishes: it would help me to "
-        "see an example sentence on each card, because I often know the word but not how "
-        "to use it. Also, the cards for verbs could show if they are irregular. And could "
-        "you add the plural for the nouns where it is a surprise? I am a teacher and could "
-        "help with the sentences if you tell me how.",
-        "Maria Example, maria@example.org",
-    ),
-    (30, "en_to_es_625", "c9999", "This card has a typing error.", ""),  # a gone card
-    (200, "en_to_en_natural_english", "s0042", "Nobody says this in Ireland.", ""),
-)
+# So that deleted examples do not come back
+WITH_FEEDBACK = "feedback.added"
+WITH_CHANGES = "changes.added"
 
 
 def _fingerprint(source: Path) -> str:
@@ -90,19 +54,6 @@ def _fingerprint(source: Path) -> str:
 def _accounts(folder: Path) -> Accounts:
     store = Store(folder / "ankilangs.sqlite", MediaStore(folder / "media"))
     return Accounts(store, None, UI_URL)
-
-
-def _add_feedback(store: Store) -> None:
-    rows = [
-        ((store.clock() - timedelta(days=days, minutes=7 * i)), *rest)
-        for i, (days, *rest) in enumerate(FEEDBACK)
-    ]
-    with store.writing() as conn:  # the newest has the highest ID, as in the real app
-        conn.executemany(
-            "INSERT INTO feedback (at, deck_id, note_id, text, contact) "
-            "VALUES (?, ?, ?, ?, ?)",
-            [(at.strftime("%Y-%m-%dT%H:%M:%SZ"), *rest) for at, *rest in rows[::-1]],
-        )
 
 
 def prepare(folder: Path, *, empty: bool = False, source: Path = SOURCE) -> list[str]:
@@ -134,8 +85,12 @@ def prepare(folder: Path, *, empty: bool = False, source: Path = SOURCE) -> list
     accounts = _accounts(folder)
     # Only for data that we made here, never for a copy of real data.
     if imported.exists() and not (folder / WITH_FEEDBACK).exists():
-        _add_feedback(accounts.store)
+        add_feedback(accounts.store)
         (folder / WITH_FEEDBACK).touch()
+    if imported.exists() and not (folder / WITH_CHANGES).exists():
+        print("Adding example changes ...", flush=True)
+        add_changes(accounts.store, accounts.all())
+        (folder / WITH_CHANGES).touch()
     lines.append("Open a link to sign in:")
     for account in accounts.all():
         about = " ".join([account["role"], *account["locales"]])

@@ -7,7 +7,8 @@ from fastapi.testclient import TestClient
 
 from al_tools import data_files
 from tests.webapp.conftest import URL, small_data, token_of
-from webapp.dev import FEEDBACK, prepare
+from webapp.dev import WITH_CHANGES, prepare
+from webapp.dev_examples import FEEDBACK
 from webapp.server.app import create_app
 from webapp.server.config import Config
 
@@ -40,7 +41,8 @@ def test_first_start_imports_data_and_makes_users(tmp_path, source):
     assert len(links) > 1
     http = _browser(tmp_path / "dev", links["Ada"])
     assert http.get("/api/session").json()["account"]["role"] == "admin"
-    assert _concepts(http) == len(small_data().concepts)
+    new = 1  # from the examples
+    assert _concepts(http) == len(small_data().concepts) + new
 
 
 def test_empty_database_has_users(tmp_path, source):
@@ -76,11 +78,40 @@ def test_feedback_examples_come_once(tmp_path, source):
     assert http.get("/api/feedback").json() == []
 
 
-def test_other_data_gets_no_feedback(server):
+def _titles(http):
+    return [c["title"] for c in http.get("/api/changes").json()]
+
+
+def test_change_examples_come_once(tmp_path, source):
+    folder = tmp_path / "dev"
+    http = _browser(folder, _links(prepare(folder, source=source))["Ada"])
+    examples = _titles(http)
+    assert "4 words checked" in examples
+    http = _browser(folder, _links(prepare(folder, source=source))["Ada"])
+    assert _titles(http) == examples
+
+
+def test_change_examples_are_older_than_the_changes_of_today(tmp_path, source):
+    folder = tmp_path / "dev"
+    lines = prepare(folder, source=source)
+    count = len(_titles(_browser(folder, _links(lines)["Ada"])))
+    http = _browser(folder, _links(prepare(folder, source=source))["Ada"])
+    comment = {"op": "open_issue", "kind": "comment", "concept": "c0001", "text": "Hm"}
+    sent = {"id": "f" * 24, "title": "Mine", "ops": [comment]}
+    assert http.post("/api/changes", json=sent).status_code == 200
+    (folder / WITH_CHANGES).unlink()  # as in a folder from an older version
+    http = _browser(folder, _links(prepare(folder, source=source))["Ada"])
+    titles = _titles(http)
+    assert titles[0] == "Mine"
+    assert len(titles) > count + 1
+
+
+def test_other_data_gets_no_examples(server):
     server.store.conn.close()
     prepare(server.config.data_dir)
     rows = sqlite3.connect(server.config.data_dir / "ankilangs.sqlite")
-    assert rows.execute("SELECT count(*) FROM feedback").fetchone() == (0,)
+    for table in ("feedback", "change"):
+        assert rows.execute(f"SELECT count(*) FROM {table}").fetchone() == (0,)
 
 
 def test_never_deletes_a_folder_with_other_files(tmp_path, source):
