@@ -114,7 +114,9 @@ export function Confirm({
   return (
     <main className={`page ${marked.length + handled.length ? "double" : ""}`}>
       <Steps now={3} />
-      <div className={marked.length + handled.length ? "columns" : "stack"}>
+      <div
+        className={marked.length + handled.length ? "columns" : "columns one"}
+      >
         <div>
           {open.length > 0 ? (
             <>
@@ -154,18 +156,16 @@ export function Confirm({
                   {t("I also read the IPA, and it is right")}
                 </label>
               )}
-              <button
-                type="button"
-                className="btn primary rec"
-                onClick={confirm}
-              >
-                {marked.length + fixed.length
-                  ? t("Yes, confirm the other {n}", { n: open.length })
-                  : t("Yes, confirm the {n}", { n: open.length })}
-              </button>
-              <button type="button" className="btn" onClick={dismiss}>
-                {t("No, don't confirm")}
-              </button>
+              <div className="answers">
+                <button type="button" className="btn primary" onClick={confirm}>
+                  {marked.length + fixed.length
+                    ? t("Yes, confirm the other {n}", { n: open.length })
+                    : t("Yes, confirm the {n}", { n: open.length })}
+                </button>
+                <button type="button" className="btn" onClick={dismiss}>
+                  {t("No, don't confirm")}
+                </button>
+              </div>
             </>
           ) : (
             <p className="huge" role="status">
@@ -222,7 +222,7 @@ export function Confirm({
             )}
           </div>
         )}
-        <div>
+        <div className="answers">
           <button type="button" className="btn" onClick={onMore}>
             {t("Continue with review")}
           </button>

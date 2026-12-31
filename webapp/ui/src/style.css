@@ -2301,6 +2301,21 @@ table.example.concepts th:first-child {
   align-content: start;
   min-width: 0;
 }
+.columns .answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+.answers .btn {
+  flex: 1 1 11rem;
+  min-height: 52px;
+}
+@media (min-width: 600px) {
+  .answers .btn {
+    flex: 0 1 auto;
+    padding-inline: 1.4rem;
+  }
+}
 .columns > .choices {
   gap: 0.5rem;
 }
@@ -2320,6 +2335,9 @@ table.example.concepts th:first-child {
   .columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem 3rem;
+  }
+  .columns.one {
+    grid-template-columns: minmax(0, 1fr);
   }
   .broad .columns {
     gap: 1rem;
