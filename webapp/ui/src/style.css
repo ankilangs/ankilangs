@@ -513,9 +513,17 @@ dialog::backdrop {
     opacity: 0.45;
   }
 }
+/* The button covers a word, but never the text below the list. */
+.stream .lines {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
 .stream .follow {
   position: absolute;
-  bottom: 5.4rem;
+  bottom: 0.8rem;
   left: 50%;
   transform: translateX(-50%);
   box-shadow: var(--shadow);

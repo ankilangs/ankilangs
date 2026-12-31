@@ -42,7 +42,10 @@ export function Listen({
   const state = useStore(session.state);
   const { words, index, phase, marks, heard, turn } = state;
   const shortcuts = useShortcuts();
-  const [follow, setFollow] = useState(true);
+  /** The person scrolled, and the current word is out of view. The list stays where it is. */
+  const [away, setAway] = useState(false);
+  const isAway = useRef(false);
+  const byHand = useRef(false);
   const [settings, setSettings] = useState(false);
   const list = useRef<HTMLOListElement>(null);
   const running = phase === "playing" || phase === "gap";
@@ -51,9 +54,24 @@ export function Listen({
   const current = words[index];
   const silent = !!current && !current.audio;
 
+  const setBoth = useCallback((next: boolean) => {
+    isAway.current = next;
+    setAway(next);
+  }, []);
+  const onScroll = () => {
+    const row = list.current?.querySelector("li.now")?.getBoundingClientRect();
+    const box = list.current?.getBoundingClientRect();
+    if (!row || !box) return;
+    if (row.top >= box.top && row.bottom <= box.bottom) setBoth(false);
+    else if (byHand.current) setBoth(true); // not while the list follows the words
+  };
+  const scrolls = () => {
+    byHand.current = true;
+  };
   const center = useCallback((smooth: boolean) => {
     const row = list.current?.querySelector<HTMLElement>("li.now");
     if (!list.current || !row) return;
+    byHand.current = false;
     const top =
       row.offsetTop -
       list.current.offsetTop -
@@ -63,9 +81,9 @@ export function Listen({
   }, []);
   const first = useRef(true);
   useLayoutEffect(() => {
-    if (follow) center(!first.current && !calm());
+    if (!isAway.current) center(!first.current && !calm());
     first.current = false;
-  }, [index, follow, center]);
+  }, [index, center]);
 
   useEffect(() => {
     void keepAwake(running);
@@ -102,10 +120,10 @@ export function Listen({
   });
   const playFrom = useCallback(
     (i: number) => {
-      setFollow(true);
+      setBoth(false);
       session.play(i);
     },
-    [session],
+    [session, setBoth],
   );
 
   const left = secondsLeft(state, session.options, averageSeconds());
@@ -148,38 +166,46 @@ export function Listen({
         />
       </header>
       <div className="stream">
-        <ol
-          ref={list}
-          onWheel={() => setFollow(false)}
-          onTouchMove={() => setFollow(false)}
-        >
-          {words.map((word, i) => (
-            <Line
-              key={word.id}
-              word={word}
-              index={i}
-              locale={review.locale}
-              known={knownText(review, word)}
-              knownLocale={review.concepts[word.concepts[0] ?? ""]?.locale}
-              showIpa={showIpa}
-              silent={hasSound && !word.audio}
-              now={i === index}
-              marked={marks.has(word.id)}
-              heard={heard.has(word.id)}
-              onMark={session.toggleMark}
-              onPlay={playFrom}
-            />
-          ))}
-        </ol>
-        {!follow && (
-          <button
-            type="button"
-            className="btn primary follow"
-            onClick={() => setFollow(true)}
+        <div className="lines">
+          <ol
+            ref={list}
+            onScroll={onScroll}
+            onWheel={scrolls}
+            onTouchMove={scrolls}
+            onPointerDown={scrolls} // the scroll bar
+            onKeyDown={scrolls}
           >
-            {t("To the current word")}
-          </button>
-        )}
+            {words.map((word, i) => (
+              <Line
+                key={word.id}
+                word={word}
+                index={i}
+                locale={review.locale}
+                known={knownText(review, word)}
+                knownLocale={review.concepts[word.concepts[0] ?? ""]?.locale}
+                showIpa={showIpa}
+                silent={hasSound && !word.audio}
+                now={i === index}
+                marked={marks.has(word.id)}
+                heard={heard.has(word.id)}
+                onMark={session.toggleMark}
+                onPlay={playFrom}
+              />
+            ))}
+          </ol>
+          {away && (
+            <button
+              type="button"
+              className="btn primary follow"
+              onClick={() => {
+                setBoth(false);
+                center(!calm());
+              }}
+            >
+              {t("To the current word")}
+            </button>
+          )}
+        </div>
         <div className="foot">
           <MessageLine
             idle={

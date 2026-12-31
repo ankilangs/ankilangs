@@ -28,6 +28,8 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 
 - The numbers of the steps in the review are in the middle of their circles, and "Choose the words" is in the middle of its box. The (?) next to
   a title is not too low any more.
+- The button "To the current word" in the review does not cover the text below the list any more. It goes away when the current word is in view
+  again, and then the list follows the words again.
 - `Esc` on an open (?) closes only the explanation, and not also the form below it.
 - In the review, `←` and the button "Back" always go to the word before. For 5 seconds after a mark, they moved the mark to another word. To move
   it, use the button "No, the one before" in the message.

@@ -1108,3 +1108,27 @@ test("the list and the cards get another size, and keep it", async ({
   await handle.dblclick();
   expect(await width()).toBe(352);
 });
+
+test("the way back to the current word", async ({ page }) => {
+  await signIn(page, info().reviewers[8]!);
+  await page.goto("/review/es_es");
+  await page.getByRole("button", { name: /^Start \(/ }).click();
+  await page.getByRole("button", { name: "Pause" }).click();
+  const button = page.getByRole("button", { name: "To the current word" });
+  const now = page.locator(".stream li.now");
+  await page.locator(".stream ol").hover();
+  await page.mouse.wheel(0, 40);
+  await expect(now).toBeInViewport();
+  await expect(button).toBeHidden(); // it is still there
+  await page.mouse.wheel(0, 1500);
+  await expect(button).toBeVisible();
+  const hint = await page.locator(".stream .messageline").boundingBox();
+  const at = await button.boundingBox();
+  expect(at!.y + at!.height).toBeLessThan(hint!.y);
+  await page.mouse.wheel(0, -1500);
+  await expect(button).toBeHidden();
+  await page.mouse.wheel(0, 1500);
+  await button.click();
+  await expect(button).toBeHidden();
+  await expect(now).toBeInViewport();
+});
