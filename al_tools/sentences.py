@@ -36,6 +36,7 @@ KINDS: dict[str, dict[str, str]] = {
         "part_of_speech": "Part of Speech",
         "definition": "Definition",
         **{s: f"Sentence {n}" for n, s in enumerate(SENTENCES, 1)},
+        "hint": "Hint",
         "usage": "Usage",
         "say_it": "Say It",
         "tags": "",
@@ -100,16 +101,13 @@ def show(sentence: str) -> str:
     return ASKED.sub(r"<b>\1</b>", to_html(sentence))
 
 
-def gap(sentence: str, first_letter: bool = False) -> str:
-    """With the first letter of each word, a synonym is not a possible answer."""
-
-    def hide(asked: str) -> str:
-        words = [w if len(w) == 1 else f"{w[0]}…" for w in asked.split()]
-        shown = to_html(" ".join(words)) if first_letter else "…"
-        return f'<span class="gap">{shown}</span>'
-
+def gap(sentence: str) -> str:
+    """Nothing of the answer. If that is not clear enough, the note gets a hint."""
     parts = ASKED.split(sentence)  # text, asked, text, asked, text
-    return "".join(hide(p) if n % 2 else to_html(p) for n, p in enumerate(parts))
+    return "".join(
+        '<span class="gap">…</span>' if n % 2 else to_html(p)
+        for n, p in enumerate(parts)
+    )
 
 
 def sentences_of(fields: Mapping[str, str]) -> list[str]:
@@ -204,7 +202,7 @@ def anki_fields(deck: SentenceDeck, note: SentenceNote) -> dict[str, str]:
         for number in range(len(SENTENCES)):
             text = texts[number] if number < len(texts) else ""
             out[f"Sentence {number + 1}"] = show(text)
-            out[f"Gap {number + 1}"] = gap(text, first_letter=True)
+            out[f"Gap {number + 1}"] = gap(text)
     else:
         out["Sentence"] = show(raw.get("sentence", ""))
         out["Gap"] = gap(raw.get("sentence", ""))

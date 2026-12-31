@@ -72,7 +72,7 @@ def _word_deck(root: Path, sentences: str) -> dict:
 def test_one_to_five_sentences_without_holes(tmp_path):
     (note,) = _notes(_word_deck(tmp_path, "A {fox}.,,The {fox} ran.,,"))
     assert note["Sentence 2"] == "The <b>fox</b> ran."
-    assert ">f…<" in note["Gap 2"]
+    assert note["Gap 2"] == 'The <span class="gap">…</span> ran.'
     assert note["Sentence 3"] == note["Gap 3"] == ""
 
 
@@ -91,11 +91,10 @@ def test_cards_with_several_sentences_have_the_script(decks):
     assert re.findall(r'shift="(\d)"', word["qfmt"] + word["afmt"]) == ["1"] * 3
 
 
-def test_gap_with_first_letter():
-    assert ">c… o…<" in gap("It was {called off}.", first_letter=True)
-    assert ">v… a<" in gap("{Vuelve a} casa.".lower(), first_letter=True)
-    assert ">p…<" in gap("a {pecuniary} penalty", first_letter=True)
-    assert "p…" not in gap("a {pecuniary} penalty")
+def test_gap_shows_nothing_of_the_answer():
+    hidden = '<span class="gap">…</span>'
+    assert gap("It was {called off}.") == f"It was {hidden}."
+    assert gap("They {called} it {off}.") == f"They {hidden} it {hidden}."
 
 
 def test_unknown_word_or_deck_stops_the_build(tmp_path):

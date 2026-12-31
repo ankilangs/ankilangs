@@ -97,7 +97,18 @@ def test_word_keeps_at_least_one_sentence(admin):
     page = admin.get("decks/en_words/cards")
     fields = dict(zip(page["model"]["fields"], page["notes"][0]["fields"]))
     assert fields["Sentence 1"] == "The <b>fox</b>!"
-    assert fields["Gap 1"] == 'The <span class="gap">f…</span>!'
+    assert fields["Gap 1"] == 'The <span class="gap">…</span>!'
+
+
+def test_hint_is_on_the_question_of_the_word_card(admin):
+    op = {"op": "set_sentence_field", "note": "s0002", "field": "hint"}
+    admin.send(op | {"value": "an animal", "old": ""})
+    page = admin.get("decks/en_words/cards")
+    fields = dict(zip(page["model"]["fields"], page["notes"][0]["fields"]))
+    assert fields["Hint"] == "an animal"
+    templates = page["model"]["templates"]
+    assert "{{Hint}}" in templates["Word"]["front"]
+    assert "{{Hint}}" not in templates["Meaning"]["front"]
 
 
 def test_second_editor_does_not_overwrite_the_first(ana, admin):

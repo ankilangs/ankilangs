@@ -43,7 +43,7 @@ def _fields(note_type: str, row: dict[str, str]) -> dict[str, str]:
         for number, column in enumerate(SENTENCES):  # no empty ones in between
             has = number < len(sentences)
             fields[column] = show(sentences[number]) if has else ""
-            fields[f"Gap {number + 1}"] = gap(sentences[number], True) if has else ""
+            fields[f"Gap {number + 1}"] = gap(sentences[number]) if has else ""
     elif note_type == "gap":
         fields["Gap"] = gap(row["Sentence"])
     return fields

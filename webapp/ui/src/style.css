@@ -2658,15 +2658,16 @@ select:disabled {
 }
 
 /* One card with several versions: one frame and one title, and only a thin line between them */
+/* Each on its own line, so that its versions have room next to each other */
 .cards:has(> .versions) {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
 }
-.cards:has(> .versions) > .cardbox {
-  flex: 0 1 var(--card-max);
+.cards:has(> .versions) > .cardbox:not(.versions) {
+  width: min(100%, var(--card-max));
 }
 .cards > .cardbox.versions {
-  flex: 0 1 auto;
   max-width: 100%;
 }
 .versions ol {

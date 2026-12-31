@@ -216,6 +216,7 @@ test("sentence deck: the admin adds and deletes a note", async ({ page }) => {
   await form.getByLabel("Explanation").fill("to stop trying");
   await form.getByLabel("Sentence 1").fill("Don't {give up} now.");
   await form.getByLabel("Sentence 2").fill("She never {gave up}.");
+  await form.getByLabel(/^Hint on the question/).fill("two words");
   await form.getByRole("button", { name: "Save" }).click();
   const title = page.getByRole("heading", { level: 1 });
   await expect(title).toHaveText("to give up");
@@ -231,6 +232,13 @@ test("sentence deck: the admin adds and deletes a note", async ({ page }) => {
     await expect(
       versions.nth(i).locator(".value--top").getByText(text),
     ).toBeVisible();
+
+  // The card "Word" does not show its answer, but the hint.
+  await page.getByLabel("Show the answers").uncheck();
+  const word = page.getByRole("region", { name: "Word", exact: true });
+  await expect(word.locator(".gap:visible").first()).toHaveText("…");
+  await expect(word.getByText("two words").first()).toBeVisible();
+  await page.getByLabel("Show the answers").check();
 
   // Next to each other, also in a small window
   await page.setViewportSize({ width: 1024, height: 700 });

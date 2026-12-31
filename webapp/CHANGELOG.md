@@ -11,9 +11,11 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
   also drag the right border of the list on the left. A double click resets it. The browser remembers both sizes.
 - "Redo" brings back what you took back with "Undo": with the button in the message, or with `Y`.
 - `Ctrl+Z` is undo, and `Ctrl+Shift+Z` or `Ctrl+Y` is redo, also if the shortcuts are off. `U` still works. In a text field, they are for the text.
+- Decks with words in sentences: a note can have a hint, for the case that the meaning is not enough to find the word. The card "Word" shows it.
 
 ### Changed
 
+- The card "Word" of these decks shows only "…" for the missing words. The first letters made it too easy.
 - "What is wrong?" in the review needs fewer clicks. One tap on the sound, the meaning or "I do not know" sends the word to the admin, and the next
   word comes. "With a comment" next to it opens a form, and `Enter` sends it. To record a word is its own button.
 - After a corrected text, the review does not ask about the audio any more: the admin makes new audio. In the form you can say that the audio is

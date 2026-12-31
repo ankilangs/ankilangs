@@ -110,6 +110,15 @@ const FIELDS: Record<string, FieldInfo> = {
 
 /** Fields that mean something else in this kind of deck */
 const OF_KIND: Partial<Record<Deck["kind"], Record<string, FieldInfo>>> = {
+  word: {
+    hint: {
+      label: msg("Hint on the question"),
+      help: msg(
+        "Only if the meaning is not enough to find the word. The card “Word” shows it on the question.",
+      ),
+      side: "source",
+    },
+  },
   letter: {
     ipa: {
       label: msg("IPA"),

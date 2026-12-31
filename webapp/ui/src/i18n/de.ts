@@ -983,5 +983,7 @@ const messages: Messages = {
   "the versions of a card": "die Versionen einer Karte",
   "In Anki, this is only one card. It shows one of these versions, and mostly another one the next day. So the learner does not learn one text by heart.":
     "In Anki ist das nur eine Karte. Sie zeigt eine dieser Versionen und am nächsten Tag meistens eine andere. So lernt man nicht einen Text auswendig.",
+  "Only if the meaning is not enough to find the word. The card “Word” shows it on the question.":
+    "Nur wenn die Bedeutung nicht reicht, um das Wort zu finden. Die Karte „Wort“ zeigt ihn auf der Frage.",
 };
 export default messages;

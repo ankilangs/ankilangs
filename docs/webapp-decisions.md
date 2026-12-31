@@ -335,6 +335,8 @@ audio, no native speaker has checked them, and they are not released.
   (`src/data/sentences/<deck>.json`), and do not change the table of concepts, lists or hints.
 - **Two kinds:** `word` (1 to 5 sentences) and `gap` (one sentence with a reason). They are the two note types of the prototypes.
 - **The two languages of a deck can be the same.**
+- **The card "Word" shows only "…" for the answer.** With the first letter of each word, a synonym was not possible, but the card was too
+  easy. The meaning is on the question, and a note can have a hint if that is not enough.
 - **Review is per note**, not per word or audio: a person reads the cards and says "It is right". The confirmation is valid until a text
   or the audio changes. A change of the tags does not count.
 - **Rights:** reviewers of one of the two languages edit texts and confirm. Reviewers of the target language also record. Only admins add

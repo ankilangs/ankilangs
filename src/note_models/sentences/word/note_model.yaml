@@ -17,6 +17,7 @@ fields:
 - {name: Gap 5}
 - {name: Usage}
 - {name: Say It}
+- {name: Hint}  # on the question of the card "Word"
 - {name: ID}  # for the link to the app, always the last one
 templates:
 - {name: Meaning, file: meaning.html}
