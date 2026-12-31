@@ -13,16 +13,15 @@ export const plain = (text: string): string =>
 export const pair = (text: string, value: string): string =>
   JSON.stringify([text, value]);
 
-export const when = (at: string | null): string =>
-  at
-    ? new Date(at).toLocaleString(
-        uiLanguage() === "en" ? undefined : uiLanguage(),
-        {
-          dateStyle: "medium",
-          timeStyle: "short",
-        },
-      )
-    : t("never");
+const at = (date: string, how: Intl.DateTimeFormatOptions): string =>
+  new Date(date).toLocaleString(
+    uiLanguage() === "en" ? undefined : uiLanguage(),
+    how,
+  );
+export const when = (date: string | null): string =>
+  date ? at(date, { dateStyle: "medium", timeStyle: "short" }) : t("never");
+export const time = (date: string): string => at(date, { timeStyle: "short" });
+export const day = (date: string): string => at(date, { dateStyle: "medium" });
 
 /** `el barco; el buque` → two words. Gender forms (`el actor / la actriz`) are also split. */
 export const parts = (text: string): string[] =>

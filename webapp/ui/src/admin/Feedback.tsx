@@ -2,9 +2,10 @@ import { useCallback, useEffect, useState } from "react";
 import { get, messageOf, post } from "../lib/api";
 import { deckName, useDecks } from "../lib/app";
 import { link } from "../lib/router";
-import { plain, when } from "../lib/text";
+import { day, plain, time } from "../lib/text";
 import { ask } from "../ui/Dialog";
 import { Frame } from "../ui/Frame";
+import { HelpTip } from "../ui/HelpTip";
 import { toast, toastError } from "../ui/toast";
 
 interface Message {
@@ -84,64 +85,90 @@ export default function FeedbackPage() {
     await load();
   };
 
+  // The newest first, as the server sends them
+  const days: { name: string; messages: [Message, number][] }[] = [];
+  for (const [i, m] of shown.entries()) {
+    const name = day(m.at);
+    if (days.at(-1)?.name !== name) days.push({ name, messages: [] });
+    days.at(-1)?.messages.push([m, i]);
+  }
+
   return (
-    <Frame>
-      <main className="page wide">
+    <Frame full>
+      <div className="tools changetools">
         <h1>Feedback</h1>
-        <p className="muted">
-          Messages of people without an account. Delete them when you are done.
-          After 12 months they are deleted automatically.
-        </p>
-        {problem && <p role="alert">{problem}</p>}
-        {messages?.length === 0 && <p className="empty">No messages.</p>}
+        <HelpTip about="feedback">
+          <p>
+            Messages of people without an account. Delete them when you are
+            done. After 12 months they are deleted automatically.
+          </p>
+          <p>To select a range, hold Shift and click the last message.</p>
+        </HelpTip>
+        <select
+          aria-label="Deck"
+          value={deckId}
+          onChange={(e) => setDeckId(e.target.value)}
+        >
+          <option value="">All decks</option>
+          {deckIds.filter(Boolean).map((id) => (
+            <option key={id} value={id}>
+              {nameOf(id)}
+            </option>
+          ))}
+        </select>
+        <input
+          type="search"
+          placeholder="Search"
+          aria-label="Search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+        <span className="grow" />
         {all.length > 0 && (
-          <section className="box messages" aria-label="Messages">
-            <div className="messagetools">
-              <label className="check">
-                <input
-                  type="checkbox"
-                  checked={chosen.length > 0 && chosen.length === shown.length}
-                  ref={(box) => {
-                    if (box)
-                      box.indeterminate =
-                        chosen.length > 0 && chosen.length < shown.length;
-                  }}
-                  onChange={(e) => select(shown, e.target.checked)}
-                />
-                Select all {shown.length}
-              </label>
-              <button
-                type="button"
-                className="btn small bad"
-                disabled={!chosen.length}
-                onClick={() => void remove(chosen)}
-              >
-                Delete selected{chosen.length > 0 && ` (${chosen.length})`}
-              </button>
-              <span className="grow" />
-              <select
-                aria-label="Deck"
-                value={deckId}
-                onChange={(e) => setDeckId(e.target.value)}
-              >
-                <option value="">All decks</option>
-                {deckIds.filter(Boolean).map((id) => (
-                  <option key={id} value={id}>
-                    {nameOf(id)}
-                  </option>
-                ))}
-              </select>
+          <>
+            <label className="check">
               <input
-                type="search"
-                placeholder="Search"
-                aria-label="Search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                type="checkbox"
+                checked={chosen.length > 0 && chosen.length === shown.length}
+                ref={(box) => {
+                  if (box)
+                    box.indeterminate =
+                      chosen.length > 0 && chosen.length < shown.length;
+                }}
+                onChange={(e) => select(shown, e.target.checked)}
               />
-            </div>
-            {!shown.length && <p className="empty">No messages found.</p>}
-            <ul>
-              {shown.map((m, i) => (
+              Select all {shown.length}
+            </label>
+            <button
+              type="button"
+              className="btn small bad"
+              disabled={!chosen.length}
+              onClick={() => void remove(chosen)}
+            >
+              Delete selected{chosen.length > 0 && ` (${chosen.length})`}
+            </button>
+          </>
+        )}
+      </div>
+      <main className="changebox" aria-label="Messages">
+        {problem && <p role="alert">{problem}</p>}
+        {messages && !shown.length && (
+          <p className="empty">
+            {all.length ? "No messages found." : "No messages."}
+          </p>
+        )}
+        {days.map(({ name, messages }) => (
+          <section key={name} className="changegroup">
+            <h2>
+              {name}
+              <span className="muted">
+                {messages.length === 1
+                  ? "1 message"
+                  : `${messages.length} messages`}
+              </span>
+            </h2>
+            <ul className="changes feedback">
+              {messages.map(([m, i]) => (
                 <li key={m.id} className={selected.has(m.id) ? "selected" : ""}>
                   <label className="check">
                     <input
@@ -156,10 +183,11 @@ export default function FeedbackPage() {
                         )
                       }
                     />
+                    <time dateTime={m.at}>{time(m.at)}</time>
                   </label>
-                  <div className="grow">
-                    <p className="row">
-                      {m.note_id && (
+                  <div className="changeline">
+                    <span>
+                      {m.note_id ? (
                         <a
                           {...link(
                             m.deck_id
@@ -169,23 +197,33 @@ export default function FeedbackPage() {
                         >
                           {m.title || `${m.note_id} (gone)`}
                         </a>
+                      ) : (
+                        <b>Message</b>
                       )}
-                      <span className="muted">
-                        {m.note_id && !m.deck_id ? "Table" : nameOf(m.deck_id)}{" "}
-                        · {when(m.at)}
-                      </span>
-                    </p>
-                    <p className="plaintext">{m.text}</p>
-                    {m.contact && <p className="muted">Contact: {m.contact}</p>}
+                    </span>
+                    <span className="muted">
+                      {m.note_id && !m.deck_id ? "Table" : nameOf(m.deck_id)}
+                    </span>
+                    <div>
+                      <p className="plaintext">{m.text}</p>
+                      {m.contact && (
+                        <p className="muted">Contact: {m.contact}</p>
+                      )}
+                    </div>
                   </div>
+                  <button
+                    type="button"
+                    className="btn small quiet"
+                    aria-label={`Delete: ${m.text}`}
+                    onClick={() => void remove([m])}
+                  >
+                    Delete
+                  </button>
                 </li>
               ))}
             </ul>
-            <p className="muted hint">
-              To select a range, hold Shift and click the last message.
-            </p>
           </section>
-        )}
+        ))}
       </main>
     </Frame>
   );

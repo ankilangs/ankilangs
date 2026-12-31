@@ -1,9 +1,14 @@
 import { plural } from "../lib/i18n";
 import { useCallback, useEffect, useState } from "react";
 import { api, get, messageOf, post } from "../lib/api";
-import { languageName, loadSession, useAccount } from "../lib/app";
+import {
+  languageName,
+  loadSession,
+  useAccount,
+  useLanguages,
+} from "../lib/app";
 import { link } from "../lib/router";
-import { when } from "../lib/text";
+import { plain, when } from "../lib/text";
 import type { AccountRow } from "../lib/types";
 import { ask, Dialog } from "../ui/Dialog";
 import { Frame } from "../ui/Frame";
@@ -17,6 +22,9 @@ export default function AccountsPage() {
   const [accounts, setAccounts] = useState<AccountRow[]>();
   const [problem, setProblem] = useState("");
   const [editing, setEditing] = useState<AccountRow | "new" | null>(null);
+  const [query, setQuery] = useState("");
+  const [locale, setLocale] = useState("");
+  const languages = useLanguages();
   const [message, setMessage] = useState<{ name: string; link: string }>();
 
   const load = useCallback(
@@ -79,82 +87,123 @@ export default function AccountsPage() {
       );
   };
 
+  const all = accounts ?? [];
+  const q = plain(query.trim());
+  const shown = all.filter(
+    (a) =>
+      (!locale || a.locales.includes(locale)) &&
+      (!q || plain(a.name).includes(q)),
+  );
+  const isWaiting = (a: AccountRow) => a.role !== "admin" && !a.sessions;
+  const groups: [string, AccountRow[]][] = [
+    ["Not signed in", shown.filter(isWaiting)],
+    ["Reviewers", shown.filter((a) => a.role !== "admin" && !isWaiting(a))],
+    ["Admins", shown.filter((a) => a.role === "admin")],
+  ];
+
   return (
-    <Frame>
-      <main className="page wide">
-        <div className="row">
-          <h1 className="grow">Accounts</h1>
-          <button
-            type="button"
-            className="btn primary"
-            onClick={() => setEditing("new")}
-          >
-            Invite a reviewer
-          </button>
-        </div>
-        {problem && <p role="alert">{problem}</p>}
-        <ul className="accounts">
-          {accounts?.map((a) => (
-            <li key={a.id} className="panel">
-              <div className="row">
-                <b className="grow">
-                  {a.name}{" "}
-                  {a.role === "admin" && <span className="badge">admin</span>}
-                  {a.role !== "admin" && !a.sessions && (
-                    <span className="badge warn">not signed in</span>
-                  )}
-                </b>
-                <span className="muted">Last visit: {when(a.last_visit)}</span>
-              </div>
-              <div className="muted">
-                {a.locales.map(languageName).join(", ") || "No language"} ·{" "}
-                {plural(a.checked, "check")} ·{" "}
-                <a {...link(`/changes?account=${a.id}`)}>
-                  {plural(a.changes, "change")}
-                </a>
-                {a.settings.shortcuts && " · uses shortcuts"}
-              </div>
-              <div className="row">
-                {a.role !== "admin" && (
-                  <button
-                    type="button"
-                    className="btn small"
-                    onClick={() => void newLink(a)}
-                  >
-                    New login link
-                  </button>
-                )}
-                {(a.role !== "admin" || a.id === me.id) && (
-                  <button
-                    type="button"
-                    className="btn small"
-                    onClick={() => setEditing(a)}
-                  >
-                    Edit
-                  </button>
-                )}
-                {a.role !== "admin" && (
-                  <>
-                    <button
-                      type="button"
-                      className="btn small"
-                      onClick={() => void cancel(a)}
-                    >
-                      Cancel access
-                    </button>
-                    <button
-                      type="button"
-                      className="btn small quiet"
-                      onClick={() => void remove(a)}
-                    >
-                      Delete
-                    </button>
-                  </>
-                )}
-              </div>
-            </li>
+    <Frame full>
+      <div className="tools changetools">
+        <h1>Accounts</h1>
+        <select
+          aria-label="Language"
+          value={locale}
+          onChange={(e) => setLocale(e.target.value)}
+        >
+          <option value="">All languages</option>
+          {languages.map((l) => (
+            <option key={l.locale} value={l.locale}>
+              {languageName(l.locale)}
+            </option>
           ))}
-        </ul>
+        </select>
+        <input
+          type="search"
+          placeholder="Search"
+          aria-label="Search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+        <span className="grow" />
+        <button
+          type="button"
+          className="btn small primary"
+          onClick={() => setEditing("new")}
+        >
+          Invite a reviewer
+        </button>
+      </div>
+      <main className="changebox">
+        {problem && <p role="alert">{problem}</p>}
+        {accounts && !shown.length && <p className="empty">Nobody found.</p>}
+        {groups
+          .filter(([, list]) => list.length)
+          .map(([name, list]) => (
+            <section key={name} className="changegroup" aria-label={name}>
+              <h2>
+                {name}
+                <span className="muted">{list.length}</span>
+              </h2>
+              <ul className="changes people">
+                {list.map((a) => (
+                  <li key={a.id}>
+                    <b>{a.name}</b>
+                    <span>
+                      {a.locales.map(languageName).join(", ") || "No language"}
+                    </span>
+                    <span className="muted">
+                      {plural(a.checked, "check")} ·{" "}
+                      <a {...link(`/changes?account=${a.id}`)}>
+                        {plural(a.changes, "change")}
+                      </a>
+                      {a.settings.shortcuts && " · uses shortcuts"}
+                    </span>
+                    <span className="muted">
+                      Last visit: {when(a.last_visit)}
+                    </span>
+                    <span className="peopleactions">
+                      {a.role !== "admin" && (
+                        <button
+                          type="button"
+                          className="btn small quiet"
+                          onClick={() => void newLink(a)}
+                        >
+                          New login link
+                        </button>
+                      )}
+                      {(a.role !== "admin" || a.id === me.id) && (
+                        <button
+                          type="button"
+                          className="btn small quiet"
+                          onClick={() => setEditing(a)}
+                        >
+                          Edit
+                        </button>
+                      )}
+                      {a.role !== "admin" && (
+                        <>
+                          <button
+                            type="button"
+                            className="btn small quiet"
+                            onClick={() => void cancel(a)}
+                          >
+                            Cancel access
+                          </button>
+                          <button
+                            type="button"
+                            className="btn small quiet"
+                            onClick={() => void remove(a)}
+                          >
+                            Delete
+                          </button>
+                        </>
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
       </main>
       {editing && (
         <AccountForm

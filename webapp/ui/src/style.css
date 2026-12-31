@@ -1481,7 +1481,6 @@ del {
   grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
   gap: 0.6rem;
 }
-.accounts,
 .plainlist {
   list-style: none;
   margin: 0;
@@ -1802,14 +1801,6 @@ details.choose {
     display: none;
   }
 }
-@media (min-width: 800px) {
-  .accounts {
-    grid-template-columns: repeat(auto-fill, minmax(28rem, 1fr));
-  }
-  .accounts > li {
-    align-content: space-between;
-  }
-}
 
 /* A card is as wide as on a phone, where most people learn. */
 .cards {
@@ -1938,52 +1929,6 @@ table.example.concepts th:first-child {
   overflow-wrap: anywhere;
 }
 
-/* Feedback, for admins */
-.box.messages {
-  overflow: visible;
-}
-.messagetools {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.8rem;
-  padding: 0.5rem 1rem;
-  background: var(--surface-2);
-  border-bottom: 1px solid var(--line);
-  border-radius: 14px 14px 0 0;
-}
-.messagetools select,
-.messagetools input[type="search"] {
-  width: auto;
-  max-width: 100%;
-}
-.messages ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.messages li {
-  display: flex;
-  gap: 0.8rem;
-  padding: 0.4rem 1rem;
-  border-bottom: 1px solid var(--line);
-}
-.messages li.selected {
-  background: var(--accent-soft);
-}
-.messages li p {
-  margin: 0.3rem 0;
-}
-.messages li .grow {
-  min-width: 0;
-}
-.messages .hint {
-  margin: 0;
-  padding: 0.6rem 1rem;
-}
 /* A phone has no room for a message between the buttons. */
 @media (max-width: 600px) {
   .bottom:has(.middle) {
@@ -2145,6 +2090,16 @@ table.example.concepts th:first-child {
   width: auto;
   min-height: 34px;
   padding-block: 0.2rem;
+  font-size: 0.875rem;
+}
+.changetools input[type="search"] {
+  width: 12rem;
+  min-height: 34px;
+  padding-block: 0.2rem;
+  font-size: 0.875rem;
+}
+.changetools label.check {
+  min-height: 34px;
   font-size: 0.875rem;
 }
 .changebox {
@@ -2448,5 +2403,61 @@ table.example.concepts th:first-child {
 @media (max-width: 799px) {
   .cardsize.notphone {
     display: none;
+  }
+}
+
+/* Feedback and accounts look like the page "Changes" */
+.changes.feedback > li {
+  grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+}
+.changes.feedback > .selected {
+  background: var(--accent-soft);
+}
+.changes.feedback label.check {
+  min-height: 1.9rem;
+}
+.changes.feedback .plaintext {
+  margin: 0.3rem 0;
+  line-height: 1.4;
+}
+.changes.people > li {
+  grid-template-columns:
+    minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.4fr) minmax(0, 1.3fr)
+    22.5rem;
+}
+.peopleactions {
+  text-align: end;
+}
+@media (max-width: 1099px) {
+  .changes.people > li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding-block: 0.4rem;
+    line-height: 1.6rem;
+  }
+  .peopleactions {
+    grid-column: 1 / -1;
+    text-align: start;
+  }
+}
+@media (max-width: 799px) {
+  .changes.people > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .changes.feedback > li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .changes.feedback > li > .changeline {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .changes.feedback > li > :first-child {
+    display: flex;
+  }
+  .changes.people > li > :first-child {
+    display: block;
+  }
+  .changetools input[type="search"] {
+    flex: 1 1 8rem;
+    min-width: 0;
   }
 }

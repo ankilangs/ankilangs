@@ -101,25 +101,25 @@ test("a learner follows the link on a card and reports a mistake", async ({
   const admin = await (await browser.newContext()).newPage();
   await signIn(admin, info().admins[1]!);
   await admin.goto("/feedback");
-  const list = admin.getByRole("region", { name: "Messages" });
+  const list = admin.getByRole("main", { name: "Messages" });
   await expect(list).toContainText("The hint is wrong");
   await expect(list.getByRole("listitem")).toHaveCount(4);
 
   // A range with Shift, then all that the search finds.
   await list.getByLabel("Select: Number 3").check();
   await list.getByLabel("Select: Number 2").click({ modifiers: ["Shift"] });
-  await list.getByRole("button", { name: "Delete selected (2)" }).click();
+  await admin.getByRole("button", { name: "Delete selected (2)" }).click();
   await admin.getByRole("button", { name: "Delete", exact: true }).click();
   await expect(list.getByRole("listitem")).toHaveCount(2);
-  await list.getByLabel("Search").fill("hint");
-  await list.getByLabel("Select all 1").check();
-  await list.getByRole("button", { name: "Delete selected (1)" }).click();
+  await admin.getByLabel("Search").fill("hint");
+  await admin.getByLabel("Select all 1").check();
+  await admin.getByRole("button", { name: "Delete selected (1)" }).click();
   await admin.getByRole("button", { name: "Delete", exact: true }).click();
-  await list.getByLabel("Search").fill("");
+  await admin.getByLabel("Search").fill("");
   await expect(list.getByRole("listitem")).toHaveCount(1);
   await expect(list.getByRole("listitem")).toHaveText(/Number 1/);
-  await list.getByLabel("Select all 1").check();
-  await list.getByRole("button", { name: "Delete selected (1)" }).click();
+  await admin.getByLabel("Select all 1").check();
+  await admin.getByRole("button", { name: "Delete selected (1)" }).click();
   await admin.getByRole("button", { name: "Delete", exact: true }).click();
   await expect(admin.getByText("No messages.")).toBeVisible();
   await admin.context().close();

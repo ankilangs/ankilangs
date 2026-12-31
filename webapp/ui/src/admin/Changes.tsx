@@ -1,5 +1,5 @@
 import { tx } from "../i18n/known";
-import { listOf, msg, number, plural, t, uiLanguage } from "../lib/i18n";
+import { listOf, msg, number, plural, t } from "../lib/i18n";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ApiError, get, messageOf, post } from "../lib/api";
 import {
@@ -14,7 +14,7 @@ import {
 } from "../lib/app";
 import { newId } from "../lib/queue";
 import { go, link, usePath } from "../lib/router";
-import { when } from "../lib/text";
+import { time, when } from "../lib/text";
 import type {
   Change,
   ChangeAbout,
@@ -599,11 +599,6 @@ export default function ChangesPage() {
   );
 }
 
-const time = (at: string): string =>
-  new Date(at).toLocaleTimeString(
-    uiLanguage() === "en" ? undefined : uiLanguage(),
-    { timeStyle: "short" },
-  );
 /** The new recording, if this line is about one */
 const soundOf = (line: Line): string =>
   line.field && /^audio/.test(line.field) ? String(line.next || "") : "";
