@@ -40,5 +40,15 @@ export default defineConfig({
       use: { ...devices["Pixel 7"] },
     },
     { name: "desktop", testMatch: /desktop.*\.spec\.ts/ },
+    {
+      // Only what we do in a different way there
+      name: "firefox",
+      testMatch: /firefox.*\.spec\.ts/,
+      use: {
+        ...devices["Desktop Firefox"],
+        permissions: [],
+        launchOptions: { args: [] },
+      },
+    },
   ],
 });

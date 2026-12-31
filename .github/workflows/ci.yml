@@ -71,7 +71,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
       - run: make webapp-install webapp-check
       - run: git diff --exit-code
-      - run: cd webapp/ui && npx playwright install --with-deps chromium
+      - run: cd webapp/ui && npx playwright install --with-deps chromium firefox
       - run: make webapp-e2e
 
   build:

@@ -15,7 +15,10 @@ test("a key has one meaning", () => {
 });
 
 test("no page has its own shortcuts", () => {
-  expect(filesWith(/["']key(down|up|press)["']/)).toEqual(["ui/keys.ts"]);
+  expect(filesWith(/["']key(down|up|press)["']/)).toEqual([
+    "ui/keys.ts",
+    "ui/select.ts", // the usual keys of a list
+  ]);
   expect(filesWith(/useGridKeys\(/)).toEqual(["admin/Table.tsx"]);
 });
 
