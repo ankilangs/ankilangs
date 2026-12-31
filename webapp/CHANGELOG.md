@@ -17,6 +17,7 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 
 - After undo and redo, the message says exactly what happened, for example: “el barco” is not marked as wrong any more.
 - The last step of the review stays short after many corrections: it shows the newest five, and "Show all" shows the others.
+- "Nothing, it is right" is smaller, and not directly below the kinds of mistakes.
 - The card "Word" of these decks shows only "…" for the missing words. The first letters made it too easy.
 - "What is wrong?" in the review needs fewer clicks. One tap on the sound, the meaning or "I do not know" sends the word to the admin, and the next
   word comes. "With a comment" next to it opens a form, and `Enter` sends it. To record a word is its own button.

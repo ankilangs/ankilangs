@@ -2699,3 +2699,14 @@ select:disabled {
   padding: 0.2rem 0.8rem;
   font-size: 0.8rem;
 }
+
+/* Not one of the mistakes above it */
+.nothing {
+  margin-top: 1.2rem;
+}
+@media (min-width: 600px) {
+  .nothing {
+    width: fit-content;
+    min-width: 19rem;
+  }
+}

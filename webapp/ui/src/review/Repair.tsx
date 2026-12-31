@@ -340,12 +340,14 @@ function RepairWord({
               )}
             </div>
           </div>
-          <Choice
-            icon="check"
-            label={t("Nothing, it is right")}
-            shortcut="right"
-            onChoose={() => choose("right")}
-          />
+          <div className="nothing">
+            <Choice
+              icon="check"
+              label={t("Nothing, it is right")}
+              shortcut="right"
+              onChoose={() => choose("right")}
+            />
+          </div>
         </div>
       )}
       {panel === "text" && (
