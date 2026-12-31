@@ -346,14 +346,21 @@ function RepairWord({
           onCancel={() => setPanel("choices")}
         >
           {word.audio && (
-            <label className="check">
-              <input
-                type="checkbox"
-                checked={audioFits}
-                onChange={(e) => setAudioFits(e.target.checked)}
-              />
-              {t("The audio is right for the new text")}
-            </label>
+            <div className="withtip">
+              <label className="check">
+                <input
+                  type="checkbox"
+                  checked={audioFits}
+                  onChange={(e) => setAudioFits(e.target.checked)}
+                />
+                {t("The audio is right for the new text")}
+              </label>
+              <HelpTip about={t("the audio after a correction")}>
+                {t(
+                  "Select this if the voice already says the new text, for example after you corrected only a typing error. If not, the admin makes new audio.",
+                )}
+              </HelpTip>
+            </div>
           )}
           <p className="muted">
             {t(

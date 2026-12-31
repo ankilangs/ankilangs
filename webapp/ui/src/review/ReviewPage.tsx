@@ -14,7 +14,7 @@ import { Confirm } from "./Confirm";
 import { Listen } from "./Listen";
 import { player, stopSound, unlockSound } from "./player";
 import { Repair } from "./Repair";
-import { Steps } from "./Steps";
+import { HowItWorks } from "./Steps";
 import {
   DEFAULTS,
   filterWords,
@@ -337,6 +337,7 @@ function Start({
   const time = minutes(secondsLeft(state, session.options));
   const goesOn = !!saved && state.index > 0 && selection !== "again";
   const silent = withoutAudio ? 0 : state.words.filter((w) => !w.audio).length;
+  const silentOnly = withoutAudio || silent === state.words.length;
   const waiting = [...state.heard].filter((id) => !state.marks.has(id)).length;
   return (
     <Frame>
@@ -368,19 +369,17 @@ function Start({
         )}
         {state.words.length > 0 ? (
           <>
-            <p>
-              {withoutAudio
-                ? t(
-                    "This language has no audio. Read the words, and tap a word when something is wrong.",
-                  )
-                : silent === state.words.length
+            {silentOnly && (
+              <p>
+                {withoutAudio
                   ? t(
-                      "These words have no audio. Read them, and tap a word when something is wrong.",
+                      "This language has no audio. Read the words, and tap a word when something is wrong.",
                     )
                   : t(
-                      "The words play one after the other. Tap a word when something is wrong. You can stop at any time.",
+                      "These words have no audio. Read them, and tap a word when something is wrong.",
                     )}
-            </p>
+              </p>
+            )}
             {silent > 0 && silent < state.words.length && (
               <div className="row middle silent">
                 <span className="muted">
@@ -401,7 +400,7 @@ function Start({
                 )}
               </div>
             )}
-            <Steps now={0} />
+            <HowItWorks silent={silentOnly} />
             <button
               type="button"
               className="btn primary large"

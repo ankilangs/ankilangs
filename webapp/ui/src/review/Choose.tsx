@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { deckName, useAccount, useConceptDecks } from "../lib/app";
-import { msg, number, plural, t } from "../lib/i18n";
+import { msg, number, plural, rich, t } from "../lib/i18n";
+import { HelpTip } from "../ui/HelpTip";
 import type { Priority, Review } from "../lib/types";
 import {
   filterWords,
@@ -61,25 +62,44 @@ export function Choose({
         {isChanged && <span className="badge">{plural(count, "word")}</span>}
       </summary>
       <div className="stack">
-        <label>
-          {t("Which words")}
-          <select
-            value={base}
-            onChange={(e) => onChoose(e.target.value as Selection, filter)}
-          >
-            {WHICH.filter(([key]) => key !== "ipa" || can_read_ipa).map(
-              ([key, label]) => (
-                <option key={key} value={key}>
-                  {t(label)} (
-                  {number(
-                    selectWords(review, key, undefined, can_read_ipa).length,
-                  )}
-                  )
-                </option>
-              ),
-            )}
-          </select>
-        </label>
+        <div className="withtip">
+          <label>
+            {t("Which words")}
+            <select
+              value={base}
+              onChange={(e) => onChoose(e.target.value as Selection, filter)}
+            >
+              {WHICH.filter(([key]) => key !== "ipa" || can_read_ipa).map(
+                ([key, label]) => (
+                  <option key={key} value={key}>
+                    {t(label)} (
+                    {number(
+                      selectWords(review, key, undefined, can_read_ipa).length,
+                    )}
+                    )
+                  </option>
+                ),
+              )}
+            </select>
+          </label>
+          <HelpTip about={t("which words")}>
+            <p>
+              {rich(
+                "<b>New or changed:</b> the usual choice. Nobody checked these words, or something changed after the check.",
+              )}
+            </p>
+            <p>
+              {rich(
+                "<b>Only the audio is not checked:</b> the text is right already. Listen only to the voice.",
+              )}
+            </p>
+            <p>
+              {rich(
+                "<b>Checked by one other person:</b> for a second opinion.",
+              )}
+            </p>
+          </HelpTip>
+        </div>
         <label>
           {t("Deck")}
           <select

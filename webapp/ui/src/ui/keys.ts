@@ -86,6 +86,9 @@ function onKey(event: KeyboardEvent): void {
   const control = event.ctrlKey || event.metaKey;
   if (!control && isTyping(event.target)) return;
   if (document.querySelector("dialog[open]")) return;
+  // The browser closes the help text. The form below it stays.
+  if (event.key === "Escape" && document.querySelector(".tip:popover-open"))
+    return;
   let key = event.key === " " ? "Space" : event.key;
   if (key.length === 1) key = key.toLowerCase();
   if (control) key = `Ctrl+${key}`;

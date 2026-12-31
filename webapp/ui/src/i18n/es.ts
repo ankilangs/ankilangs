@@ -452,8 +452,6 @@ const messages: Messages = {
     "Escuchar otra vez lo que marcaste: {count}",
   "This language has no audio. Read the words, and tap a word when something is wrong.":
     "Este idioma no tiene audio. Lee las palabras y toca una cuando algo está mal.",
-  "The words play one after the other. Tap a word when something is wrong. You can stop at any time.":
-    "Las palabras suenan una tras otra. Toca una palabra cuando algo está mal. Puedes parar en cualquier momento.",
   "Go on": "Continuar",
   Start: "Empezar",
   "No words to hear again.": "No hay palabras para escuchar otra vez.",
@@ -923,5 +921,41 @@ const messages: Messages = {
   Older: "Más antiguos",
   "Show less": "Mostrar menos",
   "{n} more": "{n} más",
+  "how the review works": "cómo funciona la revisión",
+  "How does the review work?": "¿Cómo funciona la revisión?",
+  "Read the words. Tap the ones that are wrong.":
+    "Lee las palabras. Toca las que están mal.",
+  "The words play one after the other. Tap the ones that are wrong.":
+    "Las palabras suenan una tras otra. Toca las que están mal.",
+  "Say what is wrong with the words that you tapped.":
+    "Di qué está mal en las palabras que tocaste.",
+  "Confirm that the other words are right.":
+    "Confirma que las otras palabras están bien.",
+  "<b>1.</b> You do not have to be fast: you can also tap a word that played before. Stop when you want, you do not have to hear all words.":
+    "<b>1.</b> No hace falta ser rápido: también puedes tocar una palabra que ya ha sonado. Para cuando quieras, no hace falta escuchar todas las palabras.",
+  "<b>2.</b> The app shows you again the words that you tapped. Correct them, or leave them to the admin. If you tapped no word, this step does not come.":
+    "<b>2.</b> La aplicación te muestra otra vez las palabras que tocaste. Corrígelas o déjalas al administrador. Si no tocaste ninguna, este paso no aparece.",
+  "<b>3.</b> Only when you confirm the other words, they count as checked. If you do not confirm them, they come again next time.":
+    "<b>3.</b> Las otras palabras solo cuentan como revisadas cuando las confirmas. Si no las confirmas, vuelven la próxima vez.",
+  "You cannot break anything: all changes can be undone.":
+    "No puedes estropear nada: todos los cambios se pueden deshacer.",
+  "which words": "qué palabras",
+  "<b>New or changed:</b> the usual choice. Nobody checked these words, or something changed after the check.":
+    "<b>Nuevas o cambiadas:</b> la opción habitual. Nadie revisó estas palabras, o algo cambió después de la revisión.",
+  "<b>Only the audio is not checked:</b> the text is right already. Listen only to the voice.":
+    "<b>Solo falta revisar el audio:</b> el texto ya está bien. Fíjate solo en la voz.",
+  "<b>Checked by one other person:</b> for a second opinion.":
+    "<b>Revisadas por otra persona:</b> para una segunda opinión.",
+  "late taps": "los toques tardíos",
+  "You often notice an error only when the next word starts. In this short time, ✗ marks the word that you just heard, and not the new one. If ✗ marks the wrong word too often, change this time.":
+    "Muchas veces notas un error cuando ya empieza la palabra siguiente. En ese breve momento, ✗ marca la palabra que acabas de oír, y no la nueva. Si ✗ marca demasiadas veces la palabra equivocada, cambia este tiempo.",
+  "what happens when you confirm": "qué pasa cuando confirmas",
+  "<b>Yes:</b> the words count as checked. Say yes only if you really listened.":
+    "<b>Sí:</b> las palabras cuentan como revisadas. Di que sí solo si escuchaste de verdad.",
+  "<b>No:</b> the words stay open and come again. For example, if they only played in the background.":
+    "<b>No:</b> las palabras quedan pendientes y vuelven. Por ejemplo, si solo sonaron de fondo.",
+  "the audio after a correction": "el audio después de una corrección",
+  "Select this if the voice already says the new text, for example after you corrected only a typing error. If not, the admin makes new audio.":
+    "Marca esto si la voz ya dice el texto nuevo, por ejemplo si solo corregiste un error de escritura. Si no, el administrador hace un audio nuevo.",
 };
 export default messages;

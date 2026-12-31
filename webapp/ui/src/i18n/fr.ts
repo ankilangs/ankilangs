@@ -451,8 +451,6 @@ const messages: Messages = {
     "Réécouter ce que vous avez marqué : {count}",
   "This language has no audio. Read the words, and tap a word when something is wrong.":
     "Cette langue n’a pas d’audio. Lisez les mots, et touchez un mot quand quelque chose est faux.",
-  "The words play one after the other. Tap a word when something is wrong. You can stop at any time.":
-    "Les mots jouent l’un après l’autre. Touchez un mot quand quelque chose est faux. Vous pouvez arrêter à tout moment.",
   "Go on": "Continuer",
   Start: "Commencer",
   "No words to hear again.": "Aucun mot à réécouter.",
@@ -924,5 +922,41 @@ const messages: Messages = {
   Older: "Plus anciennes",
   "Show less": "Afficher moins",
   "{n} more": "{n} de plus",
+  "how the review works": "comment marche la vérification",
+  "How does the review work?": "Comment se passe la vérification ?",
+  "Read the words. Tap the ones that are wrong.":
+    "Lisez les mots. Touchez ceux qui sont faux.",
+  "The words play one after the other. Tap the ones that are wrong.":
+    "Les mots jouent l’un après l’autre. Touchez ceux qui sont faux.",
+  "Say what is wrong with the words that you tapped.":
+    "Dites ce qui est faux dans les mots que vous avez touchés.",
+  "Confirm that the other words are right.":
+    "Confirmez que les autres mots sont justes.",
+  "<b>1.</b> You do not have to be fast: you can also tap a word that played before. Stop when you want, you do not have to hear all words.":
+    "<b>1.</b> Pas besoin d’être rapide : vous pouvez aussi toucher un mot déjà joué. Arrêtez quand vous voulez, il n’est pas nécessaire d’écouter tous les mots.",
+  "<b>2.</b> The app shows you again the words that you tapped. Correct them, or leave them to the admin. If you tapped no word, this step does not come.":
+    "<b>2.</b> L’application vous montre à nouveau les mots que vous avez touchés. Corrigez-les, ou laissez-les à l’administrateur. Si vous n’avez touché aucun mot, cette étape n’a pas lieu.",
+  "<b>3.</b> Only when you confirm the other words, they count as checked. If you do not confirm them, they come again next time.":
+    "<b>3.</b> Les autres mots ne comptent comme vérifiés que lorsque vous les confirmez. Sinon, ils reviennent la prochaine fois.",
+  "You cannot break anything: all changes can be undone.":
+    "Vous ne pouvez rien casser : toutes les modifications peuvent être annulées.",
+  "which words": "quels mots",
+  "<b>New or changed:</b> the usual choice. Nobody checked these words, or something changed after the check.":
+    "<b>Nouveaux ou modifiés :</b> le choix habituel. Personne n’a vérifié ces mots, ou quelque chose a changé après la vérification.",
+  "<b>Only the audio is not checked:</b> the text is right already. Listen only to the voice.":
+    "<b>Seul l’audio n’est pas vérifié :</b> le texte est déjà juste. Écoutez seulement la voix.",
+  "<b>Checked by one other person:</b> for a second opinion.":
+    "<b>Vérifiés par une autre personne :</b> pour un deuxième avis.",
+  "late taps": "les appuis tardifs",
+  "You often notice an error only when the next word starts. In this short time, ✗ marks the word that you just heard, and not the new one. If ✗ marks the wrong word too often, change this time.":
+    "On remarque souvent une erreur quand le mot suivant commence déjà. Pendant ce court moment, ✗ marque le mot que vous venez d’entendre, et non le nouveau. Si ✗ marque trop souvent le mauvais mot, changez cette durée.",
+  "what happens when you confirm": "ce qui se passe quand vous confirmez",
+  "<b>Yes:</b> the words count as checked. Say yes only if you really listened.":
+    "<b>Oui :</b> les mots comptent comme vérifiés. Dites oui seulement si vous avez vraiment écouté.",
+  "<b>No:</b> the words stay open and come again. For example, if they only played in the background.":
+    "<b>Non :</b> les mots restent à vérifier et reviennent. Par exemple, s’ils ont seulement joué en arrière-plan.",
+  "the audio after a correction": "l’audio après une correction",
+  "Select this if the voice already says the new text, for example after you corrected only a typing error. If not, the admin makes new audio.":
+    "Cochez ceci si la voix dit déjà le nouveau texte, par exemple si vous avez seulement corrigé une faute de frappe. Sinon, l’administrateur fait un nouvel audio.",
 };
 export default messages;

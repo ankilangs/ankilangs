@@ -1,8 +1,9 @@
-import { plural, t } from "../lib/i18n";
+import { plural, rich, t } from "../lib/i18n";
 import { useState } from "react";
 import { change, textIn, useAccount } from "../lib/app";
 import { useStore } from "../lib/store";
 import type { Op, Review } from "../lib/types";
+import { HelpTip } from "../ui/HelpTip";
 import { toastError } from "../ui/toast";
 import { undoHandled } from "./handled";
 import { Steps } from "./Steps";
@@ -85,7 +86,19 @@ export function Confirm({
           <p>
             {t(
               "You did not mark the other words. Are they right: the text, the sound and the meaning?",
-            )}
+            )}{" "}
+            <HelpTip about={t("what happens when you confirm")}>
+              <p>
+                {rich(
+                  "<b>Yes:</b> the words count as checked. Say yes only if you really listened.",
+                )}
+              </p>
+              <p>
+                {rich(
+                  "<b>No:</b> the words stay open and come again. For example, if they only played in the background.",
+                )}
+              </p>
+            </HelpTip>
           </p>
           {asksIpa && (
             <label className="check">

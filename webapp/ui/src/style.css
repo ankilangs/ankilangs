@@ -1675,16 +1675,18 @@ details.callout {
 details.choose {
   display: block;
 }
+/* Up to the border of the panel, so that a tap anywhere opens it */
 .choose summary {
   cursor: pointer;
-  min-height: 32px;
+  margin: -1rem;
+  padding: 1rem;
   font-weight: 550;
 }
 .choose .badge {
   margin-inline-start: 0.5rem;
 }
-.choose > .stack {
-  margin-top: 0.8rem;
+.choose .stack {
+  margin-top: 1.4rem;
 }
 .keylist {
   margin: 0.4rem 0;
@@ -2003,15 +2005,21 @@ table.example.concepts th:first-child {
 }
 /* The steps of the review */
 .steps {
-  list-style: none;
-  margin: 0;
   padding: 0.35rem 0.6rem;
   display: flex;
   flex: none;
+  align-items: center;
   justify-content: center;
-  gap: 0.4rem 1.2rem;
+  gap: 0.4rem 1rem;
   font-size: 0.8rem;
   color: var(--muted);
+}
+.steps ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.4rem 1.2rem;
 }
 .full > .steps {
   background: var(--surface);
@@ -2023,17 +2031,23 @@ table.example.concepts th:first-child {
 .steps li {
   display: flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.35rem;
 }
-.steps .number {
-  width: 1.4em;
-  height: 1.4em;
+.number {
+  width: 20px;
+  height: 20px;
   flex: none;
   display: grid;
   place-items: center;
   border-radius: 50%;
   border: 1px solid var(--line-2);
-  font-size: 0.75rem;
+  font-size: 12px;
+  line-height: 1;
+}
+/* Without the empty space of the font above and below, the sign is in the middle. */
+.number,
+.helptip {
+  text-box: trim-both cap alphabetic;
 }
 .steps [aria-current] {
   color: var(--text);
@@ -2045,10 +2059,59 @@ table.example.concepts th:first-child {
   border-color: var(--accent);
   color: var(--on-accent);
 }
+.howitworks h2 {
+  font-size: 1.05rem;
+}
+.howitworks ol {
+  list-style: none;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.howitworks li {
+  display: flex;
+  gap: 0.7rem;
+}
+.howitworks .number {
+  width: 26px;
+  height: 26px;
+  border-color: var(--accent);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 650;
+}
+/* The (?) is not in the label: a click on it must not change the field. */
+.withtip {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+.withtip > label {
+  flex: 1;
+  min-width: 0;
+}
+.choose .withtip {
+  position: relative;
+}
+.choose .withtip .helptip {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+}
+.withtip > label.check {
+  flex: 0 1 auto;
+}
+.withtip:has(> .check) {
+  align-items: center;
+}
 @media (max-width: 480px) {
   .steps {
-    gap: 0.7rem;
+    gap: 0.6rem;
     font-size: 0.75rem;
+  }
+  .steps ol {
+    gap: 0.7rem;
   }
   .top .btn.small {
     max-width: 9.5rem;

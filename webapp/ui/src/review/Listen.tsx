@@ -404,19 +404,26 @@ function ListenSettings({
           speed={options.speed}
           onChange={onChange}
         />
-        <Slider
-          label={t("A late tap on ✗ counts for the word before")}
-          text={
-            options.late
-              ? t("in the first {n} s", { n: options.late })
-              : t("never")
-          }
-          min={0}
-          max={1}
-          step={0.1}
-          value={options.late}
-          onChange={(late) => onChange({ late })}
-        />
+        <div className="withtip">
+          <Slider
+            label={t("A late tap on ✗ counts for the word before")}
+            text={
+              options.late
+                ? t("in the first {n} s", { n: options.late })
+                : t("never")
+            }
+            min={0}
+            max={1}
+            step={0.1}
+            value={options.late}
+            onChange={(late) => onChange({ late })}
+          />
+          <HelpTip about={t("late taps")}>
+            {t(
+              "You often notice an error only when the next word starts. In this short time, ✗ marks the word that you just heard, and not the new one. If ✗ marks the wrong word too often, change this time.",
+            )}
+          </HelpTip>
+        </div>
         <label className="check">
           <input
             type="checkbox"

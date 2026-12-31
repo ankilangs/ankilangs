@@ -243,6 +243,32 @@ test("a second tap closes a help text", async ({ page }) => {
   await expect(tip).toBeVisible();
 });
 
+test("the start explains the steps, and Esc closes only the help text", async ({
+  page,
+}) => {
+  await signIn(page, info().reviewers[3]!);
+  await page.goto("/review/es_es");
+  await page.getByRole("button", { name: "Help: how the review works" }).tap();
+  const tip = page.getByText("You cannot break anything");
+  await expect(tip).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(tip).toBeHidden();
+
+  await page.getByRole("button", { name: /^Start/ }).click();
+  await page.locator(".stream li").nth(3).locator(".line").tap();
+  await page.getByRole("button", { name: /^Stop/ }).click();
+  await page.getByRole("button", { name: "The text" }).click();
+  await page.getByLabel("Correct text").fill("something new");
+  await page
+    .getByRole("button", { name: "Help: the audio after a correction" })
+    .tap();
+  const audio = page.getByText(/if the voice already says the new text/);
+  await expect(audio).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(audio).toBeHidden();
+  await expect(page.getByLabel("Correct text")).toHaveValue("something new");
+});
+
 test("Persian is from right to left", async ({ page }) => {
   await signIn(page, info().persian);
   await page.goto("/review/fa_ir");
