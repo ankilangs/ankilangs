@@ -645,8 +645,14 @@ dialog::backdrop {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: 0.3rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.summary li {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--bad-soft);
 }
 .finished {
   list-style: none;
@@ -661,13 +667,6 @@ dialog::backdrop {
 }
 .finished .muted {
   flex: 1;
-}
-.summary li {
-  display: flex;
-  gap: 0.6rem;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  padding: 0.4rem 0;
 }
 .huge {
   font-size: 1.4rem;
@@ -2337,6 +2336,13 @@ table.example.concepts th:first-child {
   .columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem 3rem;
+  }
+  /* The long list is at the right, and the buttons stay at the left below the question. */
+  .columns.ending {
+    grid-template-rows: auto 1fr;
+  }
+  .columns.ending > :nth-child(2) {
+    grid-area: 1 / 2 / span 2;
   }
   .columns.one {
     grid-template-columns: minmax(0, 1fr);

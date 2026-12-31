@@ -270,7 +270,9 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
     const fields = Object.fromEntries(
       Object.entries(values).filter(([, text]) => text.trim()),
     );
-    const id = send("New note", [
+    // The first field is the name of the note in each kind of deck.
+    const name = (Object.values(fields)[0] ?? "").replace(/[{}]/g, "");
+    const id = send(`New note: ${name}`, [
       { op: "create_sentence_note", deck: deckId, fields },
     ]);
     const stop = queue.onSent((sent, result) => {
@@ -543,7 +545,9 @@ function NoteReview({
             type="button"
             className="btn small"
             onClick={() =>
-              send("Comment closed", [{ op: "close_issue", issue: issue.id }])
+              send(`Comment closed: ${issue.text}`, [
+                { op: "close_issue", issue: issue.id },
+              ])
             }
           >
             {t("Close comment")}
@@ -584,7 +588,7 @@ function NoteReview({
               : t("For example: nobody says this in Mexico.")
           }
           onSave={(text) => {
-            send("Comment sent. Thank you!", [
+            send(`Comment sent: ${note.title}`, [
               {
                 op: "open_issue",
                 kind: "comment",

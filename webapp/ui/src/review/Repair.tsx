@@ -30,7 +30,7 @@ import {
   redoLast,
   undoLast,
 } from "../ui/toast";
-import { offerUndo } from "./handled";
+import { offerUndo, sayMarks } from "./handled";
 import { knownText } from "./Listen";
 import { audioPath, playSound } from "./player";
 import type { Handled, ReviewSession } from "./session";
@@ -210,6 +210,7 @@ function RepairWord({
         session,
         t("Not marked any more: {text}", { text: original.text }),
         none,
+        sayMarks([{ word: original, marked: true }]),
       );
     } else if (target === "text" || target === "ipa" || target === "sound")
       setPanel(target);

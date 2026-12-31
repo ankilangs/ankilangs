@@ -264,7 +264,6 @@ const messages: Messages = {
   "Hint of {word}": "Indice de {word}",
   "Note of {word}": "Note de {word}",
   "Card is clear: {word}": "La carte est claire : {word}",
-  "Comment sent. Thank you!": "Commentaire envoyé. Merci !",
   "Comment closed": "Commentaire fermé",
   "Left to the admin": "Laissé à l’administrateur",
   "The admin will make new audio": "L’administrateur fera un nouvel audio",
@@ -866,7 +865,6 @@ const messages: Messages = {
   "Your marked words": "Vos mots marqués",
   "sent to the admin": "envoyé à l’administrateur",
   corrected: "corrigé",
-  "Mark undone": "Marque annulée",
   "No mark to undo here.": "Aucune marque à annuler ici.",
   "Tap a word when something is wrong.":
     "Touchez un mot si quelque chose est faux.",
@@ -975,7 +973,6 @@ const messages: Messages = {
   "Card size": "Taille des cartes",
   Redo: "Rétablir",
   "Nothing to redo here.": "Rien à rétablir ici.",
-  "Mark is back": "La marque est de retour",
   "Redo what you took back": "Rétablir ce que vous avez annulé",
   "One card, {n} versions": "Une carte, {n} versions",
   "the versions of a card": "les versions d’une carte",
@@ -983,5 +980,13 @@ const messages: Messages = {
     "Dans Anki, c’est une seule carte. Elle montre une de ces versions, et le lendemain presque toujours une autre. Ainsi, on n’apprend pas un texte par cœur.",
   "Only if the meaning is not enough to find the word. The card “Word” shows it on the question.":
     "Seulement si le sens ne suffit pas pour trouver le mot. La carte « Mot » le montre sur la question.",
+  "“{text}” is marked as wrong again":
+    "« {text} » est de nouveau marqué comme faux",
+  "“{text}” is not marked as wrong any more":
+    "« {text} » n’est plus marqué comme faux",
+  "Show all {n}": "Afficher les {n}",
+  "New note: {word}": "Nouvelle note : {word}",
+  "Comment closed: {word}": "Commentaire fermé : {word}",
+  "Comment sent: {word}": "Commentaire envoyé : {word}",
 };
 export default messages;

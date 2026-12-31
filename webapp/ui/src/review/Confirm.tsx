@@ -1,4 +1,4 @@
-import { plural, rich, t } from "../lib/i18n";
+import { number, plural, rich, t } from "../lib/i18n";
 import { useEffect, useState } from "react";
 import { change, textIn, redoChange, undoChange, useAccount } from "../lib/app";
 import { useStore } from "../lib/store";
@@ -12,7 +12,7 @@ import {
   toastUndo,
   undoLast,
 } from "../ui/toast";
-import { offerUndo } from "./handled";
+import { offerUndo, sayMarks, someWords } from "./handled";
 import { Steps } from "./Steps";
 import {
   confirmOps,
@@ -64,7 +64,7 @@ export function Confirm({
     session.done(ids);
     setConfirmed((n) => n + ids.length);
     toastUndo(
-      t("{count} confirmed", { count: plural(ids.length, "word") }),
+      `${t("{count} confirmed", { count: plural(ids.length, "word") })}: ${someWords(open)}`,
       async () => {
         for (const id of [...changes].reverse()) await undoChange(id);
         session.bringBack(ids);
@@ -95,7 +95,7 @@ export function Confirm({
     const ids = open.map((w) => w.id);
     session.dismiss(ids);
     toastUndo(
-      t("{count} not confirmed", { count: plural(ids.length, "word") }),
+      `${t("{count} not confirmed", { count: plural(ids.length, "word") })}: ${someWords(open)}`,
       () => Promise.resolve(session.bringBack(ids)),
       () => Promise.resolve(session.dismiss(ids)),
     );
@@ -105,7 +105,7 @@ export function Confirm({
     const wasHeard = ids.filter((id) => heard.has(id));
     session.dismiss(ids);
     toastUndo(
-      t("Marks removed"),
+      `${t("Marks removed")}: ${someWords(marked)}`,
       () => Promise.resolve(session.bringBack(wasHeard, ids)),
       () => Promise.resolve(session.dismiss(ids)),
     );
@@ -115,7 +115,9 @@ export function Confirm({
     <main className={`page ${marked.length + handled.length ? "double" : ""}`}>
       <Steps now={3} />
       <div
-        className={marked.length + handled.length ? "columns" : "columns one"}
+        className={
+          marked.length + handled.length ? "columns ending" : "columns one"
+        }
       >
         <div>
           {open.length > 0 ? (
@@ -237,6 +239,16 @@ export function Confirm({
   );
 }
 
+const outcome = ({ result }: Handled): string =>
+  result === "sent"
+    ? t("sent to the admin")
+    : result === "right"
+      ? t("not marked any more")
+      : t("corrected");
+
+/** So many lines without a click. With one more, the button would not save room. */
+const SHORT = 5;
+
 /** What happened with the marked words, so that nobody thinks that they are lost */
 function Finished({
   session,
@@ -247,26 +259,32 @@ function Finished({
   handled: readonly Handled[];
   locale: string;
 }) {
+  const [all, setAll] = useState(false);
+  // The newest first: a mistake is most often there.
+  const words = [...handled].reverse();
+  const short = !all && words.length > SHORT + 1;
   return (
     <section className="panel" aria-label={t("Your marked words")}>
-      <h2>{t("Your marked words")}</h2>
+      <h2>
+        {t("Your marked words")}{" "}
+        <span className="muted">{number(words.length)}</span>
+      </h2>
       <ul className="finished">
-        {handled.map(({ word, result, changes }) => (
-          <li key={word.id}>
-            <b {...textIn(locale)}>{word.text}</b>
-            <span className="muted">
-              {result === "sent"
-                ? t("sent to the admin")
-                : result === "right"
-                  ? t("not marked any more")
-                  : t("corrected")}
-            </span>
+        {words.slice(0, short ? SHORT : undefined).map((one) => (
+          <li key={one.word.id}>
+            <b {...textIn(locale)}>{one.word.text}</b>
+            <span className="muted">{outcome(one)}</span>
             <button
               type="button"
               className="btn small"
-              aria-label={t("Undo: {change}", { change: word.text })}
+              aria-label={t("Undo: {change}", { change: one.word.text })}
               onClick={() => {
-                offerUndo(session, word.text, changes);
+                offerUndo(
+                  session,
+                  `${one.word.text}: ${outcome(one)}`,
+                  one.changes,
+                  sayMarks([{ word: one.word, marked: true }]),
+                );
                 undoLast();
               }}
             >
@@ -275,6 +293,11 @@ function Finished({
           </li>
         ))}
       </ul>
+      {short && (
+        <button type="button" className="btn" onClick={() => setAll(true)}>
+          {t("Show all {n}", { n: words.length })}
+        </button>
+      )}
     </section>
   );
 }

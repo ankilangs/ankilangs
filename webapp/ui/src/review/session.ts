@@ -68,6 +68,11 @@ export type Notice =
   | { kind: "unmarked"; word: ReviewWord }
   | { kind: "offline" };
 
+export interface MarkChange {
+  word: ReviewWord;
+  marked: boolean;
+}
+
 export class ReviewSession {
   readonly state: Store<State>;
   private cancelGap: () => void = () => undefined;
@@ -214,29 +219,30 @@ export class ReviewSession {
     return this.marksBefore.length > 0;
   }
 
-  /** False if there is nothing to undo. */
-  undoMark = (): boolean => {
-    const marks = this.marksBefore.pop();
-    if (!marks) return false;
-    this.marksAfter.push(this.state.get().marks);
-    this.lastMark = null;
-    this.patch({ marks });
-    return true;
-  };
+  /** Which marks are different now. Empty if there is nothing to undo. */
+  undoMark = (): MarkChange[] => this.step(this.marksBefore, this.marksAfter);
 
   get canRedoMark(): boolean {
     return this.marksAfter.length > 0;
   }
 
-  /** False if there is nothing to redo. */
-  redoMark = (): boolean => {
-    const marks = this.marksAfter.pop();
-    if (!marks) return false;
-    this.marksBefore.push(this.state.get().marks);
+  /** As `undoMark`, in the other direction. */
+  redoMark = (): MarkChange[] => this.step(this.marksAfter, this.marksBefore);
+
+  private step(
+    from: ReadonlySet<string>[],
+    to: ReadonlySet<string>[],
+  ): MarkChange[] {
+    const next = from.pop();
+    if (!next) return [];
+    const { marks, words } = this.state.get();
+    to.push(marks);
     this.lastMark = null;
-    this.patch({ marks });
-    return true;
-  };
+    this.patch({ marks: next });
+    return words
+      .filter((w) => marks.has(w.id) !== next.has(w.id))
+      .map((word) => ({ word, marked: next.has(word.id) }));
+  }
 
   moveMark = (step: 1 | -1): void => {
     const last = this.lastMark;

@@ -263,7 +263,6 @@ const messages: Messages = {
   "Hint of {word}": "Hinweis zu {word}",
   "Note of {word}": "Notiz zu {word}",
   "Card is clear: {word}": "Karte ist klar: {word}",
-  "Comment sent. Thank you!": "Kommentar gesendet. Danke!",
   "Comment closed": "Kommentar geschlossen",
   "Left to the admin": "Dem Admin überlassen",
   "The admin will make new audio": "Der Admin macht ein neues Audio",
@@ -868,7 +867,6 @@ const messages: Messages = {
   "Your marked words": "Deine markierten Wörter",
   "sent to the admin": "an den Admin geschickt",
   corrected: "korrigiert",
-  "Mark undone": "Markierung rückgängig gemacht",
   "No mark to undo here.":
     "Hier gibt es keine Markierung zum Rückgängigmachen.",
   "Tap a word when something is wrong.":
@@ -977,7 +975,6 @@ const messages: Messages = {
   "Card size": "Kartengröße",
   Redo: "Wiederherstellen",
   "Nothing to redo here.": "Hier gibt es nichts wiederherzustellen.",
-  "Mark is back": "Markierung ist wieder da",
   "Redo what you took back": "Wiederherstellen, was du rückgängig gemacht hast",
   "One card, {n} versions": "Eine Karte, {n} Versionen",
   "the versions of a card": "die Versionen einer Karte",
@@ -985,5 +982,13 @@ const messages: Messages = {
     "In Anki ist das nur eine Karte. Sie zeigt eine dieser Versionen und am nächsten Tag meistens eine andere. So lernt man nicht einen Text auswendig.",
   "Only if the meaning is not enough to find the word. The card “Word” shows it on the question.":
     "Nur wenn die Bedeutung nicht reicht, um das Wort zu finden. Die Karte „Wort“ zeigt ihn auf der Frage.",
+  "“{text}” is marked as wrong again":
+    "„{text}“ ist wieder als falsch markiert",
+  "“{text}” is not marked as wrong any more":
+    "„{text}“ ist nicht mehr als falsch markiert",
+  "Show all {n}": "Alle {n} anzeigen",
+  "New note: {word}": "Neue Notiz: {word}",
+  "Comment closed: {word}": "Kommentar geschlossen: {word}",
+  "Comment sent: {word}": "Kommentar gesendet: {word}",
 };
 export default messages;

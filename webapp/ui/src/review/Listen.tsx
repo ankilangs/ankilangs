@@ -19,6 +19,7 @@ import { Key, ShortcutsButton } from "../ui/Shortcuts";
 import { useKeys, useShortcuts } from "../ui/keys";
 import { MessageLine, toast } from "../ui/toast";
 import { averageSeconds, currentSeconds, keepAwake, READ_MS } from "./player";
+import { sayMarks } from "./handled";
 import { Steps } from "./Steps";
 import { nextSpeed, Slider, SoundSliders } from "./SoundSettings";
 import { secondsLeft, type Options, type ReviewSession } from "./session";
@@ -107,11 +108,12 @@ export function Listen({
   const changeSpeed = (direction: 1 | -1) =>
     onOptions({ speed: nextSpeed(session.options.speed, direction) });
   const redo = () =>
-    toast(session.redoMark() ? t("Mark is back") : t("Nothing to redo here."));
-  const undo = () =>
-    session.undoMark()
-      ? toast(t("Mark undone"), [t("Redo"), redo], false)
-      : toast(t("No mark to undo here."));
+    toast(sayMarks(session.redoMark()) || t("Nothing to redo here."));
+  const undo = () => {
+    const done = sayMarks(session.undoMark());
+    if (done) toast(done, [t("Redo"), redo], false);
+    else toast(t("No mark to undo here."));
+  };
   useKeys({
     wrong: session.markCurrent,
     play: session.toggle,

@@ -197,7 +197,7 @@ export function CommentDialog({
         value=""
         long
         onSave={(value) => {
-          edit("Comment sent. Thank you!", [
+          edit(`Comment sent: ${word?.text ?? concept.label}`, [
             {
               op: "open_issue",
               kind: "comment",

@@ -10,6 +10,8 @@ interface Message {
 }
 interface Undoable {
   text: string;
+  /** After the undo. Without it: "Undone: text" */
+  undone?: string | undefined;
   undo: () => Promise<unknown>;
   redo: () => Promise<unknown>;
 }
@@ -59,8 +61,9 @@ export function toastUndo(
   text: string,
   undo: Undoable["undo"],
   redo: Undoable["redo"],
+  undone?: string,
 ): void {
-  const entry = { text, undo, redo };
+  const entry = { text, undo, redo, undone };
   undoable.push(entry);
   redoable.length = 0;
   offer(entry);
@@ -73,7 +76,7 @@ async function takeBack(entry: Undoable): Promise<void> {
   try {
     await entry.undo();
     redoable.push(entry);
-    toast(t("Undone: {title}", { title: entry.text }), [
+    toast(entry.undone ?? t("Undone: {title}", { title: entry.text }), [
       t("Redo"),
       () => void doAgain(entry),
     ]);

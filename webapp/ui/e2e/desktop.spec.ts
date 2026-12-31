@@ -605,7 +605,7 @@ test("a reviewer corrects their words in the table, and comments on others", asy
   await page.getByRole("button", { name: "Comment" }).click();
   await page.getByLabel("Your comment for the admin").fill("Or the light?");
   await page.getByRole("button", { name: "Send" }).click();
-  await expect(page.getByText("Comment sent. Thank you!")).toBeVisible();
+  await expect(page.getByText(/^Comment sent: /)).toBeVisible();
 
   await page.getByRole("gridcell").nth(2).dblclick();
   await page.keyboard.type("la lamparita");
@@ -1067,6 +1067,9 @@ test("the review: undo at each step, and two columns", async ({ page }) => {
   await undo.click();
   await expect(line).not.toHaveClass(/marked/);
   await expect(undo).toBeDisabled();
+  await expect(page.locator(".messageline")).toContainText(
+    /^“.+” is not marked as wrong any more/,
+  );
   await page
     .locator(".transport")
     .getByRole("button", { name: "Redo" })
@@ -1184,4 +1187,29 @@ test("a dropdown works with the keyboard", async ({ page }) => {
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Escape"); // no change
   await expect(what).toHaveValue("changes");
+});
+
+test("the last step stays short after many corrections", async ({ page }) => {
+  await signIn(page, info().reviewers[8]!);
+  await page.goto("/review/es_es");
+  await page.getByRole("button", { name: /^Start/ }).click();
+  for (let i = 1; i <= 8; i++)
+    await page.locator(".stream li .line").nth(i).click();
+  await page.getByRole("button", { name: /^Stop/ }).click();
+  for (let i = 1; i <= 8; i++) {
+    await expect(page.getByText(`Marked word ${i} of 8`)).toBeVisible();
+    await page
+      .getByRole("button", { name: "I do not know", exact: true })
+      .click();
+  }
+  const list = page.getByRole("region", { name: "Your marked words" });
+  await expect(list.getByRole("listitem")).toHaveCount(5);
+  const newest = await list.locator("li b").first().innerText();
+  await list.getByRole("button", { name: "Show all 8" }).click();
+  await expect(list.getByRole("listitem")).toHaveCount(8);
+  await list.getByRole("button", { name: `Undo: ${newest}` }).click();
+  await expect(page.locator(".messageline")).toContainText(
+    `“${newest}” is marked as wrong again`,
+  );
+  await saved(page);
 });

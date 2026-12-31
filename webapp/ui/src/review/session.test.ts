@@ -316,11 +316,15 @@ describe("the summary at the end", () => {
     session.undoMark();
     session.undoMark();
     expect(marks()).toEqual([]);
-    expect(session.redoMark()).toBe(true);
+    expect(session.redoMark()).toMatchObject([
+      { word: { id: "w1" }, marked: true },
+    ]);
     expect(marks()).toEqual(["w1"]);
     session.toggleMark(2);
-    expect(session.redoMark()).toBe(false);
-    session.undoMark();
+    expect(session.redoMark()).toEqual([]);
+    expect(session.undoMark()).toMatchObject([
+      { word: { id: "w3" }, marked: false },
+    ]);
     expect(marks()).toEqual(["w1"]);
   });
 

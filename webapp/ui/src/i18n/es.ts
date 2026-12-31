@@ -262,7 +262,6 @@ const messages: Messages = {
   "Hint of {word}": "Pista de {word}",
   "Note of {word}": "Nota de {word}",
   "Card is clear: {word}": "La tarjeta está clara: {word}",
-  "Comment sent. Thank you!": "Comentario enviado. ¡Gracias!",
   "Comment closed": "Comentario cerrado",
   "Left to the admin": "Queda para el administrador",
   "The admin will make new audio": "El administrador hará un audio nuevo",
@@ -868,7 +867,6 @@ const messages: Messages = {
   "Your marked words": "Tus palabras marcadas",
   "sent to the admin": "enviada al administrador",
   corrected: "corregida",
-  "Mark undone": "Marca deshecha",
   "No mark to undo here.": "No hay ninguna marca que deshacer.",
   "Tap a word when something is wrong.": "Toca una palabra si algo está mal.",
   "Undo your last mark or change": "Deshacer tu última marca o cambio",
@@ -973,7 +971,6 @@ const messages: Messages = {
   "Card size": "Tamaño de las tarjetas",
   Redo: "Rehacer",
   "Nothing to redo here.": "No hay nada que rehacer aquí.",
-  "Mark is back": "La marca ha vuelto",
   "Redo what you took back": "Rehacer lo que deshiciste",
   "One card, {n} versions": "Una tarjeta, {n} versiones",
   "the versions of a card": "las versiones de una tarjeta",
@@ -981,5 +978,13 @@ const messages: Messages = {
     "En Anki es una sola tarjeta. Muestra una de estas versiones y, al día siguiente, casi siempre otra. Así no se aprende un texto de memoria.",
   "Only if the meaning is not enough to find the word. The card “Word” shows it on the question.":
     "Solo si el significado no basta para encontrar la palabra. La tarjeta «Palabra» la muestra en la pregunta.",
+  "“{text}” is marked as wrong again":
+    "«{text}» está marcada otra vez como incorrecta",
+  "“{text}” is not marked as wrong any more":
+    "«{text}» ya no está marcada como incorrecta",
+  "Show all {n}": "Mostrar las {n}",
+  "New note: {word}": "Nota nueva: {word}",
+  "Comment closed: {word}": "Comentario cerrado: {word}",
+  "Comment sent: {word}": "Comentario enviado: {word}",
 };
 export default messages;

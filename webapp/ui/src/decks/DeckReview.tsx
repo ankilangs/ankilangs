@@ -542,7 +542,7 @@ function NoteReview({
           onSave={(text) => {
             const { concept } = note;
             const op = "open_issue";
-            send("Comment sent. Thank you!", [
+            send(`Comment sent: ${note.source_text}`, [
               { op, kind: "comment", deck: deck.id, concept, text },
             ]);
             close();
