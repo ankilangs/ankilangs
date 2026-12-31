@@ -2,7 +2,13 @@ import { useEffect, useMemo, useRef } from "react";
 import type { NoteModel } from "../lib/types";
 import { audioPath, playSound } from "../review/player";
 import { toastError } from "../ui/toast";
-import { render, showOne, withMedia, withoutIpa } from "./template";
+import {
+  countVersions,
+  render,
+  showOne,
+  withMedia,
+  withoutIpa,
+} from "./template";
 
 const EXTRA_CSS = `
 :host { display: block; }
@@ -31,6 +37,26 @@ function loadFonts(css: string): void {
   }
 }
 
+interface Side {
+  model: NoteModel;
+  note: { fields: string[] };
+  card: string;
+  answer: boolean;
+  ipa?: boolean;
+}
+function sideOf({ model, note, card, answer, ipa = true }: Side): string {
+  const fields = Object.fromEntries(
+    model.fields.map((name, i) => [name, note.fields[i] ?? ""]),
+  );
+  const { front, back } = model.templates[card] ?? { front: "", back: "" };
+  return withMedia(
+    render(answer ? back : front, ipa ? fields : withoutIpa(fields)),
+  );
+}
+
+/** Some cards show another text from day to day. How many are there on this side? */
+export const versionsOf = (side: Side): number => countVersions(sideOf(side));
+
 /** One side of a card, with the real template and the real style. */
 export function CardPreview({
   model,
@@ -40,29 +66,19 @@ export function CardPreview({
   shown = 0,
   ipa = true,
   sound = "",
-}: {
-  model: NoteModel;
-  note: { fields: string[] };
-  card: string;
-  answer: boolean;
-  /** Which sentence, if the card shows another one from day to day */
+}: Side & {
+  /** Which version, see `versionsOf` */
   shown?: number;
-  ipa?: boolean;
   /** The audio file that plays now */
   sound?: string;
 }) {
   const host = useRef<HTMLDivElement>(null);
-  const html = useMemo(() => {
-    const fields = Object.fromEntries(
-      model.fields.map((name, i) => [name, note.fields[i] ?? ""]),
-    );
-    const { front, back } = model.templates[card] ?? { front: "", back: "" };
-    const side = answer ? back : front;
-    // Our own styles come after, so that a card fits into the page.
-    return `<style>${model.css}${EXTRA_CSS}</style><div class="card">${withMedia(
-      render(side, ipa ? fields : withoutIpa(fields)),
-    )}</div>`;
-  }, [model, note, card, answer, ipa]);
+  const html = useMemo(
+    () =>
+      // Our own styles come after, so that a card fits into the page.
+      `<style>${model.css}${EXTRA_CSS}</style><div class="card">${sideOf({ model, note, card, answer, ipa })}</div>`,
+    [model, note, card, answer, ipa],
+  );
   useEffect(() => {
     loadFonts(model.css);
     const element = host.current;

@@ -61,7 +61,6 @@ def test_letters_have_the_real_cards(boss):
     assert beh["subtitle"] == "b"
     shapes = ["Shape 1", "Shape 2", "Shape 3"]
     assert beh["cards"][:6] == ["Letter", "Writing", "Reading", *shapes]
-    assert beh["sentences"] == 1
     assert {"label": "the door", "text": "الْبَاب", "ipa": "/albaːb/"}.keys() == (
         page["examples"][0].keys()
     )

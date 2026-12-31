@@ -145,8 +145,6 @@ const messages: Messages = {
   "{n} note": { one: "{n} nota", other: "{n} notas" },
   "Delete this note?": "¿Borrar esta nota?",
   Delete: "Borrar",
-  "Anki shows another sentence from day to day. Show day":
-    "Anki muestra otra frase cada día. Mostrar el día",
   "Close comment": "Cerrar comentario",
   "For example: the tip is wrong.": "Por ejemplo: el consejo es incorrecto.",
   "For example: nobody says this in Mexico.":
@@ -977,5 +975,9 @@ const messages: Messages = {
   "Nothing to redo here.": "No hay nada que rehacer aquí.",
   "Mark is back": "La marca ha vuelto",
   "Redo what you took back": "Rehacer lo que deshiciste",
+  "One card, {n} versions": "Una tarjeta, {n} versiones",
+  "the versions of a card": "las versiones de una tarjeta",
+  "In Anki, this is only one card. It shows one of these versions, and mostly another one the next day. So the learner does not learn one text by heart.":
+    "En Anki es una sola tarjeta. Muestra una de estas versiones y, al día siguiente, casi siempre otra. Así no se aprende un texto de memoria.",
 };
 export default messages;

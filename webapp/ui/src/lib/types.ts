@@ -261,7 +261,6 @@ export interface SentenceNote {
   values: Record<string, string>;
   /** The fields of the Anki note. Empty if a word does not fit. */
   fields: string[];
-  sentences: number;
   cards: string[];
   recordings: NoteRecording[];
   content: string;

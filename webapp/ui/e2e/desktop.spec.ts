@@ -221,12 +221,24 @@ test("sentence deck: the admin adds and deletes a note", async ({ page }) => {
   await expect(title).toHaveText("to give up");
 
   const meaning = page.getByRole("region", { name: "Meaning" });
-  const first = meaning.locator(".value--top").getByText("Don't give up now.");
-  await expect(first).toBeVisible();
-  await page
-    .getByLabel(/another sentence from day to day/)
-    .selectOption({ label: "2" });
-  await expect(first).toBeHidden();
+  // One card in Anki, with another sentence from day to day
+  await expect(meaning.getByText("One card, 2 versions")).toBeVisible();
+  const versions = meaning.getByRole("listitem");
+  for (const [i, text] of [
+    "Don't give up now.",
+    "She never gave up.",
+  ].entries())
+    await expect(
+      versions.nth(i).locator(".value--top").getByText(text),
+    ).toBeVisible();
+
+  // Next to each other, also in a small window
+  await page.setViewportSize({ width: 1024, height: 700 });
+  const [one, two] = [
+    await versions.nth(0).boundingBox(),
+    await versions.nth(1).boundingBox(),
+  ];
+  expect(two!.y).toBe(one!.y);
 
   await page.getByRole("button", { name: "Delete" }).click();
   const question = page.getByRole("dialog", { name: "Delete this note?" });

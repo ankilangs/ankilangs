@@ -33,7 +33,6 @@ class Rendered:
     fields: list[str] = field(default_factory=list)  # empty after an error
     error: str = ""
     cards: list[str] = field(default_factory=list)
-    texts: int = 1  # how many texts a card shows, another one from day to day
     content: str = ""  # hash of what a learner sees
 
     @property
@@ -117,7 +116,6 @@ def render(data: Data, deck: SentenceDeck, model: Model) -> dict[str, Rendered]:
         done = out[id_] = Rendered(fields)
         if deck.kind in sentences.CARD_TYPES:
             done.cards = sentences.cards(deck.kind, note.fields)
-            done.texts = len(sentences.sentences_of(note.fields)) or 1
             done.content = sentences.content(note)
             continue
         values = dict(zip(names, fields, strict=True))

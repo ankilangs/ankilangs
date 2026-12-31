@@ -1030,9 +1030,6 @@ h1.now {
   font-size: 1.4rem;
   overflow-wrap: anywhere;
 }
-.cardpage label.row select {
-  width: auto;
-}
 .cards {
   display: grid;
   gap: 0.8rem;
@@ -2658,4 +2655,40 @@ select:disabled {
       min-height: 44px;
     }
   }
+}
+
+/* One card with several versions: one frame and one title, and only a thin line between them */
+.cards:has(> .versions) {
+  display: flex;
+  flex-wrap: wrap;
+}
+.cards:has(> .versions) > .cardbox {
+  flex: 0 1 var(--card-max);
+}
+.cards > .cardbox.versions {
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+.versions ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.versions li {
+  /* Narrower than other cards, so that three fit next to each other on a laptop */
+  flex: 1 1 calc(12.5rem * var(--card-size, 1));
+  max-width: var(--card-max);
+  outline: 1px dashed var(--line-2);
+}
+@media (max-width: 799px) {
+  .versions li {
+    flex-basis: 100%;
+  }
+}
+.versions li > .muted {
+  display: block;
+  padding: 0.2rem 0.8rem;
+  font-size: 0.8rem;
 }

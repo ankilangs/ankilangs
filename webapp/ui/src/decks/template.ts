@@ -47,6 +47,15 @@ export const withMedia = (html: string): string =>
     (_all, file: string) => `<img alt="" src="/media/images/${file}"`,
   );
 
+/** How many versions `showOne` can show. 1: the card is always the same. */
+export function countVersions(html: string): number {
+  const { content } = Object.assign(document.createElement("template"), {
+    innerHTML: html,
+  });
+  const boxes = [...content.querySelectorAll(".changing")];
+  return Math.max(1, ...boxes.map((box) => box.children.length));
+}
+
 /** The same as `src/note_models/rotate.js` in Anki. Scripts do not run in the preview. */
 export function showOne(root: ParentNode, shown: number): void {
   for (const box of root.querySelectorAll<HTMLElement>(".changing")) {

@@ -545,7 +545,6 @@ def own_cards(store: Store, deck_id: str, account: Row | None) -> Row:
                 "subtitle": romanization,
                 "values": note.fields,
                 "fields": done.fields,
-                "sentences": done.texts,
                 "cards": done.cards,
                 "recordings": [
                     {

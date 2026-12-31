@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
   Fragment,
+  type ComponentProps,
   type ReactNode,
 } from "react";
 import { get, messageOf } from "../lib/api";
@@ -46,7 +47,7 @@ import {
   toastUndo,
   undoLast,
 } from "../ui/toast";
-import { CardPreview } from "./CardPreview";
+import { CardPreview, versionsOf } from "./CardPreview";
 import { CardSoundButtons, useCardSound } from "./CardSound";
 import {
   AddLabel,
@@ -76,6 +77,53 @@ const ADD = {
   sound: msg("Add a sound"),
   pair: msg("Add a pair"),
 };
+
+/** One card. If it shows another text from day to day, all of them are in one frame. */
+function Card(
+  props: Pick<
+    ComponentProps<typeof CardPreview>,
+    "model" | "note" | "card" | "answer" | "sound"
+  >,
+) {
+  const { model, note, card, answer } = props;
+  const count = useMemo(
+    () => versionsOf({ model, note, card, answer }),
+    [model, note, card, answer],
+  );
+  if (count === 1)
+    return (
+      <section className="cardbox" aria-label={tx(card)}>
+        <CardTitle card={card} />
+        <CardPreview {...props} />
+      </section>
+    );
+  return (
+    <section className="cardbox versions" aria-label={tx(card)}>
+      <CardTitle card={card}>
+        <span className="row">
+          <span className="badge">
+            {t("One card, {n} versions", { n: count })}
+          </span>
+          <HelpTip about={t("the versions of a card")}>
+            {t(
+              "In Anki, this is only one card. It shows one of these versions, and mostly another one the next day. So the learner does not learn one text by heart.",
+            )}
+          </HelpTip>
+        </span>
+      </CardTitle>
+      <ol>
+        {Array.from({ length: count }, (_, i) => (
+          <li key={i}>
+            <span className="muted">
+              {t("{n} of {all}", { n: i + 1, all: count })}
+            </span>
+            <CardPreview {...props} shown={i} />
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
 
 type Send = (title: string, ops: Op[], files?: Record<number, Blob>) => string;
 
@@ -424,7 +472,6 @@ function NoteReview({
   const isAdmin = account.role === "admin";
   const { deck, model } = cards;
   const answer = useAnswers(true);
-  const [shown, setShown] = useState(0);
   const [panel, setPanel] = useState<"" | "edit" | "comment" | "move">("");
   const [recording, setRecording] = useState<NoteRecording>();
   const close = () => {
@@ -477,21 +524,6 @@ function NoteReview({
         {note.values.tags && <span className="badge">{note.values.tags}</span>}
         <AnswerSwitch answers={answer} />
       </div>
-      {note.sentences > 1 && (
-        <label className="row">
-          {t("Anki shows another sentence from day to day. Show day")}
-          <select
-            value={shown}
-            onChange={(e) => setShown(Number(e.target.value))}
-          >
-            {Array.from({ length: note.sentences }, (_, i) => (
-              <option key={i} value={i}>
-                {i + 1}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
       {note.problems
         .filter((p) => p.level === "serious")
         .map((p) => (
@@ -520,17 +552,14 @@ function NoteReview({
       ))}
       <div className="cards">
         {note.cards.map((card) => (
-          <section key={card} className="cardbox" aria-label={tx(card)}>
-            <CardTitle card={card} />
-            <CardPreview
-              model={model}
-              note={note}
-              card={card}
-              answer={answer}
-              shown={shown}
-              sound={sound}
-            />
-          </section>
+          <Card
+            key={card}
+            model={model}
+            note={note}
+            card={card}
+            answer={answer}
+            sound={sound}
+          />
         ))}
       </div>
       {panel === "edit" ? (
