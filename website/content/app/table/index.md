@@ -25,7 +25,7 @@ On a phone, you see two languages at a time.
 |---|---|
 | Green dot | Text and audio are checked |
 | Ring | Only one of them is checked |
-| ×2 | This word has two concepts, like "the bank" |
+| ×2 | This word is associated with two concepts, like "the bank" |
 | +1 | There is one more word for this concept |
 | old | The text is new, but the audio or the IPA still belongs to the old text |
 

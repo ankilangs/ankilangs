@@ -233,7 +233,7 @@ export default function TablePage() {
           </p>
           <p>
             {rich(
-              "<b>×2:</b> the word has two concepts. <b>+1:</b> the concept has one more word. <b>old:</b> the audio or IPA belongs to an older text.",
+              "<b>×2:</b> the word is associated with two concepts. <b>+1:</b> the concept has one more word. <b>old:</b> the audio or IPA belongs to an older text.",
             )}
           </p>
         </HelpTip>
@@ -766,7 +766,7 @@ function Badges({ words, uses }: { words: TableWord[]; uses: Uses }) {
       {count > 1 && (
         <span
           className="badge"
-          title={t("This word has {n} concepts", { n: count })}
+          title={t("This word is associated with {n} concepts", { n: count })}
         >
           ×{count}
         </span>

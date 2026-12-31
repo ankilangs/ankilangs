@@ -9,7 +9,6 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 
 - On a computer, you can change the size of the cards of a deck with the slider "Card size", for example so that all four fit on the screen. You can
   also drag the right border of the list on the left. A double click resets it. The browser remembers both sizes.
-
 - "Redo" brings back what you took back with "Undo": with the button in the message, or with `Y`.
 - `Ctrl+Z` is undo, and `Ctrl+Shift+Z` or `Ctrl+Y` is redo, also if the shortcuts are off. `U` still works. In a text field, they are for the text.
 
@@ -24,6 +23,7 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 - On a computer, the login, the first visit, the start of the review, "What is wrong?", the last step and the profile use the width of the screen.
 - The list of decks says "Learn Spanish" and not only "Spanish" above the decks for people who learn Spanish.
 - For admins: the pages "Feedback" and "Accounts" are dense lists with filters at the top, like the page "Changes". One click deletes a single message.
+- The app says that a word "is associated with" concepts, and not that it "has" them.
 - On a computer, the list of keyboard shortcuts is wider, with two columns.
 - The dropdowns look like the rest of the app. In Chrome and Edge, their open lists do too. The keys and screen readers work as before.
 - The start page of the review says in full sentences how the review works. A (?) next to it explains more.

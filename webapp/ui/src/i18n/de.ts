@@ -494,8 +494,8 @@ const messages: Messages = {
   "the bench": "the bench",
   "A card asks for one concept: from its word in one language to its word in the other one. That is why it matters what you change:":
     "Eine Karte fragt nach einem Begriff: von seinem Wort in der einen Sprache zu seinem Wort in der anderen. Darum ist es wichtig, was du änderst:",
-  "<b>Correct a word:</b> it changes in all decks with this language. If the word has more than one concept, the app asks for which ones.":
-    "<b>Ein Wort korrigieren:</b> Es ändert sich in allen Decks mit dieser Sprache. Wenn das Wort mehrere Begriffe hat, fragt die App, für welche.",
+  "<b>Correct a word:</b> it changes in all decks with this language. If the word is associated with more than one concept, the app asks for which ones.":
+    "<b>Ein Wort korrigieren:</b> Es ändert sich in allen Decks mit dieser Sprache. Wenn das Wort mit mehreren Konzepten verknüpft ist, fragt die App, für welche.",
   "<b>Add a word to a deck:</b> you make a new concept with its words in the two languages of the deck. Other languages can add their word later.":
     "<b>Ein Wort zu einem Deck hinzufügen:</b> Du legst einen neuen Begriff an, mit seinen Wörtern in den zwei Sprachen des Decks. Andere Sprachen können ihr Wort später ergänzen.",
   "<b>One word, two meanings:</b> these are two concepts, and each one needs its own card with a hint. Two words for the same meaning are one concept.":
@@ -728,15 +728,16 @@ const messages: Messages = {
     "Eine Zeile pro Konzept (eine Bedeutung), eine Spalte pro Sprache mit ihrem Wort.",
   "<b>Green dot:</b> text and audio are checked. <b>Ring:</b> only one of them.":
     "<b>Grüner Punkt:</b> Text und Audio sind geprüft. <b>Ring:</b> nur eins davon.",
-  "<b>×2:</b> the word has two concepts. <b>+1:</b> the concept has one more word. <b>old:</b> the audio or IPA belongs to an older text.":
-    "<b>×2:</b> Das Wort hat zwei Konzepte. <b>+1:</b> Das Konzept hat ein weiteres Wort. <b>alt:</b> Audio oder IPA gehören zu einem älteren Text.",
+  "<b>×2:</b> the word is associated with two concepts. <b>+1:</b> the concept has one more word. <b>old:</b> the audio or IPA belongs to an older text.":
+    "<b>×2:</b> Das Wort ist mit zwei Konzepten verknüpft. <b>+1:</b> Das Konzept hat ein weiteres Wort. <b>alt:</b> Audio oder IPA gehören zu einem älteren Text.",
   "{n} of {all}": "{n} von {all}",
   "Concepts and languages": "Konzepte und Sprachen",
   "Nothing here. Change the search or the filter.":
     "Hier ist nichts. Ändere die Suche oder den Filter.",
   "partly checked": "teilweise geprüft",
   "not checked": "nicht geprüft",
-  "This word has {n} concepts": "Dieses Wort hat {n} Konzepte",
+  "This word is associated with {n} concepts":
+    "Dieses Wort ist mit {n} Konzepten verknüpft",
   "Audio out of date": "Audio veraltet",
   "IPA out of date": "IPA veraltet",
   old: "alt",

@@ -77,7 +77,7 @@ export const ConceptSection = () => (
     <ul>
       <li>
         {rich(
-          "<b>Correct a word:</b> it changes in all decks with this language. If the word has more than one concept, the app asks for which ones.",
+          "<b>Correct a word:</b> it changes in all decks with this language. If the word is associated with more than one concept, the app asks for which ones.",
         )}
       </li>
       <li>
