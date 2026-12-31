@@ -219,7 +219,11 @@ export function ShortcutsButton({ group }: { group: KeyGroup }) {
         <Icon name="keyboard" /> {on ? t("Shortcuts: on") : t("Shortcuts: off")}
       </button>
       {open && (
-        <Dialog title={t("Keyboard shortcuts")} onClose={() => setOpen(false)}>
+        <Dialog
+          wide
+          title={t("Keyboard shortcuts")}
+          onClose={() => setOpen(false)}
+        >
           <p>
             {t(
               "One key instead of a click. With many cards or words, this is a lot faster.",

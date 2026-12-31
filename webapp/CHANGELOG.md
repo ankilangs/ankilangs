@@ -24,6 +24,7 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 - On a computer, the login, the first visit, the start of the review, "What is wrong?", the last step and the profile use the width of the screen.
 - The list of decks says "Learn Spanish" and not only "Spanish" above the decks for people who learn Spanish.
 - For admins: the pages "Feedback" and "Accounts" are dense lists with filters at the top, like the page "Changes". One click deletes a single message.
+- On a computer, the list of keyboard shortcuts is wider, with two columns.
 - The dropdowns look like the rest of the app. In Chrome and Edge, their open lists do too. The keys and screen readers work as before.
 - The start page of the review says in full sentences how the review works. A (?) next to it explains more.
 - More (?) with a short explanation where it is not clear what happens: which words to select, late taps on ✗, the audio after a corrected text, and
