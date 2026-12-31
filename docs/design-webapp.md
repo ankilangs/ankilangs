@@ -152,6 +152,8 @@ GET    /api/export                 public: JSON, and names and hashes of the aud
   pages show the message at the bottom. Errors stay until the person closes them (`ui/toast.tsx`).
 - Sizes that a person chooses (`ui/layout.tsx`): the width of each list on the left (`<SideHandle>`), and the size of the cards. They stay in the
   browser and not in the account, because each screen needs other sizes.
+- Pages have two widths, set at the top of `style.css`: `--w-text` for one column to read from top to bottom, and `--w-page` for lists and for two
+  columns. All steps of a review with two columns use the second, so the content does not jump. Cards and the table use the full screen.
 - Help: the page `/help`, and `<HelpTip>`, a (?) with a short text next to what it explains.
 - Listening screen (stream): tap or click marks a word. `X` wrong, `←` back (it never changes a mark), `Space` pause,
   `G` again. `X` in the first 0.4 s of a word counts for the word before. The next words load in advance.

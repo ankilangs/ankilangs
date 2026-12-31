@@ -1057,6 +1057,9 @@ test("the review: undo at each step, and two columns", async ({ page }) => {
   const left = await start.boundingBox();
   const right = await choose.boundingBox();
   expect(right!.x).toBeGreaterThan(left!.x + left!.width);
+  // The steps with two columns are equally wide.
+  const width = async () => (await page.locator("main").boundingBox())!.width;
+  const wide = await width();
 
   await start.click();
   const undo = page.getByRole("button", { name: "Undo", exact: true });
@@ -1086,6 +1089,8 @@ test("the review: undo at each step, and two columns", async ({ page }) => {
   });
   await page.getByRole("button", { name: /^Stop/ }).click();
 
+  await expect(page.getByText("What is wrong?")).toBeVisible();
+  expect(await width()).toBe(wide);
   await page.getByRole("button", { name: "Nothing, it is right" }).click();
   const list = page.getByRole("region", { name: "Your marked words" });
   await expect(list).toContainText("not marked any more");
@@ -1095,6 +1100,7 @@ test("the review: undo at each step, and two columns", async ({ page }) => {
   await undo.click();
   await expect(page.getByText("1 marked word")).toBeVisible();
 
+  expect(await width()).toBe(wide);
   const confirm = page.getByRole("button", { name: /^Yes, confirm/ });
   await page.getByRole("button", { name: "No, don't confirm" }).click();
   await expect(confirm).toBeHidden();

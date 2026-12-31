@@ -25,6 +25,7 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
   right for the new text, or record the word.
 - The review has a button "Undo" for the marks, and names under all its buttons. You can also undo "Nothing, it is right", "Remove the marks",
   "Yes, confirm" and "No, don't confirm" at once.
+- Pages have only two widths: one for text, and one for lists and two columns. The last step of the review does not change its width any more.
 - On a computer, the login, the first visit, the start of the review, "What is wrong?", the last step and the profile use the width of the screen.
 - The list of decks says "Learn Spanish" and not only "Spanish" above the decks for people who learn Spanish.
 - For admins: the pages "Feedback" and "Accounts" are dense lists with filters at the top, like the page "Changes". One click deletes a single message.

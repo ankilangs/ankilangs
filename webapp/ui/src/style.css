@@ -6,6 +6,10 @@
 }
 :root {
   color-scheme: light dark;
+  /* The only widths of pages. Pages with cards or a table use the full screen. */
+  --w-text: 46rem; /* one column, to read from top to bottom: longer lines are hard to read */
+  --w-page: 72rem; /* lists, and two columns next to each other */
+  --w-dialog: 30rem; /* one short question or form on top of a page */
   --bg: #f4f8f8;
   --surface: #fff;
   --surface-2: #e9f1f2;
@@ -193,7 +197,7 @@ dialog {
   background: var(--surface);
   color: var(--text);
   padding: 1.1rem;
-  width: min(30rem, calc(100vw - 1.5rem));
+  width: min(var(--w-dialog), calc(100vw - 1.5rem));
   box-shadow: var(--shadow);
   max-height: calc(100dvh - 2rem);
   overflow: auto;
@@ -437,7 +441,7 @@ dialog::backdrop {
 .stream li {
   display: flex;
   align-items: stretch;
-  max-width: 46rem;
+  max-width: var(--w-text);
   margin: 0 auto;
   padding: 0 0.4rem;
 }
@@ -540,7 +544,7 @@ dialog::backdrop {
   padding: 0.5rem;
 }
 .stream .time {
-  max-width: 46rem;
+  max-width: var(--w-text);
   margin: 0 auto 0.5rem;
   width: 100%;
 }
@@ -554,7 +558,7 @@ dialog::backdrop {
   display: grid;
   align-content: start;
   gap: 1rem;
-  width: min(34rem, 100%);
+  width: min(var(--w-text), 100%);
   margin: 0 auto;
 }
 .head {
@@ -733,9 +737,6 @@ legend {
   min-width: 0;
   padding-bottom: env(safe-area-inset-bottom);
 }
-.full > .page {
-  width: min(34rem, 100%);
-}
 .stack {
   display: grid;
   gap: 1rem;
@@ -797,8 +798,6 @@ legend {
 .page.setup {
   display: grid;
   gap: 1.1rem;
-  margin: 0 auto;
-  width: min(30rem, 100%);
 }
 .page.setup progress {
   width: 100%;
@@ -900,7 +899,7 @@ dialog {
   gap: 1rem;
 }
 dialog.wide {
-  width: min(46rem, calc(100vw - 1.5rem));
+  width: min(var(--w-text), calc(100vw - 1.5rem));
 }
 dialog input[type="range"] {
   width: 100%;
@@ -912,9 +911,6 @@ dialog input[type="range"] {
 .grow {
   flex: 1;
   min-width: 0;
-}
-.page.broad {
-  width: min(60rem, 100%);
 }
 .badge {
   font-size: 0.75rem;
@@ -1208,7 +1204,7 @@ del {
   min-width: 0;
 }
 .detail > div {
-  max-width: 60rem;
+  max-width: var(--w-page);
   margin: 0 auto;
   display: grid;
   gap: 1.1rem;
@@ -1647,7 +1643,6 @@ button.helptip[aria-expanded="true"] {
   display: inline-block;
 }
 .page.help {
-  width: min(46rem, 100%);
   gap: 1.6rem;
 }
 .page.help h2 {
@@ -1743,7 +1738,7 @@ details.choose {
 
 /* Lists of decks and languages: use the room of a computer */
 .page.wide {
-  width: min(72rem, 100%);
+  width: min(var(--w-page), 100%);
 }
 .choices.many {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
@@ -1863,7 +1858,7 @@ table.example.concepts th:first-child {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 2rem;
-  max-width: 72rem;
+  max-width: var(--w-page);
   margin: 0 auto;
   padding: 0.8rem 1rem;
   border-top: 1px solid var(--line);
@@ -2324,14 +2319,13 @@ table.example.concepts th:first-child {
   display: none;
 }
 @media (min-width: 900px) {
-  .page.double,
-  .full > .page.double {
-    width: min(62rem, 100%);
+  .page.double {
+    width: min(var(--w-page), 100%);
     padding-top: 2rem;
   }
   .page.double > form.panel,
   .page.double > .panel {
-    width: min(34rem, 100%);
+    width: min(var(--w-text), 100%);
   }
   .columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2341,14 +2335,11 @@ table.example.concepts th:first-child {
   .columns.ending {
     grid-template-rows: auto 1fr;
   }
-  .columns.ending > :nth-child(2) {
+  .columns.ending > .marked {
     grid-area: 1 / 2 / span 2;
   }
-  .columns.one {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .broad .columns {
-    gap: 1rem;
+  .columns.ending > .answers {
+    grid-column: 1;
   }
   .page.login {
     min-height: 100dvh;

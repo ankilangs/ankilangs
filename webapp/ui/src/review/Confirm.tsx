@@ -112,13 +112,9 @@ export function Confirm({
   };
 
   return (
-    <main className={`page ${marked.length + handled.length ? "double" : ""}`}>
+    <main className="page double">
       <Steps now={3} />
-      <div
-        className={
-          marked.length + handled.length ? "columns ending" : "columns one"
-        }
-      >
+      <div className="columns ending">
         <div>
           {open.length > 0 ? (
             <>
@@ -183,7 +179,7 @@ export function Confirm({
           <MessageLine />
         </div>
         {marked.length + handled.length > 0 && (
-          <div>
+          <div className="marked">
             {marked.length > 0 && (
               <section className="panel">
                 <h2>{plural(marked.length, "marked word")}</h2>

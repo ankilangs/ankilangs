@@ -238,7 +238,7 @@ export function ProfilePage() {
   };
   return (
     <Frame>
-      <main className="page broad">
+      <main className="page double">
         <h1>{account.name}</h1>
         {account.locales.length > 0 && (
           <p>
