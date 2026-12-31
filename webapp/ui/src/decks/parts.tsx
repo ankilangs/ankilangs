@@ -1,3 +1,4 @@
+import { CardSize } from "../ui/layout";
 import { tx } from "../i18n/known";
 import { msg, t } from "../lib/i18n";
 import { useEffect, useRef, type ReactNode, type RefObject } from "react";
@@ -14,15 +15,19 @@ export function useAnswers(standard: boolean): boolean {
   return answers;
 }
 
+/** How the cards look: with the answers, and how large */
 export const AnswerSwitch = ({ answers }: { answers: boolean }) => (
-  <label className="check">
-    <input
-      type="checkbox"
-      checked={answers}
-      onChange={(e) => saveSettings({ show_answers: e.target.checked })}
-    />
-    {t("Show the answers")} <Key action="answers" />
-  </label>
+  <>
+    <label className="check">
+      <input
+        type="checkbox"
+        checked={answers}
+        onChange={(e) => saveSettings({ show_answers: e.target.checked })}
+      />
+      {t("Show the answers")} <Key action="answers" />
+    </label>
+    <CardSize />
+  </>
 );
 
 const END = 12;

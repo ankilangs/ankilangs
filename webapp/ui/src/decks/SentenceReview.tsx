@@ -1,3 +1,4 @@
+import { SideHandle } from "../ui/layout";
 import { tx } from "../i18n/known";
 import { plural, msg, t } from "../lib/i18n";
 import {
@@ -319,6 +320,7 @@ export default function SentenceReview({ deckId }: { deckId: string }) {
               </li>
             ))}
           </ul>
+          <SideHandle />
         </aside>
         <main className="cardpage">
           {adding ? (

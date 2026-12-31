@@ -88,5 +88,5 @@ export function CardPreview({
         !!sound && button.getAttribute("data-sound") === sound,
       );
   }, [html, shown, model.css, sound]);
-  return <div ref={host} />;
+  return <div ref={host} className="preview" />;
 }

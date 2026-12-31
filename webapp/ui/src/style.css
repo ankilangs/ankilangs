@@ -949,7 +949,7 @@ dialog input[type="range"] {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(16rem, 22rem) 1fr;
+  grid-template-columns: min(var(--side, 22rem), 60vw) minmax(0, 1fr);
 }
 .split aside {
   display: flex;
@@ -1805,11 +1805,18 @@ details.choose {
 
 /* A card is as wide as on a phone, where most people learn. */
 .cards {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 23rem));
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, var(--card-min)), var(--card-max))
+  );
   align-items: stretch;
 }
 .cardbox {
-  max-width: 23rem;
+  max-width: var(--card-max);
+}
+:root {
+  --card-min: 17rem;
+  --card-max: 23rem;
 }
 .cardbox h2 .row {
   flex-wrap: nowrap;
@@ -2369,5 +2376,69 @@ table.example.concepts th:first-child {
     align-items: end;
     border-top: 1px solid var(--line);
     padding-top: 1.2rem;
+  }
+}
+
+/* Sizes that a person chose, see `ui/layout.tsx` */
+.sidehandle {
+  display: none;
+}
+.cardsize {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 400;
+}
+.cardsize input {
+  width: 7rem;
+  accent-color: var(--accent);
+}
+.cardsize .muted {
+  min-width: 3.2em; /* the slider must not move */
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 800px) {
+  .cards {
+    --card-min: calc(17rem * var(--card-size, 1));
+    --card-max: calc(23rem * var(--card-size, 1));
+  }
+  /* Four cards: in one line or in two, but not three and one */
+  .cards:has(> :nth-child(4):last-child) {
+    --track: minmax(min(50% - 0.4rem, var(--card-min)), var(--card-max));
+    grid-template-columns: repeat(auto-fill, var(--track) var(--track));
+  }
+  .preview {
+    zoom: var(--card-size, 1);
+  }
+  .split aside {
+    position: relative;
+  }
+  .sidehandle {
+    display: block;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: -5px;
+    width: 9px;
+    z-index: 5;
+    cursor: col-resize;
+    touch-action: none;
+  }
+  .sidehandle::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 3px;
+    width: 3px;
+  }
+  .sidehandle:is(:hover, :active, :focus-visible)::after {
+    background: var(--accent);
+  }
+  .sidehandle:focus-visible {
+    outline: none;
+  }
+}
+@media (max-width: 799px) {
+  .cardsize.notphone {
+    display: none;
   }
 }

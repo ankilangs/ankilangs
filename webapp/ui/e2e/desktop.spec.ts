@@ -1075,3 +1075,36 @@ test("the review: undo at each step, and two columns", async ({ page }) => {
   const words = await page.request.get("/api/changes");
   expect(JSON.stringify(await words.json())).toContain("Undo");
 });
+
+test("the list and the cards get another size, and keep it", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await signIn(page, info().reviewers[8]!);
+  await page.goto("/decks/en_to_es_625");
+  const list = page.getByRole("complementary", { name: "Cards" });
+  const handle = page.getByRole("separator", { name: "Width of the list" });
+  const width = async () => (await list.boundingBox())!.width;
+  expect(await width()).toBe(352);
+  const at = (await handle.boundingBox())!;
+  await page.mouse.move(at.x + 4, 400);
+  await page.mouse.down();
+  await page.mouse.move(at.x + 4 - 100, 400, { steps: 4 });
+  await page.mouse.up();
+  expect(await width()).toBe(252);
+  await handle.focus();
+  await page.keyboard.press("ArrowRight");
+  expect(await width()).toBe(268);
+
+  await page.getByRole("slider", { name: "Card size" }).fill("0.75");
+  const cards = page.locator(".cardbox");
+  await expect(cards).toHaveCount(4);
+  for (const card of await cards.all())
+    await expect(card).toBeInViewport({ ratio: 1 });
+  await page.reload();
+  await expect(cards).toHaveCount(4);
+  expect(await width()).toBe(268);
+  await expect(page.getByText("75 %")).toBeVisible();
+  await handle.dblclick();
+  expect(await width()).toBe(352);
+});

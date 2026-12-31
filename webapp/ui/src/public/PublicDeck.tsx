@@ -1,3 +1,4 @@
+import { SideHandle } from "../ui/layout";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DeckTitle, useCurrentInView } from "../decks/parts";
 import { get, messageOf } from "../lib/api";
@@ -118,6 +119,7 @@ export default function PublicDeck({ deckId }: { deckId: string }) {
               );
             })}
           </ul>
+          <SideHandle />
         </aside>
         <main className="cardpage">
           {note ? (

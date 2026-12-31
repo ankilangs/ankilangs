@@ -968,5 +968,9 @@ const messages: Messages = {
   "Decks for people who learn this language":
     "Mazos para quien aprende esta lengua",
   "Learn {language}": "Aprender: {language}",
+  "Width of the list": "Ancho de la lista",
+  "Drag to change the width. Double-click to reset it.":
+    "Arrastra para cambiar el ancho. Haz doble clic para restablecerlo.",
+  "Card size": "Tamaño de las tarjetas",
 };
 export default messages;

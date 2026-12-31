@@ -5,6 +5,11 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 
 ## Unreleased
 
+### New
+
+- On a computer, you can change the size of the cards of a deck with the slider "Card size", for example so that all four fit on the screen. You can
+  also drag the right border of the list on the left. A double click resets it. The browser remembers both sizes.
+
 ### Changed
 
 - "What is wrong?" in the review needs fewer clicks. One tap on the sound, the meaning or "I do not know" sends the word to the admin, and the next

@@ -1,3 +1,4 @@
+import { SideHandle } from "../ui/layout";
 import { tx } from "../i18n/known";
 import { plural, msg, t } from "../lib/i18n";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -308,6 +309,7 @@ export default function DeckReview({ deckId }: { deckId: string }) {
               </li>
             ))}
           </ul>
+          <SideHandle />
         </aside>
         <main className="cardpage">
           {note ? (
