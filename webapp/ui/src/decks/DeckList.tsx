@@ -44,6 +44,11 @@ export default function DeckList() {
                   "Here you see the cards as learners see them in Anki. Open a deck and say for each card if it is clear, or correct it.",
                 )}
               </p>
+              <p>
+                {t(
+                  "They are sorted by the language that the learner wants to learn. “English → Spanish” is for people who know English and learn Spanish.",
+                )}
+              </p>
               {locales.length > 0 && (
                 <p>
                   {t(
@@ -97,8 +102,8 @@ export default function DeckList() {
         )}
         {groups.map(([language, list]) => (
           <section key={language} className="box" aria-label={language}>
-            <h2>
-              {language}
+            <h2 title={t("Decks for people who learn this language")}>
+              {t("Learn {language}", { language })}
               <span className="muted">{plural(list.length, "deck")}</span>
             </h2>
             {list.map((deck) => (

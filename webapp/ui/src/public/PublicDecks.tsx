@@ -69,8 +69,8 @@ export default function PublicDecks() {
         )}
         {groups.map(([language, list]) => (
           <section key={language} className="box" aria-label={language}>
-            <h2>
-              {language}
+            <h2 title={t("Decks for people who learn this language")}>
+              {t("Learn {language}", { language })}
               <span className="muted">{plural(list.length, "deck")}</span>
             </h2>
             {list.map((deck) => (

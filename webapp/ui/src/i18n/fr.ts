@@ -965,5 +965,10 @@ const messages: Messages = {
   "not marked any more": "n’est plus marqué",
   "No open words here. Choose other words.":
     "Aucun mot à vérifier ici. Choisissez d’autres mots.",
+  "They are sorted by the language that the learner wants to learn. “English → Spanish” is for people who know English and learn Spanish.":
+    "Ils sont classés selon la langue que l’on veut apprendre. « Anglais → Espagnol » est pour ceux qui connaissent l’anglais et apprennent l’espagnol.",
+  "Decks for people who learn this language":
+    "Paquets pour ceux qui apprennent cette langue",
+  "Learn {language}": "Apprendre : {language}",
 };
 export default messages;

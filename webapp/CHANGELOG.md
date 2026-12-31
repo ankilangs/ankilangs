@@ -14,6 +14,7 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
 - The review has a button "Undo" for the marks, and names under all its buttons. You can also undo "Nothing, it is right", "Remove the marks",
   "Yes, confirm" and "No, don't confirm" at once.
 - On a computer, the login, the first visit, the start of the review, "What is wrong?", the last step and the profile use the width of the screen.
+- The list of decks says "Learn Spanish" and not only "Spanish" above the decks for people who learn Spanish.
 - The start page of the review says in full sentences how the review works. A (?) next to it explains more.
 - More (?) with a short explanation where it is not clear what happens: which words to select, late taps on ✗, the audio after a corrected text, and
   the question at the end if the other words are right.
