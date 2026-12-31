@@ -3,7 +3,7 @@
 For users and for the person who hosts the app. Each change that they can notice adds a line to "Unreleased".
 A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use full URLs, because relative links do not work there.
 
-## Unreleased
+## 0.8.0 - 2026-12-31
 
 ### New
 
@@ -46,7 +46,6 @@ A [release](../docs/webapp-hosting.md#release) copies its section to GitHub. Use
   again, and then the list follows the words again.
 - In the review, the message "Marked: …" with the button "No, the one before" goes away after 5 seconds.
 - Words in Arabic and Persian are above their IPA in the review, and at the left of their column in lists. They were at the right, next to the meaning.
-- The last step of the review has space between its parts again, and both answers have the same size.
 - `Esc` on an open (?) closes only the explanation, and not also the form below it.
 - In the review, `←` and the button "Back" always go to the word before. For 5 seconds after a mark, they moved the mark to another word. To move
   it, use the button "No, the one before" in the message.
