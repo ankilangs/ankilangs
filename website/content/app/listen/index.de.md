@@ -40,6 +40,8 @@ Noch einmal tippen entfernt die Markierung.
 
 Du warst etwas zu spät, und das nächste Wort läuft schon? Dann markiert der große Knopf **Falsch** (✗) das Wort davor.
 
+**Rückgängig** nimmt deine letzte Markierung zurück. In den nächsten Schritten steht „Rückgängig“ neben der Meldung, die sagt, was du getan hast.
+
 Der Knopf oben rechts öffnet die **Einstellungen**: eine längere Pause zwischen den Wörtern, langsamer oder schneller, und ob du die IPA sehen willst.
 
 > [!NOTE]

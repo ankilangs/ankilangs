@@ -1028,3 +1028,50 @@ test("the Tab key reaches everything, also with shortcuts", async ({
     page.getByRole("button", { name: "Stop", exact: true }),
   ).toHaveCount(0);
 });
+
+test("the review: undo at each step, and two columns", async ({ page }) => {
+  await signIn(page, info().reviewers[8]!);
+  await page.goto("/review/es_es");
+  const choose = page.getByRole("combobox", { name: "Which words" });
+  const start = page.getByRole("button", { name: /^Start \(/ });
+  const left = await start.boundingBox();
+  const right = await choose.boundingBox();
+  expect(right!.x).toBeGreaterThan(left!.x + left!.width);
+
+  await start.click();
+  const undo = page.getByRole("button", { name: "Undo", exact: true });
+  await expect(undo).toBeDisabled();
+  const line = page.locator(".stream li").nth(3);
+  await line.locator(".line").click();
+  await expect(line).toHaveClass(/marked/);
+  await undo.click();
+  await expect(line).not.toHaveClass(/marked/);
+  await expect(undo).toBeDisabled();
+  await line.locator(".line").click();
+  await expect(page.locator(".stream li").nth(1)).toHaveClass(/now/, {
+    timeout: 15_000,
+  });
+  await page.getByRole("button", { name: /^Stop/ }).click();
+
+  await page.getByRole("button", { name: "Nothing, it is right" }).click();
+  const list = page.getByRole("region", { name: "Your marked words" });
+  await expect(list).toContainText("not marked any more");
+  await list.getByRole("button", { name: /^Undo/ }).click();
+  await expect(page.getByText("1 marked word")).toBeVisible();
+  await page.getByRole("button", { name: "Remove the marks" }).click();
+  await undo.click();
+  await expect(page.getByText("1 marked word")).toBeVisible();
+
+  const confirm = page.getByRole("button", { name: /^Yes, confirm/ });
+  await page.getByRole("button", { name: "No, don't confirm" }).click();
+  await expect(confirm).toBeHidden();
+  await undo.click();
+  await confirm.click();
+  await expect(page.getByText(/^Thank you!/)).toBeVisible();
+  await saved(page);
+  await undo.click();
+  await expect(confirm).toBeVisible();
+  await saved(page);
+  const words = await page.request.get("/api/changes");
+  expect(JSON.stringify(await words.json())).toContain("Undo");
+});

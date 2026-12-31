@@ -303,6 +303,29 @@ describe("the summary at the end", () => {
     expect(session.state.get().handled).toEqual([]);
   });
 
+  it("brings back a mark that was a mistake", async () => {
+    session.play();
+    await player.end();
+    session.markCurrent();
+    const changes: string[] = [];
+    session.right(word(1), changes);
+    expect(marks()).toEqual([]);
+    expect(heard()).toEqual(["w1"]); // it can be confirmed
+    expect(session.canUndoMark).toBe(false);
+    session.restore(changes);
+    expect(marks()).toEqual(["w1"]);
+    expect(session.state.get().handled).toEqual([]);
+  });
+
+  it("a confirmed word is not in the list of marked words", () => {
+    session.right(word(1), []);
+    session.done(["w1"]);
+    expect(session.state.get().handled).toEqual([]);
+    session.bringBack(["w1"]);
+    expect(heard()).toEqual(["w1"]);
+    expect(marks()).toEqual([]);
+  });
+
   it("starts again when the review goes on", () => {
     session.handle([word(1)], "corrected", ["change 1"]);
     session.forgetHandled();

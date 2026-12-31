@@ -341,7 +341,7 @@ function Start({
   const waiting = [...state.heard].filter((id) => !state.marks.has(id)).length;
   return (
     <Frame>
-      <main className="page setup">
+      <main className="page setup double">
         <h1>{name}</h1>
         <div>
           <progress
@@ -356,114 +356,120 @@ function Start({
             })}
           </p>
         </div>
-        {again > 0 && selection !== "again" && (
-          <button
-            type="button"
-            className="btn"
-            onClick={() => onChoose("again")}
-          >
-            {t("Hear {count} again that you marked", {
-              count: plural(again, "word"),
-            })}
-          </button>
-        )}
-        {state.words.length > 0 ? (
-          <>
-            {silentOnly && (
-              <p>
-                {withoutAudio
-                  ? t(
-                      "This language has no audio. Read the words, and tap a word when something is wrong.",
-                    )
-                  : t(
-                      "These words have no audio. Read them, and tap a word when something is wrong.",
-                    )}
-              </p>
+        <div className="columns">
+          <div>
+            {again > 0 && selection !== "again" && (
+              <button
+                type="button"
+                className="btn"
+                onClick={() => onChoose("again")}
+              >
+                {t("Hear {count} again that you marked", {
+                  count: plural(again, "word"),
+                })}
+              </button>
             )}
-            {silent > 0 && silent < state.words.length && (
-              <div className="row middle silent">
-                <span className="muted">
-                  {t("{count} without audio, only to read", {
-                    count: plural(silent, "word"),
-                  })}
-                </span>
-                {selection !== "again" && (
-                  <button
-                    type="button"
-                    className="btn small"
-                    onClick={() =>
-                      onChoose(selection, { ...filter, sound: "with" })
-                    }
-                  >
-                    {t("Leave them out")}
-                  </button>
+            {state.words.length > 0 ? (
+              <>
+                {silentOnly && (
+                  <p>
+                    {withoutAudio
+                      ? t(
+                          "This language has no audio. Read the words, and tap a word when something is wrong.",
+                        )
+                      : t(
+                          "These words have no audio. Read them, and tap a word when something is wrong.",
+                        )}
+                  </p>
                 )}
-              </div>
-            )}
-            <HowItWorks silent={silentOnly} />
-            <button
-              type="button"
-              className="btn primary large"
-              onClick={onStart}
-            >
-              {goesOn ? t("Go on") : t("Start")} (
-              {plural(state.words.length - state.index, "word")}, {time})
-            </button>
-          </>
-        ) : (
-          <p className="huge">
-            {selection === "again"
-              ? t("No words to hear again.")
-              : isFiltered(filter)
-                ? t("No open words here. Change your choice below.")
-                : t("All words are checked. Thank you!")}
-          </p>
-        )}
-        {selection !== "again" && (state.marks.size > 0 || waiting > 0) && (
-          <section className="panel">
-            <h2>{t("From your last visit")}</h2>
-            <div className="row">
-              {state.marks.size > 0 && (
-                <button type="button" className="btn" onClick={onRepair}>
-                  {t("Repair {count}", {
-                    count: plural(state.marks.size, "marked word"),
-                  })}
-                </button>
-              )}
-              {waiting > 0 && (
-                <button type="button" className="btn" onClick={onConfirm}>
-                  {t("Confirm {count}", {
-                    count: plural(waiting, "heard word"),
-                  })}
-                </button>
-              )}
-              {waiting > 0 && (
+                {silent > 0 && silent < state.words.length && (
+                  <div className="row middle silent">
+                    <span className="muted">
+                      {t("{count} without audio, only to read", {
+                        count: plural(silent, "word"),
+                      })}
+                    </span>
+                    {selection !== "again" && (
+                      <button
+                        type="button"
+                        className="btn small"
+                        onClick={() =>
+                          onChoose(selection, { ...filter, sound: "with" })
+                        }
+                      >
+                        {t("Leave them out")}
+                      </button>
+                    )}
+                  </div>
+                )}
+                <HowItWorks silent={silentOnly} />
                 <button
                   type="button"
-                  className="btn quiet"
-                  onClick={() => {
-                    session.dismiss(
-                      [...state.heard].filter((id) => !state.marks.has(id)),
-                    );
-                    onChoose(selection); // starts at these words again
-                  }}
+                  className="btn primary large"
+                  onClick={onStart}
                 >
-                  {t("Do not confirm")}
+                  {goesOn ? t("Go on") : t("Start")} (
+                  {plural(state.words.length - state.index, "word")}, {time})
                 </button>
-              )}
-            </div>
-          </section>
-        )}
-        <Choose
-          review={review}
-          selection={selection}
-          filter={filter}
-          count={state.words.length}
-          onChoose={onChoose}
-        />
-        <p>
-          <a {...link("/decks")}>{t("Or check the cards of a deck")}</a>
-        </p>
+              </>
+            ) : (
+              <p className="huge">
+                {selection === "again"
+                  ? t("No words to hear again.")
+                  : isFiltered(filter)
+                    ? t("No open words here. Choose other words.")
+                    : t("All words are checked. Thank you!")}
+              </p>
+            )}
+          </div>
+          <div>
+            {selection !== "again" && (state.marks.size > 0 || waiting > 0) && (
+              <section className="panel">
+                <h2>{t("From your last visit")}</h2>
+                <div className="row">
+                  {state.marks.size > 0 && (
+                    <button type="button" className="btn" onClick={onRepair}>
+                      {t("Repair {count}", {
+                        count: plural(state.marks.size, "marked word"),
+                      })}
+                    </button>
+                  )}
+                  {waiting > 0 && (
+                    <button type="button" className="btn" onClick={onConfirm}>
+                      {t("Confirm {count}", {
+                        count: plural(waiting, "heard word"),
+                      })}
+                    </button>
+                  )}
+                  {waiting > 0 && (
+                    <button
+                      type="button"
+                      className="btn quiet"
+                      onClick={() => {
+                        session.dismiss(
+                          [...state.heard].filter((id) => !state.marks.has(id)),
+                        );
+                        onChoose(selection); // starts at these words again
+                      }}
+                    >
+                      {t("Do not confirm")}
+                    </button>
+                  )}
+                </div>
+              </section>
+            )}
+            <Choose
+              review={review}
+              selection={selection}
+              filter={filter}
+              count={state.words.length}
+              onChoose={onChoose}
+            />
+            <p>
+              <a {...link("/decks")}>{t("Or check the cards of a deck")}</a>
+            </p>
+          </div>
+        </div>
       </main>
     </Frame>
   );

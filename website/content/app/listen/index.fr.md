@@ -39,6 +39,8 @@ Touchez-le encore une fois pour enlever la marque.
 
 Vous êtes un peu en retard et le mot suivant a déjà commencé ? Le gros bouton **Faux** (✗) marque alors le mot d’avant.
 
+**Annuler** retire votre dernière marque. Aux étapes suivantes, « Annuler » se trouve à côté du message qui dit ce que vous avez fait.
+
 Le bouton en haut à droite ouvre les **Réglages** : une pause plus longue entre les mots, plus lent ou plus rapide, et l’affichage de l’API.
 
 > [!NOTE]

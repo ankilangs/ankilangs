@@ -1596,7 +1596,6 @@ del {
   flex: none;
   padding: 0;
   position: relative;
-  vertical-align: middle;
   border: 1px solid var(--line-2);
   border-radius: 50%;
   background: transparent;
@@ -2049,6 +2048,10 @@ table.example.concepts th:first-child {
 .helptip {
   text-box: trim-both cap alphabetic;
 }
+/* In a line of text. In a heading, use "row": `middle` is too low next to large letters. */
+.helptip {
+  vertical-align: 0.1em;
+}
 .steps [aria-current] {
   color: var(--text);
   font-weight: 650;
@@ -2270,4 +2273,101 @@ table.example.concepts th:first-child {
 }
 .setup .row.silent {
   justify-content: flex-start;
+}
+
+/* The name is under the sign: "undo", "back" and "repeat" look similar. */
+.transport {
+  gap: 0.5rem;
+  padding-bottom: 1.1rem;
+}
+.transport .iconbtn {
+  position: relative;
+  margin-inline: 0.4rem;
+}
+.transport .iconbtn::after {
+  content: attr(aria-label);
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--muted);
+  font-size: 0.7rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.transport .iconbtn:not(.big, .wrong)::after {
+  top: calc(100% + 10px); /* in line with the names of the big ones */
+}
+@media (max-width: 480px) {
+  .transport .iconbtn {
+    margin-inline: 0;
+  }
+}
+.columns .messageline:empty,
+.stack .messageline:empty {
+  display: none;
+}
+.iconbtn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* One column on a phone, and two next to each other on a computer */
+.columns,
+.columns > *,
+.login > * {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  min-width: 0;
+}
+.columns > .choices {
+  gap: 0.5rem;
+}
+.login > .do:empty {
+  display: none;
+}
+@media (min-width: 900px) {
+  .page.double,
+  .full > .page.double {
+    width: min(62rem, 100%);
+    padding-top: 2rem;
+  }
+  .page.double > form.panel,
+  .page.double > .panel {
+    width: min(34rem, 100%);
+  }
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 3rem;
+  }
+  .broad .columns {
+    gap: 1rem;
+  }
+  .page.login {
+    min-height: 100dvh;
+    align-content: safe center;
+  }
+  .page.login:has(> .do) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    gap: 1.5rem 4rem;
+  }
+  .login > .do {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+  .login > .intro,
+  .login > .more {
+    grid-column: 1;
+  }
+  .login > footer {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    border-top: 1px solid var(--line);
+    padding-top: 1.2rem;
+  }
 }

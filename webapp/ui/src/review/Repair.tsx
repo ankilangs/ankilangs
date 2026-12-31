@@ -203,8 +203,13 @@ function RepairWord({
   };
 
   const choose = (target: Target) => {
-    if (target === "right") session.unmark(word.id);
-    else if (target === "text" || target === "ipa" || target === "sound")
+    if (target === "right") {
+      const none: string[] = [];
+      session.right(original, none);
+      toastUndo(t("Not marked any more: {text}", { text: original.text }), () =>
+        undoHandled(session, none),
+      );
+    } else if (target === "text" || target === "ipa" || target === "sound")
       setPanel(target);
     else report(target);
   };
@@ -227,7 +232,7 @@ function RepairWord({
   });
 
   return (
-    <main className="page">
+    <main className="page double">
       <div className="head">
         {word.audio && (
           <IconButton
@@ -278,53 +283,60 @@ function RepairWord({
               </p>
             </HelpTip>
           </h2>
-          <h3>{t("Tell the admin")}</h3>
-          <p className="muted">
-            {t("One tap sends it. A comment is optional.")}
-          </p>
-          {word.audio && (
-            <Choice
-              icon="sound"
-              label={t("The sound")}
-              shortcut="audio"
-              onChoose={() => choose("audio")}
-              onNote={() => setPanel("audio")}
-            />
-          )}
-          <Choice
-            icon="notEqual"
-            label={t("It does not fit the meaning")}
-            shortcut="meaning"
-            onChoose={() => choose("concept")}
-            onNote={() => setPanel("concept")}
-          />
-          <Choice
-            icon="question"
-            label={t("I do not know")}
-            onChoose={() => choose("unclear")}
-            onNote={() => setPanel("unclear")}
-          />
-          <h3>{t("Correct it yourself")}</h3>
-          <Choice
-            icon="text"
-            label={t("The text")}
-            shortcut="text"
-            onChoose={() => choose("text")}
-          />
-          <Choice
-            icon="mic"
-            label={t("Record the word")}
-            shortcut="record"
-            onChoose={() => choose("sound")}
-          />
-          {account.can_read_ipa && (
-            <Choice
-              icon="text"
-              label={t("The IPA")}
-              shortcut="ipa"
-              onChoose={() => choose("ipa")}
-            />
-          )}
+          <div className="columns">
+            <div className="choices">
+              <h3>{t("Tell the admin")}</h3>
+              <p className="muted">
+                {t("One tap sends it. A comment is optional.")}
+              </p>
+              {word.audio && (
+                <Choice
+                  icon="sound"
+                  label={t("The sound")}
+                  shortcut="audio"
+                  onChoose={() => choose("audio")}
+                  onNote={() => setPanel("audio")}
+                />
+              )}
+              <Choice
+                icon="notEqual"
+                label={t("It does not fit the meaning")}
+                shortcut="meaning"
+                onChoose={() => choose("concept")}
+                onNote={() => setPanel("concept")}
+              />
+              <Choice
+                icon="question"
+                label={t("I do not know")}
+                onChoose={() => choose("unclear")}
+                onNote={() => setPanel("unclear")}
+              />
+            </div>
+            <div className="choices">
+              <h3>{t("Correct it yourself")}</h3>
+              <p className="muted">{t("Nothing changes before you save.")}</p>
+              <Choice
+                icon="text"
+                label={t("The text")}
+                shortcut="text"
+                onChoose={() => choose("text")}
+              />
+              <Choice
+                icon="mic"
+                label={t("Record the word")}
+                shortcut="record"
+                onChoose={() => choose("sound")}
+              />
+              {account.can_read_ipa && (
+                <Choice
+                  icon="text"
+                  label={t("The IPA")}
+                  shortcut="ipa"
+                  onChoose={() => choose("ipa")}
+                />
+              )}
+            </div>
+          </div>
           <Choice
             icon="check"
             label={t("Nothing, it is right")}

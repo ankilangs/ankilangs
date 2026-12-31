@@ -146,7 +146,7 @@ export function Welcome() {
     }
   };
   return (
-    <main className="page setup">
+    <main className="page setup double login">
       <h1>{t("Hello {name}!", { name: account.name })}</h1>
       {account.locales.length > 0 && (
         <p>
@@ -156,32 +156,36 @@ export function Welcome() {
           )}
         </p>
       )}
-      <LanguageSelect />
-      <form className="stack" onSubmit={(e) => void submit(e)}>
-        <KnownLanguages value={known} onChange={setKnown} />
-        <label className="check">
-          <input
-            type="checkbox"
-            checked={ipa}
-            onChange={(e) => setIpa(e.target.checked)}
-          />
-          <span>
-            {rich("I can read IPA, the phonetic alphabet, for example {x}", {
-              x: <span className="ipa">/ˈwɔtɚ/</span>,
-            })}
-          </span>
-        </label>
-        <label>
-          {t("Name for the credits (optional, public)")}
-          <input
-            type="text"
-            maxLength={100}
-            value={credit}
-            onChange={(e) => setCredit(e.target.value)}
-          />
-        </label>
-        {problem && <p role="alert">{problem}</p>}
-        <ConfirmRights />
+      <form className="columns" onSubmit={(e) => void submit(e)}>
+        <div>
+          <LanguageSelect />
+          <KnownLanguages value={known} onChange={setKnown} />
+        </div>
+        <div>
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={ipa}
+              onChange={(e) => setIpa(e.target.checked)}
+            />
+            <span>
+              {rich("I can read IPA, the phonetic alphabet, for example {x}", {
+                x: <span className="ipa">/ˈwɔtɚ/</span>,
+              })}
+            </span>
+          </label>
+          <label>
+            {t("Name for the credits (optional, public)")}
+            <input
+              type="text"
+              maxLength={100}
+              value={credit}
+              onChange={(e) => setCredit(e.target.value)}
+            />
+          </label>
+          {problem && <p role="alert">{problem}</p>}
+          <ConfirmRights />
+        </div>
       </form>
     </main>
   );
@@ -248,123 +252,131 @@ export function ProfilePage() {
             <a {...link("/help#languages")}>{t("More in the help")}</a>
           </p>
         )}
-        <section className="panel">
-          <LanguageSelect />
-          <KnownLanguages
-            value={account.known_locales}
-            onChange={(known_locales) =>
-              void attempt(save({ known_locales }), t("Saved"))
-            }
-          />
-          <label className="check">
-            <input
-              type="checkbox"
-              checked={account.can_read_ipa}
-              onChange={(e) =>
-                void attempt(
-                  save({ can_read_ipa: e.target.checked }),
-                  t("Saved"),
-                )
-              }
-            />
-            {t("I can read IPA")}
-          </label>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              void attempt(save({ credit_name: credit }), t("Saved"));
-            }}
-          >
-            <label>
-              {t("Name for the credits (public)")}
-              <span className="row nowrap">
+        <div className="columns">
+          <div>
+            <section className="panel">
+              <LanguageSelect />
+              <KnownLanguages
+                value={account.known_locales}
+                onChange={(known_locales) =>
+                  void attempt(save({ known_locales }), t("Saved"))
+                }
+              />
+              <label className="check">
                 <input
-                  type="text"
-                  maxLength={100}
-                  value={credit}
-                  onChange={(e) => setCredit(e.target.value)}
+                  type="checkbox"
+                  checked={account.can_read_ipa}
+                  onChange={(e) =>
+                    void attempt(
+                      save({ can_read_ipa: e.target.checked }),
+                      t("Saved"),
+                    )
+                  }
                 />
-                <button className="btn">{t("Save")}</button>
-              </span>
-            </label>
-          </form>
-        </section>
-        <section className="panel onlykeyboard">
-          <h2>{t("Keyboard shortcuts")}</h2>
-          <p className="muted">
-            {rich(
-              "One key instead of a click: a lot faster if you check many words. <a>Which keys?</a>",
-              { a: (x) => <a {...link("/help#shortcuts")}>{x}</a> },
-            )}
-          </p>
-          <ShortcutSwitch />
-        </section>
-        {account.role === "admin" && (
-          <Suspense fallback={null}>
-            <ApiKeys />
-          </Suspense>
-        )}
-        {logins?.email && account.role !== "admin" && (
-          <section className="panel">
-            <h2>{t("Come back later or on another device")}</h2>
-            <p className="muted">
-              {account.email
-                ? t("Your address: {email}", { email: account.email })
-                : t(
-                    "Optional. With an e-mail address, you can always get a new login link.",
-                  )}
-            </p>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                void attempt(
-                  save({ email }),
-                  t("Open the link in the e-mail that we sent you"),
-                );
-              }}
-            >
-              <label>
-                {account.email ? t("New e-mail address") : t("E-mail address")}
-                <span className="row nowrap">
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                  />
-                  <button className="btn">{t("Save")}</button>
-                </span>
+                {t("I can read IPA")}
               </label>
-            </form>
-            {account.email && (
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  void attempt(
-                    save({ password }),
-                    t("Password saved. All other devices are signed out."),
-                  ).then(() => setPassword(""));
+                  void attempt(save({ credit_name: credit }), t("Saved"));
                 }}
               >
                 <label>
-                  {account.has_password
-                    ? t("New password (at least 10 characters)")
-                    : t("Password (at least 10 characters)")}
+                  {t("Name for the credits (public)")}
                   <span className="row nowrap">
                     <input
-                      type="password"
-                      autoComplete="new-password"
-                      minLength={10}
-                      required
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
+                      type="text"
+                      maxLength={100}
+                      value={credit}
+                      onChange={(e) => setCredit(e.target.value)}
                     />
                     <button className="btn">{t("Save")}</button>
                   </span>
                 </label>
               </form>
+            </section>
+          </div>
+          <div>
+            <section className="panel onlykeyboard">
+              <h2>{t("Keyboard shortcuts")}</h2>
+              <p className="muted">
+                {rich(
+                  "One key instead of a click: a lot faster if you check many words. <a>Which keys?</a>",
+                  { a: (x) => <a {...link("/help#shortcuts")}>{x}</a> },
+                )}
+              </p>
+              <ShortcutSwitch />
+            </section>
+            {logins?.email && account.role !== "admin" && (
+              <section className="panel">
+                <h2>{t("Come back later or on another device")}</h2>
+                <p className="muted">
+                  {account.email
+                    ? t("Your address: {email}", { email: account.email })
+                    : t(
+                        "Optional. With an e-mail address, you can always get a new login link.",
+                      )}
+                </p>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    void attempt(
+                      save({ email }),
+                      t("Open the link in the e-mail that we sent you"),
+                    );
+                  }}
+                >
+                  <label>
+                    {account.email
+                      ? t("New e-mail address")
+                      : t("E-mail address")}
+                    <span className="row nowrap">
+                      <input
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                      />
+                      <button className="btn">{t("Save")}</button>
+                    </span>
+                  </label>
+                </form>
+                {account.email && (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      void attempt(
+                        save({ password }),
+                        t("Password saved. All other devices are signed out."),
+                      ).then(() => setPassword(""));
+                    }}
+                  >
+                    <label>
+                      {account.has_password
+                        ? t("New password (at least 10 characters)")
+                        : t("Password (at least 10 characters)")}
+                      <span className="row nowrap">
+                        <input
+                          type="password"
+                          autoComplete="new-password"
+                          minLength={10}
+                          required
+                          value={password}
+                          onChange={(e) => setPassword(e.target.value)}
+                        />
+                        <button className="btn">{t("Save")}</button>
+                      </span>
+                    </label>
+                  </form>
+                )}
+              </section>
             )}
-          </section>
+          </div>
+        </div>
+        {account.role === "admin" && (
+          <Suspense fallback={null}>
+            <ApiKeys />
+          </Suspense>
         )}
         <div className="row">
           <a className="btn" {...link("/changes")}>

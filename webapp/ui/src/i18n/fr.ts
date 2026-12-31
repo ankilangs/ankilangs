@@ -791,8 +791,6 @@ const messages: Messages = {
   Reset: "Réinitialiser",
   "No, don't confirm": "Non, ne pas confirmer",
   "Remove the marks": "Enlever les marques",
-  "No open words here. Change your choice below.":
-    "Aucun mot à vérifier ici. Changez votre choix ci-dessous.",
   "Do not confirm": "Ne pas confirmer",
   "In this table, each picture is a concept. The words are only names for it:":
     "Dans ce tableau, chaque image est un concept. Les mots n’en sont que les noms :",
@@ -958,5 +956,14 @@ const messages: Messages = {
   "the audio after a correction": "l’audio après une correction",
   "Select this if the voice already says the new text, for example after you corrected only a typing error. If not, the admin makes new audio.":
     "Cochez ceci si la voix dit déjà le nouveau texte, par exemple si vous avez seulement corrigé une faute de frappe. Sinon, l’administrateur fait un nouvel audio.",
+  "{key} undo": "{key} annuler",
+  "Nothing changes before you save.":
+    "Rien ne change avant que vous enregistriez.",
+  "{count} confirmed": "Confirmé : {count}",
+  "{count} not confirmed": "Non confirmé : {count}",
+  "Marks removed": "Marques enlevées",
+  "not marked any more": "n’est plus marqué",
+  "No open words here. Choose other words.":
+    "Aucun mot à vérifier ici. Choisissez d’autres mots.",
 };
 export default messages;

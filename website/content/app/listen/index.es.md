@@ -39,6 +39,8 @@ Tócala otra vez para quitar la marca.
 
 ¿Has llegado tarde y ya suena la palabra siguiente? El botón grande **Mal** (✗) marca entonces la anterior.
 
+**Deshacer** quita tu última marca. En los pasos siguientes, «Deshacer» está junto al mensaje que dice lo que hiciste.
+
 El botón de arriba a la derecha abre los **Ajustes**: una pausa más larga entre las palabras, más lento o más rápido, y si quieres ver el AFI.
 
 > [!NOTE]

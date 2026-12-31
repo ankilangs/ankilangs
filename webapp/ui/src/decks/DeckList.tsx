@@ -36,8 +36,8 @@ export default function DeckList() {
     <Frame keys="cards">
       <main className="page wide">
         <div className="row">
-          <h1 className="grow">
-            {t("Decks")}{" "}
+          <h1 className="grow row">
+            {t("Decks")}
             <HelpTip about={t("decks")}>
               <p>
                 {t(

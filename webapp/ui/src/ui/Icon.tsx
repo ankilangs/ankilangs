@@ -4,6 +4,7 @@ const PATHS = {
   back: "M19 5v14L9 12zM5 5v14",
   play: "M7 4l13 8-13 8z",
   pause: "M8 5v14M16 5v14",
+  undo: "M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3",
   repeat: "M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5",
   gear: "M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5",
   x: "M6 6l12 12M18 6L6 18",

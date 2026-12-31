@@ -40,6 +40,8 @@ second tap removes the mark.
 
 You were a bit late, and the next word plays already? Then the big **Wrong** button (✗) marks the word before.
 
+**Undo** takes back your last mark. In the next steps, "Undo" is next to the message that says what you did.
+
 The button at the top right opens the **Settings**: a longer pause between words, slower or faster speech, and if you want to see the IPA.
 
 > [!NOTE]

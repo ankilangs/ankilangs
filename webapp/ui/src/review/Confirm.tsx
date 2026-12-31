@@ -1,10 +1,17 @@
 import { plural, rich, t } from "../lib/i18n";
-import { useState } from "react";
-import { change, textIn, useAccount } from "../lib/app";
+import { useEffect, useState } from "react";
+import { change, textIn, undoChange, useAccount } from "../lib/app";
 import { useStore } from "../lib/store";
 import type { Op, Review } from "../lib/types";
 import { HelpTip } from "../ui/HelpTip";
-import { toastError } from "../ui/toast";
+import { useKeys } from "../ui/keys";
+import {
+  clearMessages,
+  MessageLine,
+  toastError,
+  toastUndo,
+  undoLast,
+} from "../ui/toast";
 import { undoHandled } from "./handled";
 import { Steps } from "./Steps";
 import {
@@ -41,17 +48,29 @@ export function Confirm({
   const open = words.filter((w) => heard.has(w.id) && !marks.has(w.id));
   const marked = words.filter((w) => marks.has(w.id));
 
+  const fixed = handled.filter((h) => h.result !== "right");
+  useEffect(() => clearMessages, []);
+  useKeys({ undo: undoLast });
+
   const confirm = () => {
+    const changes: string[] = [];
     for (const group of groups(open, WORDS_PER_CHANGE)) {
       const ops = group.flatMap((w) => confirmOps(w, asksIpa && ipa));
-      change(
-        group.length === 1 ? "1 word checked" : `${group.length} words checked`,
-        ops,
-        { partial: true },
-      );
+      const title =
+        group.length === 1 ? "1 word checked" : `${group.length} words checked`;
+      changes.push(change(title, ops, { partial: true }));
     }
-    session.done(open.map((w) => w.id));
-    setConfirmed((n) => n + open.length);
+    const ids = open.map((w) => w.id);
+    session.done(ids);
+    setConfirmed((n) => n + ids.length);
+    toastUndo(
+      t("{count} confirmed", { count: plural(ids.length, "word") }),
+      async () => {
+        for (const id of changes.reverse()) await undoChange(id);
+        session.bringBack(ids);
+        setConfirmed((n) => n - ids.length);
+      },
+    );
   };
   const leave = () => {
     const ops: Op[] = marked.map((w) => ({
@@ -67,107 +86,145 @@ export function Confirm({
     session.handle(marked, "sent", [id]);
   };
 
-  const dismiss = () => session.dismiss(open.map((w) => w.id));
+  const dismiss = () => {
+    const ids = open.map((w) => w.id);
+    session.dismiss(ids);
+    toastUndo(
+      t("{count} not confirmed", { count: plural(ids.length, "word") }),
+      () => Promise.resolve(session.bringBack(ids)),
+    );
+  };
+  const removeMarks = () => {
+    const ids = marked.map((w) => w.id);
+    const wasHeard = ids.filter((id) => heard.has(id));
+    session.dismiss(ids);
+    toastUndo(t("Marks removed"), () =>
+      Promise.resolve(session.bringBack(wasHeard, ids)),
+    );
+  };
 
   return (
-    <main className="page">
+    <main className={`page ${marked.length + handled.length ? "double" : ""}`}>
       <Steps now={3} />
-      {open.length > 0 ? (
-        <>
-          <p className="huge">
-            {t("{count} heard, {n} marked.", {
-              count: plural(
-                open.length + marked.length + handled.length,
-                "word",
-              ),
-              n: marked.length + handled.length,
-            })}
-          </p>
-          <p>
-            {t(
-              "You did not mark the other words. Are they right: the text, the sound and the meaning?",
-            )}{" "}
-            <HelpTip about={t("what happens when you confirm")}>
-              <p>
-                {rich(
-                  "<b>Yes:</b> the words count as checked. Say yes only if you really listened.",
-                )}
+      <div className={marked.length + handled.length ? "columns" : "stack"}>
+        <div>
+          {open.length > 0 ? (
+            <>
+              <p className="huge">
+                {t("{count} heard, {n} marked.", {
+                  count: plural(
+                    open.length + marked.length + fixed.length,
+                    "word",
+                  ),
+                  n: marked.length + fixed.length,
+                })}
               </p>
               <p>
-                {rich(
-                  "<b>No:</b> the words stay open and come again. For example, if they only played in the background.",
-                )}
+                {t(
+                  "You did not mark the other words. Are they right: the text, the sound and the meaning?",
+                )}{" "}
+                <HelpTip about={t("what happens when you confirm")}>
+                  <p>
+                    {rich(
+                      "<b>Yes:</b> the words count as checked. Say yes only if you really listened.",
+                    )}
+                  </p>
+                  <p>
+                    {rich(
+                      "<b>No:</b> the words stay open and come again. For example, if they only played in the background.",
+                    )}
+                  </p>
+                </HelpTip>
               </p>
-            </HelpTip>
-          </p>
-          {asksIpa && (
-            <label className="check">
-              <input
-                type="checkbox"
-                checked={ipa}
-                onChange={(e) => setIpa(e.target.checked)}
-              />
-              {t("I also read the IPA, and it is right")}
-            </label>
+              {asksIpa && (
+                <label className="check">
+                  <input
+                    type="checkbox"
+                    checked={ipa}
+                    onChange={(e) => setIpa(e.target.checked)}
+                  />
+                  {t("I also read the IPA, and it is right")}
+                </label>
+              )}
+              <button
+                type="button"
+                className="btn primary rec"
+                onClick={confirm}
+              >
+                {marked.length + fixed.length
+                  ? t("Yes, confirm the other {n}", { n: open.length })
+                  : t("Yes, confirm the {n}", { n: open.length })}
+              </button>
+              <button type="button" className="btn" onClick={dismiss}>
+                {t("No, don't confirm")}
+              </button>
+            </>
+          ) : (
+            <p className="huge" role="status">
+              {confirmed
+                ? t("Thank you! {count} confirmed.", {
+                    count: plural(confirmed, "word"),
+                  })
+                : fixed.length
+                  ? t("Thank you! No other words to confirm.")
+                  : t("Nothing to confirm.")}
+            </p>
           )}
-          <button type="button" className="btn primary rec" onClick={confirm}>
-            {marked.length + handled.length
-              ? t("Yes, confirm the other {n}", { n: open.length })
-              : t("Yes, confirm the {n}", { n: open.length })}
-          </button>
-          <button type="button" className="btn" onClick={dismiss}>
-            {t("No, don't confirm")}
-          </button>
-        </>
-      ) : (
-        <p className="huge" role="status">
-          {confirmed
-            ? t("Thank you! {count} confirmed.", {
-                count: plural(confirmed, "word"),
-              })
-            : handled.length
-              ? t("Thank you! No other words to confirm.")
-              : t("Nothing to confirm.")}
-        </p>
-      )}
-      {marked.length > 0 && (
-        <section className="panel">
-          <h2>{plural(marked.length, "marked word")}</h2>
-          <ul className="summary">
-            {marked.map((w) => (
-              <li key={w.id}>
-                <span {...textIn(review.locale)}>{w.text}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="row">
-            <button type="button" className="btn primary" onClick={onRepair}>
-              {t("Say what is wrong")}
-            </button>
-            <button type="button" className="btn" onClick={leave}>
-              {t("Leave them to the admin")}
-            </button>
-            <button
-              type="button"
-              className="btn quiet"
-              onClick={() => session.dismiss(marked.map((w) => w.id))}
-            >
-              {t("Remove the marks")}
-            </button>
+          <MessageLine />
+        </div>
+        {marked.length + handled.length > 0 && (
+          <div>
+            {marked.length > 0 && (
+              <section className="panel">
+                <h2>{plural(marked.length, "marked word")}</h2>
+                <ul className="summary">
+                  {marked.map((w) => (
+                    <li key={w.id}>
+                      <span {...textIn(review.locale)}>{w.text}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="row">
+                  <button
+                    type="button"
+                    className="btn primary"
+                    onClick={onRepair}
+                  >
+                    {t("Say what is wrong")}
+                  </button>
+                  <button type="button" className="btn" onClick={leave}>
+                    {t("Leave them to the admin")}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn quiet"
+                    onClick={removeMarks}
+                  >
+                    {t("Remove the marks")}
+                  </button>
+                </div>
+              </section>
+            )}
+            {handled.length > 0 && (
+              <Finished
+                session={session}
+                handled={handled}
+                locale={review.locale}
+              />
+            )}
           </div>
-        </section>
-      )}
-      {handled.length > 0 && (
-        <Finished session={session} handled={handled} locale={review.locale} />
-      )}
-      <button type="button" className="btn" onClick={onMore}>
-        {t("Continue with review")}
-      </button>
-      {open.length === 0 && marked.length === 0 && (
-        <button type="button" className="btn" onClick={onEnd}>
-          {t("Finish")}
-        </button>
-      )}
+        )}
+        <div>
+          <button type="button" className="btn" onClick={onMore}>
+            {t("Continue with review")}
+          </button>
+          {open.length === 0 && marked.length === 0 && (
+            <button type="button" className="btn" onClick={onEnd}>
+              {t("Finish")}
+            </button>
+          )}
+        </div>
+      </div>
     </main>
   );
 }
@@ -190,7 +247,11 @@ function Finished({
           <li key={word.id}>
             <b {...textIn(locale)}>{word.text}</b>
             <span className="muted">
-              {result === "sent" ? t("sent to the admin") : t("corrected")}
+              {result === "sent"
+                ? t("sent to the admin")
+                : result === "right"
+                  ? t("not marked any more")
+                  : t("corrected")}
             </span>
             <button
               type="button"

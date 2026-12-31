@@ -25,10 +25,10 @@ export interface State {
   handled: readonly Handled[];
 }
 
-/** A marked word that the person finished: corrected, or sent to the admin */
+/** A marked word that the person finished. `right`: only the mark is gone, it can still be confirmed. */
 export interface Handled {
   word: ReviewWord;
-  result: "corrected" | "sent";
+  result: "corrected" | "sent" | "right";
   /** The changes for it, to undo them. Several words can share one. */
   changes: string[];
   heard: boolean;
@@ -208,6 +208,10 @@ export class ReviewSession {
     );
   };
 
+  get canUndoMark(): boolean {
+    return this.marksBefore.length > 0;
+  }
+
   /** False if there is nothing to undo. */
   undoMark = (): boolean => {
     const marks = this.marksBefore.pop();
@@ -228,20 +232,42 @@ export class ReviewSession {
     this.notice({ kind: "marked", word, before: false, canMove: false });
   };
 
-  unmark = (id: string): void => {
+  /** The mark was a mistake. The word stays in the list, so that `restore` can bring the mark back. */
+  right = (word: ReviewWord, changes: string[]): void => {
+    const { heard, handled } = this.state.get();
     const marks = new Set(this.state.get().marks);
-    marks.delete(id);
-    this.patch({ marks });
+    marks.delete(word.id);
+    this.marksBefore = []; // as in `done`
+    this.patch({
+      marks,
+      handled: [
+        ...handled,
+        { word, result: "right", changes, heard: heard.has(word.id) },
+      ],
+    });
+  };
+
+  /** Undo of `done` and `dismiss` */
+  bringBack = (heard: string[], marks: string[] = []): void => {
+    const now = this.state.get();
+    this.dismissed = "";
+    this.patch({
+      heard: new Set([...now.heard, ...heard]),
+      marks: new Set([...now.marks, ...marks]),
+    });
   };
 
   /** After "confirm" or "repair": nothing more to do for these words. */
   done = (ids: Iterable<string>): void => {
     const gone = new Set(ids);
-    const { heard, marks } = this.state.get();
+    const { heard, marks, handled } = this.state.get();
     this.marksBefore = []; // they could bring back a mark that is finished
     this.patch({
       heard: new Set([...heard].filter((id) => !gone.has(id))),
       marks: new Set([...marks].filter((id) => !gone.has(id))),
+      handled: handled.filter(
+        (h) => h.result !== "right" || !gone.has(h.word.id),
+      ),
     });
   };
 
@@ -314,7 +340,10 @@ export class ReviewSession {
     const marks = new Set(this.state.get().marks);
     if (on) marks.add(word.id);
     else marks.delete(word.id);
-    this.patch({ marks });
+    const handled = this.state
+      .get()
+      .handled.filter((h) => h.result !== "right" || h.word.id !== word.id);
+    this.patch({ marks, handled });
   }
 
   private patch(change: Partial<State>): void {

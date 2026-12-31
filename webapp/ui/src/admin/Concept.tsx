@@ -215,7 +215,9 @@ function Meaning({
   return (
     <section className="box" aria-label="Meaning">
       <h2>
-        Meaning <ConceptTip />
+        <span className="row">
+          Meaning <ConceptTip />
+        </span>
         {d.picture && (
           <img
             src={`/media/images/${encodeURIComponent(d.picture)}`}

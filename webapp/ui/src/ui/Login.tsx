@@ -29,15 +29,30 @@ export const LoginPage = ({ error }: { error: string }) => {
   );
 };
 
-const Page = ({ children }: { children: ReactNode }) => (
-  <main className="page setup">
-    <h1>AnkiLangs</h1>
-    {children}
-    <LanguageSelect />
-    <p className="muted">
-      <a {...link("/about")}>{t("About")}</a> ·{" "}
-      <a {...link("/privacy")}>{t("Privacy")}</a>
-    </p>
+/** With enough room, the text is next to what the person does. */
+const Page = ({
+  intro,
+  more,
+  children,
+}: {
+  intro: ReactNode;
+  more?: ReactNode;
+  children?: ReactNode;
+}) => (
+  <main className="page setup double login">
+    <div className="intro">
+      <h1>AnkiLangs</h1>
+      {intro}
+    </div>
+    <div className="do">{children}</div>
+    {more && <div className="more">{more}</div>}
+    <footer>
+      <LanguageSelect />
+      <p className="muted">
+        <a {...link("/about")}>{t("About")}</a> ·{" "}
+        <a {...link("/privacy")}>{t("Privacy")}</a>
+      </p>
+    </footer>
   </main>
 );
 
@@ -64,42 +79,49 @@ function LinkLogin({ token }: { token: string }) {
     }
   };
   return (
-    <Page>
-      {problem && <p role="alert">{problem}</p>}
-      {found && !problem && (
+    <Page
+      intro={
         <>
-          <p className="huge">{t("Hello {name}!", { name: found.name })}</p>
-          <p>
-            {found.confirms_email
-              ? t("Use {email} for your account?", {
-                  email: found.confirms_email,
-                })
-              : t(
-                  "You help to check the words, the sound and the cards of AnkiLangs. Thank you!",
-                )}
-          </p>
-          {!found.confirms_email && (
-            <p>
-              {rich(
-                "This is not a course: you check words that you know already. <a>What is this app for?</a>",
-                {
-                  a: (x) => (
-                    <a href={guideUrl()} target="_blank" rel="noreferrer">
-                      {x}
-                    </a>
-                  ),
-                },
+          {problem && <p role="alert">{problem}</p>}
+          {found && !problem && (
+            <>
+              <p className="huge">{t("Hello {name}!", { name: found.name })}</p>
+              <p>
+                {found.confirms_email
+                  ? t("Use {email} for your account?", {
+                      email: found.confirms_email,
+                    })
+                  : t(
+                      "You help to check the words, the sound and the cards of AnkiLangs. Thank you!",
+                    )}
+              </p>
+              {!found.confirms_email && (
+                <p>
+                  {rich(
+                    "This is not a course: you check words that you know already. <a>What is this app for?</a>",
+                    {
+                      a: (x) => (
+                        <a href={guideUrl()} target="_blank" rel="noreferrer">
+                          {x}
+                        </a>
+                      ),
+                    },
+                  )}
+                </p>
               )}
-            </p>
+            </>
           )}
-          <button
-            type="button"
-            className="btn primary large"
-            onClick={() => void start()}
-          >
-            {found.confirms_email ? t("Yes, go on") : t("Start")}
-          </button>
         </>
+      }
+    >
+      {found && !problem && (
+        <button
+          type="button"
+          className="btn primary large"
+          onClick={() => void start()}
+        >
+          {found.confirms_email ? t("Yes, go on") : t("Start")}
+        </button>
       )}
     </Page>
   );
@@ -129,12 +151,33 @@ function OtherLogin({ error }: { error: string }) {
     }
   };
   return (
-    <Page>
-      <p>
-        {t(
-          "Do you have a login link? Open it again. If it is too old, ask the person who sent it for a new one.",
-        )}
-      </p>
+    <Page
+      intro={
+        <p>
+          {t(
+            "Do you have a login link? Open it again. If it is too old, ask the person who sent it for a new one.",
+          )}
+        </p>
+      }
+      more={
+        <>
+          <p>
+            {t(
+              "No account yet? If you know a language well, you can help to check it. Write to us which languages you know, and how we can reach you.",
+            )}
+          </p>
+          <div>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => setWriting(true)}
+            >
+              {t("Write to us")}
+            </button>
+          </div>
+        </>
+      }
+    >
       {message && <p role="alert">{message}</p>}
       {logins?.email && (
         <form className="panel" onSubmit={(e) => void submit(e)}>
@@ -167,16 +210,6 @@ function OtherLogin({ error }: { error: string }) {
           {t("Admins: sign in with GitHub")}
         </a>
       )}
-      <p>
-        {t(
-          "No account yet? If you know a language well, you can help to check it. Write to us which languages you know, and how we can reach you.",
-        )}
-      </p>
-      <div>
-        <button type="button" className="btn" onClick={() => setWriting(true)}>
-          {t("Write to us")}
-        </button>
-      </div>
       {writing && <FeedbackForm onClose={() => setWriting(false)} />}
     </Page>
   );

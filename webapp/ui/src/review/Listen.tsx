@@ -88,6 +88,8 @@ export function Listen({
   };
   const changeSpeed = (direction: 1 | -1) =>
     onOptions({ speed: nextSpeed(session.options.speed, direction) });
+  const undo = () =>
+    toast(session.undoMark() ? t("Mark undone") : t("No mark to undo here."));
   useKeys({
     wrong: session.markCurrent,
     play: session.toggle,
@@ -96,8 +98,7 @@ export function Listen({
     next: session.next,
     faster: () => changeSpeed(1),
     slower: () => changeSpeed(-1),
-    undo: () =>
-      toast(session.undoMark() ? t("Mark undone") : t("No mark to undo here.")),
+    undo,
   });
   const playFrom = useCallback(
     (i: number) => {
@@ -196,6 +197,13 @@ export function Listen({
           />
           <div className="transport">
             <IconButton
+              icon="undo"
+              label={t("Undo")}
+              shortcut="undo"
+              disabled={!session.canUndoMark}
+              onClick={undo}
+            />
+            <IconButton
               icon="back"
               label={t("Back")}
               shortcut="back"
@@ -230,6 +238,7 @@ export function Listen({
           <span>{rich("{key} back", { key: <Key action="back" /> })}</span>
           <span>{rich("{key} pause", { key: <Key action="play" /> })}</span>
           <span>{rich("{key} repeat", { key: <Key action="again" /> })}</span>
+          <span>{rich("{key} undo", { key: <Key action="undo" /> })}</span>
           <span>
             {rich("{key} {key2} speed", {
               key: <Key action="faster" />,

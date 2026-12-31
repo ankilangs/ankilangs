@@ -21,7 +21,7 @@ const WHICH: [Selection, string][] = [
   ["all", msg("All, also those that are checked")],
 ];
 
-/** Which words to hear. Closed at first: most people take all words that nobody checked. */
+/** Which words to hear. Closed at first where the room is small: most people take all open words. */
 export function Choose({
   review,
   selection,
@@ -39,7 +39,9 @@ export function Choose({
   const isChanged =
     isFiltered(filter) || !["open", "again"].includes(selection);
   const { can_read_ipa } = useAccount();
-  const [open, setOpen] = useState(isChanged);
+  const [open, setOpen] = useState(
+    () => isChanged || matchMedia("(min-width: 900px)").matches,
+  );
   // A filter is for the review. "Hear again" has only a few words.
   const base = selection === "again" ? "open" : selection;
   const withSound = (sound: Filter["sound"]): string =>
